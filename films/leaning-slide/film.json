@@ -1,0 +1,32 @@
+{
+ "title": "Who Built the Slide That Leans Backwards?",
+ "chapter": "6-fegp1-02",
+ "topic": "Measuring Angles",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4.5,
+ "concepts": [
+  "An angle is measured in degrees: one degree is one of 360 equal parts of a full turn",
+  "Less than 90 degrees is acute, 90 degrees is a right angle, between 90 and 180 degrees is obtuse",
+  "Drawing the arms of an angle longer does not change its measure in degrees"
+ ],
+ "mustSay": ["angle", "degree", "protractor", "acute angle", "right angle", "obtuse angle", "arms of the angle"],
+ "pauses": {
+  "default": 0.3, "0": 0.7, "3": 0.4, "5": 0.5, "7": 0.6, "8": 0.7, "9": 0.7, "11": 0.5, "13": 0.9, "14": 2.4, "15": 0.5, "16": 0.5
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, funny animated story about a slow buffalo who loves water slides, on a sunny tropical lagoon, no vocals, 112 BPM, F major. Marimba, ukulele, steel pan, bamboo flute, tuba for the buffalo, light tabla and hand claps. 0-8s a puzzled tiptoe, high and wobbly; 8-37s a lazy, sunny morning bounce with neat ticking marimba for counting; 37-53s bigger and bolder, then three springy bounces; 53-77s climbing step by step, prouder and sillier, ending on a held breath; 77-83s a huge splash, a comic silence, a patter of falling drops; 83-105s curious and clear, the small tune played cleanly; 105-112s wide, slow and gentle, a warm long glide; 112-128s a ticking thinking pause and a bright answer; 128-149s golden evening, sneaky tiptoe, a warm smiling finish.",
+  "dips": [
+   {"from": "0:Who", "to": "0:end", "level": 0.3},
+   {"from": "3:start", "to": "3:end", "level": 0.6},
+   {"from": "8:Quick", "to": "8:end", "level": 0.2},
+   {"from": "9:Where", "to": "9:end", "level": 0.2},
+   {"from": "11:start", "to": "11:end", "level": 0.6},
+   {"from": "14:start", "to": "14:end", "level": 0.5},
+   {"from": "17:And", "to": "17:end", "level": 0.4}
+  ]
+ }
+}

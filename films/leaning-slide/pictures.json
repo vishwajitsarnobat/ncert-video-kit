@@ -1,0 +1,43 @@
+{
+ "palette": "turquoise, clear sky blue, crisp white, sunny yellow, warm coral, palm green, small accents of navy",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: figures 1 to 6. Bottom row: figures 7 to 11. All original characters. Figures 1 to 6 are the same Indian girl of twelve, identical every time: warm medium-brown skin, glossy black hair in one thick plait hanging over her left shoulder with a small white tie, a plain sunny-yellow T-shirt with short sleeves, navy-blue knee-length shorts, white canvas shoes. She has a child's proportions: a big head, narrow shoulders, short legs. Figures 7 to 11 are the same Indian man of about forty, identical every time: warm brown skin, a neat short black beard, a plain cream straw sun hat with a narrow navy band pushed back so that the whole face is visible, a plain loose coral-orange short-sleeved shirt, white trousers, tan sandals. The girl is clearly shorter than the man: the top of her head reaches only his shoulder. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair or hat to shoes, both feet on the ground, nothing cropped, no figure touches another, and no hand covers any part of a face.",
+   "items": [
+    {"name": "sanameasure", "draw": "the girl, body and head turned three-quarters to the viewer's right, bending forward a little, one arm stretched forward to the right and down at waist height, thumb and fingers closed as if holding the edge of a small flat plate upright in front of her, the hand EMPTY, the other arm relaxed away from her side"},
+    {"name": "sanaalarm", "draw": "the girl, alarmed, facing the viewer, head tipped a little up, one arm raised high and out to the viewer's right with one finger pointing up at something, the other hand open beside her shoulder with spread fingers"},
+    {"name": "sanadraw", "draw": "the girl, body turned three-quarters to the viewer's right, head bent a little down, one hand forward at waist height holding a yellow pencil pointing down as if drawing on a table in front of her, the other hand flat and palm down beside it at the same height, there is NO table and NO paper"},
+    {"name": "sanashow", "draw": "the girl, pleased, facing the viewer, one arm held out to the viewer's left at waist height with an open palm turned up, presenting something beside her, the hand EMPTY, the other hand on her hip"},
+    {"name": "sanalaugh", "draw": "the girl, laughing, facing the viewer, head tipped a little to one side, both hands on her stomach, shoulders raised"},
+    {"name": "sanaask", "draw": "the girl, facing the viewer, leaning a little towards the viewer, both arms bent with open hands turned up at chest height, inviting an answer, hands EMPTY"},
+    {"name": "vikrambig", "draw": "the man, delighted, facing the viewer, chest out, both arms flung wide open to the sides as if showing the size of something enormous, hands EMPTY"},
+    {"name": "vikramwheel", "draw": "the man, body and head turned three-quarters to the viewer's left, both arms stretched forward to the left at chest height, one hand higher than the other, both fists closed as if gripping the rim of a big upright steering wheel, fists EMPTY, NO wheel is drawn"},
+    {"name": "vikramsure", "draw": "the man, very sure of himself, facing the viewer, one hand raised beside his head with one finger pointing up, the other hand on his hip"},
+    {"name": "vikramoops", "draw": "the man, shocked, facing the viewer, knees bent a little, both hands holding the sides of his hat, elbows wide out, the whole face visible"},
+    {"name": "vikramsorry", "draw": "the man, a little ashamed but friendly, facing the viewer, head bowed slightly, one hand flat on his chest, the other arm relaxed away from his side"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant, spotless water park beside a calm tropical lagoon in India. There are NO water slides, NO ramps, NO towers, no people, no animals, no writing, no signs, no flags with symbols, no religious buildings.",
+   "items": [
+    {"name": "pool", "inset": 0.03, "blur": 9, "draw": "the pool deck on a brilliant sunny morning, seen exactly from the side and straight on, perfectly level: along the bottom quarter a clean white stone deck runs from edge to edge, EMPTY and flat with no steps; behind it the wide calm blue lagoon and a low line of green palm trees far away; coconut palms and striped yellow and white umbrellas only at the far left and far right edges; a huge clear blue sky, EMPTY in the wide middle, fills the upper two thirds"},
+    {"name": "sky", "inset": 0.03, "blur": 9, "draw": "high in the air above the same lagoon: only along the bottom fifth the tops of coconut palms, tiny umbrellas and glittering blue water far below, a few soft white clouds at the left and right edges, and a very big, bright, EMPTY blue sky filling the rest"},
+    {"name": "table", "inset": 0.03, "blur": 9, "draw": "under a big white sunshade beside the pool, seen exactly straight on: along the bottom third one very long, completely EMPTY pale wooden table top from edge to edge, perfectly level; behind it a softly sunlit EMPTY cream canvas wall in the wide middle, with palm leaves, a jug of lemonade and striped cushions only at the far left and far right edges and a narrow view of the turquoise lagoon at both sides"},
+    {"name": "evening", "inset": 0.03, "blur": 9, "draw": "the same pool deck in a warm golden evening, seen exactly from the side and straight on, perfectly level: the same EMPTY flat white stone deck along the bottom quarter from edge to edge, the calm lagoon shining gold behind it, coconut palms and closed striped umbrellas with small glowing lanterns only at the far left and far right edges, a huge luminous peach and soft-blue sky, still bright, EMPTY in the wide middle"}
+   ]
+  }
+ ]
+}
