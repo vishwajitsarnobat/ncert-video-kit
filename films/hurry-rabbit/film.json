@@ -1,0 +1,54 @@
+{
+ "title": "Is It Ready Yet?",
+ "chapter": "3-cemm1-13",
+ "topic": "How long things take: minutes, hours, days, weeks, months",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5,
+ "concepts": [
+  "Different things take different lengths of time, from minutes to months, and a calendar measures the long ones: seven days make one week"
+ ],
+ "mustSay": [
+  "minutes",
+  "hours",
+  "days",
+  "weeks",
+  "months",
+  "calendar",
+  "seven days make one week"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.8,
+  "3": 0.8,
+  "5": 0.7,
+  "6": 0.7,
+  "9": 0.8,
+  "10": 0.8,
+  "11": 2.2,
+  "13": 0.7
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a funny animated story about an impatient rabbit in a sunny glasshouse garden on a misty green hill, no vocals, 116 BPM, G major. Ukulele, marimba, bassoon, pizzicato strings, soft hand percussion, ticking woodblock. 0-16s eager and hopping; 16-51s each wait a little longer and slower, comic stops; 51-59s frantic spinning, then a boing and silence; 59-82s steady, bouncing count; 82-88s gentle rain, tender lullaby; 88-101s a ticking thinking pause; 101-122s joyful pull, big happy finish with one cheeky last note.",
+  "dips": [
+   {
+    "from": "6:no",
+    "to": "6:end",
+    "level": 0.4
+   },
+   {
+    "from": "10:start",
+    "to": "10:end",
+    "level": 0.6
+   },
+   {
+    "from": "11:which",
+    "to": "11:end",
+    "level": 0.4
+   }
+  ]
+ }
+}
