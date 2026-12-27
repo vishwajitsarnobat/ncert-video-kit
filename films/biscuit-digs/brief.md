@@ -27,10 +27,10 @@ Twelve holes, each dug just where the clue said, and nothing in any of them. How
 
 ## 3. The story
 
-- **Who:** Biscuit, a small dog who digs first and thinks later. Juhi, 11, Sahil, 10, and their Aunt Leela, who will not leave her chair
-- **Wants:** the box that Aunt Leela hid on the beach when she was ten
+- **Who:** Biscuit, a small dog who digs first and thinks later. Anvi, 11, Sahil, 10, and their Aunt Meera, who will not leave her chair
+- **Wants:** the box that Aunt Meera hid on the beach when she was ten
 - **What goes wrong, and then worse:** Biscuit follows half the clue: twelve empty holes. Sahil tries the middle: a fountain of sand and one old slipper. Biscuit digs at the first crossing: the other slipper
-- **The turn:** a rope makes each half of the clue into a circle. The circles cross in two places. One is empty. The other is under Aunt Leela's chair
+- **The turn:** a rope makes each half of the clue into a circle. The circles cross in two places. One is empty. The other is under Aunt Meera's chair
 
 ## 4. The picture that carries it
 
@@ -45,8 +45,8 @@ Where it stops being true: a real post has thickness and a real rope stretches a
 
 ## 6. The jokes
 
-- **Running joke 1:** "Feet up, Aunt Leela!" First for the red circle, then for the blue one, then very quietly, because the box is under her. Each time she says nothing and lifts her feet. Both circles go under her chair, so a quick viewer knows the answer before the children do
-- **Running joke 2:** all of Biscuit's sand lands on Aunt Leela: a spoonful, a hatful, a hill
+- **Running joke 1:** "Feet up, Aunt Meera!" First for the red circle, then for the blue one, then very quietly, because the box is under her. Each time she says nothing and lifts her feet. Both circles go under her chair, so a quick viewer knows the answer before the children do
+- **Running joke 2:** all of Biscuit's sand lands on Aunt Meera: a spoonful, a hatful, a hill
 - **Running joke 3:** two old slippers, found one at a time. From line 17 Biscuit wears them on his front paws
 - **Biscuit's habit:** he digs first. It ends the film and starts the mystery again
 
@@ -57,21 +57,21 @@ Seconds are the script checker's estimate, before the voice exists. The exact wo
 | Second | What we see | What we hear | Why a child laughs |
 |---|---|---|---|
 | 1 | A dog's back end sticking out of a hole, tail going round like a fan. He pops up, looks at us, proud, sand on his nose | "This dog has dug twelve holes." | So proud, so wrong |
-| 18 | Aunt Leela reads the clue. At "red post" Biscuit's ear flips shut like a lid and he is gone; only a dog-shaped puff of sand is left | "only heard the first half" | They know somebody like that |
-| 23 | A neat arc of sand flies over the whole beach and lands on one hat. She turns a page as if nothing had happened | "always lands on Aunt Leela" | It can only be her |
-| 37 | Biscuit runs with ears flat, cheeks flapping. The chair hops as he shoots under it. Her feet go straight up, the book does not move | "Feet up, Aunt Leela!" | A very calm hop |
+| 18 | Aunt Meera reads the clue. At "red post" Biscuit's ear flips shut like a lid and he is gone; only a dog-shaped puff of sand is left | "only heard the first half" | They know somebody like that |
+| 23 | A neat arc of sand flies over the whole beach and lands on one hat. She turns a page as if nothing had happened | "always lands on Aunt Meera" | It can only be her |
+| 37 | Biscuit runs with ears flat, cheeks flapping. The chair hops as he shoots under it. Her feet go straight up, the book does not move | "Feet up, Aunt Meera!" | A very calm hop |
 | 53 | Sahil presents the spot like a magician. Biscuit goes in like a drill and the whole screen fills with sand | "The middle! Whoosh!" | The bigger the pride, the bigger the fountain |
-| 55 | Silence. One old slipper falls on Sahil's head. Where Aunt Leela was, there is a small hill with a hat on top | "Flump. One old slipper." | All that for a slipper |
+| 55 | Silence. One old slipper falls on Sahil's head. Where Aunt Meera was, there is a small hill with a hat on top | "Flump. One old slipper." | All that for a slipper |
 | 71 | The second run. This time she lifts her feet, but the tea stays in the air by itself, looks down, and falls | "Splash. That was her tea." | She was ready, the tea was not |
 | 91 | The narrator points at the first crossing and only the tail is left on screen. Sand covers the lens; a paw wipes it clean | "Here, and... Biscuit!" | He cannot wait for the end of a sentence |
 | 93 | He comes up with the other slipper, and tries to look like a dog who has found a treasure | "Only the other slipper" | At least it is a pair |
-| 96 | Heads turn, one after another: Juhi, Sahil, Biscuit, a gull, and last of all the lighthouse. Aunt Leela looks behind her. Nobody there | "Slowly, everybody turns round." | Even the lighthouse |
+| 96 | Heads turn, one after another: Anvi, Sahil, Biscuit, a gull, and last of all the lighthouse. Aunt Meera looks behind her. Nobody there | "Slowly, everybody turns round." | Even the lighthouse |
 | 99 | Her chair slides aside with her in it, still holding the cup. The gull faints | "sitting on it all day" | The answer was under the calmest person |
 | 109 | On paper, a compass whose pencil has a tail and two ears. It barks at its own line | "And the pencil is Biscuit." | He got the job |
 | 140 | Tail in a hole again, exactly the first picture, now with slippers | "So he buries it." | Oh no, not again |
 | 146 | From above, a red circle of little flags appears round the post. Biscuit sits in the middle and wags. Everybody looks at the rope | "Oh, no." | The viewer now knows how bad this clue is |
 
-**Quiet, warm moment:** line 17. Late gold light. Aunt Leela is ten years old again for three seconds.
+**Quiet, warm moment:** line 17. Late gold light. Aunt Meera is ten years old again for three seconds.
 
 **Play with the viewer:** the hidden answer is on screen from line 0. "Point to it!" (line 9) with three soft ticks. The house (line 15). They can lift their feet at "Feet up!".
 
@@ -116,17 +116,19 @@ One unit is one metre. x to the right, y up the screen, seen from above. Scale a
 
 The holes stop short of the chair on one side and short of the first crossing on the other. That is why Biscuit never found the box.
 
+Checked later against the official NCERT PDF itself: pdf pages 3 (circle, centre, radius), 25 (points equidistant from two given points) and 30 (summary).
+
 ## 9. Who and where
 
 **Place:** a spotless sunny beach on a small Indian island, a low white hotel, a slim white lighthouse. No real place. No tide and no swimming in the story.
 
-**Nobody walks.** Juhi and Sahil stand, kneel, point, turn. Aunt Leela sits; her chair hops and slides. Biscuit, the rope, the sand and the camera travel.
+**Nobody walks.** Anvi and Sahil stand, kneel, point, turn. Aunt Meera sits; her chair hops and slides. Biscuit, the rope, the sand and the camera travel.
 
-**Sheet 1, people (11):** Juhi, violet T-shirt, white shorts: thinking; kneeling at the post; pointing; delighted. Sahil, orange polo shirt: very sure; oops; turning to look. Aunt Leela, wide straw hat, white shirt, mustard trousers, always in her beach chair: calm with a cup; feet up; shocked; hands cupped for the ball.
+**Sheet 1, people (11):** Anvi, violet T-shirt, white shorts: thinking; kneeling at the post; pointing; delighted. Sahil, orange polo shirt: very sure; oops; turning to look. Aunt Meera, wide straw hat, white shirt, mustard trousers, always in her beach chair: calm with a cup; feet up; shocked; hands cupped for the ball.
 
 **Sheet 2, places (4):** the beach from the front; the sand from above; a table with blank paper from above; the beach in late gold light.
 
-**Drawn in code:** Biscuit (small, round, biscuit-brown, one ear that flips shut, a nose that is never clean), both posts, rope, holes, paw prints, sand, slippers, cup, book, postcard, box, ball, gull, compass, paper house. The people from above too: Aunt Leela is her round straw hat with the yellow ribbon and the chair's back; Juhi a black ponytail with a yellow band; Sahil black curls and orange shoulders.
+**Drawn in code:** Biscuit (small, round, biscuit-brown, one ear that flips shut, a nose that is never clean), both posts, rope, holes, paw prints, sand, slippers, cup, book, postcard, box, ball, gull, compass, paper house. The people from above too: Aunt Meera is her round straw hat with the yellow ribbon and the chair's back; Anvi a black ponytail with a yellow band; Sahil black curls and orange shoulders.
 
 The posts must be told apart without colour: the red one has a ball on top, the blue one is flat, and the gull always sits on the blue one.
 
@@ -146,11 +148,11 @@ Nothing else. The number twelve is never written: they can count the holes.
 
 ### Shots, by line, with the word they land on
 
-- **0** Close: the tail in the hole. "twelve": pull back low over the sand, hole behind hole. "empty": a small echo from each. Behind everything, quite small, Aunt Leela in her chair.
+- **0** Close: the tail in the hole. "twelve": pull back low over the sand, hole behind hole. "empty": a small echo from each. Behind everything, quite small, Aunt Meera in her chair.
 - **1** The postcard falls open. "red post" and "blue post": each half lights. The camera flies through the drawing to the real posts. The drawing becomes the beach.
 - **2** The postcard folds shut at "first half"; the ear flips. Three digs: here, here, here. "lands": the spoonful of sand on the hat.
 - **3** Straight up into the air until the beach is a map. "same distance": twelve thin rope lines shine from post to hole, one after another. "shape": a dotted piece of a circle, open on the chair's side.
-- **4** Juhi kneels, the loop drops over the post on "loops". Tag on "Five metres". "Run": side view with Biscuit, rope tight, paw prints behind him. "Feet up": under the chair, hop.
+- **4** Anvi kneels, the loop drops over the post on "loops". Tag on "Five metres". "Run": side view with Biscuit, rope tight, paw prints behind him. "Feet up": under the chair, hop.
 - **5** From above: the paw prints close on "circle", passing through all twelve holes and under the chair. "centre", "radius". "Every point": the rope sweeps round once, its length never changing. "where is the box": the box as a small ghost slides round the circle.
 - **6** Sahil on the line between the posts, pointing down. "Whoosh": fountain. "Flump": sand settles; the slipper; the hill with a hat.
 - **7** From above. The tape unrolls on "eight". It folds in the middle on "four metres". On "not five" the 5 m rope is laid from the red post and sticks out one metre past the middle. Sahil, oops.
@@ -159,7 +161,7 @@ Nothing else. The number twelve is never written: they can count the holes.
 - **10** "cross": both crossings glow, one of them round the hat's edge; the camera goes to the free one. Two ropes run to it: red, blue. "Equidistant": the flags.
 - **11** "Here": the free crossing. "and...": the camera begins to turn to the other one, and Biscuit has gone. Sand on the lens. The second slipper.
 - **12** Heads turn one after another. In the pause, only the sea. The two circles, drawn in the sand, both lead under the chair.
-- **13** Nearly a whisper. She lifts her feet, very slowly. The chair slides away. Biscuit gives three neat little scrapes, for the first time in his life, and there is the box. Juhi delighted.
+- **13** Nearly a whisper. She lifts her feet, very slowly. The chair slides away. Biscuit gives three neat little scrapes, for the first time in his life, and there is the box. Anvi delighted.
 - **14** Beach from above; it shrinks on to the sheet of paper, and post, rope and dog become point, opening and pencil on their words. The paw prints become a pencil line.
 - **15** Two walls and a floor on the paper, no roof. A gull with an umbrella waits inside. "both corners": two dots. Pause with soft ticks. No arcs yet.
 - **16** Compass on the left corner, arc; the same opening on the right corner, arc. They cross above the house. The roof lines are drawn, the gull shuts the umbrella.
@@ -185,5 +187,5 @@ Nothing else. The number twelve is never written: they can count the holes.
 
 ## For the next session
 
-- Voice: `indian-female`. Listen to "Leela", "Juhi", "equidistant" and the short words "Flump" and "Whoosh". "Feet up, Aunt Leela!" is loud, loud, then nearly a whisper (line 13).
+- Voice: `indian-female`. Listen to "Meera", "Anvi", "equidistant" and the short words "Flump" and "Whoosh". "Feet up, Aunt Meera!" is loud, loud, then nearly a whisper (line 13).
 - Two picture sheets. The expected cost is in the output of `script biscuit-digs`; keep it under the budget of 1.0.
