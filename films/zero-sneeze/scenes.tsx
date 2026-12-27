@@ -659,7 +659,7 @@ const S14: React.FC<T> = ({t}) => {
 
 /* 15  Your turn. On Sunday, Jaya mends her neighbour's bicycle, just to help. Economic? Hold out your hand. Non-economic? Hand on your heart. */
 const S15: React.FC<T> = ({t}) => {
-  const you = wd(15, 'Your') - 0.05, A2 = wd(15, 'On') - 0.12, mend = wd(15, 'mends') - 0.05, fix = [mend, mend + 0.45, mend + 0.9], help = wd(15, 'help') - 0.15, ask = wd(15, 'Economic') - 0.05, B = wd(15, 'Hold') - 0.24, non = wd(15, 'Non-economic') - 0.08, hold1 = wd(15, 'Hold') - 0.1, coins = wd(15, 'hand', 1) - 0.3, heart = wd(15, 'Hand', 2) - 0.06, end = LE(15);
+  const you = wd(15, 'Your') - 0.05, A2 = wd(15, 'On') - 0.12, mend = wd(15, 'mends') - 0.05, fix = [mend, mend + 0.45, mend + 0.9], help = wd(15, 'help') - 0.15, ask = wd(15, 'Economic') - 0.45, B = wd(15, 'Hold') - 0.24, non = wd(15, 'Non-economic') - 0.08, hold1 = wd(15, 'Hold') - 0.1, coins = wd(15, 'hand', 1) - 0.3, heart = wd(15, 'Hand', 2) - 0.06, end = LE(15);
   const bent = t < fix[0] ? 1 : t < fix[1] ? 0.66 : t < fix[2] ? 0.33 : 0, hit = fix.reduce((q, a) => q + bump(t, a, a + 0.16), 0);
   const v = knock(fly(t, [[L(15) - 0.4, 560, 700, 1.5], [A2, 560, 690, 1.62], [A2 + 0.01, 960, 640, 1.16], [mend, 950, 640, 1.2], [B, 960, 640, 1.23]]), t, fix[2], 6), w = {cx: 960 + sn(t, 6) * 8, cy: 540, z: 1.05};
   const tick = Math.floor((t - end) / 0.4), hold = t > end;
