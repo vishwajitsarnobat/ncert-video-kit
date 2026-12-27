@@ -18,7 +18,8 @@ await build({
     // the board says each word as the narrator does
     is('board before "Nobody"', words(at(4, wd(4, 'Nobody') - 0.3)), ''); is('board after "cake"', words(at(4, wd(4, 'cake') + 0.1)), 'No cake'); is('board after "six"', words(at(4, wd(4, 'six') + 0.1)), 'No cake before 6');
     is('clock at five', all(at(5, wd(5, 'Five')), 'clock').join(), '5:00');
-    is('second plank before "Geese"', words(at(7, wd(7, 'Geese') - 0.2)), 'No cake before 6'); is('second plank after "anything"', words(at(7, wd(7, 'anything') + 0.1)), 'No cake before 6 Geese can do anything');
+    is('second plank before "Geese"', words(at(7, wd(7, 'Geese') - 0.2)), 'No cake before 6'); { // two planks: the red one is drawn first (it slides in behind), the top board after it
+      const q = words(at(7, wd(7, 'anything') + 0.1)); is('second plank after "anything"', q.replace('No cake before 6', '').trim(), 'Geese can do anything'); is('first plank is still there', q.includes('No cake before 6'), true); }
     ['Honk', 'Honk', 'Honk'].forEach((w, i) => is('floors after honk ' + (i + 1), all(at(8, wd(8, w, i + 1) + 0.5), 'floor')[0], 3 + i));
     // the three names, each on its word, then all three
     const names = (t) => ['Legislature', 'Executive', 'Judiciary'].filter((q) => at(12, t).includes(q)).join(' ');

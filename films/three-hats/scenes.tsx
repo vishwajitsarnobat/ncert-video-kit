@@ -593,7 +593,7 @@ const S14: React.FC<T> = ({t}) => {
     );
   }
   if (t >= cut) {
-    const d = t - spl, p = cl((t - cut) / (spl - cut)), q = arc(p, [300, 560], [1082, 640], 210), v = knock(fly(t, [[cut, 980, 700, 1.62], [spl, 1000, 690, 1.7], [LE(14) + 0.8, 1000, 700, 1.8]]), t, spl, 26), hit = d > 0, sink = hit ? 70 * bump(t, spl, spl + 0.35) : 0;
+    const d = t - spl, p = cl((t - cut) / (spl - cut)), q = arc(p, [300, 560], [1082, 640], 210), v = knock(fly(t, [[cut, 980, 700, 1.62], [spl, 1000, 690, 1.7], [LE(14) + 0.8, 1000, 700, 1.8]]), t, spl, 26), hit = d > 0, sink = hit ? 26 * bump(t, spl, spl + 0.35) : 0;
     return (
       <g>
         <Paint />
@@ -782,7 +782,7 @@ const S17: React.FC<T> = ({t}) => {
       <Paint />
       <Street t={t} v={v}>
         <Signal t={t} x={LIGHT[0]} y={LIGHT[1]} s={0.92} lx={-0.6} />
-        <Kid t={t} id="officer" x={OFF[0]} y={OFF[1]} gh={640} mood={t > act ? 'happy2' : 'calm'} was="calm" since={act} lx={-0.9} lean={-3 * bump(t, act - 0.7, act + 0.4)} hat="blue" />
+        {t < court && <Kid t={t} id="officer" x={OFF[0]} y={OFF[1]} gh={640} mood={t > act ? 'happy2' : 'calm'} was="calm" since={act} lx={-0.9} lean={-3 * bump(t, act - 0.7, act + 0.4)} hat="blue" />}
         <Car t={t} x={x} y={1060} s={0.96} go={t > act - 0.5 && t < act + 0.5 ? 0.7 : 0} mood={dv ? 'calm' : t > but ? 'worry' : t > act ? 'worry' : 'worry'} lx={dv ? 0.9 : say ? 0 : 0.8} no={say} />
         {law > 0 && <g>
           <Glow x={900} y={960} r={270} c="#e6c1ff" o={0.9 * law} />
@@ -799,7 +799,7 @@ const S17: React.FC<T> = ({t}) => {
 const S18: React.FC<T> = ({t}) => {
   const one = wd(18, 'One'), nw = wd(18, 'A') - 0.12, mr = wd(18, 'Mr') - 0.15, neck = wd(18, 'neck'), l1 = wd(18, 'longer'), l2 = wd(18, 'longer', 2), th = wd(18, 'Three') - 0.05, turn = wd(18, 'turn'), slow = wd(18, 'slowly'), honk = wd(18, 'Honk'), rec = honk + 2.25;
   const CX = 765, st = t > slow + 0.15, freeze = Math.min(t, th + 0.1);
-  const v = t < mr ? fly(t, [[L(18) - 0.4, 1010, 680, 1.6], [nw - 0.1, 1010, 680, 1.62], [nw + 0.35, 1005, 680, 1.66], [mr, 1000, 680, 1.68]]) : fly(t, [[mr, 750, 680, 1.25], [neck, 748, 680, 1.25], [l1 + 0.2, 750, 680, 1.24], [l2, 790, 670, 1.18], [th, 860, 670, 1.12], [turn - 0.1, 1235, 680, 1.28], [slow + 0.05, 1245, 680, 1.3], [honk - 0.25, 722, 660, 1.21], [honk + 0.4, 724, 660, 1.22], [honk + 0.9, 960, 610, 1.01], [rec, 960, 600, 1]]);
+  const v = t < mr ? fly(t, [[L(18) - 0.4, 1010, 680, 1.6], [nw - 0.1, 1010, 680, 1.62], [nw + 0.35, 1005, 680, 1.66], [mr, 1000, 680, 1.68]]) : fly(t, [[mr, 750, 680, 1.25], [neck, 748, 680, 1.25], [l1 + 0.2, 750, 680, 1.24], [l2, 790, 670, 1.18], [th, 860, 670, 1.12], [turn - 0.1, 1128, 676, 1.17], [slow + 0.05, 1128, 676, 1.18], [honk - 0.25, 722, 660, 1.21], [honk + 0.4, 724, 660, 1.22], [honk + 0.9, 960, 610, 1.01], [rec, 960, 600, 1]]);
   // the head travels in three pulls; the neck snakes in behind it from the edge of the picture
   const hx = kf(freeze, [[mr - 0.1, -230], [mr + 0.5, 60], [l1 - 0.1, 90], [l1 + 0.3, 270], [l2 - 0.05, 285], [l2 + 0.45, CX - 328]], eio), hy = 676 + 16 * sn(freeze, 1.3), wob = (k: number) => 24 * sn(freeze, 1.5, k);
   const path = `M-420 1010C-260 1010 -300 ${700 + wob(0)} ${hx - 520} ${830 + wob(0.2)}S${hx - 330} ${560 + wob(0.4)} ${hx - 250} ${650 + wob(0.6)}S${hx - 150} ${880 + wob(0.8)} ${hx - 90} ${760 + wob(0.9)}S${hx - 60} ${hy + 40} ${hx} ${hy + 18}`;
