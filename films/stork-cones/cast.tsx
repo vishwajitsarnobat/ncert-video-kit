@@ -81,6 +81,7 @@ const PaintArt: React.FC<{f: Flavour}> = ({f}) => (
   </g>
 );
 const RIB: Record<string, [string, string]> = {plain: ['#8fcbe6', '#5a9dbd'], mango: ['#ff9d0a', '#d97608'], coconut: ['#ffffff', '#b9c7d6'], choco: ['#7a4326', '#4f2814']};
+const SHIRT = ['#f6b7a8', '#a9dcc3', '#c9bdf0', '#ffe09a', '#a8d5f2'];
 /** one <Paint/> in every scene. Cones and hats are symbols, so that seventy-five of them stay light */
 export const Paint: React.FC = () => (
   <defs>
@@ -102,6 +103,7 @@ export const Paint: React.FC = () => (
         <g id={'cr-' + f}><g clipPath="url(#sHalfR)"><ConeArt f={f} /></g></g>
       </g>
     ))}
+    {SHIRT.map((c, i) => <path key={c} id={'sh-' + i} d="M-8 18V26C-26 28 -33 38 -34 62H34C33 38 26 28 8 26V18Z" fill={c} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />)}
     {Object.entries(RIB).map(([k, [a, b]]) => (
       <g key={k}>
         <g id={'ht-' + k} stroke={INK} strokeWidth={3.5}>
@@ -111,7 +113,7 @@ export const Paint: React.FC = () => (
           <path d="M20 16L40 22L35 34L16 23Z" fill={a} strokeWidth={3} /><path d="M-11 -8Q-6 -15 3 -15" fill="none" stroke="#fffbe6" strokeWidth={4} strokeLinecap="round" />
         </g>
         <g id={'hs-' + k} stroke={INK} strokeWidth={3.2} strokeLinejoin="round">
-          <path d="M-19 0C-23 14 -22 28 -17 34H17C22 28 23 14 19 0Z" fill="#2a2230" stroke="none" />
+          <path d="M-15 -2C-19 12 -14 24 0 25C14 24 19 12 15 -2Z" fill="#3a2a2c" strokeWidth={2.6} />
           <ellipse cx={0} cy={0} rx={38} ry={9} fill="url(#sStraw)" />
           <path d="M-21 -2C-21 -26 -12 -33 0 -33C12 -33 21 -26 21 -2Q0 5 -21 -2Z" fill="url(#sStraw)" /><path d="M-20.5 -19V-2Q0 5 20.5 -2V-19Q0 -12 -20.5 -19Z" fill={a} /><path d="M-12 -23Q-10 -28 -4 -29" stroke="#fffbe6" strokeWidth={3.5} fill="none" strokeLinecap="round" />
         </g>
@@ -125,7 +127,7 @@ export const Cone: React.FC<{x: number; y: number; s?: number; f: Flavour; half?
 const n1 = (v: number) => Math.round(v * 10) / 10, n3 = (v: number) => Math.round(v * 1000) / 1000;
 /** a sun hat: from above, or from the side */
 export const Hat: React.FC<{x: number; y: number; s?: number; f?: Flavour | 'plain'; top?: boolean; a?: number}> = ({x, y, s = 1, f = 'plain', top, a = 0}) =>
-  s <= 0.01 ? null : <use href={`#h${top ? 't' : 's'}-${f}`} data-hat={f} transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${n3(s)})`} />;
+  s <= 0.01 ? null : <g>{!top && <use href={`#sh-${(Math.round(x * 7) + 7000) % 5}`} transform={`translate(${n1(x)} ${n1(y)}) scale(${n3(s)})`} />}<use href={`#h${top ? 't' : 's'}-${f}`} data-hat={f} transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${n3(s)})`} /></g>;
 
 /* ==== places ==== */
 export const pin = (v: View) => {
@@ -203,12 +205,12 @@ export const Bablu: React.FC<BabluP> = ({t, x, y, s = 1, flip, a = 0, sq = 0, lx
     </g>
   );
   const hx = 66, hy = -372 - neck + by;
-  const eye = (ex: number, ey: number, r: number) => (
+  const eye = (ex: number, ey: number, r: number) => L > 0.86 ? <path d={shut ? `M${ex - r * 0.9} ${ey + 6}Q${ex} ${ey - r * 1.15} ${ex + r * 0.9} ${ey + 6}` : `M${ex - r * 0.9} ${ey}Q${ex} ${ey + r * 0.95} ${ex + r * 0.9} ${ey}`} fill="none" strokeWidth={6} strokeLinecap="round" /> : (
     <g>
       <ellipse cx={ex} cy={ey} rx={r} ry={r * 1.12} fill="#fff" strokeWidth={4} />
       <ellipse cx={ex + lx * r * 0.42 + 1.5} cy={ey + ly * r * 0.42 + L * r * 0.28} rx={r * 0.5} ry={r * 0.56} fill="#22304a" stroke="none" /><circle cx={ex + lx * r * 0.42 - r * 0.12} cy={ey + ly * r * 0.42 - r * 0.2 + L * r * 0.28} r={r * 0.17} fill="#fff" stroke="none" />
-      {L > 0.03 && <path d={`M${ex - r - 1.5} ${ey}C${ex - r - 1.5} ${ey - r * 1.62} ${ex + r + 1.5} ${ey - r * 1.62} ${ex + r + 1.5} ${ey}L${ex + r + 1} ${ey - r * 1.1 + L * r * 2.15}Q${ex} ${ey - r * 1.1 + L * r * 2.4} ${ex - r - 1} ${ey - r * 1.1 + L * r * 2.15}Z`} fill="#dfe8f3" strokeWidth={3.6} />}
-      <path d={`M${ex - r * 0.95} ${ey - r * 1.55 - brow * 9}L${ex + r * 0.95} ${ey - r * 1.62 - brow * 4}`} strokeWidth={5} strokeLinecap="round" fill="none" />
+      {L > 0.03 && (() => { const ry = r * 1.12, k = Math.min(0.96, L), yl = ey - ry + 2 * ry * k, h = r * Math.sqrt(Math.max(0, 1 - ((yl - ey) / ry) ** 2)); return <path d={`M${ex - h} ${yl}A${r} ${ry} 0 ${k > 0.5 ? 1 : 0} 1 ${ex + h} ${yl}Q${ex} ${yl + 3 + 4 * k} ${ex - h} ${yl}Z`} fill="#dfe8f3" strokeWidth={3.6} />; })()}
+      <path d={`M${ex - r * 0.7} ${ey - r * 1.4 - brow * 10}Q${ex} ${ey - r * 1.62 - brow * 13} ${ex + r * 0.7} ${ey - r * 1.42 - brow * 8}`} strokeWidth={5} strokeLinecap="round" fill="none" />
     </g>
   );
   return (
@@ -290,17 +292,17 @@ export const Gull: React.FC<{t: number; x: number; y: number; s?: number; w?: nu
 
 /* ==== boards and keys ==== */
 /** the key: a luggage tag, "1 [cone] = 10 people". 0,0 = its middle; about 262 x 150 */
-export const KeyTag: React.FC<{x: number; y: number; n: number; s?: number; a?: number; f?: Flavour; glow?: number; pinned?: boolean}> = ({x, y, n, s = 1, a = 0, f = 'mango', glow = 0, pinned = true}) => {
+export const KeyTag: React.FC<{x: number; y: number; n: number; s?: number; a?: number; f?: Flavour; glow?: number; pinned?: boolean; turn?: number}> = ({x, y, n, s = 1, a = 0, f = 'mango', glow = 0, pinned = true, turn = 1}) => {
   const c = n === 10 ? 'url(#sWood)' : n === 2 ? 'url(#sCoral)' : 'url(#sSkyT)', S = 47, w1 = widthOf('1', S), gap = 12, w2 = widthOf('=', S), all = w1 + gap + 42 + gap + w2, X = -all / 2 + 10;
   return s <= 0.01 ? null : (
-    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} strokeLinejoin="round" data-key={n}>
+    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s * turn} ${s})`} strokeLinejoin="round" data-key={turn > 0 ? n : undefined}>
       {glow > 0 && <Glow x={0} y={0} r={260} c="#fff3b0" o={glow} />}
-      <path d="M-108 -80H140V80H-108L-140 48V-48Z" transform="translate(5 9)" fill="#2b1a10" opacity={0.24} />
-      <path d="M-108 -80H140V80H-108L-140 48V-48Z" fill={c} stroke={INK} strokeWidth={6} />
-      <path d="M-98 -67H127V67H-98L-125 41V-41Z" fill="url(#sPaper)" stroke={INK} strokeWidth={3} />
-      <Txt x={X + w1 / 2} y={-13} s={S} c={INK}>1</Txt><Cone x={X + w1 + gap + 21} y={-3} s={0.56} f={f} art="p" /><Txt x={X + w1 + gap + 42 + gap + w2 / 2} y={-13} s={S} c={INK}>=</Txt>
-      <Txt x={10} y={50} s={S} c={INK}>{`${n} people`}</Txt>
-      {pinned && <g><circle cx={-103} cy={-1} r={11} fill="#e4583f" stroke={INK} strokeWidth={4.5} /><circle cx={-106} cy={-4} r={3.4} fill="#ffd0c4" /></g>}
+      <path d="M-108 -80H154V80H-108L-140 48V-48Z" transform="translate(5 9)" fill="#2b1a10" opacity={0.24} />
+      <path d="M-108 -80H154V80H-108L-140 48V-48Z" fill={c} stroke={INK} strokeWidth={6} />
+      <path d="M-98 -67H141V67H-98L-125 41V-41Z" fill="url(#sPaper)" stroke={INK} strokeWidth={3} />
+      {turn > 0 && <g><Txt x={X + w1 / 2} y={-13} s={S} c={INK}>1</Txt><Cone x={X + w1 + gap + 21} y={-3} s={0.56} f={f} art="p" /><Txt x={X + w1 + gap + 42 + gap + w2 / 2} y={-13} s={S} c={INK}>=</Txt>
+        <Txt x={11} y={50} s={S} c={INK}>{`${n} people`}</Txt></g>}
+      {pinned && <g><circle cx={-92} cy={-38} r={11} fill="#e4583f" stroke={INK} strokeWidth={4.5} /><circle cx={-95} cy={-41} r={3.4} fill="#ffd0c4" /></g>}
     </g>
   );
 };
@@ -308,30 +310,30 @@ const NAMES: Record<string, string> = {mango: 'Mango', coconut: 'Coconut', choco
 export const COL = [-140, 30, 200, 370], SLOT = 158;
 /** where picture i of row r stands on a board (its tip), and where the key hangs */
 export const cell = (r: number, i: number, slots = 4): P => [COL[i], (r - (slots - 1) / 2) * SLOT + 58 + (slots === 4 ? 14 : 14)];
-export const keyAt = (slots = 4): P => [330, ((slots - 1) / 2) * SLOT + (slots === 4 ? -46 : 2)];
+export const keyAt = (slots = 4): P => [322, ((slots - 1) / 2) * SLOT + (slots === 4 ? -15 : -6)];
 export type BoardP = {
-  t: number; x: number; y: number; s?: number; rows: RowData[]; slots?: number; n?: number; tag?: number; tagS?: number; tagGlow?: number; title?: number; titleGlow?: number;
+  t: number; x: number; y: number; s?: number; rows: RowData[]; slots?: number; n?: number; tag?: number; tagS?: number; tagTurn?: number; tagGlow?: number; title?: number; titleGlow?: number;
   k?: (r: number, i: number) => number; lit?: (r: number, i: number) => number; names?: (r: number) => number; easel?: number; children?: any; dy?: (r: number, i: number) => number;
 };
 /** the painted board: a name and a row of pictures each; the key hangs at the lower right. k = how far a picture has arrived; lit = a light behind it */
-export const Menu: React.FC<BoardP> = ({t, x, y, s = 1, rows, slots = 4, n, tag = 1, tagS = 1.2, tagGlow = 0, title = 0, titleGlow = 0, k = () => 1, lit = () => 0, names = () => 1, easel = 0, children, dy = () => 0}) => {
+export const Menu: React.FC<BoardP> = ({t, x, y, s = 1, rows, slots = 4, n, tag = 1, tagS = 1.2, tagTurn = 1, tagGlow = 0, title = 0, titleGlow = 0, k = () => 1, lit = () => 0, names = () => 1, easel = 0, children, dy = () => 0}) => {
   const H = slots * SLOT + 66, W = 1080, [kx, ky] = keyAt(slots);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" data-board={n}>
       {easel > 0 && <g strokeLinecap="round"><path d={`M-330 ${H / 2 - 20}L-400 ${H / 2 + easel}M330 ${H / 2 - 20}L400 ${H / 2 + easel}`} stroke={INK} strokeWidth={36} /><path d={`M-330 ${H / 2 - 20}L-400 ${H / 2 + easel}M330 ${H / 2 - 20}L400 ${H / 2 + easel}`} stroke="#c08244" strokeWidth={25} /></g>}
       <rect x={-W / 2 + 8} y={-H / 2 + 16} width={W} height={H} rx={26} fill="#5a4a66" opacity={0.25} />
+      {titleGlow > 0 && <Glow x={0} y={-H / 2 - 54} r={420} c="#ffe27a" o={titleGlow} />}
       <path d={`M-250 ${-H / 2 + 6}Q-236 ${-H / 2 - 104} 0 ${-H / 2 - 108}Q236 ${-H / 2 - 104} 250 ${-H / 2 + 6}Z`} fill="url(#sWood)" stroke={INK} strokeWidth={7} />
       {title === 0 && <g transform={`translate(0 ${-H / 2 - 36})`} stroke="#8a5628" strokeWidth={6} fill="none" strokeLinecap="round"><path d="M-110 16Q-60 -26 0 6Q60 -26 110 16M-14 -14Q0 -30 14 -14" /></g>}
-      {title > 0 && titleGlow > 0 && <Glow x={0} y={-H / 2 - 54} r={330} c="#fff0a0" o={titleGlow} />}
-      {title > 0 && <g transform={`translate(0 ${-H / 2 - 50})`} opacity={cl(title * 3)}><Txt x={0} y={24} s={64} c="#5c3315">Pictograph</Txt><Txt x={0} y={20} s={64} c={titleGlow > 0.4 ? '#fff3a8' : CREAM}>Pictograph</Txt></g>}
+      {title > 0 && <g transform={`translate(0 ${-H / 2 - 50})`} opacity={cl(title * 3)}><Txt x={0} y={24} s={64} c="#5c3315">Pictograph</Txt><Txt x={0} y={20} s={64} c={CREAM}>Pictograph</Txt></g>}
       <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={26} fill="url(#sWood)" stroke={INK} strokeWidth={7} />
       <rect x={-W / 2 + 22} y={-H / 2 + 22} width={W - 44} height={H - 44} rx={12} fill="url(#sPaper)" stroke={INK} strokeWidth={5} />
-      <path d={`M-216 ${-H / 2 + 44}V${H / 2 - 44}`} stroke="#8fc6de" strokeWidth={6} strokeLinecap="round" />
+      <path d={`M-207 ${-H / 2 + 44}V${H / 2 - 44}`} stroke="#8fc6de" strokeWidth={6} strokeLinecap="round" />
       {rows.map((r, j) => {
         const cy = cell(j, 0, slots)[1] - 50, nk = r.f === 'bablu' ? 0 : names(j);
         return (
           <g key={j}>
-            {nk > 0 && <g transform={`translate(-374 ${cy}) scale(${nk}) rotate(${j % 2 ? 1.2 : -1.2})`}><rect x={-146} y={-44} width={292} height={94} rx={16} fill="#2b1a10" opacity={0.2} /><rect x={-146} y={-50} width={292} height={94} rx={16} fill="url(#sWood)" stroke={INK} strokeWidth={5} /><path d="M-130 -38H130" stroke="#f3c88c" strokeWidth={5} strokeLinecap="round" opacity={0.8} />{[-133, 133].map((q) => <circle key={q} cx={q} cy={32} r={4.5} fill="#f3d08a" stroke={INK} strokeWidth={3} />)}
+            {nk > 0 && <g transform={`translate(-363 ${cy}) scale(${nk}) rotate(${j % 2 ? 1.2 : -1.2})`}><rect x={-143} y={-44} width={286} height={94} rx={16} fill="#2b1a10" opacity={0.2} /><rect x={-143} y={-50} width={286} height={94} rx={16} fill="url(#sWood)" stroke={INK} strokeWidth={5} /><path d="M-130 -38H130" stroke="#f3c88c" strokeWidth={5} strokeLinecap="round" opacity={0.8} />{[-133, 133].map((q) => <circle key={q} cx={q} cy={32} r={4.5} fill="#f3d08a" stroke={INK} strokeWidth={3} />)}
               <Txt x={0} y={18} s={55} c="#5c3315">{NAMES[r.f]}</Txt><Txt x={0} y={14} s={55} c={CREAM}>{NAMES[r.f]}</Txt></g>}
             {pics(r.n).map((q, i) => {
               const [cx, ty] = cell(j, i, slots), p = k(j, i), g = lit(j, i);
@@ -345,7 +347,7 @@ export const Menu: React.FC<BoardP> = ({t, x, y, s = 1, rows, slots = 4, n, tag 
           </g>
         );
       })}
-      {n && tag > 0 && <KeyTag x={kx} y={ky} n={n} s={tagS * tag} a={sn(t, 4.4) * 0.8 - 1.5} glow={tagGlow} />}
+      {n && tag > 0 && <KeyTag x={kx} y={ky} n={n} s={tagS * tag} turn={tagTurn} a={sn(t, 4.4) * 0.8 - 1.5} glow={tagGlow} />}
       {children}
     </g>
   );
@@ -412,7 +414,7 @@ export const SmallBoat: React.FC<{t: number; x: number; y: number; s?: number; h
     <g stroke={INK} strokeWidth={6}><path d="M-330 -130V-330M330 -130V-330" stroke={INK} strokeWidth={17} /><path d="M-330 -130V-330M330 -130V-330" stroke="#fff" strokeWidth={7} /><path d="M-380 -322Q0 -420 380 -322Q0 -356 -380 -322Z" fill="#ffd25c" /></g>
     {hats.map((f, i) => <g key={i}><Hat f={f} x={-294 + i * 84} y={-172 - hop(i) * 26 + sn(t, 2.2, rnd(i)) * 2} s={1.12} a={tip * 14 + sn(t, 2.7, rnd(i + 5)) * 3} />{cones && <Cone x={-294 + i * 84 + 36} y={-120} s={0.7 * cones(i)} f={f} a={8} />}</g>)}
     <g stroke={INK} strokeWidth={6}><path d="M-420 -146H420Q400 -20 320 34H-310Q-396 -14 -420 -146Z" fill="url(#sCoral)" /><path d="M-416 -110H416Q412 -84 404 -62H-402Q-411 -84 -416 -110Z" fill="#fff" /><rect x={-436} y={-162} width={872} height={22} rx={11} fill="url(#sWood)" /></g>
-    {num && numK > 0 && <g transform={`translate(0 -52) scale(${numK})`} stroke="none"><circle r={66} fill="#fffdf4" stroke={INK} strokeWidth={6} /><Txt x={0} y={33} s={96} c="#d9472f">{num}</Txt></g>}
+    {num && numK > 0 && <g transform={`translate(0 -52) scale(${numK})`} stroke="none" data-num={num}><circle r={66} fill="#fffdf4" stroke={INK} strokeWidth={6} /><Txt x={0} y={33} s={96} c="#d9472f">{num}</Txt></g>}
   </g>
 );
 
