@@ -1,0 +1,80 @@
+{
+ "title": "Why Did the Carpet Drop the Otters?",
+ "chapter": "6-fegp1-01",
+ "topic": "Relations among Number Sequences",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 8,
+ "concepts": [
+  "To grow a square by one on each side, add a corner-shaped layer: one side, the other side, and one for the corner",
+  "Each new layer needs two more than the last, because the square grows on two sides, so the layers are the odd numbers 1, 3, 5, 7, 9, 11",
+  "Adding the odd numbers in order, starting from 1, always gives a square number"
+ ],
+ "mustSay": [
+  "odd numbers",
+  "square numbers",
+  "corner",
+  "two sides",
+  "in order",
+  "start at one"
+ ],
+ "pauses": {
+  "default": 0.3,
+  "0": 0.6,
+  "3": 0.5,
+  "4": 0.4,
+  "5": 0.5,
+  "8": 0.6,
+  "11": 2.4,
+  "13": 0.8,
+  "14": 0.6
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, fast, funny animated story about a vain flying carpet and a crowd of happy otters at a seaside airport, no vocals, 116 BPM, G major. Marimba, ukulele, clarinet for the carpet, pizzicato strings, hand claps, light dholak, small brass. 0-9s a cheeky splashy start, then a puzzled stop; 9-29s breezy holiday airport bounce with three small lifts upwards; 29-41s over-confident, a wobble and a drop; 41-58s a sly tiptoe that turns into a dizzy whirling chase and a crash; 58-72s calm and clever, piece by piece, one bright click; 72-91s the same small tune twice, each time bigger with one more instrument; 91-109s light and clear, opening out wide; 109-117s a ticking thinking pause; 117-123s a happy answer; 123-129s smooth, warm gliding strings over the sea; 129-137s nearly silent, one mischievous clarinet; 137-148s a comic stop, a last big splash and a merry, clean ending.",
+  "dips": [
+   {
+    "from": "0:But",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "4:Oh",
+    "to": "4:end",
+    "level": 0.35
+   },
+   {
+    "from": "9:start",
+    "to": "10:end",
+    "level": 0.6
+   },
+   {
+    "from": "11:start",
+    "to": "11:end",
+    "level": 0.5
+   },
+   {
+    "from": "14:She",
+    "to": "14:end",
+    "level": 0.2
+   },
+   {
+    "from": "2:start",
+    "to": "2:end",
+    "level": 0.65
+   },
+   {
+    "from": "8:start",
+    "to": "8:end",
+    "level": 0.65
+   },
+   {
+    "from": "15:start",
+    "to": "15:end",
+    "level": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "palette": "crisp white, sea turquoise and sky blue, warm coral, sunny yellow, fresh leaf green, small accents of navy",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Top row: figures 1 to 5. Bottom row: figures 6 to 9. All original characters. Figures 1 to 5 are the same Indian girl of eleven, identical every time: warm medium-brown skin, thick wavy black hair in one high ponytail with a plain yellow hair band, a sunny yellow short-sleeved jumpsuit with a turquoise belt and long legs, small turquoise neck scarf, white sneakers. Figures 6 to 9 are the same Indian boy of twelve, identical every time, only a little taller than the girl: deep brown skin, short curly black hair, a sky-blue short-sleeved shirt with thin white stripes worn open over a white T-shirt, coral-orange knee-length shorts, navy canvas shoes. Both children have children's proportions: a big head, narrow shoulders, short legs. Plain clothes with no badges and no writing. Nothing on anybody is magenta, pink or purple. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair to shoes, nothing cropped, no figure touches another, and no hand or object covers any part of a face.",
+   "items": [
+    {
+     "name": "leelapoint",
+     "draw": "the girl standing, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right and down at waist height, the index finger pointing at something low in front of her, the other hand on her hip, hands EMPTY"
+    },
+    {
+     "name": "leelabend",
+     "draw": "the same girl kneeling on both knees, body and head turned three-quarters to the viewer's right and tipped a little down, both arms stretched forward to the right and low, both palms open and facing down just above the ground as if sliding something flat, hands EMPTY, nothing under them"
+    },
+    {
+     "name": "leelaflags",
+     "draw": "the same girl standing, facing the viewer, both arms raised high and wide apart in a V like an airport marshaller, holding one small plain turquoise signal paddle upright in each hand, both paddles well away from her head and completely blank"
+    },
+    {
+     "name": "leelajoy",
+     "draw": "the same girl laughing with delight, facing the viewer, both arms thrown out wide at shoulder height with open hands, one knee a little bent, hands EMPTY"
+    },
+    {
+     "name": "leelalook",
+     "draw": "the same girl standing, facing the viewer, head tipped to one side and bent slightly down, thinking about something on the ground in front of her, arms folded loosely at her waist well below her face"
+    },
+    {
+     "name": "rohanthree",
+     "draw": "the boy standing, very sure of himself, facing the viewer, chest out, one hand raised beside his head and well away from it with exactly three fingers held up, the thumb and the little finger folded down, the other hand on his hip"
+    },
+    {
+     "name": "rohanplace",
+     "draw": "the same boy down on one knee, body and head turned three-quarters to the viewer's left and tipped a little down, both arms stretched forward to the left and low, palms flat and facing away from him as if pushing something flat along the ground, hands EMPTY, nothing in front of them"
+    },
+    {
+     "name": "rohanshock",
+     "draw": "the same boy standing, facing the viewer, leaning back a little in surprise, both hands lifted at chest height and out to the sides with spread fingers, hands EMPTY"
+    },
+    {
+     "name": "rohansee",
+     "draw": "the same boy standing, excited, leaning forward a little, body and head turned three-quarters to the viewer's left, one arm stretched out to the left and down at waist height with the index finger pointing, the other fist lifted happily at chest height, hands EMPTY"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant, playful little seaside airport on a green cliff above a warm turquoise sea in India on a brilliant sunny morning: smooth white walls, coral-coloured awnings, coconut palms, flowering shrubs in big white pots. No animals, no aeroplanes, no carpets, no writing, no signs, no boards, no flags with symbols, no religious buildings, no domes.",
+   "items": [
+    {
+     "name": "terrace",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the wide airport terrace seen exactly straight on at eye level: a smooth, level, pale cream stone floor fills the bottom third from edge to edge, completely EMPTY; slim white columns with coral awnings, comfortable turquoise lounge chairs and potted palms only at the far left and far right; a low white railing across the back with the sparkling sea and far green headlands beyond; a huge clear blue sky, EMPTY in the wide middle"
+    },
+    {
+     "name": "floor",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the same terrace seen from directly above, looking straight down like a map: one huge plain smooth pale cream stone floor with no tiles, no lines and no pattern fills almost the whole picture and is completely EMPTY, soft light-coloured palm leaf shadows only near the corners, and only along the outermost edges the tops of palms, white flower pots, turquoise chairs and a strip of coral awning"
+    },
+    {
+     "name": "pool",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a large round fountain pool on the terrace seen straight on from just above the water: calm, clear, bright turquoise water fills the bottom half from edge to edge, completely EMPTY and still, with NO water jets; the low white rim of the pool curves behind the water, then flowering shrubs and palms at the far left and far right, and a big EMPTY blue sky in the middle and at the top"
+    },
+    {
+     "name": "coast",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a peaceful view in the open air from just above the sea, looking along the coast: smooth, sparkling turquoise water with gentle ripples fills the bottom third from edge to edge, completely EMPTY; low green headlands with coconut palms and small golden beaches far away at the left and right; soft warm morning light, a few small white clouds near the horizon, and a very big EMPTY pale-blue sky filling the rest; no boats, no birds"
+    }
+   ]
+  }
+ ]
+}
