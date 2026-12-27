@@ -139,13 +139,14 @@ export const Front: React.FC<{t: number; o?: number}> = ({t, o = 1}) => (
 export type Hand = {x: number; y: number; a?: number; f?: number[]; th?: number};
 export const FIST: number[] = [], OPEN = [-34, -12, 11, 33], ONE = [-4], TWO = [-16, 12], THREE = [-26, 0, 26];
 export const Glove: React.FC<Hand & {s?: number; flip?: boolean}> = ({x, y, a = 0, f = OPEN, th = 62, s = 1, flip}) => {
-  const fg = [...f.map((q) => [q, 52, 17]), [th, 36, 17]];
+  const tuck = th > 360, fg = [...f.map((q) => [q, tuck ? 58 : 52, 17]), ...(tuck ? [] : [[th, 36, 17]])]; // tuck: the thumb lies folded on the palm, so a child counts only the fingers
   const line = ([q, l]: number[]) => `M0 0L${Math.sin((q * Math.PI) / 180) * l} ${-Math.cos((q * Math.PI) / 180) * l}`;
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${a})`} strokeLinecap="round">
       <g stroke={INK} fill={INK}>{fg.map((q, i) => <path key={i} d={line(q)} strokeWidth={q[2] + 9} />)}<circle r={27} /></g>
       <g stroke="#fffdf8" fill="#fffdf8">{fg.map((q, i) => <path key={i} d={line(q)} strokeWidth={q[2]} />)}<circle r={22.5} /></g>
       {f.length < 3 && [-9, 3, 14].slice(f.length).map((q) => <path key={q} d={`M${q} -16q4 7 1 13`} stroke="#b9b2c4" strokeWidth={3.4} fill="none" />)}
+      {tuck && <path d="M-17 8Q-4 -2 9 5" stroke="#b9b2c4" strokeWidth={5} fill="none" />}
       <path d="M-14 13Q0 23 15 12" stroke="#cfc8d8" strokeWidth={5} fill="none" />
     </g>
   );
@@ -530,8 +531,8 @@ export const Clock: React.FC<{t: number; x: number; y: number; r?: number; h: nu
 /** a brass lantern exactly over the painted one, so that it can swing. x = 325 or 1593 on the terrace */
 export const Lantern: React.FC<{x: number; a: number; b?: number}> = ({x, a, b = 0}) => (
   <g>
-    <linearGradient id="lpv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".1" stopColor="#fff" /><stop offset=".94" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-    <mask id={`lp${x}`} maskUnits="userSpaceOnUse" x={x - 60} y={176} width={120} height={240}><rect x={x - 50} y={182} width={100} height={226} rx={26} fill="url(#lpv)" /></mask>
+    <filter id="lpb" x="-50%" y="-30%" width="200%" height="160%"><feGaussianBlur stdDeviation="7" /></filter>
+    <mask id={`lp${x}`} maskUnits="userSpaceOnUse" x={x - 60} y={176} width={120} height={240}><rect x={x - 43} y={212} width={86} height={186} rx={30} fill="#fff" filter="url(#lpb)" /></mask>
     <g mask={`url(#lp${x})`}>{b < 1 && <Pic id="terrace" x={-96 + (x < 900 ? 94 : -94)} y={-54} w={2112} />}{b > 0 && <Pic id="terrace_blur" x={-96 + (x < 900 ? 94 : -94)} y={-54} w={2112} op={b} />}</g>
   <g transform={`translate(${x} 166) rotate(${a}) scale(1.12)`} {...J} stroke={INK} strokeWidth={4.5}>
     <path d="M0 0V84" strokeWidth={9} /><path d="M0 0V84" stroke="#efc05a" strokeWidth={5} strokeDasharray="9 4" />
