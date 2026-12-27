@@ -1,0 +1,62 @@
+{
+ "title": "What If Two Camels Swapped Deserts?",
+ "chapter": "6-fecu1-02",
+ "topic": "Plants and Animals in Different Surroundings",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1,
+ "ending": 6.0,
+ "concepts": [
+  "The place where a plant or animal lives is its habitat, and two deserts can be very different habitats",
+  "A special feature that helps a living thing survive in its habitat is an adaptation",
+  "The same feature that helps in one habitat may be no help in another"
+ ],
+ "mustSay": [
+  "hot desert",
+  "cold desert",
+  "habitat",
+  "adaptation",
+  "hump",
+  "deodar"
+ ],
+ "pauses": {
+  "0": 0.6,
+  "5": 0.8,
+  "7": 0.7,
+  "8": 0.7,
+  "14": 2.1,
+  "default": 0.3,
+  "3": 0.9,
+  "13": 0.7,
+  "15": 0.9,
+  "4": 0.7,
+  "6": 0.7
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a warm, silly animated travel comedy about two proud camels and a small mail plane, no vocals, 112 BPM, D mixolydian. Acoustic guitar, whistling, pizzicato strings, bassoon, light dholak, sarangi colours for the hot desert, soft bells and wooden flute for the cold mountains. 0-10s cheerful holiday tune that trips over; 10-38s jaunty, setting off, little propeller rhythm; 38-60s icy bells, shivering, a comic slide; 60-80s hot, slow, wobbling, then a gust of wind; 80-112s calm and clear, tender in the middle; 112-130s bouncy, relieved, going home; 130-145s light ticking pause, one soft thump; 145-165s the holiday tune again, now sure of itself, with a clean, funny ending.",
+  "dips": [
+   {
+    "from": "0:So",
+    "to": "0:end",
+    "level": 0.35
+   },
+   {
+    "from": "8:All",
+    "to": "8:end",
+    "level": 0.2
+   },
+   {
+    "from": "11:Toofan",
+    "to": "11:end",
+    "level": 0.5
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.5
+   }
+  ]
+ }
+}
