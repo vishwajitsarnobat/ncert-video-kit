@@ -1,0 +1,108 @@
+{
+ "palette": "clear sky blue, sunny marigold yellow, fresh leaf green, coral pink, crisp white marble, polished brass, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "An elegant Indian family dressed for a feast in a palace; all original characters. Figures 1 to 5 are the same Indian girl of about ten in all five drawings, identical in size, face shape, hair and clothes: warm medium-brown skin, big round head, glossy black hair with a centre parting in ONE long neat plait tied with a small coral ribbon, small gold jhumka earrings, a marigold-yellow silk kurta to the knee with a fine gold border at hem and cuffs, slim navy-blue churidar trousers, golden juttis on her feet. Nothing on anybody is green. Every pose is lively, like a key pose from an animated feature film. All figures show the whole body from hair to shoes.",
+   "items": [
+    {
+     "name": "sneak",
+     "draw": "the girl tiptoeing to the right, body and head turned three-quarters to the right, knees bent, shoulders up, both arms stretched forward to the right at chest height with open hands, palms up, as if carrying something, hands EMPTY"
+    },
+    {
+     "name": "pinch",
+     "draw": "the girl standing, turned three-quarters to the right, leaning back in disgust, one hand holding her nose area in front of the lower face, the other arm stretched straight out horizontally to the right at shoulder height, thumb and fingertip pinched together pointing down as if holding something smelly, hand EMPTY"
+    },
+    {
+     "name": "stop",
+     "draw": "the girl facing the viewer in a firm wide stance, one arm stretched out towards the viewer's right side with an open palm in a clear stop gesture, the other hand on her hip"
+    },
+    {
+     "name": "check",
+     "draw": "the girl standing, turned three-quarters to the right, leaning forward with curiosity, one arm stretched forward to the right at chest height holding a round brass magnifying glass by its handle, the other hand behind her back"
+    },
+    {
+     "name": "cheer",
+     "draw": "the girl jumping for joy, facing the viewer, both arms thrown up high, knees bent, feet off the ground"
+    },
+    {
+     "name": "dadi",
+     "draw": "the grandmother, a graceful Indian woman of about sixty-five with a neat silver hair bun, plum-purple silk saree with a wide gold border, a pearl necklace, small pearl earrings, standing, facing the viewer, both forearms held forward at waist height, palms up and close together as if proudly presenting something, hands EMPTY"
+    },
+    {
+     "name": "papa",
+     "draw": "the father, a slim handsome Indian man of about forty with short neat black hair and a trimmed beard, ivory bandhgala jacket with gold buttons and a coral pocket square, ivory trousers, polished tan shoes, standing, facing the viewer, one arm raised out to the viewer's left in a welcoming gesture with an open palm, the other hand relaxed at his side"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one luxurious Indian lakeside palace on a brilliant sunny day.",
+   "items": [
+    {
+     "name": "sitting",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a grand palace sitting room seen exactly straight on: a row of three tall scalloped arched windows across the upper half, open to a sparkling blue lake, green hills and a big blue sky; white marble walls with delicate inlaid flowers, a crystal chandelier at the top, sheer white curtains, tall potted palms and a carved side table at the far left and far right edges only; the pale polished marble floor with a pastel rug fills the bottom quarter from edge to edge; the middle of the room is completely EMPTY, with no sofa and no chairs"
+    },
+    {
+     "name": "kitchen",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a grand white marble and polished brass palace kitchen seen exactly straight on: a big arched window with blue sky in the upper middle, open shelves with brass pots, blue-and-white tiles, hanging copper pans, herbs in pots, bowls of lemons and mangoes on the shelves; in front, a long white marble counter top runs perfectly straight and horizontal from the left edge to the right edge and fills the bottom quarter of the picture; the counter is completely clear and EMPTY"
+    },
+    {
+     "name": "terrace",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a palace terrace laid out for a family celebration beside a wide sparkling blue lake at midday, seen exactly straight on: huge blue sky with small white clouds in the upper half, a small white island palace and soft green hills on the horizon, a low white marble balustrade across the middle, garlands of marigolds, white and yellow canopies and big flower pots with soil at the far left and far right edges only; the pale marble terrace floor fills the bottom quarter from edge to edge; the middle is completely EMPTY, no table and no chairs"
+    },
+    {
+     "name": "lobby",
+     "inset": 0.03,
+     "draw": "the lobby of a tiny, very elegant grand hotel built entirely INSIDE a slice of fresh white bread, seen exactly straight on: soft airy cream-coloured bread walls full of round bubbles and arches like pillars, round bubble windows with bright daylight pouring in, a brass chandelier, brass rails, a coral carpet, a curved staircase at the far right edge, a tall plant at the far left edge; the smooth pale floor fills the bottom quarter from edge to edge; the wide wall in the middle is plain and EMPTY; no signs"
+    }
+   ]
+  },
+  {
+   "name": "worlds",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Four magical, tiny worlds as a creature smaller than a crumb would see them. All bright and inviting.",
+   "items": [
+    {
+     "name": "crumb",
+     "inset": 0.03,
+     "draw": "the top of a slice of bread imagined as a vast soft landscape seen from the side: rolling cream and golden bread hills full of round holes like caves, a fringe of giant fresh lettuce leaves and a red tomato cliff on the far left, a huge bright blue sky with small white clouds in the upper half, warm sunlight; a smooth flat pale golden bread plain fills the bottom quarter from edge to edge"
+    },
+    {
+     "name": "papadroom",
+     "inset": 0.03,
+     "draw": "an elegant hotel bathroom built entirely out of thin crisp golden papad, seen exactly straight on: pale golden walls with crisp round blisters and tiny black pepper specks, a round window with blazing sunshine at the upper left, a dry empty bathtub shaped like a curled papad at the far left edge, a dry towel rail at the far right edge, everything completely dry with fine cracks and sunny dust, NO water anywhere; the flat pale golden floor fills the bottom quarter from edge to edge; the wide wall in the middle is plain and EMPTY, with no taps"
+    },
+    {
+     "name": "jar",
+     "inset": 0.03,
+     "draw": "the inside of a glass jar of mango pickle imagined as a glowing luxury pool hotel, seen from the side: huge juicy orange and green-skinned mango pieces like boulders and sofas at the far left and far right, floating mustard seeds and curry leaves, glistening translucent amber juice, sunlight pouring in through the curved glass wall behind, a pale golden glow in the wide EMPTY middle; a smooth flat mango-coloured floor fills the bottom quarter from edge to edge"
+    },
+    {
+     "name": "fridge",
+     "inset": 0.03,
+     "draw": "the inside of a clean modern fridge imagined as a vast ice palace, seen exactly straight on: bright white and pale ice-blue ribbed walls, bright white lights at the top, sparkling frost and small icicles along the upper edge, a glass shelf high up with giant bowls of berries and vegetables at the far left and far right edges only; a smooth flat glass shelf fills the bottom quarter from edge to edge as the floor; the wide middle is completely EMPTY"
+    }
+   ]
+  }
+ ]
+}

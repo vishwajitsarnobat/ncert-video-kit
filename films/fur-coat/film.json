@@ -1,0 +1,68 @@
+{
+ "title": "Why Is My Sandwich Wearing a Fur Coat?",
+ "chapter": "5-eeev1-03",
+ "topic": "Food Spoilage",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5.5,
+ "concepts": [
+  "food spoilage by microbes",
+  "mould",
+  "what microbes need: water, air, warmth",
+  "food preservation"
+ ],
+ "mustSay": [
+  "microbe",
+  "mould",
+  "water",
+  "air",
+  "food preservation"
+ ],
+ "pauses": {
+  "default": 0.7,
+  "1": 0.9
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a funny, sunny animated story set in an Indian lakeside palace, no vocals, 108 BPM, D major. Plucky pizzicato strings, light sitar, bansuri flute, soft tabla, glockenspiel, a small hotel desk bell. 0-10s sneaky and curious, tiptoe pizzicato, a glamorous little flourish at 4s; 10-18s warm sitar, ending on a question; 18-33s a comic entrance, then airy wonder with bansuri; 33-54s a proud, fussy little march that swells into a crowd; 54-62s brisk and hopeful, clock-like ticking; 62-86s playful, three hotel visits, each one starts jaunty and ends in a comic stop, the last one icy with glockenspiel; 86-95s warm and clear, the secret is found; 95-103s bouncy and friendly; 103-117s bright and festive, a small shiver, a grand glamorous flourish, and a clean smiling final chord.",
+  "dips": [
+   {
+    "from": "2:count",
+    "to": "2:birthdays",
+    "level": 0.4
+   },
+   {
+    "from": "7:papad",
+    "to": "7:papad",
+    "level": 0.5
+   },
+   {
+    "from": "1:So",
+    "to": "1:end",
+    "level": 0.45
+   },
+   {
+    "from": "5:mould",
+    "to": "5:end",
+    "level": 0.5
+   },
+   {
+    "from": "7:Nothing",
+    "to": "7:Nothing",
+    "level": 0.25
+   },
+   {
+    "from": "9:Oh",
+    "to": "9:cold",
+    "level": 0.3
+   },
+   {
+    "from": "10:Take",
+    "to": "10:end",
+    "level": 0.5
+   }
+  ]
+ }
+}
