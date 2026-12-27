@@ -1,0 +1,59 @@
+{
+ "title": "Who Took the Treehouse Roof?",
+ "chapter": "6-fecu1-06",
+ "topic": "What are the different Properties of Materials?",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1,
+ "ending": 4.5,
+ "concepts": [
+  "Materials have properties: hard or soft, lustrous or not, transparent, translucent or opaque, soluble or insoluble",
+  "We choose a material by the job it has to do and the properties that job needs",
+  "No material is best for everything"
+ ],
+ "mustSay": [
+  "material",
+  "property",
+  "soluble",
+  "insoluble",
+  "lustrous",
+  "opaque",
+  "translucent",
+  "transparent"
+ ],
+ "pauses": {
+  "0": 0.6,
+  "3": 0.7,
+  "10": 0.4,
+  "11": 0.7,
+  "14": 2.2,
+  "default": 0.3
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, witty animated mystery at a treehouse in the rainforest, no vocals, 110 BPM, F major. Vibraphone, pizzicato bass, brushed drums, bamboo flute, light hand percussion, a cheeky muted trumpet for a monkey. 0-11s a sly detective theme; 11-48s curious clues, ending on one funny low note; 48-68s a small office waltz as the materials line up; 68-112s four short job interviews, each with its own tiny instrument, the last one sparkling; 112-123s over-proud, then three silly glassy notes; 123-139s warm and clear, everything finds its place; 139-153s light ticking pause; 153-174s soft rain, cosy evening, a clean and happy final chord.",
+  "dips": [
+   {
+    "from": "0:So",
+    "to": "0:end",
+    "level": 0.35
+   },
+   {
+    "from": "3:The",
+    "to": "3:end",
+    "level": 0.3
+   },
+   {
+    "from": "10:Everybody",
+    "to": "10:Hired",
+    "level": 0.15
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.5
+   }
+  ]
+ }
+}

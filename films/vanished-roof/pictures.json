@@ -1,0 +1,86 @@
+{
+ "palette": "clear sky blue, sunny yellow, fresh leaf green, coral, crisp white, honey-coloured polished wood, brass, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "size": "2K",
+   "rows": 2,
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Two original characters, and nothing on them is green. TOP ROW, figures 1 to 4: the same elegant Indian woman of about thirty-five in all four drawings, slim adult proportions, warm medium-brown skin, glossy dark-brown wavy hair in a high ponytail with a coral scarf tied round it, small gold hoop earrings, a crisp white linen shirt with sleeves rolled to the elbow, wide rust-orange linen trousers, a slim tan belt, tan leather boots, brass-and-black binoculars on a strap. BOTTOM ROW, figures 5 to 8: the same Indian boy of eleven in all four drawings, clearly a child, about three quarters of the woman's height, warm medium-brown skin, big round head, short tousled black hair, a lemon-yellow short-sleeved shirt with a small collar, navy-blue shorts, white socks and coral sneakers. Every pose is lively, like a key pose from an animated feature film. Whole body from hair to shoes in every figure, no cropping.",
+   "items": [
+    {
+     "name": "gasp",
+     "draw": "the woman standing with her feet a little apart, body and head facing the viewer, leaning back slightly in astonishment, both hands raised open beside her shoulders with fingers spread, hands well away from the face, the binoculars hanging on her chest"
+    },
+    {
+     "name": "blame",
+     "draw": "the woman standing, body and head turned three-quarters to the right, one arm stretched straight out horizontally to the right with a pointing index finger, the other hand on her hip, the binoculars hanging on her chest"
+    },
+    {
+     "name": "spy",
+     "draw": "the woman standing, turned three-quarters to the right, head tilted back a little, holding the binoculars up to her eyes with both hands, elbows out, lower half of the face visible"
+    },
+    {
+     "name": "glad",
+     "draw": "the woman standing relaxed, body and head facing the viewer, holding a slim wooden clipboard with a blank white sheet flat against her stomach in one hand and a pencil in the other hand at chest height, the binoculars hanging on her chest"
+    },
+    {
+     "name": "box",
+     "draw": "the boy standing, body and head turned three-quarters to the right, both forearms held forward at waist height, palms up, as if carrying a cake box, hands EMPTY"
+    },
+    {
+     "name": "raise",
+     "draw": "the boy standing, body and head facing the viewer, one arm stretched up high and out towards the viewer's right with an open hand as if proudly presenting something above him, the other fist on his hip"
+    },
+    {
+     "name": "hug",
+     "draw": "the boy standing, body and head facing the viewer, both arms wrapped forward in a wide hug in front of his chest, hands overlapping, as if hugging a big flat sheet, arms well below the chin, nothing in the arms"
+    },
+    {
+     "name": "lie",
+     "draw": "the boy lying stretched out horizontally on his back, seen from the side, head at the left and feet at the right, his face turned towards the viewer, arms along his body, the whole figure horizontal, no bed and no pillow"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one luxurious round treehouse of honey-coloured polished wood and brass, high in a lush, sunny Indian rainforest with orchids.",
+   "items": [
+    {
+     "name": "outside",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the whole treehouse seen from outside, exactly straight on and level, large in the centre, built round a giant tree trunk that passes below it: a round wooden house with big round windows and a balcony with a brass rail; it has NO ROOF at all: its walls end at the top in one flat, straight, horizontal wooden rim, about one third of the way down the picture and as wide as half the picture, with only empty blue sky above the rim, no branches there; a hanging rope bridge leads off to the left edge, giant green leaves and pink orchids in the near corners, a far white waterfall and misty green hills behind"
+    },
+    {
+     "name": "skyup",
+     "inset": 0.03,
+     "draw": "the view of somebody lying in bed and looking straight UP: one very large, perfectly rectangular opening with straight horizontal and vertical sides fills the middle of the picture (about three quarters of its width and three quarters of its height), through it only plain clear bright blue sky with a few leaves far away at its corners; all around the opening a wide polished wooden ceiling frame with brass corner fittings, small hanging orchids and tiny brass lamps on the wood; nothing crosses the opening, no glass, no beams",
+     "blur": 9
+    },
+    {
+     "name": "room",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the treehouse bedroom seen exactly straight on like a stage set with its ceiling taken away: the upper third of the picture is only open blue sky with distant tree crowns; below the sky one thick, perfectly straight, horizontal polished wooden beam runs from the left edge to the right edge at one third of the height, and nothing stands above it; under the beam a curved honey-coloured wooden wall with two round windows showing green forest, small shelves with orchids, brass lamps; a cosy bed with white linen and a coral blanket at the far left edge; the wide middle and the right side are EMPTY; a pale polished wooden floor fills the bottom quarter from edge to edge"
+    },
+    {
+     "name": "nook",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a bright, elegant corner of the treehouse seen exactly straight on: one big perfectly square window in the upper middle, with a plain polished wooden frame and no bars, wide open to green forest and sky; small glossy white and pale mint tiles on the wall, a brass wall lamp, hanging ferns and orchids at the far left and far right edges only; in front one long pale polished wooden counter top runs perfectly straight and horizontal from the left edge to the right edge and fills the bottom quarter; the counter is completely clear and EMPTY"
+    }
+   ]
+  }
+ ]
+}
