@@ -50,7 +50,7 @@ const Sleeves: React.FC = () => (
       return <g key={i}><path d={d} fill="#2aa7b8" stroke="#12454f" strokeWidth={6} /><path d={i ? 'M320 600L412 628L500 618L612 594L616 606L500 632L412 642L296 600Z' : 'M516 534L620 540L746 546L748 556L620 552L512 540Z'} fill="#227d9a" /><path d={i ? 'M362 540L412 562L590 561' : 'M556 472L604 491L728 505'} stroke="#5cc9d3" strokeWidth={7} fill="none" strokeLinecap="round" />
         <path d={`M${a - 34} ${b - (i ? 0 : 3)}L${a} ${b}L${c} ${e}L${c - 38} ${e + (i ? 9 : -1)}Z`} fill="#eebf5a" stroke="#12454f" strokeWidth={5} /><path d={`M${a - 17} ${b}L${c - 19} ${e + (i ? 4 : 0)}`} stroke="#fff3c8" strokeWidth={6} strokeDasharray="1 13" strokeLinecap="round" /></g>;
     })}
-    {([[110, 522, 12], [459, 467, -10]] as const).map(([x, y, a]) => <g key={x} transform={`translate(${x} ${y}) rotate(${a})`}><path d={x < 200 ? 'M-32 -24H34V20H-32Z' : 'M-28 -22H30V20H-28Z'} fill="#171829" rx={10} /><rect x={-24} y={-9} width={48} height={18} rx={9} fill="#eebf5a" stroke="#5a2a18" strokeWidth={4} /></g>)}
+    {([[110, 522, 12], [459, 467, -10]] as const).map(([x, y, a]) => <g key={x} transform={`translate(${x} ${y}) rotate(${a})`}><ellipse rx={27} ry={22} fill="#171829" /><rect x={-24} y={-9} width={48} height={18} rx={9} fill="#eebf5a" stroke="#5a2a18" strokeWidth={4} /></g>)}
   </g>
 );
 /** x,y = between the feet; gh = how tall Mira would stand there. Nobody travels: they lean (degrees) and dip (0..1). */
@@ -223,6 +223,11 @@ export const Drum: React.FC<{t: number; x: number; y: number; n?: number | null;
 };
 
 /* ---- the puppets ---- */
+/** the back of a turning head: hair or a scarf slides over it from behind. r = radius of the head, front = cos of the turn */
+const Nape: React.FC<{y: number; r: number; front: number; sd: number; c: string}> = ({y, r, front, sd, c}) => {
+  const id = uid(), x = -(Math.sign(sd) || 1) * r * (1 + front) * 1.03;
+  return front > 0.96 ? null : <g><clipPath id={id}><circle cy={y} r={r - 1.2} /></clipPath><g clipPath={`url(#${id})`}><circle cx={n1(x)} cy={y} r={r} fill={c} />{[-0.45, 0, 0.45].map((q) => <path key={q} d={`M${n1(x + q * r)} ${y - r}Q${n1(x + q * r * 1.5)} ${y} ${n1(x + q * r)} ${y + r}`} stroke={INK} strokeWidth={1.3} opacity={0.35} fill="none" />)}</g></g>;
+};
 type Eyes = {lx?: number; ly?: number};
 /** a wooden string puppet, 100 tall, standing on 0,0. turn = degrees it has spun, squash -0.5..0.5, arms = how high (0 down .. 1 up) */
 export const Puppet: React.FC<Eyes & {t: number; x: number; y: number; id: number; s?: number; turn?: number; whirl?: number; squash?: number; sx?: number; arms?: number; joy?: number; dizzy?: boolean; oh?: boolean; string?: number; shadow?: number; a?: number; cone?: boolean; stand?: boolean; tag?: string}> = ({t, x, y, id, s = 1, turn = 0, whirl = 0, squash = 0, sx = 1, arms = 0.12, joy = 0, dizzy, oh, string = 90, lx = 0, ly = 0, shadow = 1, a = 0, cone, stand, tag}) => {
@@ -245,6 +250,7 @@ export const Puppet: React.FC<Eyes & {t: number; x: number; y: number; id: numbe
         })}
         {lady && <path d="M-19 -76Q-25 -52 -16 -44H16Q25 -52 19 -76Z" fill={COATS[(col + 3) % 6][1]} stroke={INK} strokeWidth={2.4} />}
         <circle cy={-70} r={17.5} fill={dark ? 'url(#wood2)' : 'url(#wood)'} stroke={INK} strokeWidth={2.6} />
+        <Nape y={-70} r={17.5} front={front} sd={sd} c={lady ? COATS[(col + 3) % 6][1] : '#3a2630'} />
         {front > 0.05 ? (
           <g transform={`translate(${n1(sd)} -70) scale(${n1(front * 10) / 10 || 0.1} 1)`}>
             {[-6.6, 6.6].map((d) => dizzy ? <path key={d} d={`M${d - 3.4} -4.4l6.8 6.8m0 -6.8l-6.8 6.8`} stroke={INK} strokeWidth={2.2} /> : (
@@ -298,16 +304,20 @@ export const King: React.FC<Eyes & {t: number; x: number; y: number; s?: number;
         <path d={`M${-hem + 2 + sw} -10Q${-hem * 0.5 + sw} -1 ${sw} -6Q${hem * 0.5 + sw} -1 ${hem - 2 + sw} -10`} stroke="#ffd45c" strokeWidth={5} fill="none" />
         {front > 0 && <g transform={`translate(${n1(sd * 0.5)} 0)`}><path d={`M0 -50L${sw * 0.7} -8`} stroke="#ffd45c" strokeWidth={4} />{[-42, -30, -19].map((q) => <circle key={q} cy={q} cx={sw * (0.75 + q / 70) * 0.6} r={2.8} fill="#fff6cc" stroke={INK} strokeWidth={1.3} />)}</g>}
         {pose !== 'fold' && ([-1, 1] as const).map((d, i) => <g key={d}>{sleeve(`M${d * 10} -58Q${n1(mix(d * 26, hs[i][0], 0.35))} ${n1(mix(-46, hs[i][1], 0.45))} ${n1(hs[i][0])} ${n1(hs[i][1])}`)}<circle cx={n1(hs[i][0])} cy={n1(hs[i][1])} r={6} fill="#e0995a" stroke={INK} strokeWidth={2.4} />{cone && d > 0 && <Cone x={hs[i][0]} y={hs[i][1]} s={0.42} c={0} />}</g>)}
-        {pose === 'fold' && <g>{sleeve('M-13 -59Q-29 -48 -16 -43L10 -46')}{sleeve('M13 -59Q29 -48 16 -41L-9 -42')}<circle cx={-12} cy={-42} r={5.4} fill="#e0995a" stroke={INK} strokeWidth={2.2} /></g>}
+        {pose === 'fold' && front > -0.2 && <g>{sleeve('M-13 -59Q-29 -48 -16 -43L10 -46')}{sleeve('M13 -59Q29 -48 16 -41L-9 -42')}<circle cx={-12} cy={-42} r={5.4} fill="#e0995a" stroke={INK} strokeWidth={2.2} /></g>}
+        {front < 0 && <path d={`M-14 -58Q-34 -30 ${-hem - 8 + sw * 1.4} 1Q${sw} 10 ${hem + 8 + sw * 1.4} 1Q34 -30 14 -58Z`} transform={`scale(${n1(mix(0.55, 1, cl(-front * 2)) * 10) / 10} 1)`} fill="#4a3aa8" stroke={INK} strokeWidth={2.8} />}
+        {front < 0 && <path d={`M-9 -50L${-hem * 0.6} -4M0 -50L${sw} 0M9 -50L${hem * 0.6} -4`} stroke="#ffd45c" strokeWidth={2} opacity={0.7} fill="none" />}
         {/* pearls */}
-        {[-10, -5, 0, 5, 10].map((q) => <circle key={q} cx={q} cy={-56.5 + (1 - (q / 11) ** 2) * 4} r={2.7} fill="#fffdf2" stroke={INK} strokeWidth={1.1} />)}
+        {front >= 0 && [-10, -5, 0, 5, 10].map((q) => <circle key={q} cx={q} cy={-56.5 + (1 - (q / 11) ** 2) * 4} r={2.7} fill="#fffdf2" stroke={INK} strokeWidth={1.1} />)}
         <path d="M-20 -92Q-27 -66 -18 -62H18Q27 -66 20 -92Z" fill="#241a28" stroke={INK} strokeWidth={2} />
         <ellipse cy={-78} rx={20.5} ry={20} fill="url(#wood)" stroke={INK} strokeWidth={2.8} />
+        <Nape y={-78} r={20.5} front={front} sd={sd} c="#33232f" />
         {front > 0.05 && (
           <g transform={`translate(${n1(sd)} -78) scale(${Math.max(0.08, front)} 1)`}>
             {[-12, 12].map((d) => <circle key={d} cx={d} cy={5} r={4.4} fill="#f0705c" opacity={0.55} />)}
             {[-7.6, 7.6].map((d, i) => {
               const r = 6.2 * F.wide, cut = -r - 1 + lid * (r * 2 + 1.4);
+              if (lid > 0.88) return <g key={d}><path d={`M${d - 6.4} -3Q${d} 3.6 ${d + 6.4} -3`} stroke="#241a28" strokeWidth={3} fill="none" /><path d={`M${d - 5} -1L${d - 7.4} 1.6M${d + 5} -1L${d + 7.4} 1.6`} stroke="#241a28" strokeWidth={1.9} /><path d={`M${d - 6} -12Q${d} -15.5 ${d + 6} -12`} stroke="#241a28" strokeWidth={3.6} fill="none" /></g>;
               return (
                 <g key={d}>
                   <clipPath id={`k${id}${i}`}><ellipse cx={d} cy={-3} rx={r * 0.92} ry={r} /></clipPath>
@@ -344,7 +354,7 @@ export const Ball: React.FC<{t: number; x: number; y: number; r: number; a?: num
     <g transform={`rotate(${n1(a)}) scale(${r / 100})`}>
       {[...Array(ARMS)].map((_, i) => {
         const g = (i / ARMS) * Math.PI * 2, q = 113 + 13 * rnd(i * 3), w = sn(t, 0.7 + rnd(i) * 0.5, rnd(i * 9)) * 0.06, X = Math.cos(g + w) * q, Y = Math.sin(g + w) * q;
-        return <g key={i} data-arm="1"><path d={`M${n1(Math.cos(g) * 80)} ${n1(Math.sin(g) * 80)}L${n1(X)} ${n1(Y)}`} stroke={INK} strokeWidth={6.6} /><path d={`M${n1(Math.cos(g) * 80)} ${n1(Math.sin(g) * 80)}L${n1(X)} ${n1(Y)}`} stroke={COATS[i % 6][0]} strokeWidth={3.8} /><circle cx={n1(X)} cy={n1(Y)} r={3.9} fill="#e0995a" stroke={INK} strokeWidth={1.6} /></g>;
+        return <g key={i} data-arm="1"><path d={`M${n1(Math.cos(g) * 80)} ${n1(Math.sin(g) * 80)}Q${n1(Math.cos(g + w * 5) * 98)} ${n1(Math.sin(g + w * 5) * 98)} ${n1(X)} ${n1(Y)}`} fill="none" stroke={INK} strokeWidth={6.6} /><path d={`M${n1(Math.cos(g) * 80)} ${n1(Math.sin(g) * 80)}Q${n1(Math.cos(g + w * 5) * 98)} ${n1(Math.sin(g + w * 5) * 98)} ${n1(X)} ${n1(Y)}`} fill="none" stroke={COATS[i % 6][0]} strokeWidth={3.8} /><circle cx={n1(X)} cy={n1(Y)} r={3.9} fill="#e0995a" stroke={INK} strokeWidth={1.6} /></g>;
       })}
       <circle r={99} fill="url(#royal)" stroke={INK} strokeWidth={3.5} />
       {[...Array(26)].map((_, i) => { const g = i * 2.4, q = 88 * Math.sqrt((i + 0.5) / 26); return <path key={i} d="M-26 12Q0 -26 26 12Q0 22 -26 12Z" transform={`translate(${n1(Math.cos(g) * q)} ${n1(Math.sin(g) * q)}) rotate(${n1(i * 77)})`} fill={`url(#coat${i % 6})`} stroke={INK} strokeWidth={1.8} />; })}
@@ -422,4 +432,29 @@ export const Curtains: React.FC<{t: number; p: number}> = ({t, p}) => p >= 1 ? n
     </g>
   ))}</g>
 );
+/** rose petals thrown at somebody who thinks he has earned them; x,y = where they fall round */
+export const Petals: React.FC<{t: number; a: number; x: number; y: number; n?: number; w?: number; h?: number; s?: number}> = ({t, a, x, y, n = 26, w = 220, h = 190, s = 1}) => t < a ? null : (
+  <g>{[...Array(n)].map((_, i) => {
+    const e = t - a - rnd(i * 7) * 1.5, k = e / (1.1 + rnd(i) * 0.5);
+    return e < 0 || k > 1.25 ? null : <path key={i} transform={`translate(${n1(x + (rnd(i * 3) - 0.5) * w + Math.sin(e * 5 + i) * 9)} ${n1(y - h + k * h)}) rotate(${n1(e * 200 + i * 40)}) scale(${s})`} opacity={cl((1.25 - k) * 6)} d="M0 -7Q8 -6 6 2Q3 8 0 7Q-7 5 -6 -2Q-5 -7 0 -7Z" fill={['#ff5d7c', '#ffb0c0', '#ffc83a'][i % 3]} stroke={INK} strokeWidth={1.2} />;
+  })}</g>
+);
+/** a small carpet that rolls itself out from left to right, with two woven rows; x,y = its middle */
+export const Runner: React.FC<{t: number; a: number; x: number; y: number; w: number; h: number; rows: {q: string; pic: React.ReactNode}[]; s: number}> = ({t, a, x, y, w, h, rows, s}) => {
+  const p = pr(t, a, a + 0.6, eio), id = uid(), W = w * p, L = x - w / 2, step = h * 0.42;
+  return t < a ? null : (
+    <g strokeLinejoin="round">
+      <rect x={L + 7} y={y - h / 2 + 11} width={W} height={h} rx={12} fill="#0d4450" opacity={0.28} />
+      <clipPath id={id}><rect x={L - 30} y={y - h / 2 - 6} width={W + 30} height={h + 12} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        {[...Array(11)].map((_, i) => <path key={i} d={`M${L + 4} ${y - h / 2 + 14 + i * (h - 28) / 10}h-22M${L + w - 4} ${y - h / 2 + 14 + i * (h - 28) / 10}h22`} stroke="#ffe08a" strokeWidth={6} strokeLinecap="round" />)}
+        <rect x={L} y={y - h / 2} width={w} height={h} rx={10} fill="#a81f45" stroke={INK} strokeWidth={6} />
+        <rect x={L + 14} y={y - h / 2 + 14} width={w - 28} height={h - 28} rx={6} fill="none" stroke="#ffd45c" strokeWidth={5} />
+        <rect x={L + 24} y={y - h / 2 + 24} width={w - 48} height={h - 48} rx={4} fill="none" stroke="#ff8fa3" strokeWidth={3} strokeDasharray="4 11" />
+        {rows.map((r, i) => { const Y = y + (i - (rows.length - 1) / 2) * step; return <g key={i}><g transform={`translate(${L + 175} ${Y})`}>{r.pic}</g><Txt x={L + 315} y={Y + s * 0.35 + 4} s={s} c="#5c0f26" anchor="start">{r.q}</Txt><Txt x={L + 315} y={Y + s * 0.35} s={s} c={CREAM} anchor="start">{r.q}</Txt></g>; })}
+      </g>
+      {p < 1 && <g><rect x={L + W - 24} y={y - h / 2 - 8} width={48} height={h + 16} rx={22} fill="#c93a5e" stroke={INK} strokeWidth={6} /><path d={`M${L + W - 8} ${y - h / 2 + 8}V${y + h / 2 - 8}`} stroke="#ff9fb8" strokeWidth={6} strokeLinecap="round" /></g>}
+    </g>
+  );
+};
 export {fit, ei};

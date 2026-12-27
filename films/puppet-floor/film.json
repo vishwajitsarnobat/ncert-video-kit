@@ -7,7 +7,7 @@
  "speed": 1.05,
  "look": "bright",
  "budget": 1,
- "ending": 4.5,
+ "ending": 5.5,
  "concepts": [
   "Perimeter is the distance around the edge; area is the space inside, counted in square units",
   "Rectangles with the same perimeter can have different areas",
