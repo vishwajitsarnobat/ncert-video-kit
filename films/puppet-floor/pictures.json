@@ -1,0 +1,39 @@
+{
+ "palette": "peacock blue and turquoise, warm gold, marigold yellow, coral pink, crisp cream white, deep blue for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: four figures. Bottom row: three figures. Figures 1 to 5 are the same Indian girl of eleven, identical in size, face shape, hair and clothes: warm medium-brown skin, glossy black hair with a centre parting in two neat plaits with small gold ties, tiny gold earrings, a fitted turquoise-blue (clearly blue, never green) short jacket with long sleeves and rows of tiny round silver mirrors sewn in gold thread, a long full ankle-length turquoise-blue skirt with a broad gold and coral border, gold flat shoes. The girl has children's proportions: a big head, narrow shoulders, short legs. Figures 6 and 7 are the same Indian grandmother in her sixties, identical in size and clothes, one and a quarter times as tall as the girl standing: warm brown skin, silver-grey hair in a low bun, upright and elegant, slim, an orange silk sari with a broad hot-pink and gold border, a pink blouse, gold bangles. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. All figures show the whole body from hair to shoes, no figure touches another, and no hand covers any part of a face.",
+   "items": [
+    {"name": "proud", "draw": "the girl standing, facing the viewer, chest out, both arms flung wide open to the sides, presenting something enormous, hands EMPTY"},
+    {"name": "cheeks", "draw": "the girl standing, facing the viewer, in alarm, both hands pressed flat against the sides of her head beside her cheeks, elbows out, the whole front of the face visible"},
+    {"name": "joy", "draw": "the girl delighted, facing the viewer, both arms raised up high and apart, open hands, hands EMPTY"},
+    {"name": "wonder", "draw": "the girl standing, head turned three-quarters to the viewer's right and tipped slightly up, looking up at something, one hand on her hip, the other arm relaxed"},
+    {"name": "pull", "draw": "the girl kneeling on both knees on the floor, body and head turned three-quarters to the viewer's right, both arms stretched forward to the right and low, both hands closed in fists one behind the other as if gripping a thick rope lying at knee height, leaning back a little with the effort, but NO rope is drawn and the fists are EMPTY"},
+    {"name": "dadi", "draw": "the grandmother standing, head turned three-quarters to the viewer's left, one arm stretched out to the viewer's left and downwards, the index finger pointing at the floor, the other hand relaxed at her waist"},
+    {"name": "dadilaugh", "draw": "the grandmother standing, facing the viewer, laughing quietly, both hands lightly folded together in front of her waist, shoulders a little raised"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one magnificent sunlit Indian Palace of Mirrors: cream marble arches covered in thousands of tiny round and diamond mirrors, warm gold tracery, tall peacock-blue, coral and yellow stained-glass windows, silk cushions. The mirrors shine but reflect no figures.",
+   "items": [
+    {"name": "hall", "inset": 0.03, "blur": 9, "draw": "the great hall seen exactly straight on at eye level in bright morning sun: a row of mirrored marble arches and tall coloured glass windows across the back wall, silk drapes and heaps of cushions only at the far left and far right edges, a plain polished pale cream marble floor fills the bottom third from edge to edge, completely EMPTY in the middle"},
+    {"name": "floor", "inset": 0.03, "blur": 9, "draw": "the same hall seen from directly above, looking straight down like a map: a huge plain smooth pale cream marble floor with no tiles, no lines and no pattern fills almost the whole picture, soft patches of coloured light from the stained-glass windows lie on it, round silk cushions, brass lamps and a richly patterned carpet edge only along the very outer borders and corners, the wide middle completely EMPTY"},
+    {"name": "high", "inset": 0.03, "blur": 9, "draw": "high up under the ceiling of the same hall, seen straight on: a glittering vaulted ceiling with mirror mosaics and gold tracery along the top, upper halves of tall coloured glass windows glowing with sun left and right, hanging brass lamps at the far left and far right, luminous open EMPTY air in the wide middle and bottom"},
+    {"name": "evening", "inset": 0.03, "blur": 9, "draw": "the same great hall seen straight on for a festive evening show, still luminous and bright: hundreds of small golden oil lamps glowing in the mirrored arches, warm golden light everywhere, a peacock-blue early evening sky with a few stars behind the coloured windows, garlands of marigolds between the arches, a plain polished pale marble floor glowing in the lamplight fills the bottom third from edge to edge, completely EMPTY in the middle"}
+   ]
+  }
+ ]
+}
