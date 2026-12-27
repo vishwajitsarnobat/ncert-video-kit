@@ -51,7 +51,7 @@ const Ring: React.FC<{t: number; a: number; x: number; y: number; r?: number; c?
 /* 0  This slide leans over backwards. And on the very end, high above the pool, sits a buffalo. Who did this? */
 const S0: React.FC<T> = ({t}) => {
   const up = wd(0, 'backwards') + 0.15, sits = wd(0, 'sits'), buf = wd(0, 'buffalo'), who = wd(0, 'Who') - 0.1, [bx, by] = seatAt(t);
-  const v = fly(t, [[0, -120, -150, 1.5], [up, -150, -190, 1.62], [wd(0, 'end'), -470, -860, 1.75], [sits, bx, by - 8, 2.5], [buf - 0.12, bx, by - 20, 2.6], [buf + 0.22, bx, by - 122, 2.55], [who, bx, by - 122, 2.65], [who + 0.75, ...WIDE]], 0.5);
+  const v = fly(t, [[0, -120, -150, 1.5], [up, -150, -190, 1.62], [wd(0, 'end'), -470, -860, 1.75], [sits, bx, by + 118, 2.5], [buf - 0.14, bx, by + 108, 2.55], [buf + 0.2, bx, by - 122, 2.55], [who, bx, by - 122, 2.65], [who + 0.75, ...WIDE]], 0.5);
   const look = t > buf + 0.35 && t < who;
   return (
     <g>
@@ -72,7 +72,7 @@ const S1: React.FC<T> = ({t}) => {
   const a0 = cutOf(1), tests = wd(1, 'Bijli') - 0.35, light = wd(1, 'name') - 0.15, bolt = wd(1, 'lightning'), slow = wd(1, 'She') - 0.15, fav = wd(1, 'Her', 2) - 0.2, again = wd(1, 'Again');
   // the sun runs backwards across the sky
   const q = pr(t, a0, tests, eio), sx = mix(1650, 330, q), sy = 560 - Math.sin(mix(0.22, 0.86, q) * Math.PI) * 400;
-  const v = fly(t, [[tests - 0.5, 120, -260, 1.35], [tests + 0.5, 360, -120, 1.5], [light + 0.2, 370, -120, 1.62], [slow, 400, -80, 1.5], [slow + 0.3, 400, -70, 1.5], [fav, 340, -65, 1.62]], 0.6);
+  const v = fly(t, [[tests - 0.5, 120, -260, 1.35], [tests + 0.5, 360, -120, 1.5], [light + 0.2, 370, -120, 1.62], [slow, 400, -80, 1.5], [slow + 0.3, 400, -70, 1.5], [fav, 392, -65, 1.6]], 0.6);
   const kn = bump(t, wd(1, 'tests') - 0.1, wd(1, 'tests') + 0.3), snx = kf(t, [[slow - 0.1, 740], [wd(1, 'fast') + 0.6, 120]], lin);
   const w = fly(t, [[fav, -640, -120, 1.25], [again - 0.3, -590, -120, 1.35], [again + 0.6, -590, -125, 1.42]], 0.6);
   const [bx, by] = seatAt(t), flash = Math.max(bump(t, bolt - 0.1, bolt + 0.16), bump(t, bolt + 0.2, bolt + 0.55) * 0.8);
@@ -188,11 +188,11 @@ const S2: React.FC<T> = ({t}) => {
 const S3: React.FC<T> = ({t}) => {
   const cut = wd(3, 'Cut'), turn = wd(3, 'turn'), three = wd(3, 'three'), slices = wd(3, 'slices'), one = wd(3, 'One'), thin = wd(3, 'thin'), deg = wd(3, 'degree'), sana = wd(3, 'Sanas') - 0.35, pro = wd(3, 'protractor'), cnt = wd(3, 'counts'), th = wd(3, 'Thirty');
   const C: P = [-470, -470], R = 330;
-  const v = fly(t, [[cut - 0.3, 80, -80, 2.2], [turn + 0.1, -330, -400, 1.02], [slices, -430, -440, 1.18], [one, -330, -500, 1.6], [thin + 0.1, C[0] + R * 0.92, C[1] - 6, 3.3], [wd(3, 'one', 2) + 0.05, C[0] + R + 40, C[1] - 4, 3.1], [deg + 0.1, 130, -170, 2.1], [sana, 60, HY(1.5), 1.5], [pro, 30, HY(1.58), 1.58], [LE(3) + 0.7, 30, HY(1.66), 1.66]], 0.5);
+  const v = fly(t, [[cut - 0.3, 80, -80, 2.2], [turn + 0.1, -330, -400, 1.02], [slices, -430, -440, 1.18], [one, -330, -500, 1.6], [thin + 0.1, C[0] + R * 0.92, C[1] - 6, 3.3], [wd(3, 'one', 2) + 0.05, C[0] + R + 40, C[1] - 4, 3.1], [deg + 0.1, 130, -170, 2.1], [sana, 60, HY(1.5), 1.5], [pro, 20, HY(1.54), 1.54], [LE(3) + 0.7, 18, HY(1.59), 1.59]], 0.5);
   const sweep = kf(t, [[cut, 0], [turn + 0.15, 359.9]], eio), rays = Math.floor(kf(t, [[three - 0.05, 0], [slices + 0.2, 360]], lin));
   const out = pr(t, thin - 0.15, thin + 0.25, back), fall = pr(t, wd(3, 'one', 2) + 0.1, deg, ei), gone = pr(t, deg + 0.1, deg + 0.6);
   const [cx, cy] = tip(R, sweep), sl = Math.sin(0.5 * D) * R;
-  const lit = t < cnt ? (t > deg ? 1 : 0) : Math.floor(kf(t, [[cnt - 0.1, 1], [th - 0.03, 30]], lin)), hot = t > th - 0.05 ? 30 : undefined, drop = pr(t, pro - 0.25, pro + 0.06, (x) => x * x), here = t > sana;
+  const lit = t < cnt ? (t > deg ? 1 : 0) : Math.floor(kf(t, [[cnt - 0.1, 1], [th - 0.03, 30]], lin)), hot = t > th - 0.05 ? 30 : undefined, drop = pr(t, pro - 0.25, pro + 0.06, (x) => x * x), here = t > deg - 0.1;
   return (
     <g>
       <Park t={t} v={v} fan={30} lit={t > deg - 0.05 ? lit : undefined} ticks={t > deg ? 0.75 : 0.4} glow={bump(t, th - 0.05, th + 0.6)} dialQ={here ? (t > th ? '30°' : null) : undefined} flips={[th]} wheel={0}
@@ -274,7 +274,7 @@ const S5: React.FC<T> = ({t}) => {
   const inAir = t > no + 0.3 && t < dr, lookUs = t > she + 0.02 && t < dr, passed = t > hit - 0.03, down = pr(t, fallIn, fallIn + 0.22, (z) => z * z), shake = bump(t, hit, hit + 0.5) * Math.sin(t * 60) * 0.02;
   return (
     <g>
-      <Park t={t} v={v} fan={60} dialQ={t < b[0] - 0.2 ? '60°' : undefined} wheel={180} mast
+      <Park t={t} v={v} fan={60} wheel={180} mast
         mid={t < dr + 0.45 && <Bijli t={t} x={x} y={y} mood={inAir ? 'wide' : 'calm'} lx={lookUs ? 0 : 0} ly={lookUs ? 0 : inAir ? 1 : 0.6} lid={0.4} ears={pr(t, dr, dr + 0.2)} reach={pr(t, dr, dr + 0.15)} sq={sq} kick={inAir ? 0.4 : 1} hy={inAir && !lookUs ? 8 : 0} />}
         front={<>
           {b.map((q, i) => <Splash key={i} t={t} a={q - 0.02} x={X[i + 1]} y={WY} big={92} n={12} d={0.6} />)}
@@ -297,7 +297,7 @@ const S5: React.FC<T> = ({t}) => {
 const turnOf = (t: number) => (TH(t) - 30) * 6;
 const S6: React.FC<T> = ({t}) => {
   const tm = wd(6, 'times'), long = wd(6, 'long'), so = wd(6, 'So') - 0.15, four = wd(6, 'four', 2), up = wd(6, 'Up'), less = wd(6, 'Less'), ac = wd(6, 'acute'), sit = pop(t, long + 0.12, 0.4), [bx, by] = seatAt(t);
-  const v = knock(knock(fly(t, [[L(6) - 0.4, 500, -330, 0.9], [long, 580, -330, 0.86], [so - 0.05, 580, -330, 0.88], [so - 0.03, VX - 10, -92, 2.5], [up - 0.2, VX - 10, -92, 2.6], [up - 0.18, 160, HY(1.5), 1.5], [less, 130, HY(1.6), 1.6], [less + 0.6, 130, HY(1.6), 1.6], [ac - 0.1, ...TALL], [LE(6) + 0.7, ...TALL]], 0.4), t, tm, 13), t, long, 15);
+  const v = knock(knock(fly(t, [[L(6) - 0.4, 500, -330, 0.9], [long, 580, -330, 0.86], [so - 0.05, 580, -330, 0.88], [so - 0.03, VX - 10, -92, 2.5], [up - 0.2, VX - 10, -92, 2.6], [up - 0.18, 365, HY(1.2), 1.2], [less, 360, HY(1.23), 1.23], [less + 0.6, 360, HY(1.23), 1.23], [ac - 0.1, ...TALL], [LE(6) + 0.7, ...TALL]], 0.4), t, tm, 13), t, long, 15);
   const pose = t < so ? 'vikrambig' : t < up - 0.25 ? 'vikramsure' : 'vikramwheel';
   return (
     <g>
@@ -321,7 +321,7 @@ const S6: React.FC<T> = ({t}) => {
 /* 7  Ninety is a right angle. Stop, Vikram! He does not. A hundred and twenty. Wider than a right angle, but not a straight line. An obtuse angle. */
 const S7: React.FC<T> = ({t}) => {
   const nin = wd(7, 'Ninety'), ri = wd(7, 'right'), stop = wd(7, 'Stop'), he = wd(7, 'He'), hun = wd(7, 'hundred'), tw = wd(7, 'twenty'), wi = wd(7, 'Wider'), r2 = wd(7, 'right', 2), st = wd(7, 'straight'), ob = wd(7, 'obtuse'), [bx, by] = seatAt(t), sees = ob + 0.45;
-  const v = knock(fly(t, [[L(7) - 0.4, ...TALL], [stop - 0.55, ...TALL], [stop - 0.35, 430, HY(1.24), 1.24], [he - 0.05, 430, HY(1.3), 1.3], [he - 0.03, VX, -92, 2.5], [hun + 0.1, VX, -92, 2.6], [hun + 0.12, ...TALL], [wi - 0.25, ...WIDE], [r2 - 0.1, 0, HY(1.5), 1.5], [st + 0.75, 0, HY(1.54), 1.54], [ob - 0.1, ...WIDE], [LE(7) + 0.7, ...WIDE]], 0.4), t, nin, 8);
+  const v = knock(fly(t, [[L(7) - 0.4, ...TALL], [stop - 0.55, ...TALL], [stop - 0.35, 430, HY(1.24), 1.24], [he - 0.05, 430, HY(1.3), 1.3], [he - 0.03, VX - 15, -92, 2.36], [hun + 0.1, VX - 15, -92, 2.42], [hun + 0.12, ...TALL], [wi - 0.25, ...WIDE], [r2 - 0.1, 106, HY(1.72), 1.72], [st + 0.75, 106, HY(1.74), 1.74], [ob - 0.1, ...WIDE], [LE(7) + 0.7, ...WIDE]], 0.4), t, nin, 8);
   const sq = pop(t, ri - 0.1) * (1 - pr(t, stop - 0.3, stop)), ghost = pr(t, r2 - 0.25, r2 + 0.1) * (1 - pr(t, ob - 0.3, ob)), line = pr(t, st - 0.35, st + 0.25) * (1 - pr(t, ob - 0.3, ob));
   return (
     <g>
@@ -352,7 +352,7 @@ const S8: React.FC<T> = ({t}) => {
   const shade = pr(t, ott - 0.2, ott + 0.5), leaf = pop(t, say - 0.12, 0.4), lh: P = [mix(34, 20, leaf), mix(-40, -104, leaf)];
   return (
     <g>
-      <Park t={t} v={v} fan={120} ticks={0.4} dialQ="120°" wheel={540} mast
+      <Park t={t} v={v} fan={120} ticks={0.4} dialQ={t > qk - 0.2 && t < no - 0.03 ? '120°' : undefined} wheel={540} mast
         mid={<Bijli t={t} x={bx} y={by} lid={0.3} lx={0.1} ly={t > dn - 0.1 ? 0.95 : 0.2} hy={12 * pr(t, dn - 0.15, dn + 0.15)} mood={t > dn - 0.05 && t < dn + 0.4 ? 'wide' : 'calm'} kick={1.3} />}
         swim={<><Raft t={t} x={-600} y={WY - 2} /><g style={{filter: `brightness(${1 - 0.3 * shade}) saturate(${1 - 0.15 * shade})`}}><Castle t={t} x={-650} y={WY - 10 + bob} k={3} s={0.9} />
           <Otter t={t} x={-510} y={WY - 10 + bob} mood="shock" lx={t > no + 0.2 && t < say - 0.1 ? 0 : -0.15} ly={t > no + 0.2 && t < say - 0.1 ? 0 : t > up - 0.15 ? -1 : 0} tilt={t > up - 0.15 ? -6 : 0} r={lh} sq={0.08 * pr(t, say, say + 0.2) + 0.012 * Math.sin(t * 55) * pr(t, no, say)} />
@@ -460,7 +460,7 @@ const Drawing: React.FC<{t: number; len: number; draw?: number; glow?: number; f
 /* 10  So Sana draws the little slide. Thirty degrees. Then she makes both lines longer. Right off the paper, and over the otter. */
 const S10: React.FC<T> = ({t}) => {
   const dr = wd(10, 'draws'), lit = wd(10, 'little'), sl = wd(10, 'slide'), th = wd(10, 'Thirty'), lo = wd(10, 'lines') - 0.1, off = wd(10, 'Right'), ov = wd(10, 'over'), ot = wd(10, 'otter');
-  const v = fly(t, [[L(10) - 0.4, 800, 615, 1.18], [dr - 0.1, 800, 615, 1.22], [dr - 0.08, 850, 740, 2.1], [th - 0.22, 850, 740, 2.2], [th - 0.2, 790, 625, 1.2], [wd(10, 'she'), 790, 625, 1.22], [wd(10, 'longer'), 860, 620, 1.2], [off + 0.3, 1000, 600, 1.12], [ov, 1180, 600, 1.12], [LE(10) + 0.7, 1200, 610, 1.12]], 0.5);
+  const v = fly(t, [[L(10) - 0.4, 800, 615, 1.18], [dr - 0.1, 800, 615, 1.22], [dr - 0.08, 850, 740, 2.1], [th - 0.22, 850, 740, 2.2], [th - 0.2, 790, 625, 1.2], [wd(10, 'she'), 790, 625, 1.22], [wd(10, 'longer'), 860, 620, 1.2], [off + 0.3, 920, 585, 1.07], [ov, 940, 585, 1.07], [LE(10) + 0.7, 945, 590, 1.08]], 0.5);
   const draw = kf(t, [[dr - 0.05, 0], [lit + 0.12, 0.5], [sl + 0.25, 1]], lin), len = len10(t), b = cl(draw * 2 - 1);
   const pg = road(len).pop()!, tipU: P = draw < 0.5 ? [draw * 2 * SH, 0] : tip(SH * b, 30), run = t > lo;
   const hum = road(len).slice(-1)[0][1], over = len > OTX - O[0] - 78;
@@ -468,7 +468,7 @@ const S10: React.FC<T> = ({t}) => {
     <g>
       <Paint />
       <Table v={v}>
-        <Behind>{t > th - 0.2 && <Kid t={t} id="sanashow" x={330} y={1290} gh={1010} shadow={false} flip mood={t > off ? 'happy' : 'happy2'} was="happy2" since={off} lx={0.8} ly={0.2} seed={0.3} />}</Behind>
+        <Behind>{t > th - 0.2 && <Kid t={t} id="sanashow" x={226} y={1290} gh={1010} shadow={false} flip mood={t > off ? 'happy' : 'happy2'} was="happy2" since={off} lx={0.8} ly={0.2} seed={0.3} />}</Behind>
         {t > th - 0.2 && <Tray />}
         <Paper t={t} />
         <Drawing t={t} len={len} draw={draw} num={pop(t, th)} fanGlow={bump(t, th - 0.05, th + 0.7)} />
@@ -493,13 +493,13 @@ const Glass: React.FC<{x: number; y: number}> = ({x, y}) => <g transform={`trans
 /* 11  Still thirty! These lines are the arms of the angle. Longer arms do not open the corner any wider. */
 const S11: React.FC<T> = ({t}) => {
   const still = wd(11, 'Still'), th = wd(11, 'thirty'), ar = wd(11, 'arms'), an = wd(11, 'angle'), lo = wd(11, 'Longer'), op = wd(11, 'open'), wi = wd(11, 'wider');
-  const v = fly(t, [[L(11) - 0.4, 1200, 610, 1.12], [still + 0.1, 790, 625, 1.2], [th + 0.55, 790, 625, 1.22], [ar - 0.1, 1010, 590, 1.1], [an + 0.4, 1010, 590, 1.12], [op, 790, 625, 1.2], [LE(11) + 0.7, 790, 625, 1.22]], 0.4);
+  const v = fly(t, [[L(11) - 0.4, 945, 590, 1.08], [still + 0.1, 790, 625, 1.2], [th + 0.55, 790, 625, 1.22], [ar - 0.1, 945, 585, 1.07], [an + 0.4, 945, 585, 1.08], [op, 790, 625, 1.2], [LE(11) + 0.7, 790, 625, 1.22]], 0.4);
   const drop = pr(t, still - 0.35, th - 0.05, (x) => x * x), pushing = t > lo;
   return (
     <g>
       <Paint />
       <Table v={v}>
-        <Behind><Kid t={t} id="sanashow" x={330} y={1290} gh={1010} flip shadow={false} mood={t > th ? 'happy' : 'happy2'} was="happy2" since={th} lx={0.8} ly={0.2} seed={0.3} /></Behind>
+        <Behind><Kid t={t} id="sanashow" x={226} y={1290} gh={1010} flip shadow={false} mood={t > th ? 'happy' : 'happy2'} was="happy2" since={th} lx={0.8} ly={0.2} seed={0.3} /></Behind>
         <Tray />
         <Paper t={t} />
         <Drawing t={t} len={SH * 4} glow={bump(t, ar - 0.15, an + 0.9)} fanGlow={Math.max(bump(t, th, th + 0.6), bump(t, wi - 0.3, wi + 0.8))} num={t > th - 0.02 ? 1 + 0.25 * bump(t, th, th + 0.4) : 1} numX={mix(196, 336, pr(t, L(11) - 0.2, still + 0.02, back))} />
@@ -518,7 +518,7 @@ const S11: React.FC<T> = ({t}) => {
 /* 12  So Vikram turns the long slide back to thirty. The same little protractor still fits. */
 const S12: React.FC<T> = ({t}) => {
   const vk = wd(12, 'Vikram'), tu = wd(12, 'turns') - 0.05, th = wd(12, 'thirty'), same = wd(12, 'The', 2) - 0.1, pro = wd(12, 'protractor'), fits = wd(12, 'fits'), drop = pr(t, pro - 0.3, pro + 0.06, (x) => x * x);
-  const v = fly(t, [[L(12) - 0.4, VX - 10, -92, 2.5], [tu, VX - 10, -92, 2.6], [tu + 0.02, ...WIDE], [same - 0.02, WIDE[0] + 20, WIDE[1] + 30, 0.64], [same, 90, HY(1.42), 1.42], [LE(12) + 0.7, 90, HY(1.5), 1.5]], 0.4);
+  const v = fly(t, [[L(12) - 0.4, VX - 10, -92, 2.5], [tu, VX - 10, -92, 2.6], [tu + 0.02, ...WIDE], [same - 0.02, WIDE[0] + 20, WIDE[1] + 30, 0.64], [same, 84, HY(1.4), 1.4], [LE(12) + 0.7, 80, HY(1.45), 1.45]], 0.4);
   const turn = t > tu;
   return (
     <g>
@@ -586,7 +586,7 @@ const Lens: React.FC<{t: number; q: string; f?: number; children: any}> = ({t, q
     <clipPath id="lens"><circle r={GR} /></clipPath><circle r={GR} fill="#e9f9fd" /><g clipPath="url(#lens)">{children}<path d={`M${-GR * 0.78} ${-GR * 0.3}A${GR * 0.84} ${GR * 0.84} 0 0 1 ${-GR * 0.2} ${-GR * 0.8}`} fill="none" stroke="#fff" strokeWidth={22} strokeLinecap="round" opacity={0.75} /></g>
     <circle r={GR} fill="none" stroke={INK} strokeWidth={32} /><circle r={GR} fill="none" stroke="#ffcf4a" strokeWidth={19} /><circle r={GR + 4} fill="none" stroke="#fff0b8" strokeWidth={4} />
     {/* the tag */}
-    <g transform={`translate(${GR * 0.98} ${GR * 0.36}) rotate(${sn(t, 3.3) * 3})`}><path d="M0 -6Q24 6 40 26" fill="none" stroke={INK} strokeWidth={8} /><g transform={`translate(134 46) scale(${Math.max(0.05, Math.abs(f))} 1)`}><path d="M-98 -4L-70 -56H104V56H-70Z" fill="#fff3d3" stroke={INK} strokeWidth={6} /><circle cx={-70} cy={-2} r={9} fill="#fff" stroke={INK} strokeWidth={4.5} /><g data-tag={q}><Txt x={22} y={30} s={84} c={q === '?' ? '#3a55c4' : '#c2410c'}>{q}</Txt></g></g></g>
+    <g transform={`translate(${GR * 0.98} ${GR * 0.36}) rotate(${sn(t, 3.3) * 3})`}><path d="M0 -6Q24 6 40 26" fill="none" stroke={INK} strokeWidth={8} /><g transform={`translate(134 46) scale(${Math.max(0.05, Math.abs(f))} 1)`}><path d="M-98 -4L-70 -56H104V56H-70Z" fill="#fff3d3" stroke={INK} strokeWidth={6} /><circle cx={-70} cy={-2} r={9} fill="#fff" stroke={INK} strokeWidth={4.5} /><g data-tag={q}><Txt x={q === '?' ? 22 : 24} y={q === '?' ? 30 : 26} s={q === '?' ? 84 : 70} c={q === '?' ? '#3a55c4' : '#c2410c'}>{q}</Txt></g></g></g>
   </g>
 );
 
@@ -616,7 +616,7 @@ const Desk: React.FC<{t: number; q: string; f?: number; inside?: React.ReactNode
 };
 const S14: React.FC<T> = ({t}) => {
   const your = wd(14, 'Your'), sl = wd(14, 'slice'), fo = wd(14, 'forty'), un = wd(14, 'Under'), tw = wd(14, 'twice'), and = wd(14, 'And'), end = LE(14);
-  const v = fly(t, [[L(14) - 0.4, 760, 560, 1.12], [sl, 860, 640, 1.32], [fo, 800, 660, 1.5], [un, 850, 640, 1.42], [tw, 960, 570, 1.06], [and, 960, 560, 1.05], [LE(14) + 2.2, 960, 560, 1.1]], 0.4);
+  const v = fly(t, [[L(14) - 0.4, 760, 560, 1.12], [sl, 860, 640, 1.32], [fo, 800, 660, 1.5], [un - 0.3, 850, 640, 1.42], [un + 0.35, 960, 570, 1.07], [tw, 960, 570, 1.06], [and, 960, 560, 1.05], [LE(14) + 2.2, 960, 560, 1.1]], 0.4);
   const tick = t > end + 0.05 ? Math.floor((t - end - 0.05) / 0.4) : -1, nod = (d: number) => (tick >= 0 ? (tick % 2 ? 1 : -1) * d * pr(t, end + 0.05 + tick * 0.4, end + 0.17 + tick * 0.4, eo) : 0);
   return (
     <g>
@@ -730,7 +730,7 @@ const S17: React.FC<T> = ({t}) => {
         front={<>
           <Splash t={t} a={land - 0.02} x={-690} y={WY} big={230} n={22} d={1} /><Splash t={t} a={land + 0.05} x={-500} y={WY} big={110} n={10} d={0.8} />
           {/* painted along the edge of the pool */}
-          {pct > 0 && <g data-end={END}><clipPath id="brush"><rect x={X0 - 60} y={130} width={(W + 120) * pct} height={260} /></clipPath><g clipPath="url(#brush)" fontFamily={fontFamily} fontWeight={800} fontSize={sz * K}><text x={X0} y={222} fill="#fffdf6" stroke="#fffdf6" strokeWidth={20} strokeLinejoin="round">{END}</text><text x={X0} y={222} fill="#1d5f8f">{END}</text></g>{pct < 1 && <g transform={`translate(${X0 - 40 + (W + 100) * pct} ${188 + Math.sin(t * 26) * 30}) rotate(32)`} stroke={INK} strokeWidth={4} strokeLinejoin="round"><path d="M-17 -34Q-22 0 0 22Q22 0 17 -34Z" fill="#1d5f8f" /><rect x={-17} y={-58} width={34} height={26} fill="url(#cSteel)" /><path d="M-9 -58L-6 -170H6L9 -58Z" fill="url(#cP1)" /></g>}</g>}
+          {pct > 0 && <g data-end={END}><clipPath id="brush"><rect x={X0 - 60} y={130} width={(W + 120) * pct} height={260} /></clipPath><g clipPath="url(#brush)" fontFamily={fontFamily} fontWeight={800} fontSize={sz * K}><text x={X0} y={256} fill="#fffdf6" stroke="#fffdf6" strokeWidth={20} strokeLinejoin="round">{END}</text><text x={X0} y={256} fill="#1d5f8f">{END}</text></g>{pct < 1 && <g transform={`translate(${X0 - 40 + (W + 100) * pct} ${222 + Math.sin(t * 26) * 30}) rotate(32)`} stroke={INK} strokeWidth={4} strokeLinejoin="round"><path d="M-17 -34Q-22 0 0 22Q22 0 17 -34Z" fill="#1d5f8f" /><rect x={-17} y={-58} width={34} height={26} fill="url(#cSteel)" /><path d="M-9 -58L-6 -170H6L9 -58Z" fill="url(#cP1)" /></g>}</g>}
         </>} />
       <Air t={t} n={30} c="#ffdf8a" />
     </g>

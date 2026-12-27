@@ -243,7 +243,7 @@ export const Dial: React.FC<{t: number; q: string | null; flips?: number[]; x?: 
       <g transform={`scale(1 ${k})`}>
         <circle r={r} fill="url(#cWood)" stroke={INK} strokeWidth={6} /><circle r={r - 14} fill="#fff6df" stroke="#8a5424" strokeWidth={5} />
         <path d={`M${-r * 0.6} ${-r * 0.42}Q0 ${-r * 0.62} ${r * 0.6} ${-r * 0.42}M${-r * 0.55} ${r * 0.5}Q0 ${r * 0.62} ${r * 0.55} ${r * 0.5}`} stroke="#ecd8ae" strokeWidth={4} fill="none" />
-        {q && <g data-dial={q}><Txt x={8} y={28} s={74} c="#8a3f12">{q}</Txt></g>}
+        {q && <g data-dial={q}><Txt x={3} y={27} s={76} c="#8a3f12">{q}</Txt></g>}
       </g>
       {[-44, 44].map((a) => <circle key={a} cx={a} cy={-r + 16} r={6} fill="#ffcf4a" stroke={INK} strokeWidth={3} />)}
     </g>
