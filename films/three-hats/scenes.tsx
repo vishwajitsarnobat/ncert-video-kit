@@ -698,7 +698,7 @@ const S15: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="kitchen" v={v}>
         <Goose t={t} x={755} y={965} s={1.16} apron flour={fl} shadow={false} head={[98 - 40 * ah + (boom > 0 && boom < 0.25 ? 50 : 0), -330 - 24 * ah + (boom > 0 && boom < 0.25 ? 60 : 0)]} tilt={-26 * ah + (boom > 0 && boom < 0.25 ? 20 : 0)} mood={boom > 0.3 ? 'shock' : ah > 0.2 || boom > 0 ? 'strain' : 'calm'} shut={ah > 0.4 ? 1 : 0} turn={boom > 0.3 ? 0 : 1} lx={boom > 0.3 ? 0 : 0.6} ly={boom > 0.3 ? 0 : 0.7} talk={ah > 0.3 ? 0.6 * ah : boom > 0 && boom < 0.25 ? 1 : 0}
-          w1={[150 + 18 * stir, -196 - 6 * Math.cos(t * 12)]} held={<g transform={`translate(${152 + 18 * stir} -200) rotate(${14 * stir + 10})`} stroke={LINE} strokeWidth={5}><rect x={-7} y={-30} width={14} height={120} rx={6} fill="url(#tWood)" /></g>} />
+          w1={[150 + 18 * stir, -196 - 6 * Math.cos(t * 12)]} held={<g transform={`translate(${152 + 18 * stir} -200) rotate(${14 * stir + 10})`} stroke={LINE} strokeWidth={5}><rect x={-7} y={-92} width={14} height={182} rx={6} fill="url(#tWood)" /></g>} />
         <Island />
         <g transform="translate(985 868)" stroke={LINE} strokeWidth={6} strokeLinejoin="round"><ellipse cy={30} rx={110} ry={12} fill="#5a5a8c" opacity={0.25} stroke="none" /><path d="M-116 -56Q-104 30 -40 32H40Q104 30 116 -56Z" fill="url(#tCoral)" /><ellipse cy={-56} rx={116} ry={20} fill="#fff1d2" /><path d="M-92 -34Q-84 0 -58 16" stroke="#ffd6c9" strokeWidth={8} fill="none" strokeLinecap="round" /></g>
         <g transform="translate(610 880)" stroke={LINE} strokeWidth={6} strokeLinejoin="round"><path d="M-62 26L-54 -96Q0 -112 54 -96L62 26Z" fill="#fff6e2" /><path d="M-54 -96Q-30 -78 0 -90Q30 -78 54 -96" fill="none" /><path d="M-26 -14Q0 -74 26 -14M0 -46V4" stroke="#d9a441" strokeWidth={8} fill="none" strokeLinecap="round" /></g>
@@ -796,9 +796,9 @@ const S17: React.FC<T> = ({t}) => {
 const S18: React.FC<T> = ({t}) => {
   const one = wd(18, 'One'), nw = wd(18, 'A') - 0.12, mr = wd(18, 'Mr') - 0.15, neck = wd(18, 'neck'), l1 = wd(18, 'longer'), l2 = wd(18, 'longer', 2), th = wd(18, 'Three') - 0.05, turn = wd(18, 'turn'), slow = wd(18, 'slowly'), honk = wd(18, 'Honk'), rec = honk + 2.25;
   const CX = 765, st = t > slow + 0.15, freeze = Math.min(t, th + 0.1);
-  const v = t < mr ? fly(t, [[L(18) - 0.4, 1090, 670, 1.9], [nw - 0.1, 1080, 670, 1.95], [nw + 0.35, 850, 665, 1.84], [mr, 840, 665, 1.88]]) : fly(t, [[mr, 720, 680, 1.5], [neck, 720, 680, 1.36], [l2, 780, 670, 1.18], [th, 860, 670, 1.12], [turn - 0.1, 1250, 680, 1.32], [slow + 0.05, 1270, 680, 1.36], [honk - 0.25, 590, 640, 1.56], [honk + 0.4, 600, 640, 1.6], [honk + 0.9, 960, 610, 1.01], [rec, 960, 600, 1]]);
+  const v = t < mr ? fly(t, [[L(18) - 0.4, 1010, 680, 1.66], [nw - 0.1, 1000, 680, 1.7], [nw + 0.35, 960, 680, 1.74], [mr, 955, 680, 1.78]]) : fly(t, [[mr, 720, 680, 1.5], [neck, 720, 680, 1.36], [l2, 780, 670, 1.18], [th, 860, 670, 1.12], [turn - 0.1, 1250, 680, 1.32], [slow + 0.05, 1270, 680, 1.36], [honk - 0.25, 590, 640, 1.56], [honk + 0.4, 600, 640, 1.6], [honk + 0.9, 960, 610, 1.01], [rec, 960, 600, 1]]);
   // the head travels in three pulls; the neck snakes in behind it from the edge of the picture
-  const hx = kf(freeze, [[mr - 0.1, -230], [mr + 0.5, 60], [l1 - 0.1, 90], [l1 + 0.3, 270], [l2 - 0.05, 285], [l2 + 0.45, CX - 295]], eio), hy = 676 + 16 * sn(freeze, 1.3), wob = (k: number) => 24 * sn(freeze, 1.5, k);
+  const hx = kf(freeze, [[mr - 0.1, -230], [mr + 0.5, 60], [l1 - 0.1, 90], [l1 + 0.3, 270], [l2 - 0.05, 285], [l2 + 0.45, CX - 328]], eio), hy = 676 + 16 * sn(freeze, 1.3), wob = (k: number) => 24 * sn(freeze, 1.5, k);
   const path = `M-420 1010C-260 1010 -300 ${700 + wob(0)} ${hx - 520} ${830 + wob(0.2)}S${hx - 330} ${560 + wob(0.4)} ${hx - 250} ${650 + wob(0.6)}S${hx - 150} ${880 + wob(0.8)} ${hx - 90} ${760 + wob(0.9)}S${hx - 60} ${hy + 40} ${hx} ${hy + 18}`;
   const eyes = kf(t, [[th, 0], [slow, -1]], eio), tw = pr(t, turn, slow, eio), z = turn + 0.55, m = turn + 0.95, seen = t > th + 0.15, honked = t > honk;
   const stone = pr(t, slow + 0.1, slow + 0.4) * (1 - pr(t, honk + 0.95, honk + 1.25)), side = honked && t > honk + 1.0;
@@ -811,7 +811,7 @@ const S18: React.FC<T> = ({t}) => {
         <Kid t={t} id="team" x={1118} y={1010} gh={560} faces={[0, 1, 2, 3].map((i) => ({mood: t > honk + 0.75 ? 'laugh' : seen ? 'sour' : 'happy2', was: t > honk + 0.75 ? 'sour' : 'happy2', since: t > honk + 0.75 ? honk + 0.75 + i * 0.06 : turn + i * 0.08, lx: eyes, ly: 0.1}))} lean={-2.2 * tw} />
         <TeamHat t={t} x={1118} y={1010} gh={560} w={WIDE} r={-3.4 * tw} />
         <TableFront />
-        <Glow x={CX} y={690} r={250} c="#fff6cf" o={0.75} />
+        <Glow x={CX} y={690} r={190} c="#fff6cf" o={0.3} />
         <Clock t={t} x={1396} y={806} s={0.47} time="5:59" lx={t < nw ? 0 : eyes || -0.4} mood={st && !side ? 'shock' : 'calm'} ring={0.18 * bump(t, one, one + 0.8)} />
         <Cake t={t} x={CX} y={TY} s={0.84} c="#a9d8ff" k={t < nw ? 1 : 1 + 0.06 * bump(t, nw + 0.2, nw + 0.6)} wob={1.5 * boing(t, honk, 3, 4)} />
         <Frog t={t} x={545} y={808} s={0.5} party mood={t > l1 && !side ? 'shock' : 'joy'} lx={t > mr ? -0.6 : 0.8} ly={-0.4} />
@@ -821,8 +821,8 @@ const S18: React.FC<T> = ({t}) => {
           <g transform={`translate(${hx} ${hy}) scale(1.02)`}><GHead t={stone > 0.5 ? 0.6 : t} mood={side ? 'sad' : st ? 'shock' : seen ? 'shock' : 'sly'} lx={side ? 0.9 : st ? 0 : 0.9} ly={st ? 0 : 0.1} talk={bump(t, honk - 0.03, honk + 0.22) * 0.35} turn={1} /></g>
         </g>}
         {t > slow - 0.1 && (() => { const p = pr(t, slow - 0.1, slow + 0.45, eo), sh = t > honk && t < honk + 0.9; return <Sparrow t={t} x={mix(300, hx - 4, p)} y={mix(200, hy - 60, p) - 40 * bump(t, honk, honk + 0.3)} s={0.9} flap={p < 1 || sh ? 1 : 0} shock={sh} />; })()}
-        <Kid t={t} id={t > z ? 'zubinspoon' : 'zubinready'} x={1585} y={YF} gh={GHF} mood={side ? 'happy' : seen ? 'sour' : 'happy2'} was={side ? 'sour' : 'happy2'} since={side ? honk + 1 : th + 0.2} lx={seen ? -0.9 : 0} hat="blue" seed={0.1} shadow />
-        <Kid t={t} id={t > m ? 'meenallisten' : 'meenalready'} flip={t > m} x={1798} y={YF} gh={GHF} mood={side ? 'happy2' : seen ? 'sour' : 'happy2'} was={side ? 'sour' : 'happy2'} since={side ? honk + 1.1 : th + 0.3} lx={seen ? -0.9 : 0} hat="purple" seed={0.7} />
+        <Kid t={t} id={t > z ? 'zubinspoon' : 'zubinready'} x={1645} y={YF} gh={GHF} mood={side ? 'happy' : seen ? 'sour' : 'happy2'} was={side ? 'sour' : 'happy2'} since={side ? honk + 1 : th + 0.2} lx={seen ? -0.9 : 0} hat="blue" seed={0.1} shadow />
+        <Kid t={t} id={t > m ? 'meenallisten' : 'meenalready'} flip={t > m} x={1822} y={YF} gh={GHF} mood={side ? 'happy2' : seen ? 'sour' : 'happy2'} was={side ? 'sour' : 'happy2'} since={side ? honk + 1.1 : th + 0.3} lx={seen ? -0.9 : 0} hat="purple" seed={0.7} />
       </Set>
       <Pop t={t} a={honk - 0.02} b={honk + 1.5} x={spot(v, 640, 430)[0]} y={spot(v, 640, 430)[1]} s={74} c="#ffb52e">Honk?</Pop>
       <Air t={t} />
