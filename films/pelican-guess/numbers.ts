@@ -46,7 +46,7 @@ export const FIRST: Round[] = [
 const p0 = '1135', p1 = turn(p0).out, p2 = turn(p1).out;
 export const SECOND: Round[] = [
   {n: p0, land: [wd(8, 'one'), wd(8, 'one', 2), wd(8, 'three'), wd(8, 'five')], top: seq(L(9) - 1.2, 0.08), low: seq(L(9) - 0.8, 0.08), press: L(9) - 0.1, out: say(9, digits(p1))},
-  {n: p1, top: seq(wd(9, 'six') + 0.24, 0.04), low: seq(wd(9, 'six') + 0.36, 0.04), press: wd(9, 'six') + 0.58, out: [wd(9, 'six', 2), wd(9, 'one', 2), wd(9, 'seven', 2), wd(9, 'four', 2)]},
+  {n: p1, top: seq(wd(9, 'six') + 0.5, 0.03), low: seq(wd(9, 'six') + 0.54, 0.03), press: wd(9, 'six') + 0.7, out: [wd(9, 'six', 2), wd(9, 'one', 2), wd(9, 'seven', 2), wd(9, 'four', 2)]},
   {n: p2, top: seq(wd(9, 'Stuck') - 0.3, 0.04), low: seq(wd(9, 'Stuck') - 0.16, 0.04), press: wd(9, 'Stuck') + 0.08, out: seq(wd(9, 'Stuck') + 0.18, 0.06)},
 ];
 /** line 12: 7777 > 0000 */

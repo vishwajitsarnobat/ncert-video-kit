@@ -25,11 +25,11 @@ const Air: React.FC<{t: number; a: number; b: number; x: number; y: number; d?: 
   </g>
 );
 const Dust: React.FC<{t: number; a: number; x: number; y: number; r?: number}> = (q) => <Poof {...q} c="#fff6e4" n={14} />;
-const SeaLife: React.FC<T> = ({t}) => (
+const SeaLife: React.FC<T & {boat?: boolean}> = ({t, boat = true}) => (
   <g>
     <Shimmer t={t} y0={650} y1={720} x0={380} x1={1500} n={26} c="#ffffff" o={0.55} />
     {/* a little sailing boat that crosses the whole film */}
-    <g transform={`translate(${1190 + t * 2} ${652 + sn(t, 3) * 2}) rotate(${sn(t, 4) * 2})`} stroke={LINE} strokeWidth={3} strokeLinejoin="round"><path d="M-30 0H34L22 15H-20Z" fill={CORAL} /><path d="M2 -4V-62L-26 -8Z" fill="#fff" /><path d="M6 -6V-50L26 -8Z" fill="#ffd45c" /></g>
+    {boat && <g transform={`translate(${1190 + t * 2} ${652 + sn(t, 3) * 2}) rotate(${sn(t, 4) * 2})`} stroke={LINE} strokeWidth={3} strokeLinejoin="round"><path d="M-30 0H34L22 15H-20Z" fill={CORAL} /><path d="M2 -4V-62L-26 -8Z" fill="#fff" /><path d="M6 -6V-50L26 -8Z" fill="#ffd45c" /></g>}
   </g>
 );
 
@@ -38,7 +38,7 @@ const S0: React.FC<T> = ({t}) => {
   const how = wd(0, 'How') - 0.2, six = wd(0, 'Six'), wrong = wd(0, 'Always') - 0.05, shut = wd(0, 'wrong') + 0.42, prize = wd(0, 'win') - 0.02;
   if (t >= prize) {
     const v = cam(t, [[prize, 1500, 330, 1.7], [prize + 0.3, 960, 300, 2.1], [prize + 1.6, 960, 270, 2.35]]);
-    return <g><Paint /><Set id="pavilion" v={v} blur={0.6}><Machine t={t} eyes={0} horn={null} hat={{x: 0, y: 0, a: 9}} /></Set><Sparks t={t} n={14} x={420} y={120} w={1080} h={620} r={34} c="#fffbe0" />{t < prize + 0.22 && <rect width={1920} height={1080} fill="#fff" opacity={1 - (t - prize) / 0.22} />}</g>;
+    return <g><Paint /><Set id="pavilion" v={v} blur={0.6}><Machine t={t} shutter eyes={0} horn={null} hat={{x: 0, y: 0, a: 9}} /></Set><Sparks t={t} n={14} x={420} y={120} w={1080} h={620} r={34} c="#fffbe0" />{t < prize + 0.22 && <rect width={1920} height={1080} fill="#fff" opacity={1 - (t - prize) / 0.22} />}</g>;
   }
   const so = wd(0, 'So') - 0.1;
   const v0 = t < how ? cam(t, [[0, 960, 560, 1.7], [how, 960, 545, 1.9]]) : t < so ? cam(t, [[how, 1060, 600, 1.08], [six - 0.25, 1065, 600, 1.1], [six + 0.1, 1060, 590, 1.18], [shut, 1060, 590, 1.2]]) : cam(t, [[so, 960, 545, 1.75], [prize, 960, 535, 1.95]]);
@@ -50,7 +50,7 @@ const S0: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="pier" v={v} blur={t < how ? 0.75 : 0}>
         <SeaLife t={t} />
-        <Fish t={t} x={470} y={724} s={1.12} shake={t > wrong && t < shut + 0.5 ? Math.sin((t - wrong) * 11) : 0} />
+        <Fish t={t} x={between(t, how, so) ? 470 : 545} y={724} s={1.12} shake={t > wrong && t < shut + 0.5 ? Math.sin((t - wrong) * 11) : 0} />
         {t >= how && t < so && <Kid t={t} id="keeperask" x={1590} y={1022} gh={780} mood={t > six ? (t > wrong ? 'worry' : 'shock') : 'happy2'} was={t > wrong ? 'shock' : 'happy2'} since={t > wrong ? wrong : six} lx={-0.7} ly={0.5} lean={t < six ? -2 * pr(t, how, how + 0.6) : mix(-2, 4, pr(t, six, six + 0.2, eo)) - 3 * pr(t, shut, shut + 0.4)} />}
         <Potli t={t} x={800} y={1005} s={1.42} open={open} num={said(t, ['Six', 'one', 'seven', 'four'].map((w) => wd(0, w, w === 'one' ? 2 : 1)))} beak={mix(28, 4, pr(t, six - 0.45, six))} neck={-10 * wind} puff={wind * 1.3} lid={t < six - 0.4 ? 0.48 : mix(0.48, 0.12, cl(open))} lid2={t < how && t > 1.7 && t < 2.6 ? 0.9 : undefined}
           lx={t < how ? 0 : t < shut ? 0.8 : 0} ly={t < how ? 0.1 : 0.1} brow={open} wing={34 + 20 * open + boing(t, shut, 3) * 14} wing2={30 + 40 * open} sq={-0.05 * wind + boing(t, shut + 0.08, 4, 6) * 0.06}
@@ -73,7 +73,7 @@ const S1: React.FC<T> = ({t}) => {
         <Paint />
         <Set id="pier" v={v}>
           <SeaLife t={t} />
-          <Gull t={t} x={1540} y={726} s={1.15} flip mood={t > pf ? 'shock' : 'calm'} />
+          <Gull t={t} x={1400} y={726} s={1.15} flip mood={t > pf ? 'shock' : 'calm'} />
           <ellipse cx={930} cy={1003} rx={150} ry={16} fill="#5b4a63" opacity={0.28} />
           <BeachBall x={930 + buzz} y={1003} r={R} floor flat={flat} a={-18} />
           <Potli t={t} x={x + buzz * 0.5} y={y} s={1.12} shadow={hop < 0.4} up={Math.sin(hop * Math.PI) * 150} sit={hop > 0.7 ? 1 : 0} a={hop > 0 && hop < 1 ? -8 : sn(t, 0.9) * 2 * (t < pf ? 1 : 0)} lid={0.55} lx={0} ly={0} beak={30 + 3 * flat} wing={hop > 0 && hop < 1 ? 110 : 36} wing2={hop > 0 && hop < 1 ? 100 : 26} sq={boing(t, sit, 3, 5) * 0.1} />
@@ -126,7 +126,7 @@ const S2: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const v = knock(cam(t, [[fly, 900, 560, 1.03], [wake + 0.5, 900, 560, 1.06], [wd(2, 'beach'), 900, 560, 1.08], [wd(2, 'balls') + 0.1, 960, 330, 1.8], [pick - 0.2, 960, 320, 1.95], [pick + 0.35, 1000, 720, 1.65], [guess - 0.1, 1000, 720, 1.7], [guess + 0.4, 620, 520, 1.4], [wrong, 610, 510, 1.44]]), t, wake, 14);
+  const v = knock(cam(t, [[fly, 960, 560, 1.03], [wake + 0.5, 960, 560, 1.05], [wd(2, 'beach'), 960, 560, 1.06], [wd(2, 'balls') + 0.1, 960, 244, 2.28], [pick - 0.2, 960, 241, 2.34], [pick + 0.35, 1000, 720, 1.65], [guess - 0.1, 1000, 720, 1.7], [guess + 0.4, 620, 520, 1.4], [wrong, 610, 510, 1.44]]), t, wake, 14);
   const gone = pr(t, wake, wake + 0.35, eo), drop = pr(t, guess, guess + 0.4, back);
   return (
     <g>
@@ -203,7 +203,6 @@ const S4: React.FC<T> = ({t}) => {
         <Slate x={SLX} y={SLY} n="9000" />
         <Machine t={t} rounds={FIRST} look={eyesOn(t, FIRST)} big={bump(t, wd(4, 'biggest') - 0.1, wd(4, 'nine') + 0.2)} small={bump(t, wd(4, 'Smallest') - 0.1, wd(4, 'three', 2) + 0.2)} minus={bump(t, tk, aw + 0.4)} mouth={between(t, aw - 0.1, aw + 0.3) ? 'flat' : 'smile'} brow={between(t, aw - 0.15, aw + 0.25) ? -0.7 : 0.2} sq={boing(t, aw, 4, 6) * 0.05} />
         <Gull t={t} x={1316} y={440 - 90 * stomp} s={0.95} flip fly={stomp > 0.05} mood={t > aw && t < aw + 0.8 ? 'shock' : 'calm'} />
-        {between(t, aw, aw + 0.9) && [0, 1, 2].map((i) => <Dust key={i} t={t} a={aw + i * 0.03} x={880 + i * 180} y={592} r={60} />)}
       </Set>
     </g>
   );
@@ -308,7 +307,7 @@ const S8: React.FC<T> = ({t}) => {
               {[0, 1, 2].map((i) => { const p = (t * 1.8 + i / 3) % 1; return <path key={i} d={`M${1390 + p * 70} ${640 - 60 - p * 40}Q${1424 + p * 90} 636 ${1390 + p * 70} ${640 + 60 + p * 40}`} fill="none" stroke="#fff" strokeWidth={13} strokeLinecap="round" opacity={1 - p} />; })}
             </g>
           ) : t < up ? (
-            <Potli {...q} y={985} lid={0.2} beak={24} wing={128 + 38 * Math.sin((t - did) * 15)} wing2={136 - 34 * Math.sin((t - did) * 15)} hold={<Flag c="#f0523d" c2="#ffd23a" w={Math.sin(t * 20) * 16} />} hold2={<Flag c="#2f8fd0" c2="#fff6e0" w={Math.cos(t * 20) * 16} />} />
+            <Potli {...q} y={985} lid={0.2} beak={24} wing={84 + 26 * Math.sin((t - did) * 15)} wing2={152 - 24 * Math.sin((t - did) * 15)} hold={<Flag c="#f0523d" c2="#ffd23a" w={Math.sin(t * 20) * 16} />} hold2={<Flag c="#2f8fd0" c2="#fff6e0" w={Math.cos(t * 20) * 16} />} />
           ) : (
             <Potli {...q} y={mix(660, 582, cl((t - up) / 0.12))} x={900} a={180 + 5 * Math.sin((t - up) * 9)} shadow={false} flip lid={0.4} beak={24} wing={70 + 30 * Math.sin(t * 14)} wing2={70 + 30 * Math.cos(t * 14)} lx={0} />
           )}
@@ -350,7 +349,7 @@ const S9: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const grow = pr(t, um + 0.2, sp - 0.12, back), foamed = t > sp + 0.24, off = two - 0.3, ch = cl((t - sp - 0.1) / 1.5);
+  const grow = pr(t, um + 0.2, sp - 0.12, back), foamed = t > sp + 0.24, off = two - 0.2, ch = cl((t - sp - 0.1) / 0.9);
   const v = knock(cam(t, [[oh, 1040, 730, 1.9], [um, 1040, 730, 1.95], [um + 0.3, 1330, 690, 1.42], [sp, 1300, 690, 1.4], [two, 1200, 730, 1.5], [pu + 0.6, 1080, 750, 1.75]]), t, sp, 34, 0.7);
   const m = (s: 'a' | 'b') => (foamed ? (t > pu ? 'laugh' : 'shock') : t < um ? (s === 'a' ? 'worry' : 'shock') : 'shock') as Act['mood'];
   return (
@@ -365,9 +364,9 @@ const S9: React.FC<T> = ({t}) => {
         <Trumpet x={1370} y={520} px={mix(1560, 1340, grow)} py={mix(330, 440, grow)} a={mix(0, 140, grow)} s={mix(1, 2, grow)} sq={-0.6 * bump(t, sp - 0.24, sp) + boing(t, sp, 5, 4) * 0.5} />
         <Potli t={t} x={1700} y={1042} s={0.95} flip lid={0.52} lx={0} wing2={172} hold2={<Umbrella s={1.5} o={1} a={sn(t, 3) * 3 + boing(t, sp, 4, 3) * 14} />} />
       </Set>
-      <FoamWall t={t} p={cl((t - sp) / 0.24)} off={ei(cl((t - off) / 0.8))} />
-      {ch > 0 && ch < 1 && <Chair x={mix(1250, 300, ch)} y={mix(700, 180, Math.sin(ch * Math.PI)) + ch * ch * 700} a={-50 * ch + sn(t, 0.7) * 16} />}
-      {between(t, sp + 0.1, off + 0.2) && <Pop t={t} a={sp + 0.1} b={off + 0.2} x={960} y={760} s={300} c="#ff6b4a" edge="#fffdf0" r={5}>SPLOOSH!</Pop>}
+      <FoamWall t={t} p={cl((t - sp) / 0.24)} off={ei(cl((t - off) / 0.62))} />
+      {ch > 0 && ch < 1 && <Chair x={mix(1500, 1760, ch)} y={mix(760, 170, Math.sin(ch * Math.PI)) + ch * ch * 700} a={-50 * ch + sn(t, 0.7) * 16} />}
+      {between(t, sp, two + 0.24) && <Pop t={t} a={sp} b={two + 0.24} x={900} y={620} s={220} c="#ff6b4a" edge="#fffdf0" r={5}>SPLOOSH!</Pop>}
     </g>
   );
 };
@@ -473,7 +472,7 @@ const S11: React.FC<T> = ({t}) => {
         {t > take && <g transform={`translate(722 ${SY}) scale(${popIn(t, take) * (1 - gone)})`} data-sign="-"><circle r={46} fill="url(#mBrass)" stroke={LINE} strokeWidth={7} /><path d="M-22 0H22" stroke="#5c2a12" strokeWidth={14} strokeLinecap="round" /></g>}
         {t > is && <g transform={`translate(1292 ${SY}) scale(${popIn(t, is) * (1 - gone)})`} data-sign="="><circle r={46} fill="url(#mBrass)" stroke={LINE} strokeWidth={7} /><path d="M-21 -12H21M-21 12H21" stroke="#5c2a12" strokeWidth={12} strokeLinecap="round" /></g>}
         {/* he walks on the cog as if it were a promenade, then takes the ride */}
-        {ride <= 0 && (() => { const j = eio(cl((t - self + 0.42) / 0.42)), w = Math.sin(t * 9); return <Potli t={t} x={mix(960, RX, j)} y={mix(812, SY - 46, j) - Math.sin(j * Math.PI) * 170} s={mix(0.5, 0.72, j)} flip={j > 0.5} shadow={false} sit={j > 0.6 ? 1 : 0} a={3 * w} up={5 * Math.abs(w)} lid={0.5} lx={0} wing={34 + 100 * Math.sin(j * Math.PI)} />; })()}
+        {ride <= 0 && (() => { const j = eio(cl((t - self + 0.42) / 0.42)), w = Math.sin(t * 9); return <Potli t={t} x={mix(960, RX, eo(j))} y={mix(812, SY - 46, ei(j))} s={mix(0.5, 0.72, j)} flip={j > 0.5} shadow={false} sit={j > 0.6 ? 1 : 0} a={3 * w} up={5 * Math.abs(w)} lid={0.5} lx={0} wing={34 + 100 * Math.sin(j * Math.PI)} />; })()}
         {/* the answer comes out, and rides home to where it began, with a passenger */}
         {[...N].map((d, i) => {
           const p = cl((t - out[i] + 0.2) / 0.2);
@@ -496,7 +495,7 @@ const S12: React.FC<T> = ({t}) => {
   const again = [0, 1, 2, 3].map((i) => {
     const a = dig - 0.1 + i * 0.05, b = must + i * 0.03;
     if (t < a) return null;
-    const p = cl((t - a) / 0.26), d = t - b, y = t < b ? mix(SEAT - 520, SEAT, p * p) : SEAT - 1500 * d + 1900 * d * d, x = t < b ? BX[i] : BX[i] + (i - 1.2) * 300 * d;
+    const p = cl((t - a) / 0.26), d = t - b, y = t < b ? mix(SEAT - 520, SEAT, p * p) : SEAT - 1500 * d + 1900 * d * d, x = t < b ? BX[i] : BX[i] + (i + 0.2) * 260 * d;
     return y < 1200 && <Buoy key={i} x={x} y={y} r={BR} d="7" a={t < b ? 0 : (i - 1.5) * 500 * d} sq={t < b ? bump(t, a + 0.24, a + 0.4) * 0.25 + 0.3 * pr(t, b - 0.14, b) : -0.1} />;
   });
   return (
@@ -506,8 +505,7 @@ const S12: React.FC<T> = ({t}) => {
         <Machine t={t} rounds={SEVENS} hide={t > hic ? 1 : 0} look={t < no ? eyesOn(t, SEVENS) : t < hic - 0.15 ? [0, 1] : t > must ? [0.8, -0.8] : [0, 0]} mouth={t < no + 0.3 ? 'smile' : t < hic - 0.15 ? 'flat' : t < hic + 0.4 ? 'o' : 'cross'} brow={t < no ? 0.2 : t < hic ? mix(0.2, 1.3, wait) : t > dig ? -0.7 : 1.4}
           sq={0.08 * wait * (t < hic ? 1 : 0) - boing(t, hic, 3, 4) * 0.16 + (t > must - 0.15 ? -boing(t, must, 3, 4) * 0.1 : 0)} big={bump(t, wd(12, 'Biggest'), wd(12, 'smallest'))} small={bump(t, wd(12, 'smallest'), wd(12, 'same') + 0.3)}
           hat={{x: 0, y: -190 * hop, a: h >= 1 ? 14 : 360 * h}} horn={{px: 1560, py: 330, a: -20 - boing(t, hic, 3) * 30}} over={again} />
-        {t > no && t < no + 1 && <><Dust t={t} a={no - 0.05} x={1075} y={722} r={110} /><Dust t={t} a={no} x={700} y={722} r={60} /></>}
-        {t > hic && t < hic + 1.2 && [0, 1, 2, 3].map((i) => { const d = t - hic; return <Buoy key={i} x={BX[i] + (i - 1.5) * 340 * d} y={SEAT - 1250 * d + 1700 * d * d} r={BR} d="0" a={(i - 1.5) * 420 * d} />; })}
+        {t > hic && t < hic + 1.2 && [0, 1, 2, 3].map((i) => { const d = t - hic; return <Buoy key={i} x={BX[i] + (i + 0.2) * 260 * d} y={SEAT - 1250 * d + 1700 * d * d} r={BR} d="0" a={(i - 1.5) * 420 * d} />; })}
         <Kid t={t} id={t > no + 0.4 ? 'sahildrip' : 'sahilsure'} x={185} y={1024} gh={G} mood={t > must ? 'happy' : t > no + 0.4 ? 'shock' : 'sly'} lx={0.8} ly={-0.3} dip={0.05 * bump(t, hic, hic + 0.3)} />
         <Potli t={t} x={1760} y={1034} s={0.7} flip lid={0.55} lx={t > hic ? 0 : -0.7} up={90 * bump(t, hic, hic + 0.45)} />
       </Set>
@@ -525,7 +523,7 @@ const Boat: React.FC<{t: number; x: number; y: number; n: string; c: number; s?:
   <g transform={`translate(${x} ${y + sn(t, 2.6, c * 0.2) * 3}) rotate(${sn(t, 3.4, c * 0.3) * 1.6}) scale(${s * k})`} stroke={LINE} strokeWidth={5} strokeLinejoin="round" data-boat={n}>
     <ellipse cx={0} cy={26} rx={78} ry={10} fill="#fff" stroke="none" opacity={0.55} />
     <path d="M0 0V-104" strokeWidth={9} /><path d="M-76 -96Q0 -84 76 -96V-24Q0 -10 -76 -24Z" fill={SAIL[c]} /><path d="M0 -104L26 -114L0 -122Z" fill={CORAL} strokeWidth={3.5} />
-    <Txt x={0} y={-39} s={51} c="#1d2f4d">{n}</Txt>
+    <g stroke="none"><Txt x={0} y={-39} s={52} c="#1d2f4d">{n}</Txt></g>
     <path d="M-66 -6H66Q58 26 34 26H-34Q-58 26 -66 -6Z" fill={['#e4583f', '#2f8fd0', '#f2a81d', '#3fae7a', '#8a7bd8', '#e0578f', '#23a5a5'][c]} /><path d="M-60 3H60" stroke="#fff" strokeWidth={4} opacity={0.6} />
   </g>
 );
@@ -557,9 +555,9 @@ const S13: React.FC<T> = ({t}) => {
   const home = start + 7 * step, cheer = [home, ...BOATS.slice(1).map((_, q) => few + 0.1 + q * 0.05)].reduce((q, a) => q + bump(t, a, a + 0.25), 0);
   const all = BOATS.slice(1).map((b, q) => {
     const left = turnsLeft(b), a = few - 0.1, u = cl((t - a) / (0.075 * left + 0.2)), done = Math.min(left, Math.floor(u * left + 0.001)), g = ei(u), [x, y] = ring(left, WAIT[b]);
-    return {y: mix(y, PY, g), el: <Boat key={b} t={t} x={mix(x, PX, g)} y={mix(y, PY, g)} n={after(b, done)} c={q + 1} k={1 - ei(cl((g - 0.6) / 0.4))} />};
+    return {y: mix(y, PY, g), el: <Boat key={b} t={t} x={mix(x, PX, g * 0.62)} y={mix(y, PY, g * 0.62)} n={after(b, done)} c={q + 1} k={1 - ei(cl((g - 0.45) / 0.55))} />};
   });
-  if (k < 7 || t < home + 0.2) all.push({y: lead[1], el: <Boat key="lead" t={t} x={mix(lead[0], PX, pr(t, home, home + 0.2))} y={mix(lead[1], PY, pr(t, home, home + 0.2))} n={n} c={0} s={1.12} k={1 - pr(t, home, home + 0.2, ei)} />});
+  if (k < 7 || t < home + 0.2) all.push({y: lead[1], el: <Boat key="lead" t={t} x={mix(lead[0], PX, 0.1 * pr(t, home, home + 0.2))} y={mix(lead[1], PY, 0.1 * pr(t, home, home + 0.2))} n={n} c={0} s={1.12} k={1 - pr(t, home, home + 0.2, ei)} />});
   return (
     <g>
       <Paint />
@@ -572,7 +570,7 @@ const S13: React.FC<T> = ({t}) => {
         {between(t, start, home) && <ellipse cx={PX} cy={PY} rx={mix(rx(7 - i), rx(6 - i), p)} ry={mix(ry(7 - i), ry(6 - i), p)} fill="none" stroke="#fff6a8" strokeWidth={12} opacity={0.8} />}
         <Glow x={PX} y={PY} r={330} c="#fff3a0" o={0.4 + 0.6 * cl(cheer)} />
         {all.filter((q) => q.y <= PY).sort((a, b) => a.y - b.y).map((q) => q.el)}
-        {[...MAGIC].map((d, q) => <Buoy key={q} x={PX + (q - 1.5) * 98} y={PY - 8 - 22 * cl(cheer) * Math.abs(Math.sin(t * 12 + q))} r={45} d={d} />)}
+        {[...MAGIC].map((d, q) => <Buoy key={q} x={PX + (q - 1.5) * 98} y={PY - 22 - 22 * cl(cheer) * Math.abs(Math.sin(t * 12 + q))} r={43} d={d} />)}
         {all.filter((q) => q.y > PY).sort((a, b) => a.y - b.y).map((q) => q.el)}
       </g>
       {t > mag && <g>
@@ -608,7 +606,7 @@ const S14: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="roof" v={cam(t, [[START(14), 900, 600, 1.1], [until, 1010, 660, 1.3], [seen, 1130, 720, 1.5], [so, 1160, 730, 1.62]])}>
         <Shimmer t={t} y0={800} y1={880} x0={500} x1={1800} n={24} c="#fff6d0" o={0.7} />
-        <Gull t={t} x={262} y={735} s={0.9} />
+        <Gull t={t} x={262 - 300 * Math.max(0, t - until + 1)} y={735 - 420 * Math.max(0, t - until + 1)} s={0.9} flip={t > until - 1} fly={t > until - 1} />
         {/* a round window in the roof: the seats shine up through it */}
         <g><Glow x={1330} y={862} r={330} c="#fff0a0" o={0.8} /><path d="M1070 940Q1080 762 1330 756Q1580 762 1590 940Z" fill="#fffbe4" stroke={LINE} strokeWidth={8} opacity={0.96} />
           {[...MAGIC].map((d, i) => <Buoy key={i} x={1330 + (i - 1.5) * 108} y={872 - 26 * bump(t, one - 0.15 + i * 0.05, one + 0.2 + i * 0.05)} r={50} d={d} a={spin ? -720 * (1 - roll) * (i % 2 ? 1 : -1) : 0} glow={0.4 * pr(t, one, one + 0.2)} />)}
@@ -628,7 +626,7 @@ const Pendulum: React.FC<T & {x: number; y: number}> = ({t, x, y}) => (
 /* 15 ---- your turn */
 const S15: React.FC<T> = ({t}) => {
   const help = wd(15, 'Help'), make = wd(15, 'Make') - 0.1, big = wd(15, 'biggest'), small = wd(15, 'smallest'), take = wd(15, 'Take'), where = wd(15, 'Where'), end = LE(15);
-  const v0 = cam(t, [[START(15), 740, 660, 1.26], [help - 0.1, 740, 690, 1.3], [help + 0.25, 440, 720, 1.9], [make - 0.05, 420, 720, 1.9]]) , v = t < make ? v0 : t < where - 0.12 ? cam(t, [[make, 955, 655, 1.5], [where, 955, 655, 1.66]]) : cam(t, [[where - 0.12, 960, 575, 1.03], [end + 2.6, 960, 590, 1.05]]);
+  const v0 = cam(t, [[START(15), 740, 660, 1.26], [help - 0.1, 740, 690, 1.3], [help + 0.25, 650, 720, 1.42], [make - 0.05, 650, 720, 1.43]]) , v = t < make ? v0 : t < where - 0.12 ? cam(t, [[make, 955, 655, 1.5], [where, 955, 655, 1.66]]) : cam(t, [[where - 0.12, 960, 575, 1.03], [end + 2.6, 960, 590, 1.05]]);
   const full = pr(t, where, end + 2.4), hold = pr(t, where - 0.2, where + 0.1, back), sh = full * Math.sin(t * 55) * 4;
   return (
     <g>
@@ -690,7 +688,7 @@ const S17: React.FC<T> = ({t}) => {
     <g>
       <Paint />
       <Set id="pier" v={cam(t, [[START(17), 1000, 600, 1.06], [close, 1000, 600, 1.12]])}>
-        <SeaLife t={t} />
+        <SeaLife t={t} boat={false} />
         <Fish t={t} x={1215} y={724} s={0.95} />
         <Kid t={t} id="sahilcheer" x={520} y={1026} gh={800} mood="happy" dip={0.04 * Math.abs(sn(t, 1))} lx={0.4} />
         <Kid t={t} id="pihupick" x={900} y={1030} gh={800} mood="happy2" lx={0.8} ly={-0.2} seed={0.8} lean={1.5 * pr(t, wd(17, 'like') - 0.2, wd(17, 'like'))} />
@@ -755,18 +753,18 @@ const S18: React.FC<T> = ({t}) => {
     );
   }
   const rise = pr(t, pier + 0.35, pier + 1.0, back), flat = kf(t, [[sit, 0], [sit + 0.2, 0.2], [pf, 0.25], [pf + 0.95, 1]], (x) => x), down = pr(t, sit - 0.05, sit + 0.2), buzz = between(t, pf, pf + 0.95) ? Math.sin(t * 90) * 4 : 0;
-  const pr1 = pr(t, proud, proud + 0.4), top = 560, R = 92, ballTop = top + 46 - 2 * R * mix(1, 0.1, flat);
-  const v = cam(t, [[pier, 960, 560, 1.03], [proud - 0.1, 960, 540, 1.05], [proud + 0.6, 990, 340, 1.36], [sit, 990, 340, 1.38], [pf + 1.2, 980, 420, 1.45]]);
+  const pr1 = pr(t, proud, proud + 0.4), top = 600, R = 92, ballTop = top + 46 - 2 * R * mix(1, 0.1, flat);
+  const v = cam(t, [[pier, 960, 560, 1.03], [proud - 0.1, 960, 540, 1.05], [proud + 0.6, 975, 405, 1.29], [sit, 975, 408, 1.31], [pf + 1.2, 970, 450, 1.38]]);
   return (
     <g>
       <Paint />
       <Set id="pier" v={v}>
-        <SeaLife t={t} />
+        <SeaLife t={t} boat={false} />
         {/* the net keeps every ball out of the sea */}
         <g stroke="#ffffff" strokeWidth={5} opacity={0.95}>{[...Array(27)].map((_, i) => <path key={i} d={`M${330 + i * 64} 540L${330 + i * 64 + 190} 730M${330 + i * 64} 540L${330 + i * 64 - 190} 730`} strokeWidth={3} />)}<path d="M300 540H2040" stroke={LINE} strokeWidth={11} /><path d="M300 540H2040" stroke="#e6c48d" strokeWidth={6} />{[420, 790, 1206, 1600, 1990].map((x) => <path key={x} d={`M${x} 520V740`} stroke={LINE} strokeWidth={15} />)}</g>
         {t < sit + 3 && <BeachBall x={960 + buzz} y={mix(top + 440, top + 46, rise)} r={R} floor flat={flat} a={20} c={0} />}
         <g>
-          <Potli t={t} x={960 + buzz * 0.5} y={mix(top + 405, ballTop + mix(8, 30, down), rise)} s={0.98} shadow={false} sit={down > 0.5 ? 1 : 0} lid={mix(0.5, 1, pr1 * (1 - pr(t, sit, sit + 0.2)))} lid2={mix(0.5, 1, pr1 * (1 - pr(t, sit, sit + 0.2)))} lx={0} beak={mix(28, 8, pr1) + 22 * down} neck={mix(0, -8, pr1) + 8 * down} puff={pr1 * 1.6 * (1 - down)} wing={34 + 8 * pr1} wing2={172 - 0 * down} hold2={<Umbrella s={1.5} o={1} a={sn(t, 2.4) * 4} />} up={30 * bump(t, sit - 0.25, sit)} sq={boing(t, sit + 0.05, 3, 5) * 0.08} />
+          <Potli t={t} x={960 + buzz * 0.5} y={mix(top + 405, ballTop + mix(8, 30, down), rise)} s={0.82} shadow={false} sit={down > 0.5 ? 1 : 0} lid={mix(0.5, 1, pr1 * (1 - pr(t, sit, sit + 0.2)))} lid2={mix(0.5, 1, pr1 * (1 - pr(t, sit, sit + 0.2)))} lx={0} beak={mix(28, 8, pr1) + 22 * down} neck={mix(0, -8, pr1) + 8 * down} puff={pr1 * 1.6 * (1 - down)} wing={34 + 8 * pr1} wing2={172 - 0 * down} hold2={<Umbrella s={1.5} o={1} a={sn(t, 2.4) * 4} />} up={30 * bump(t, sit - 0.25, sit)} sq={boing(t, sit + 0.05, 3, 5) * 0.08} />
         </g>
         <Pile t={t} top={top} />
         <Air t={t} a={pf} b={pf + 0.95} x={870} y={top - 10} />
@@ -775,7 +773,7 @@ const S18: React.FC<T> = ({t}) => {
       </Set>
       <Recap t={t} a={card} rows={[
         {q: 'Pick four digits, not all the same', pic: <g>{[8, 9, 3, 5].map((d, i) => <Buoy key={d} x={i % 2 ? 34 : -34} y={i < 2 ? -34 : 34} r={31} c={d} />)}</g>},
-        {q: 'Biggest take away smallest', pic: <g><BeachBall x={-36} y={0} r={42} a={20} /><path d="M20 0H42" stroke={LINE} strokeWidth={11} strokeLinecap="round" /><BeachBall x={66} y={0} r={17} a={20} /></g>},
+        {q: 'Biggest take away smallest', pic: <g><BeachBall x={-42} y={0} r={38} a={20} /><path d="M10 0H26" stroke={LINE} strokeWidth={11} strokeLinecap="round" /><BeachBall x={50} y={0} r={15} a={20} /></g>},
         {q: `Again and again: ${MAGIC}`, pic: <g transform="translate(-34 56) scale(.27)"><Potli t={t} x={0} y={0} shadow={false} lx={0} /></g>},
       ]} />
     </g>
