@@ -4,7 +4,7 @@ import {Glow, L, LE, Pic, Motes, Rays, Spark, Sparks, back, cl, ei, eio, eo, fly
 import {CREAM, Txt} from './text';
 import {
   Bicycle, Big, Bin, Bowl, Bug, Can, Card, Chair, Cloud, Coin, Duster, Flower, Frog, Hanky, Hat, Heart, HeartHand, Iris, Kid, LINE, Lily, Mill, Pad, Paint, Palm, Plank, Pot, Price, Reader, Rings, Rope,
-  RubHand, Set, Slab, Shade, Shoe, Splash, Spoon, Stitched, Table, Total, Trolley, ZeroTag, at, boing, bump, fluff, lin, popIn, spot, toss, type Job, type TM,
+  PalmHand, Set, Slab, Shade, Shoe, Splash, Spoon, Stitched, Table, Total, Trolley, ZeroTag, at, boing, bump, fluff, lin, popIn, spot, toss, type Job, type TM,
 } from './cast';
 
 type T = {t: number};
@@ -659,7 +659,7 @@ const S14: React.FC<T> = ({t}) => {
 
 /* 15  Your turn. On Sunday, Jaya mends her neighbour's bicycle, just to help. Economic? Rub your fingers. Non-economic? Hand on your heart. */
 const S15: React.FC<T> = ({t}) => {
-  const you = wd(15, 'Your') - 0.05, A2 = wd(15, 'On') - 0.12, mend = wd(15, 'mends') - 0.05, fix = [mend, mend + 0.45, mend + 0.9], help = wd(15, 'help') - 0.15, B = wd(15, 'Economic') - 0.44, rub = wd(15, 'Rub') - 0.12, non = wd(15, 'Non-economic') - 0.08, heart = wd(15, 'Hand') - 0.06, end = LE(15);
+  const you = wd(15, 'Your') - 0.05, A2 = wd(15, 'On') - 0.12, mend = wd(15, 'mends') - 0.05, fix = [mend, mend + 0.45, mend + 0.9], help = wd(15, 'help') - 0.15, B = wd(15, 'Economic') - 0.44, non = wd(15, 'Non-economic') - 0.08, heart = wd(15, 'Hand') - 0.06, end = LE(15);
   const bent = t < fix[0] ? 1 : t < fix[1] ? 0.66 : t < fix[2] ? 0.33 : 0, hit = fix.reduce((q, a) => q + bump(t, a, a + 0.16), 0);
   const v = knock(fly(t, [[L(15) - 0.4, 560, 700, 1.5], [A2, 560, 690, 1.62], [A2 + 0.01, 960, 640, 1.16], [mend, 950, 640, 1.2], [B, 960, 640, 1.23]]), t, fix[2], 6), w = {cx: 960 + sn(t, 6) * 8, cy: 540, z: 1.05};
   const tick = Math.floor((t - end) / 0.4), hold = t > end;
@@ -676,7 +676,7 @@ const S15: React.FC<T> = ({t}) => {
       ) : (
         <Set id="gate" v={w} blur={1} tint="#ffffff" to={0.25}>
           <Halo t={t} x={500} y={520} r={430} o={0.85} rays={0} /><Halo t={t} x={1420} y={520} r={430} o={t > non ? 0.85 : 0} rays={0} />
-          <g transform={`translate(500 520) scale(${popIn(t, B + 0.08, 0.4) * (hold && tick % 2 === 0 ? 1.04 : 1)}) translate(-500 -520)`}><RubHand t={t} x={490} y={540} s={1.42} rub={t > rub ? 1 : 0} /></g>
+          <g transform={`translate(500 520) scale(${popIn(t, B + 0.08, 0.4) * (hold && tick % 2 === 0 ? 1.04 : 1)}) translate(-500 -520)`}><PalmHand t={t} x={476} y={590} s={1.42} a={B + 0.3} /></g>
           {t > non - 0.05 && <g transform={`translate(1420 520) scale(${popIn(t, non, 0.4) * (hold && tick % 2 === 1 ? 1.04 : 1)}) translate(-1420 -520)`}><HeartHand t={t} x={1400} y={530} s={1.42} beat={t > heart ? 1.2 * bump(t, heart, heart + 0.3) : 0} /></g>}
           {/* he waits for your answer */}
           <Total t={t} x={955} y={1030} s={0.76} mood={hold ? 'worry' : 'warm'} was="warm" since={end} lx={hold ? (tick % 2 ? 0.95 : -0.95) : t > non ? 0.9 : -0.9} ly={-0.4} num="" a={hold ? (tick % 2 ? 5 : -5) * (1 - 0.3 * boing(t, end + tick * 0.4, 20, 8)) : 0} arm={hold ? (tick % 2 ? 24 : -10) : 0} />

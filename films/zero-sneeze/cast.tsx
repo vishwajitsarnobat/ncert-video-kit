@@ -461,19 +461,32 @@ export const Stitched: React.FC<{x: number; y: number; s: number; c?: string; ch
 
 /* ---- the two big hands of line 15 ---- */
 const finger = (d: string, w: number, k: number) => <g key={k} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={LINE} strokeWidth={w + 13} /><path d={d} stroke="#cf8f62" strokeWidth={w} /><path d={d} stroke="#e6ad82" strokeWidth={w * 0.3} opacity={0.7} transform={`translate(${-w * 0.16} ${-w * 0.16})`} /></g>;
-/** thumb rubs against two fingers: "money" */
-export const RubHand: React.FC<{t: number; x: number; y: number; s?: number; rub?: number}> = ({t, x, y, s = 1, rub = 1}) => {
-  const q = sn(t, 0.5) * 30 * rub;
+/** where each coin comes to rest in the palm: three, then two, then one */
+const PILE: [number, number][] = [[8, 0], [74, 2], [40, 17], [22, -13], [58, -11], [40, -29]];
+/** the moment a coin lands in the palm */
+export const landing = (a: number, i: number) => a + 0.3 + i * 0.24;
+/** a coin lying flat, seen from slightly above */
+const FlatCoin: React.FC<{x: number; y: number; sq?: number}> = ({x, y, sq = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${1 + sq * 0.12} ${1 - sq * 0.2})`} stroke={LINE} strokeWidth={5} strokeLinejoin="round"><path d="M-37 0V11C-37 32 37 32 37 11V0Z" fill="#d3902f" /><ellipse rx={37} ry={16} fill="url(#zBell)" /><ellipse rx={26} ry={9.5} fill="none" stroke="#d3902f" strokeWidth={3} /><path d="M-22 -5Q-14 -10 -3 -11" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" /></g>
+);
+/** an open palm, facing up, seen from slightly above. Coins drop into it from the moment `a` and make a small pile: "money" */
+export const PalmHand: React.FC<{t: number; x: number; y: number; s?: number; a: number}> = ({t, x, y, s = 1, a}) => {
+  const dip = PILE.reduce((q, _, i) => q + bump(t, landing(a, i), landing(a, i) + 0.2), 0);
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-66 210L-60 330H76L78 210Z" fill="#ffd23a" stroke={LINE} strokeWidth={8} strokeLinejoin="round" />
-      
-      {finger(`M34 60Q70 -40 26 -92Q0 -118 ${-34 + q * 0.3} ${-104 + q * 0.2}`, 46, 2)}{finger(`M-14 60Q20 -28 -22 -70Q-42 -86 ${-64 + q * 0.2} ${-74 + q * 0.2}`, 48, 3)}
-      <path d="M-66 214C-92 120 -84 60 -40 34C0 14 66 20 82 72C96 130 92 176 78 214Q6 236 -66 214Z" fill="#cf8f62" stroke={LINE} strokeWidth={8} strokeLinejoin="round" /><path d="M-20 60Q30 40 66 76" fill="none" stroke="#a9693f" strokeWidth={6} strokeLinecap="round" />
-      {finger('M58 66Q88 30 72 -2Q56 -22 38 6', 40, 1)}{finger('M70 104Q108 74 92 40Q76 18 56 44', 38, 0)}
-      {finger(`M-50 122Q-116 74 -112 14Q-108 -20 ${-78 - q * 0.4} ${-40 - q * 0.5}`, 48, 4)}
-      <path d="M-73 190C-84 160 -80 132 -66 108C-40 100 -10 110 6 150L-10 206Z" fill="#cf8f62" /><path d="M-14 104Q14 134 4 176" fill="none" stroke="#a9693f" strokeWidth={6} strokeLinecap="round" />
-      {[0, 1, 2].map((i) => { const k = (t * 0.8 + i / 3) % 1; return <g key={i} opacity={Math.sin(k * 3.14)}><Coin x={-90 + i * 50 + sn(t, 2, i) * 10} y={-150 - k * 90} r={24} turn={Math.cos(t * 5 + i)} /></g>; })}
+    <g transform={`translate(${x} ${y + dip * 9}) scale(${s})`}>
+      <path d="M-122 -44L-262 -26V84L-116 62Z" fill="#ffd23a" stroke={LINE} strokeWidth={8} strokeLinejoin="round" />
+      {/* one clean outline: the palm's edge first, then the fingers, then the palm's skin over their roots */}
+      <path d="M-124 -44C-96 -48 -84 -53 -62 -54C-20 -56 60 -55 104 -55C116 -24 112 30 88 55.5C44 58 -30 84 -118 62Q-134 8 -124 -44Z" fill={LINE} stroke={LINE} strokeWidth={14} strokeLinejoin="round" />
+      {finger('M-90 -30Q-96 -80 -62 -112', 42, 9)}
+      {finger('M90 -36Q148 -38 188 -54', 38, 0)}{finger('M94 -12Q158 -12 210 -30', 40, 1)}{finger('M92 14Q154 16 200 -2', 39, 2)}{finger('M82 38Q134 42 170 27', 35, 3)}
+      <path d="M-124 -44C-96 -48 -84 -53 -62 -54C-20 -56 60 -55 104 -55C116 -24 112 30 88 55.5C44 58 -30 84 -118 62Q-134 8 -124 -44Z" fill="#cf8f62" />
+      {([[90, -36, 122, -37, 38], [90, -12, 128, -13, 40], [88, 13, 124, 15, 39], [78, 37.5, 112, 39, 35]] as number[][]).map(([p, q, u, v, w]) => <path key={q} d={`M${p} ${q}L${u} ${v}`} stroke="#cf8f62" strokeWidth={w} strokeLinecap="round" />)}
+      <path d="M-100 -14Q-58 -30 -44 8Q-38 34 -58 54" fill="none" stroke="#a9693f" strokeWidth={6} strokeLinecap="round" opacity={0.6} />
+      <g opacity={0.5}>{PILE.slice(0, 3).map(([px, py], i) => t > landing(a, i) - 0.1 && <ellipse key={i} cx={px - 4} cy={py + 19} rx={mix(20, 45, cl((t - landing(a, i) + 0.1) / 0.1))} ry={17} fill="#a9693f" />)}</g>
+      {PILE.map(([px, py], i) => {
+        const l = landing(a, i), p = (t - l + 0.42) / 0.42;
+        return p < 0 ? null : p < 1 ? <g key={i} transform={`translate(${px} ${py - 620 * (1 - p * p)}) scale(1 ${mix(1, 0.45, cl((p - 0.7) / 0.3))})`}><Coin x={0} y={0} r={37} a={(1 - p) * (i % 2 ? 70 : -70)} turn={Math.cos((1 - p) * 9)} /></g> : <FlatCoin key={i} x={px} y={py} sq={bump(t, l, l + 0.18)} />;
+      })}
     </g>
   );
 };
