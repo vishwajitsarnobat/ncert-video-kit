@@ -20,6 +20,11 @@ for (const [t, q, c, m] of [[wd(3, 'Zero') + .9, '0', 1, 'one tag on the shoe'],
 // 3. his window is empty when his numbers stop; no words at all while the question is open
 for (let t = wd(12, 'stop'); t < LE(12); t += .1) if (texts(t).length) no(t, 'the window is not empty: ' + texts(t));
 for (let t = L(15); t < L(16) - .4; t += .1) if (texts(t).length) no(t, 'there is writing during the question: ' + texts(t));
+// 3b. the open palm comes in on "Hold", its first coin lands on "hand", and six coins lie in it before the hand goes to the heart
+const palm = (t) => html(t).includes('M-122 -44L-262'), lie = (t) => html(t).split('M-37 0V11C').length - 1, hold = wd(15, 'Hold'), hnd = wd(15, 'hand', 1);
+if (palm(hold - .25) || !palm(hold + .1)) no(hold, 'the open palm does not come in on "Hold"');
+if (lie(hnd - .1) !== 0 || lie(hnd + .1) !== 1) no(hnd, 'the first coin does not land on "hand"');
+if (lie(wd(15, 'Hand', 2) - .1) !== 6 || lie(LE(15) + .5) !== 6) no(wd(15, 'Hand', 2), 'there are not six coins in the palm');
 // 4. nothing else is ever written
 const ok = new Set(['0', '80', '50', '₹80', '₹50', 'economic', 'non-economic', 'earns', 'worth', 'Earns zero.', 'Worth a lot.']); let frames = 0;
 for (let t = 0; t < timing.length; t += .1) { frames++; const spin = (t < wd(0, 'Zero') && t > L(0)) || (t > wd(12, 'numbers') - .3 && t < wd(12, 'stop')); for (const q of texts(t)) if (!ok.has(q) && !(spin && /^[0-9]$/.test(q))) no(t, 'unexpected writing: ' + q); }

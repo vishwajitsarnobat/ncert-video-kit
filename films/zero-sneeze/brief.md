@@ -73,7 +73,7 @@ Where it stops being true: in real life, leaving out one unpaid job does not clo
 | 146 | Achoo: every hat stays on. The handkerchief fills like a sail and lifts Mr Total, gently, up to the glass roof. One happy "ding" | "Zero!" | Same sneeze, and now it is fun |
 
 Times are the script checker's estimate, before the voice exists. The exact word is what counts.
-**Playing with the viewer:** the last card (line 5); dust that grows behind him (lines 6 to 8); "Hold on to your hats" (line 10); rub your fingers or hand on heart (line 15).
+**Playing with the viewer:** the last card (line 5); dust that grows behind him (lines 6 to 8); "Hold on to your hats" (line 10); hold out your hand or put it on your heart (line 15).
 **Quiet, warm moment:** lines 11 to 13.
 
 ## 7. The ending
@@ -128,7 +128,7 @@ Checked later against the official NCERT PDF itself: pdf pages 3 (economic activ
 | 4 | non-economic | burnt into the lower wooden rail |
 | 13 | earns; worth | "earns" on a brass coin; "worth" on a cloth banner that unrolls round the whole café |
 | 14 | economic; non-economic | the same two rails, now side by side as shelves for the two bowls |
-| 15 | none | two hand signs, drawn: rubbing fingers, hand on heart |
+| 15 | none | two hand signs, drawn: an open palm that coins drop into, hand on heart |
 | 18 | 0 | stitched in the corner of the handkerchief |
 
 End card, stitched on the handkerchief: "Earns zero. Worth a lot." The font has no rupee sign: draw a small coin beside the 80 and the 50, and never write "Rs" in its place without asking.
