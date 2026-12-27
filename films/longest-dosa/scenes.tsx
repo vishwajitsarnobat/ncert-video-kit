@@ -24,16 +24,17 @@ const Di: React.FC<Act & T & {x: number; y?: number; gh?: number}> = ({y = 1010,
 const Chop: React.FC<T & {hits: number[]; xs: number[]; many?: number[][]; until?: number}> = ({t, hits, xs, many, until = 1e9}) => {
   if (t > until) return null;
   let i = hits.findIndex((h) => t < h + 0.17); if (i < 0) i = hits.length - 1;
-  return <Chef t={t} x={xs[i] - 357} y={1150} gh={650} hits={[hits[i]]} rest={t > hits[hits.length - 1] + 0.3 ? 'chefshow' : 'chefup'} mood={t > hits[hits.length - 1] + 0.3 ? 'happy' : 'happy2'} />;
+  const left = xs[i] < 700; // near the left end he stands on the other side of the cut, so all of him is in the picture
+  return <Chef t={t} x={xs[i] + (left ? 357 : -357)} flip={left} y={1080} gh={650} hits={[hits[i]]} rest={t > hits[hits.length - 1] + 0.3 ? 'chefshow' : 'chefup'} mood={t > hits[hits.length - 1] + 0.3 ? 'happy' : 'happy2'} />;
 };
 /** the guests who take the other parts away: each part hops on to a plate, then guest and part sink behind the table */
 const share = (t: number, a: number, i: number, away: number, mine = 1): Bit => {
   if (i < mine) return {};
   const b = a + (i - mine) * 0.07, h = hop(t, b, 0.4, 90), g = pr(t, away, away + 0.5, ei);
-  return {dy: -152 * h.p + h.up + 520 * g, dx: 0, o: g >= 1 ? 0 : 1};
+  return {dy: -212 * h.p + h.up + 520 * g, dx: 0, o: g >= 1 ? 0 : 1};
 };
 const Takers: React.FC<T & {n: number; a: number; away: number; mine?: number; s?: number}> = ({t, n, a, away, mine = 1, s = 1.36}) => (
-  <g>{[...Array(n - mine)].map((_, j) => { const i = j + mine, p = LEN / n, up = pr(t, a - 0.45 + j * 0.05, a - 0.05 + j * 0.05, back), g = pr(t, away, away + 0.5, ei); return g >= 1 ? null : <Guest key={i} t={t} k={i + n} x={DX + (i + 0.5) * p - 34 * s} y={802 + 330 * (1 - up) + 520 * g} s={s} up={1} hat={false} legs={false} mood={t > a + 0.3 ? 'happy' : 'wow'} />; })}</g>
+  <g>{[...Array(n - mine)].map((_, j) => { const i = j + mine, p = LEN / n, up = pr(t, a - 0.45 + j * 0.05, a - 0.05 + j * 0.05, back), g = pr(t, away, away + 0.5, ei); return g >= 1 ? null : <Guest key={i} t={t} k={i + n} x={DX + (i + 0.5) * p - 34 * s} y={742 + 330 * (1 - up) + 520 * g} s={s} up={1} hat={false} legs={false} mood={t > a + 0.3 ? 'happy' : 'wow'} />; })}</g>
 );
 const lightUp = (t: number, a: number, d: number, n: number, i: number) => bump(t, a + (i / n) * d, a + (i / n) * d + 0.42);
 
@@ -82,7 +83,7 @@ const S0: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const v = fly(t, [[0, 960, 500, 1.06], [plate - 0.1, 960, 520, 1.13], [plate + 0.35, 960, 700, 1.75], [spoon, 1000, 700, 1.75], [spoon + 0.35, 1490, 470, 1.9], [chair, 1490, 450, 1.9], [chair + 0.5, 960, 420, 1.0], [there, 960, 430, 1.02], [there + 0.45, 640, 700, 2.5], [wd(0, 'dosa') + 0.1, 1290, 700, 2.5], [low, 1240, 720, 2.5], [low + 0.45, AX, AY - 50, 4.4], [what, AX, AY - 52, 4.9]], 0.5);
+  const v = fly(t, [[0, 960, 545, 1.0], [plate - 0.1, 960, 546, 1.03], [plate + 0.35, 960, 700, 1.75], [spoon, 1000, 700, 1.75], [spoon + 0.35, 1490, 470, 1.9], [chair, 1490, 450, 1.9], [chair + 0.5, 960, 420, 1.0], [there, 960, 430, 1.02], [there + 0.45, 740, 690, 1.85], [wd(0, 'dosa') + 0.1, 1180, 690, 1.85], [low, 1190, 696, 1.85], [low + 0.45, AX, AY - 50, 4.4], [what, AX, AY - 52, 4.9]], 0.5);
   const hunt = t > there + 0.2 ? kf(t, [[there + 0.2, -0.9], [wd(0, 'dosa') + 0.1, 0.9]]) : 0;
   return (
     <g><Paint />
@@ -165,12 +166,12 @@ const S3: React.FC<T> = ({t}) => {
   return (
     <g><Paint /><Place id="terrace_blur" v={v} d={1} /><Halo x={960} y={540} r={760} o={0.8} />
       <Layer v={v}>
-        {[2, 3, 4, 5, 6, 7].map((n, i) => { const b = two + i * 0.13; return t < b ? null : <Balloon key={n} t={t} x={960 + [-420, 430, -640, 650, -330, 340][i] + sn(t, 2.4, i / 6) * 14} y={1150 - (t - b) * 520 - 130 * pr(t, b, b + 0.4)} r={86} q={String(n)} c={[CORAL, TEAL, '#3a7fc4', GOLD, '#b0569b', '#2f8f6b'][i]} />; })}
+        {[2, 3, 4, 5, 6, 7].map((n, i) => { const b = two + [0, 0.1, 0.42, 0.32, 0.84, 0.6][i]; return t < b ? null : <Balloon key={n} t={t} x={960 + [-352, 610, -340, 800, -352, 440][i] + sn(t, 2.4, i / 6) * 14} y={1150 - (t - b) * 520 - 130 * pr(t, b, b + 0.4)} r={86} q={String(n)} c={[CORAL, TEAL, '#3a7fc4', GOLD, '#b0569b', '#2f8f6b'][i]} />; })}
         <Rail y={150} />
         <g transform={`rotate(${sw} ${x} 150)`}><Card t={t} x={x} y={150 + 192 * 1.72} s={1.72} topK={1 + 0.22 * bump(t, one - 0.05, one + 0.45)} bar={t < line ? 1 : pr(t, line, line + 0.3)} box={t < box ? 0 : popIn(t, box)} boxFace={t < box ? 0 : pr(t, box + 0.25, box + 0.4)} /></g>
         {t > write && <Pencil x={1180 + sn(t, 0.5) * 9} y={690 + (1 - popIn(t, write)) * 500} s={1.2} r={38 + sn(t, 0.5) * 5} />}
       </Layer>
-      <g transform={`translate(330 ${1460 - 510 * popIn(t, write - 0.1, 0.5)}) scale(1.02)`}><BearHead t={t} mood="smile" lx={0.9} ly={-0.8} hat={0.8} /></g>
+      <g transform={`translate(255 ${1460 - 510 * popIn(t, write - 0.1, 0.5)}) scale(1.02)`}><BearHead t={t} mood="smile" lx={0.9} ly={-0.8} hat={0.8} /></g>
     </g>
   );
 };
@@ -183,19 +184,19 @@ const S4: React.FC<T> = ({t}) => {
     const v = fly(t, [[L(4) - 0.4, 640, 560, 1.4], [so, 680, 560, 1.52]]);
     return <g><Paint /><Set v={v}><Di t={t} x={430} id={t < five + 0.35 ? 'diyawrite' : 'diya'} mood={t < five + 0.35 ? 'calm' : 'happy2'} lx={0.5} ly={t < five + 0.35 ? 0.7 : 0} gh={680} /><Table /><Dosa x={1010} w={700} /><Card t={t} x={780} y={576} s={0.98} r={-2} bot={t > five - 0.05 ? '5' : undefined} botK={popIn(t, five - 0.05)} boxFace={1} stand /></Set><Air t={t} /></g>;
   }
-  const v = t < and ? knock(fly(t, [[so, 960, 560, 1.04], [and, 960, 565, 1.08]]), t, hits[Math.max(0, n - 1)], 9, 0.2) : fly(t, [[and, 960, 540, 1.02], [fifth, 960, 540, 1.02], [fifth + 0.55, 545, 668, 1.5], [LE(4) + 0.5, 560, 678, 1.52]]);
+  const v = t < and ? knock(fly(t, [[so, 960, 545, 1.0], [and, 960, 550, 1.02]]), t, hits[Math.max(0, n - 1)], 9, 0.2) : fly(t, [[and, 960, 540, 1.02], [fifth, 960, 540, 1.02], [fifth + 0.55, 545, 668, 1.5], [LE(4) + 0.5, 560, 678, 1.52]]);
   const cutN = n >= 4 ? 5 : 0, xs = [1, 2, 3, 4].map((i) => DX + (i * LEN) / 5);
   return (
     <g><Paint />
       <Set v={v}>
-        {t < and ? <Behind><Chop t={t} hits={hits} xs={xs} /></Behind> : <Behind><Takers t={t} n={5} a={and + 0.35} away={away} /></Behind>}
+        {t < and ? <Behind><Chop t={t} hits={hits} xs={xs} /></Behind> : <Behind><Takers t={t} n={5} a={and + 0.35} away={away} /><Dosa n={5} bit={(i) => (i && t > and + 0.75 + (i - 1) * 0.07 ? share(t, and + 0.35, i, away) : null)} /></Behind>}
         {t >= and && <Di t={t} x={350} id={t > fifth ? 'diyacheer' : 'diya'} mood={t > fifth ? 'happy' : 'happy2'} lx={0.2} ly={0.5} gh={680} />}
         <Table />
         {t >= and && <g transform={`translate(${DX + 150} ${TY + 2})`}><Plate r={112} f={0.12} k={1} /></g>}
-        {cutN ? <Dosa n={5} bit={(i) => ({...(t > and ? share(t, and + 0.35, i, away) : {dx: (i - 2) * 5}), hot: t < and ? lightUp(t, eq, 1.05, 5, i) : i === 0 ? 0.5 + 0.3 * sn(t, 1.2) : 0})} /> : <Dosa />}
+        {cutN ? <Dosa n={5} bit={(i) => i && t > and + 0.75 + (i - 1) * 0.07 ? null : ({...(t > and ? share(t, and + 0.35, i, away) : {dx: (i - 2) * 5}), hot: t < and ? lightUp(t, eq, 1.05, 5, i) : i === 0 ? 0.5 + 0.3 * sn(t, 1.2) : 0})} /> : <Dosa />}
         {!cutN && xs.slice(0, n).map((x) => <path key={x} d={`M${x} ${TY - 68}V${TY + 2}`} stroke={INK} strokeWidth={9} />)}
         {hits.map((h, i) => <Swish key={i} t={t} a={h} x={xs[i]} y={TY - 40} s={0.8} />)}
-        {t > fifth && <g transform={`translate(790 ${570 + 420 * (1 - popIn(t, fifth))})`}><Card x={0} y={0} s={0.98} r={2} bot="5" stand /></g>}
+        {t > fifth && <Card x={790} y={570} k={popIn(t, fifth)} s={0.98} r={2} bot="5" stand />}
         <Measure t={t} a={forty} w={40 * CM} s={74}>40 cm</Measure>
       </Set><Air t={t} />
     </g>
@@ -210,11 +211,11 @@ const S5: React.FC<T> = ({t}) => {
     return (
       <g><Paint />
         <Set v={v}>
-          <Bun t={t} x={960} mood={t < nine ? 'sly' : t < so ? 'grin' : 'sly'} lx={t < nine ? -1 : t < five ? 0.8 : t < so ? -0.7 : 0.7} ly={t < nine ? 0.4 : t < so ? -0.5 : 0.7} hx={t < nine ? -50 * pr(t, L(5), L(5) + 0.4) : 0} hr={t < nine ? -7 : 0} L={t > nine && t < so ? [-240, -400] : [-205, -300]} R={t > nine && t < so ? [240, -400] : [205, -300]} />
+          <Bun t={t} x={960} mood={t < nine ? 'sly' : t < so ? 'grin' : 'sly'} lx={t < nine ? -1 : t < five ? 0.8 : t < so ? -0.7 : 0.7} ly={t < nine ? 0.4 : t < so ? -0.5 : 0.7} hx={t < nine ? -50 * pr(t, L(5), L(5) + 0.4) : 0} hr={t < nine ? -7 : 0} L={t > five && t < so ? [-262, -437] : [-205, -300]} R={t > nine && t < so ? [371, -318] : [205, -300]} />
           <Balloon t={t} x={1370} y={330 - up} r={176} q="9" c={CORAL} k={popIn(t, nine, 0.5)} /><Balloon t={t} x={660} y={290 - up} r={84} q="5" c={TEAL} k={popIn(t, five, 0.4)} />
           <Table />
           <g transform={`translate(${t > so ? -900 * pr(t, so, so + 0.4, ei) : 0} 0)`}><Card x={400} y={592} s={0.84} r={-3} bot="5" c={TEAL} stand /></g>
-          {t > so && <Card t={t} x={1430} y={575 + 420 * (1 - popIn(t, so))} s={0.98} r={2} bot={t > w9 ? '9' : undefined} botK={popIn(t, w9)} boxFace={1} stand />}
+          {t > so && <Card t={t} x={1430} y={575} k={popIn(t, so)} s={0.98} r={2} bot={t > w9 ? '9' : undefined} botK={popIn(t, w9)} boxFace={1} stand />}
         </Set><Air t={t} />
       </g>
     );
@@ -239,7 +240,7 @@ const S6: React.FC<T> = ({t}) => {
   const H = [wd(6, 'Chop'), wd(6, 'chop', 2), wd(6, 'chop', 3)].map((h) => h + 0.05), nine = wd(6, 'Nine') - 0.05, and = wd(6, 'and') - 0.15, one = wd(6, 'one') - 0.02, ninth = wd(6, 'One-ninth') - 0.1, about = wd(6, 'About') - 0.12, w22 = wd(6, 'twenty-two') - 0.05, look = wd(6, 'Bunty') - 0.2, no = wd(6, 'No') - 0.12, all = wd(6, 'That') - 0.1;
   const p9 = LEN / 9;
   if (t < and + 0.42) {
-    const n = H.filter((h) => t >= h).length, cuts = [0, 3, 6, 8][n], v = knock(fly(t, [[L(6) - 0.4, 960, 560, 1.04], [and, 960, 560, 1.08]]), t, H[Math.max(0, n - 1)], 14, 0.25), g = [[1, 2, 3], [4, 5, 6], [7, 8]];
+    const n = H.filter((h) => t >= h).length, cuts = [0, 3, 6, 8][n], v = knock(fly(t, [[L(6) - 0.4, 960, 545, 1.0], [and, 960, 550, 1.02]]), t, H[Math.max(0, n - 1)], 14, 0.25), g = [[1, 2, 3], [4, 5, 6], [7, 8]];
     return (
       <g><Paint /><Set v={v}>
         <Behind>{t < nine + 0.25 ? <Chop t={t} hits={H} xs={[2, 5, 7.5].map((i) => DX + i * p9)} /> : <Takers t={t} n={9} a={nine + 0.65} away={99} s={1.14} />}</Behind>
@@ -255,7 +256,7 @@ const S6: React.FC<T> = ({t}) => {
         <Bun t={t} x={960} mood={t < one ? 'grin' : 'shock'} ly={mix(-1, 0.95, f)} hat={1.25} L={[-240, -330]} R={[330, -310]} front={<Spoon x={330} y={-350} s={0.8} r={8} />} /><Table nums={0} /><BigPlate r={680} />
         <g transform={`translate(960 ${y - b + 32})`}><Dosa x={-p9 / 2} y={0} w={p9} end={false} /></g>
         {t > one && t < one + 0.4 && <g transform="translate(960 716)" stroke={CORAL} strokeWidth={6} strokeLinecap="round" opacity={1 - (t - one) / 0.4}>{[-1, 1].map((d) => <path key={d} d={`M${d * 104} -20l${d * 34} -14M${d * 104} 4h${d * 38}`} />)}</g>}
-        {t > ninth && <Card x={420} y={586 + 420 * (1 - popIn(t, ninth))} s={0.88} r={-3} bot="9" stand />}
+        {t > ninth && <Card x={420} y={586} k={popIn(t, ninth)} s={0.88} r={-3} bot="9" stand />}
       </Set><Air t={t} /></g>
     );
   }
@@ -279,8 +280,9 @@ const S7: React.FC<T> = ({t}) => {
     const v = fly(t, [[L(7) - 0.4, 960, 520, 1.2], [need, 960, 530, 1.12], [w - 0.7, 1000, 540, 1.13], [but, 1050, 560, 1.26]]);
     return (
       <g><Paint /><Set v={v}>
+        <Cloud t={t} x={2150 - 560 * bump(t, need - 0.1, wd(7, 'one') + 0.1)} y={215} s={0.9} mood="cross" lx={-0.9} />
         <Bun t={t} x={900} mood={t < wd(7, 'So') ? 'shock' : 'sly'} lx={t > wd(7, 'So') ? 0.8 : 0} ly={t > wd(7, 'So') ? 0.6 : 0} hat={mix(1.25, 1.5, popIn(t, need, 0.4))} L={t < wd(7, 'So') ? [-230, -430 - 30 * Math.abs(sn(t, 0.5))] : [-205, -300]} R={t < wd(7, 'So') ? [230, -430 - 30 * Math.abs(sn(t, 0.5))] : [250, -330]} /><Table />
-        {t > wd(7, 'So') - 0.1 && <Card t={t} x={1370} y={575 + 420 * (1 - popIn(t, wd(7, 'So') - 0.1))} s={1.02} r={2} bot={t > w ? '100' : undefined} botK={popIn(t, w)} boxFace={1} stand />}
+        {t > wd(7, 'So') - 0.1 && <Card t={t} x={1370} y={575} k={popIn(t, wd(7, 'So') - 0.1)} s={1.02} r={2} bot={t > w ? '100' : undefined} botK={popIn(t, w)} boxFace={1} stand />}
       </Set><Air t={t} /></g>
     );
   }
@@ -299,12 +301,12 @@ const S7: React.FC<T> = ({t}) => {
 const S8: React.FC<T> = ({t}) => {
   const a = L(8), end = wd(8, 'chop') + 0.25, hun = wd(8, 'hundred') - 0.1, fl = wd(8, 'parts') - 0.55, bun = wd(8, 'Bunty') - 0.12, one = wd(8, 'one') + 0.05, hth = wd(8, 'One-hundredth') - 0.12, two = wd(8, 'Two') - 0.1, but = wd(8, 'But') - 0.18;
   if (t < bun) {
-    const k = Math.floor(100 * cl((t - a) / (end - a))), v = knock(fly(t, [[a - 0.4, 960, 560, 1.12], [hun, 960, 560, 1.08], [bun, 960, 520, 1.0]]), t, end, 16, 0.3);
+    const k = Math.floor(100 * cl((t - a) / (end - a))), st = Math.min(4, Math.floor(k / 20)), v = knock(fly(t, [[a - 0.4, 960, 560, 1.12], [hun, 960, 560, 1.08], [bun, 960, 520, 1.0]]), t, end, 16, 0.3);
     const land = (i: number) => fl + i * 0.0062 + 0.42;
     return (
       <g><Paint /><Set v={v}>
         <Sky t={t} mood="wow" /><Crowd t={t} mood={t < end ? 'wow' : 'happy'} food={(i) => popIn(t, land(i + 1), 0.2)} />
-        <Behind><Chef t={t} x={600} y={1150} gh={650} fast={[a - 0.1, end]} hits={[end]} mood="happy" /></Behind>
+        <Behind><Chef t={t} x={DX + (st * 20 + 10) * 15 + (st < 2 ? 357 : -357)} flip={st < 2} y={1080} gh={650} fast={[a - 0.1, end]} hits={[end]} mood="happy" /></Behind>
         <Table />
         {k < 100 && <Dosa x={DX + k * 15} w={LEN - k * 15} />}
         {t < end && [...Array(5)].map((_, i) => <Swish key={i} t={t} a={t - 0.02 - i * 0.02} x={DX + k * 15 - i * 26} y={TY - 40} s={0.7} />)}
@@ -319,7 +321,7 @@ const S8: React.FC<T> = ({t}) => {
         <Sky t={t} /><Crowd t={t} food={() => 1} />
         <Bun t={t} x={960} mood={t < one ? 'smile' : 'sad'} ly={mix(-1, 0.95, f)} hat={1.5} /><Table nums={0} /><BigPlate r={800} />
         <g transform={`translate(960 ${y}) rotate(${(1 - f) * 500})`}><Ring r={30} /><Ring r={30} front /></g>
-        {t > hth && <Card x={650} y={606 + 400 * (1 - popIn(t, hth))} s={0.7} r={-3} bot="100" stand />}
+        {t > hth && <Card x={650} y={606} k={popIn(t, hth)} s={0.7} r={-3} bot="100" stand />}
       </Set></g>
     );
   }
@@ -375,7 +377,7 @@ const S9: React.FC<T> = ({t}) => {
     const drop = kf(t, [[fly1, -40], [fly1 + 0.45, 170], [ant, 745]], ei);
     return (
       <g><Paint /><Place id="terrace_blur" v={fly(t, [[fly1, 960, 400, 1.5], [ant, 960, 660, 1.6], [lv, 960, 660, 1.65]])} d={1} />
-        <g transform={`translate(1490 ${770 + 800 * (1 - popIn(t, ant + 0.1, 0.5))}) scale(1.75)`}><BearHead t={t} mood={t > thank ? 'sad' : 'shock'} lx={-1} ly={0.3} hat={0} /></g><rect x={0} y={960} width={1920} height={140} fill="#f4e7d4" /><path d="M0 960H1920" stroke="#fff" strokeWidth={8} />
+        <g transform={`translate(1575 ${770 + 800 * (1 - popIn(t, ant + 0.1, 0.5))}) scale(1.75)`}><BearHead t={t} mood={t > thank ? 'sad' : 'shock'} lx={-1} ly={0.3} hat={0} /></g><rect x={0} y={960} width={1920} height={140} fill="#f4e7d4" /><path d="M0 960H1920" stroke="#fff" strokeWidth={8} />
         <ellipse cx={gx} cy={985} rx={210} ry={18} fill="#24415f" opacity={0.2} />
         <g transform={`translate(0 ${on ? -34 * bump(t, ant, ant + 0.25) : 0})`}><Ant t={t} x={gx} y={985} s={S} ring={on} lx={on ? 0.3 : -0.2} ly={on ? 0.1 : mix(-1, -0.3, p)} bow={bow} /></g>
         {!on && <g transform={`translate(${gx + rx} ${drop}) rotate(${(1 - p) * 1080 * (1 - p)}) scale(${S})`}><Ring r={44} flat={0.36 + 0.4 * Math.abs(Math.sin(p * 9)) * (1 - p)} /><Ring r={44} front /></g>}
@@ -434,7 +436,7 @@ const S11: React.FC<T> = ({t}) => {
     const v = fly(t, [[L(11) - 0.4, 960, 540, 1.0], [more, 960, 540, 1.05]]);
     return (
       <g><Paint /><Place id="terrace_blur" v={v} d={1} /><Halo x={960} y={520} r={820} o={0.7} /><Layer v={v}><Rail y={150} />
-        <Card x={480} y={150 + 192 * 1.7} s={1.7} bot="9" r={sn(t, 3)} /><Fork x={960} y={500 - 500 * (1 - popIn(t, less, 0.45))} s={1.45} /><Card x={1440} y={150 + 192 * 1.7} s={1.7} bot="5" c={TEAL} r={-sn(t, 3.3)} topK={1 + 0.15 * bump(t, fifth, fifth + 0.5)} botK={1 + 0.15 * bump(t, fifth, fifth + 0.5)} />
+        <Card x={480} y={150 + 192 * 1.7} s={1.7} bot="9" r={sn(t, 3)} /><Fork x={960} y={500 - 1000 * (1 - popIn(t, less, 0.45))} s={1.45} /><Card x={1440} y={150 + 192 * 1.7} s={1.7} bot="5" c={TEAL} r={-sn(t, 3.3)} topK={1 + 0.15 * bump(t, fifth, fifth + 0.5)} botK={1 + 0.15 * bump(t, fifth, fifth + 0.5)} />
         {[480, 1440].map((x) => <rect key={x} x={x - 260} y={960} width={520} height={30} rx={11} fill="url(#gWood)" stroke={INK} strokeWidth={6} />)}
         <Dosa x={480 - 125} y={960} w={LEN / 9 * 1.5} h={96} end={false} bit={() => ({hot: 0.35})} /><Dosa x={1440 - 225} y={960} w={LEN / 5 * 1.5} h={96} end={false} bit={() => ({hot: 0.35})} />
       </Layer></g>
@@ -449,7 +451,7 @@ const S11: React.FC<T> = ({t}) => {
 
 /* 12 ---- fractional unit; numerator */
 const S12: React.FC<T> = ({t}) => {
-  const lift = wd(12, 'called') - 0.25, fu = wd(12, 'fractional') - 0.12, and = wd(12, 'And') - 0.02, num = wd(12, 'numerator') - 0.1, c = [wd(12, 'counts') - 0.05, wd(12, 'many') - 0.05, wd(12, 'you') + 0.05];
+  const lift = wd(12, 'called') - 0.25, fu = wd(12, 'fractional') - 0.12, and = wd(12, 'And') - 0.02, num = wd(12, 'numerator') - 0.1, c = [wd(12, 'counts') - 0.05, wd(12, 'how') - 0.02, wd(12, 'many') - 0.02];
   if (t < and) {
     const v = fly(t, [[L(12) - 0.4, 960, 560, 1.0], [lift, 960, 560, 1.03], [and, 960, 545, 1.08]]), p = pr(t, lift, lift + 0.5, back), k = popIn(t, fu, 0.4), W = widthOf('fractional unit', 108) + 120;
     return (
@@ -463,10 +465,12 @@ const S12: React.FC<T> = ({t}) => {
   const n = 1 + (t > c[1] ? 1 : 0) + (t > c[2] ? 1 : 0), v = fly(t, [[and, 960, 540, 1.0], [LE(12) + 0.4, 960, 540, 1.02]], 0.5);
   return (
     <g><Paint /><Place id="terrace_blur" v={v} d={1} /><Layer v={v}><Rail y={104} /><Halo x={600} y={300} r={290} o={0.9 * pr(t, wd(12, 'top') - 0.1, wd(12, 'top') + 0.3)} />
-      <Card x={600} y={104 + 192 * 1.5} s={1.5} top={String(n)} bot="5" c={TEAL} topK={n === 1 ? 1 + 0.2 * bump(t, wd(12, 'top'), wd(12, 'top') + 0.5) + 0.2 * bump(t, c[0], c[0] + 0.35) : 0.6 + 0.4 * popIn(t, c[n - 1], 0.3)} />
-      <Ribbon t={t} a={num} x={1235} y={290} s={104} c="#3a7fc4">numerator</Ribbon>
+      <Ribbon t={t} a={num} x={1225} y={280} s={104} c="#3a7fc4">numerator</Ribbon>
+      <Card x={600} y={104 + 192 * 1.4} s={1.4} top={String(n)} bot="5" c={TEAL} topK={n === 1 ? 1 + 0.2 * bump(t, wd(12, 'top'), wd(12, 'top') + 0.5) + 0.2 * bump(t, c[0], c[0] + 0.35) : 0.6 + 0.4 * popIn(t, c[n - 1], 0.3)} />
       <rect x={DX - 60} y={968} width={LEN + 120} height={36} rx={14} fill="url(#gWood)" stroke={INK} strokeWidth={7} />
-      <Dosa y={968} h={150} n={5} bit={(i) => ({dx: (i - 2) * 5, hot: i < 3 ? pr(t, c[i], c[i] + 0.15) * 0.9 : 0, dy: i < 3 ? -26 * bump(t, c[i], c[i] + 0.35) : 0})} />
+      <Dosa y={968} h={150} n={5} bit={(i) => ({dx: (i - 2) * 5, hot: i < 3 ? pr(t, c[i], c[i] + 0.15) * 0.9 : 0, dy: i < 3 ? 14 * bump(t, c[i], c[i] + 0.25) : 0})} />
+      {(() => { const J = (i: number) => pr(t, c[i] - 0.24, c[i], eio), h = (i: number) => Math.sin(J(i) * Math.PI), X = 168 + 182 * J(0) + 305 * J(1) + 305 * J(2), Y = mix(968, 818, eo(J(0))) - 34 * (h(0) + h(1) + h(2)) + 14 * c.reduce((q, b) => q + bump(t, b, b + 0.25), 0), top = t > wd(12, 'top') && t < c[0] - 0.24;
+        return <Ant t={t} x={X} y={Y} s={0.85} lx={top ? 0.9 : t > c[2] + 0.2 ? 0 : 0.5} ly={top ? -0.9 : 0} arm={t > c[2] ? [30, -150 - 10 * sn(t, 0.4)] : undefined} />; })()}
     </Layer></g>
   );
 };
@@ -476,16 +480,16 @@ const S13: React.FC<T> = ({t}) => {
   const tk = wd(13, 'takes') - 0.15, two = wd(13, 'two') - 0.05, one = wd(13, 'One') - 0.2, ch = wd(13, 'chop') + 0.03, half = wd(13, 'One-half') - 0.1, m = wd(13, 'metre') - 0.15, it = wd(13, 'It') - 0.15;
   if (t < one) {
     const v = fly(t, [[L(13) - 0.4, 960, 540, 1.2], [one, 1040, 560, 1.38]]);
-    return <g><Paint /><Set v={v}><Bun t={t} x={870} hat={0} mood={t < two ? 'soft' : 'smile'} lx={0.8} ly={0.6} R={[240, -340]} /><Table /><Card t={t} x={1360} y={575 + 420 * (1 - popIn(t, tk))} s={1.02} r={2} bot={t > two ? '2' : undefined} botK={popIn(t, two)} boxFace={1} stand /></Set><Air t={t} /></g>;
+    return <g><Paint /><Set v={v}><Bun t={t} x={870} hat={0} mood={t < two ? 'soft' : 'smile'} lx={0.8} ly={0.6} R={[240, -340]} /><Table /><Card t={t} x={1360} y={575} k={popIn(t, tk)} s={1.02} r={2} bot={t > two ? '2' : undefined} botK={popIn(t, two)} boxFace={1} stand /></Set><Air t={t} /></g>;
   }
   if (t < it) {
-    const cut = t > ch, v = knock(fly(t, [[one, 960, 560, 1.04], [half, 960, 560, 1.06], [m + 0.4, 770, 600, 1.2], [it, 760, 605, 1.24]]), t, ch, 20, 0.35), op = pr(t, half + 0.05, half + 0.5, eio);
+    const cut = t > ch, v = knock(fly(t, [[one, 960, 545, 1.0], [half, 960, 550, 1.01], [m + 0.4, 770, 600, 1.2], [it, 760, 605, 1.24]]), t, ch, 20, 0.35), op = pr(t, half + 0.05, half + 0.5, eio);
     return (
       <g><Paint /><Set v={v}>
-        <Behind>{t < half ? <Chop t={t} hits={[ch]} xs={[960]} /> : <Guest t={t} k={4} x={1335 - 48} y={802 + 340 * (1 - popIn(t, half, 0.4))} s={1.4} hat={false} legs={false} mood="wow" />}</Behind>
+        <Behind>{t < half ? <Chop t={t} hits={[ch]} xs={[960]} /> : <Guest t={t} k={4} x={1335 - 48} y={742 + 340 * (1 - popIn(t, half, 0.4))} s={1.4} hat={false} legs={false} mood="wow" />}</Behind>
         {t >= half && <Bun t={t} x={620} hat={0} mood="joy" L={[-230, -430 - 26 * Math.abs(sn(t, 0.7))]} R={[230, -430 - 26 * Math.abs(sn(t, 0.7))]} />}
-        <Table />{cut ? <Dosa n={2} bit={(i) => (i ? {dx: 14, dy: -158 * op - 60 * Math.sin(op * Math.PI)} : {hot: t > half ? 0.4 : 0})} /> : <Dosa />}<Swish t={t} a={ch} x={960} y={TY - 40} />
-        {t > half && <Card x={1090} y={594 + 420 * (1 - popIn(t, half + 0.1))} s={0.84} r={2} bot="2" stand />}
+        <Table />{cut ? <Dosa n={2} bit={(i) => (i ? {dx: 14, dy: -218 * op - 60 * Math.sin(op * Math.PI)} : {hot: t > half ? 0.4 : 0})} /> : <Dosa />}<Swish t={t} a={ch} x={960} y={TY - 40} />
+        {t > half && <Card x={1090} y={594} k={popIn(t, half + 0.1)} s={0.84} r={2} bot="2" stand />}
         <Measure t={t} a={m} w={LEN / 2} s={84}>1 m</Measure>
       </Set><Air t={t} /></g>
     );
@@ -493,7 +497,8 @@ const S13: React.FC<T> = ({t}) => {
   const g = wd(13, 'giant'), v = fly(t, [[it, 960, 560, 1.12], [LE(13) + 0.4, 960, 540, 1.0]]), dr = pr(t, it, g, back);
   return (
     <g><Paint /><Set v={v}><ellipse cx={1130} cy={1012} rx={330} ry={22} fill="#24415f" opacity={0.18} />
-      <Throne x={1130} y={1010} s={0.94} /><g transform={`translate(1130 ${700 - 700 * (1 - dr)}) rotate(${-90 + sn(t, 2.6) * 1.2})`}><Dosa x={0} y={36} w={560} h={72} end={false} /></g>
+      <Throne x={1130} y={1010} s={0.94} /><g transform={`translate(1130 ${700 - 700 * (1 - dr)}) rotate(${-90 + sn(t, 2.6) * 1.2})`}><Dosa x={0} y={25} w={585} h={50} end={false} /></g>
+ {t > wd(13, 'chair') - 0.1 && <g transform={`translate(1130 ${118 - 260 * (1 - pr(t, wd(13, 'chair') - 0.1, wd(13, 'chair') + 0.12, ei))}) rotate(6) scale(.6 .5)`}><TopHat h={1} /></g>}
       {dr >= 0.9 && <g transform="translate(1130 372)" stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d="M0 0L-58 -30Q-70 0 -58 30ZM0 0L58 -30Q70 0 58 30Z" fill={CORAL} /><circle r={15} fill={CORAL} /></g>}
       <Sparks t={t} n={8} x={960} y={150} w={340} h={500} r={22} c="#fffbe0" />
       <ellipse cx={540} cy={1012} rx={210} ry={18} fill="#24415f" opacity={0.18} /><Bunty t={t} x={540} y={1010} s={1.02} hat={0} mood="smile" lx={0.9} lean={-5 * pr(t, g, g + 0.3)} hr={8 * pr(t, g, g + 0.3)} L={[-190, -170]} R={[150, -250]} front={<g transform="translate(92 -190)"><path d="M-50 -46H50V66Q0 84 -50 66Z" fill="#fffdf6" stroke={INK} strokeWidth={6} /><path d="M-50 48Q0 66 50 48" stroke={CORAL} strokeWidth={7} fill="none" /></g>} />
@@ -556,7 +561,7 @@ const S16: React.FC<T> = ({t}) => {
     <g><Paint /><Set v={v} id="sunset">
       <Cable a={[-200, 110]} b={[2120, 150]} sag={24} /><g transform={`rotate(${swing * 0.25} 560 140)`}><Car t={t} x={420} y={132} s={0.66} c={0} seed={2} n={0} swing={swing} /></g>
       <Bun t={t} x={960} hat={0} mood={t < bun ? 'soft' : t < but ? 'flat' : t < so ? 'sad' : t < w ? 'soft' : 'smile'} lx={t < but || t > so ? 0.8 : kf(t, [[but, -0.9], [so - 0.6, 0.9]])} ly={t < but || t > so ? 0.6 : -0.1} R={t > bun && t < but || t > so ? [225, -345] : [180, -300]} /><Table /><Dosa />
-      {t > card && <Card t={t} x={1390} y={594 + 700 * (1 - popIn(t, card, 0.45))} s={0.86} r={2} bot={t > w ? '100' : undefined} botK={popIn(t, w)} boxFace={ghost > 0.1 ? 0 : 1} stand>{ghost > 0 && t < w && <Txt x={0} y={140} s={116} c={CORAL} o={0.6 * ghost}>2</Txt>}</Card>}
+      {t > card && <Card t={t} x={1390} y={594} k={popIn(t, card, 0.45)} s={0.86} r={2} bot={t > w ? '100' : undefined} botK={popIn(t, w)} boxFace={ghost > 0.1 ? 0 : 1} stand>{ghost > 0 && t < w && <Txt x={0} y={140} s={116} c={CORAL} o={0.6 * ghost}>2</Txt>}</Card>}
       {((t > bun && t < but) || t > so) && <Pencil x={1330 - 82 * pr(t, w + 0.15, w + 0.4) + sn(t, 0.6) * 5} y={664 - 70 * pr(t, w + 0.15, w + 0.4)} s={0.62} r={-34 + sn(t, 0.6) * 3} />}
     </Set><Motes t={t} n={26} c="#fff0b8" o={0.7} r={4} vx={6} vy={-9} /></g>
   );
@@ -565,13 +570,14 @@ const S16: React.FC<T> = ({t}) => {
 /* 17 ---- the biggest party in the hills */
 const Drum: React.FC<T & {x: number; y: number; s?: number; k: number}> = ({t, x, y, s = 1, k}) => { const b = Math.abs(sn(t, 0.56, k * 0.25)); return <g transform={`translate(${x} ${y}) scale(${s})`}><Guest t={t} k={k} x={0} y={0} s={1.5} plate={false} /><g transform={`translate(0 -40) scale(${1 + 0.06 * (1 - b)} ${1 - 0.05 * (1 - b)})`} stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d="M-62 -26Q0 -8 62 -26V34Q0 56 -62 34Z" fill={k % 2 ? CORAL : TEAL} /><path d="M-60 -14L-30 40L0 -8L30 40L60 -14" fill="none" stroke={GOLD} strokeWidth={6} /><ellipse cx={0} cy={-27} rx={62} ry={15} fill="#fff6e2" /></g>{[-1, 1].map((d) => <g key={d} transform={`translate(${d * 30} ${-74 - 34 * Math.abs(sn(t, 0.56, k * 0.25 + (d > 0 ? 0.25 : 0)))}) rotate(${d * 28})`}><path d="M0 0V-62" stroke={INK} strokeWidth={13} strokeLinecap="round" /><path d="M0 0V-62" stroke="#f3d6a2" strokeWidth={6} strokeLinecap="round" /><circle r={11} fill={CORAL} stroke={INK} strokeWidth={5} /></g>)}</g>; };
 const S17: React.FC<T> = ({t}) => {
-  const a = L(17) - 0.32, some = wd(17, "somebody's") - 0.2, tr = wd(17, 'trumpet') - 0.05, bun = wd(17, 'Bunty') - 0.18, big = wd(17, 'biggest') - 0.25, and = wd(17, 'And', 2) - 0.15, um = wd(17, 'umbrella') - 0.05, B = BURST[17], card = B + 1.05;
+  const a = L(17) - 0.32, some = wd(17, "somebody's") - 0.2, tr = wd(17, 'trumpet') - 0.05, bun = wd(17, 'Bunty') - 0.18, big = wd(17, 'biggest') - 0.25, and = wd(17, 'And', 5) - 0.15, um = wd(17, 'umbrella') - 0.05, B = BURST[17], card = B + 0.9;
+  const hb = a + 0.95; // his hat comes home too
   const party = (v: View, children?: any, sway = 0) => (
     <Set v={v} id="sunset"><Sky t={t} at={(i) => (t < some ? 2300 * (1 - pr(t, a + 0.15 + i * 0.16, a + 1.0 + i * 0.16, eo)) : 0)} swing={sway} /><Crowd t={t} bench={a + 0.1} rise={(i) => popIn(t, a + 0.5 + rnd(i * 3) * 0.8, 0.35)} />{children}</Set>
   );
   const conf = <><Confetti t={t} a={a + 0.5} x={960} y={-60} n={90} v={1500} life={4} /><Confetti t={(t - a) % 3.2} a={0.1} x={960} y={-80} n={80} v={1500} life={3.1} seed={9} /></>;
   let el: any;
-  if (t < some) el = <>{party(fly(t, [[a, 960, 520, 1.12], [some, 960, 540, 1.0]]), <><Bun t={t} x={960} hat={1} mood={t < a + 0.9 ? 'shock' : 'joy'} L={[-240, -440]} R={[240, -440]} sq={0.03 * sn(t, 0.56)} /><Table /><Dosa n={100} /><Drum t={t} x={250} y={1060 + 500 * (1 - popIn(t, wd(17, 'with'), 0.4))} s={1.25} k={8} /><Drum t={t} x={1690} y={1060 + 500 * (1 - popIn(t, wd(17, 'drums') - 0.1, 0.4))} s={1.25} k={11} /></>)}{conf}</>;
+  if (t < some) el = <>{party(fly(t, [[a, 960, 520, 1.12], [some, 960, 540, 1.0]]), <>{t < hb && <g transform={`translate(971 ${mix(-420, 366, pr(t, hb - 0.45, hb, ei))}) rotate(${(1 - pr(t, hb - 0.45, hb)) * 300}) scale(1.12)`}><TopHat /></g>}<Bun t={t} x={960} hat={t < hb ? 0 : 1} ly={t < hb ? -0.8 : 0} mood={t < a + 0.9 ? 'shock' : 'joy'} L={[-240, -440]} R={[240, -440]} sq={0.03 * sn(t, 0.56) + 0.1 * bump(t, hb, hb + 0.25)} /><Table nums={0} /><Dosa n={100} /><Drum t={t} x={250} y={1060 + 500 * (1 - popIn(t, wd(17, 'with'), 0.4))} s={1.25} k={8} /><Drum t={t} x={1690} y={1060 + 500 * (1 - popIn(t, wd(17, 'drums') - 0.1, 0.4))} s={1.25} k={11} /></>)}{conf}</>;
   else if (t < bun) {
     const v = fly(t, [[some, 960, 540, 1.0], [tr, 940, 540, 1.04], [bun, 920, 540, 1.1]]), pu = pr(t, tr, tr + 0.75, eo);
     el = <><Place id="sunset" v={v} d={1} /><Layer v={v}><Cable a={[-300, 150]} b={[2200, 190]} sag={18} /><Car t={t} x={640 - 560 * pu} y={176} s={1.35} c={0} seed={4} mood={t > tr ? 'wow' : 'happy'} swing={26 * bump(t, tr, tr + 0.9)} />
@@ -584,12 +590,12 @@ const S17: React.FC<T> = ({t}) => {
     el = party(v, <><Bun t={t} x={960} hat={1} mood="joy" lx={0.6} L={[-200, -300]} R={[270, -420]} front={<g transform="translate(270 -470)"><Plate r={84} f={0.24} k={0} /><g transform="translate(0 -12)"><Ring r={27} /><Ring r={27} front /></g></g>} /><Table /></>);
   } else if (t < and) {
     const v = fly(t, [[big, 960, 520, 1.2], [big + 0.7, 960, 530, 1.0], [and, 960, 530, 1.02]]);
-    el = <>{party(v, <><Di t={t} x={430} id="diyacheer" mood="laugh" gh={700} dip={0.03 * Math.abs(sn(t, 1.1))} /><Bun t={t} x={960} hat={1} mood="joy" L={[-240, -430 - 24 * sn(t, 0.56)]} R={[240, -430 + 24 * sn(t, 0.56)]} hr={5 * sn(t, 1.12)} /><Behind><Chef t={t} x={1500} y={1130} gh={650} mood="laugh" /></Behind><Table /><Drum t={t} x={170} y={1070} s={1.1} k={8} /><Drum t={t} x={1770} y={1070} s={1.1} k={11} /></>, 5 * sn(t, 1.12))}{conf}</>;
+    el = <>{party(v, <><Di t={t} x={430} id="diyacheer" mood="laugh" gh={700} dip={0.03 * Math.abs(sn(t, 1.1))} /><Bun t={t} x={960} hat={1} mood="joy" L={[-240, -430 - 24 * sn(t, 0.56)]} R={[240, -430 + 24 * sn(t, 0.56)]} hr={5 * sn(t, 1.12)} /><Behind><Chef t={t} x={1500} y={1130} gh={650} mood="laugh" /></Behind><Table nums={0} /><Drum t={t} x={170} y={1070} s={1.1} k={8} /><Drum t={t} x={1770} y={1070} s={1.1} k={11} /></>, 5 * sn(t, 1.12))}{conf}</>;
   } else {
     const op = popIn(t, um, 0.35), z = t < B ? mix(1, 1.05, cl((t - and) / 2)) : 1.05, inh = cl((t - um - 0.3) / 0.6);
     el = <g transform={`translate(${960 + (t > B ? Math.sin(t * 90) * 22 * cl(1 - (t - B) / 0.6) : 0)} 540) scale(${z}) translate(-960 -540)`}><Place id="sunset_blur" v={{cx: 960, cy: 600, z: 1.35}} />
-      <g transform="translate(960 400) scale(2.5)"><BearHead t={t} mood={t < um + 0.3 ? 'joy' : t < B - 0.03 ? 'inhale' : 'sneeze'} hat={0} twitch={t > um + 0.3 && t < B ? 1 : 0} /></g>{void inh}
-      <rect x={-40} y={930} width={2000} height={220} fill="#ffe6c4" /><path d="M-40 930H1960" stroke="#fff" strokeWidth={8} /><ellipse cx={960} cy={1004} rx={520} ry={20} fill="#7a3f5a" opacity={0.2} />
+      <Bunty t={t} x={960} y={1226} s={2.05} mood={t < um + 0.3 ? 'joy' : t < B - 0.03 ? 'inhale' : 'sneeze'} hat={0} twitch={t > um + 0.3 && t < B ? 1 : 0} hr={-9 * inh * (t < B ? 1 : 0) + 8 * bump(t, B, B + 0.6)} hy={-14 * inh * (t < B ? 1 : 0)} L={[-250, -190]} R={[250, -190]} legs={false} />
+      <rect x={-40} y={842} width={2000} height={300} fill="#ffe6c4" /><path d="M-40 842H1960" stroke="#fff" strokeWidth={8} /><ellipse cx={960} cy={1004} rx={520} ry={20} fill="#7a3f5a" opacity={0.2} />
       {[...Array(10)].map((_, i) => { const d = i < 5 ? -1 : 1, j = i % 5; return <Ant key={i} t={t} x={960 + d * (128 + j * 74)} y={1000 + (j % 2) * 10} s={0.9} seed={i + 1} lx={-d * 0.7} ly={-0.5} />; })}
       <Ant t={t} x={960} y={1010} s={1.7} arm={[48, -84]} ly={-0.3}><g transform={`translate(48 -78) scale(${t < um - 0.35 ? 0 : 1})`}><g transform={`scale(${mix(1, 1.85, op)} ${mix(1, 1.2, op)})`}><Umbrella open={op} /></g></g></Ant>
     </g>;
@@ -599,7 +605,7 @@ const S17: React.FC<T> = ({t}) => {
     <g><Paint />{t < card + 0.3 && el}
       <Gust t={t} a={B} d={1} />
       {t > B && t < card + 0.4 && [...Array(70)].map((_, i) => { const q = cl((t - B - rnd(i) * 0.45) / 0.6); return q <= 0 ? null : <Napkin key={i} x={mix(960 + (rnd(i * 3) - 0.5) * 300, rnd(i * 7) * 2100 - 90, eo(q))} y={mix(560, rnd(i * 11) * 1200 - 60, eo(q))} r={q * 400 * (rnd(i) - 0.5) + i * 30} s={mix(0.6, 5.2, q)} c={['#fffdf6', '#fff4dd', '#fffaf0'][i % 3]} />; })}
-      <Flash o={pr(t, B + 0.6, card)} c="#fff8e6" />{void wp}
+      <Flash o={pr(t, B + 0.5, card)} c="#fff8e6" />{void wp}
       {t > card && <EndCard t={t} a={card} k={tag} />}
     </g>
   );
@@ -611,7 +617,7 @@ const EndCard: React.FC<T & {a: number; k: number}> = ({t, a, k}) => (
       <path d="M-800 -430Q-400 -462 0 -436T800 -440Q776 0 806 428Q400 452 0 430T-804 436Q-776 0 -800 -430Z" transform="translate(12 20)" fill="#5b2c17" opacity={0.2} />
       <path d="M-800 -430Q-400 -462 0 -436T800 -440Q776 0 806 428Q400 452 0 430T-804 436Q-776 0 -800 -430Z" fill="#fffdf6" stroke={INK} strokeWidth={8} /><path d="M-756 -388Q-380 -416 0 -394T756 -396Q734 0 760 386Q380 406 0 388T-760 392Q-734 0 -756 -388Z" fill="none" stroke={CORAL} strokeWidth={9} />
       <Txt x={0} y={-226} s={118} c={INK}>More equal parts,</Txt><Txt x={0} y={-82} s={118} c={CORAL}>smaller parts</Txt>
-      {[5, 9].map((n, i) => { const b = a + 0.45 + i * 0.35, p = popIn(t, b, 0.4); return <g key={n} transform={`translate(0 ${70 + i * 170}) scale(${p})`}><g transform="translate(-590 24)"><Txt x={0} y={-16} s={78} c={INK}>1</Txt><rect x={-42} y={0} width={84} height={9} rx={4.5} fill={INK} /><Txt x={0} y={76} s={78} c={i ? CORAL : TEAL}>{n}</Txt></g><Dosa x={-490} y={76} w={1130} h={92} n={n} bit={(j) => ({hot: j ? 0 : 0.85})} /></g>; })}
+      {[5, 9].map((n, i) => { const b = a + 0.75 + i * 0.45; return <g key={n} transform={`translate(0 ${70 + i * 170})`}><g transform="translate(-590 24)"><Txt x={0} y={-16} s={78} c={INK}>1</Txt><rect x={-42} y={0} width={84} height={9} rx={4.5} fill={INK} /><Txt x={0} y={76} s={78} c={i ? CORAL : TEAL}>{n}</Txt></g><Dosa x={-490} y={76} w={1130} h={92} n={n} bit={(j) => ({hot: j ? 0 : 0.85 * pr(t, b, b + 0.2), dy: j ? 0 : -16 * bump(t, b, b + 0.4)})} /></g>; })}
     </g>
     <g transform={`translate(${1822} ${1046 + 300 * (1 - popIn(t, a + 1.1))})`}><Ant t={t} x={0} y={0} s={1.0} ring lx={-0.8} ly={-0.3} arm={[62, -112 - 12 * sn(t, 0.5)]} /></g>
   </g>

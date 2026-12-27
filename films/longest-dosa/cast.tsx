@@ -51,12 +51,12 @@ export const Kid: React.FC<Act & {t: number; x: number; y: number; gh: number}> 
   );
 };
 /** the chef at work: up and down with the knife; `hits` are the moments the blade lands */
-export const Chef: React.FC<{t: number; x: number; y: number; gh: number; hits?: number[]; mood?: Mood; rest?: 'chefshow' | 'chefup'; ly?: number; lx?: number; fast?: [number, number]; still?: boolean}> = ({t, x, y, gh, hits = [], mood = 'calm', rest = 'chefshow', lx = 0.4, ly = 0.5, fast, still}) => {
+export const Chef: React.FC<{t: number; x: number; y: number; gh: number; hits?: number[]; mood?: Mood; rest?: 'chefshow' | 'chefup'; ly?: number; lx?: number; fast?: [number, number]; still?: boolean; flip?: boolean}> = ({t, x, y, gh, hits = [], mood = 'calm', rest = 'chefshow', lx = 0.4, ly = 0.5, fast, still, flip}) => {
   let id: string = rest, dip = 0;
   if (hits.length && t > hits[0] - 0.45 && t < hits[hits.length - 1] + 0.42) id = 'chefup';
   for (const h of hits) if (t > h - 0.07 && t < h + 0.2) { id = 'chefdown'; dip = 0.05 * (1 - cl((t - h) / 0.2)); }
   if (fast && t > fast[0] && t < fast[1]) { const k = Math.floor((t - fast[0]) * 15); id = k % 2 ? 'chefdown' : 'chefup'; dip = k % 2 ? 0.03 : 0; }
-  return <Kid t={t} id={id} x={x} y={y} gh={gh} mood={mood} lx={lx} ly={ly} dip={dip} seed={0.27} still={still} />;
+  return <Kid t={t} id={id} x={x} y={y} gh={gh} mood={mood} lx={flip ? -lx : lx} ly={ly} dip={dip} seed={0.27} still={still} flip={flip} />;
 };
 /** the path of the blade, for one chop */
 export const Swish: React.FC<{t: number; a: number; x: number; y: number; s?: number}> = ({t, a, x, y, s = 1}) => {
@@ -340,10 +340,10 @@ export const Measure: React.FC<{t: number; a: number; b?: number; w: number; x?:
 
 /* ---------------- order cards ---------------- */
 /** a cream order card on a brass clip; its middle is at x,y. 270 x 372 at s = 1. top, bot: the two numbers; a missing bot is an empty box */
-export const Card: React.FC<{x: number; y: number; s?: number; r?: number; top?: string; bot?: string; topK?: number; botK?: number; bar?: number; box?: number; boxFace?: number; t?: number; c?: string; stand?: boolean; children?: any}> = ({x, y, s = 1, r = 0, top = '1', bot, topK = 1, botK = 1, bar = 1, box = 1, boxFace = 0, t = 0, c = CORAL, stand, children}) => {
+export const Card: React.FC<{x: number; y: number; s?: number; r?: number; top?: string; bot?: string; topK?: number; botK?: number; bar?: number; box?: number; boxFace?: number; t?: number; c?: string; stand?: boolean; k?: number; children?: any}> = ({x, y, k: grow = 1, s = 1, r = 0, top = '1', bot, topK = 1, botK = 1, bar = 1, box = 1, boxFace = 0, t = 0, c = CORAL, stand, children}) => {
   const pop = (k: number, X: number, Y: number) => `translate(${X} ${Y}) scale(${k})`, z = bot ? fit(bot, 142, 196) : 0, b = bl(t * 1.6, 0.4);
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} strokeLinejoin="round">
+  return grow <= 0 ? null : (
+    <g transform={`translate(${x} ${y + 206 * s * (1 - grow)}) rotate(${r}) scale(${s * grow})`} strokeLinejoin="round">
       {stand && <path d="M-72 176L-96 206H-40L-46 176ZM72 176L96 206H40L46 176Z" fill="url(#gBrass)" stroke={INK} strokeWidth={6} />}
       <rect x={-129} y={-174} width={270} height={372} rx={24} fill="#2b1a10" opacity={0.18} />
       <rect x={-135} y={-186} width={270} height={372} rx={24} fill={CREAM} stroke={INK} strokeWidth={7} /><rect x={-121} y={-172} width={242} height={344} rx={15} fill="none" stroke={c} strokeWidth={5} />
