@@ -9,7 +9,7 @@
  {"on":"0:What","plus":-0.2,"play":"pop","with":[420],"gain":0.25},
  {"on":"1:aunt","plus":-0.4,"play":"whoosh","with":[0.5],"gain":0.2},
  {"on":"1:inventor","play":"shiver","with":[0.7],"gain":0.2},
- {"on":"1:lock","plus":-0.1,"play":"bell","with":[1318,0.6],"gain":0.3},
+ {"on":"1:buy","play":"bell","with":[1318,0.6],"gain":0.3},
  {"on":"1:lock","plus":0.1,"play":"tick","gain":0.5,"times":2,"every":0.16},
  {"on":"1:door","plus":-0.3,"play":"whoosh","with":[0.4],"gain":0.2},
  {"on":"1:opinions","play":"creak","with":[0.45],"gain":0.35},

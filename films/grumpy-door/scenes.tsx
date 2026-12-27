@@ -102,7 +102,7 @@ const PLEASE = (t: number) => fly(t, [[wd(1, 'Please') - 0.5, 790, 590, 1.25], [
 
 /* 1  Zoya and Dev's aunt is an inventor. Other people buy a lock. She built a door with opinions. "Please open," says Dev. "No." Squirt! */
 const S1: React.FC<T> = ({t}) => {
-  const aunt = wd(1, 'aunt') - 0.35, other = wd(1, 'Other') - 0.25, lock = wd(1, 'lock') - 0.1, she = wd(1, 'She') - 0.25, op = wd(1, 'opinions') - 0.1;
+  const aunt = wd(1, 'aunt') - 0.35, other = wd(1, 'Other') - 0.25, lock = wd(1, 'buy') - 0.05, she = wd(1, 'She') - 0.08, op = wd(1, 'opinions') - 0.1;
   const v = fly(t, [[L(1) - 0.4, 960, 540, 1.04], [aunt, 760, 520, 1.25], [aunt + 0.05, 760, 520, 1.25]]);
   const w = fly(t, [[other, 640, 700, 2.6], [lock + 0.3, 640, 730, 3.6], [she + 0.5, 640, 730, 3.7]]);
   const u = fly(t, [[aunt - 0.1, 1440, 360, 2.3], [other + 0.4, 1470, 345, 2.7]]);
@@ -261,7 +261,7 @@ const Turning: React.FC<T & {v: View; q: number; ring: number; glow?: number; lo
     </Hall>
   );
 };
-const TURN = (t: number) => fly(t, [[wd(5, 'Zoya') - 0.3, 1050, 690, 1.45], [wd(5, 'back'), 1080, 680, 1.38], [wd(5, 'last') - 0.2, 1040, 606, 1.2], [wd(5, 'half'), 1050, 610, 1.22], [L(6), 1040, 610, 1.22], [wd(6, 'full'), 1050, 612, 1.24], [wd(6, 'Lovely') - 0.6, 1040, 600, 1.24], [wd(6, 'Lovely') - 0.05, 960, 330, 1.62], [wd(6, 'But') - 0.25, 960, 330, 1.68], [wd(6, 'nowhere') - 0.2, 1190, 768, 1.74], [wd(6, 'She', 3) - 0.25, 1190, 766, 1.8], [wd(6, 'only') + 0.1, 1080, 640, 1.3]]);
+const TURN = (t: number) => fly(t, [[wd(5, 'Zoya') - 0.3, 1050, 690, 1.45], [wd(5, 'back'), 1080, 680, 1.38], [wd(5, 'last') - 0.2, 1040, 624, 1.2], [wd(5, 'half'), 1050, 628, 1.22], [L(6), 1040, 628, 1.22], [wd(6, 'full'), 1050, 632, 1.24], [wd(6, 'Lovely') - 0.6, 1040, 632, 1.24], [wd(6, 'Lovely') - 0.05, 960, 330, 1.62], [wd(6, 'But') - 0.25, 960, 330, 1.68], [wd(6, 'nowhere') - 0.2, 1190, 768, 1.74], [wd(6, 'She', 3) - 0.25, 1190, 766, 1.8], [wd(6, 'only') + 0.1, 1080, 652, 1.3]]);
 
 /* 5  Look down there! Something yellow is creeping out. Zoya has had enough. She turns her back on the door. "At last," it says. "A half turn." */
 const S5: React.FC<T> = ({t}) => {
@@ -407,7 +407,7 @@ const S10: React.FC<T> = ({t}) => {
         {q < 1 && (
           <g>
             <Set id="hall" v={fly(t, [[two, 960, 540, 1.1], [um + 0.4, 990, 520, 1.24]])} blur={1} />
-            <Halo t={t} x={X + 190} y={Y - 380} r={820} o={0.8} />
+            <Halo t={t} x={X + 190} y={Y - 380} r={820} o={0.8} rays={false} />
             <g transform={`translate(${X} ${Y})`} strokeLinejoin="round" strokeLinecap="round">
               <path d={slice(R, 0, 1 / 8)} transform="translate(12 18)" fill={INK} opacity={0.18} /><path d={slice(R, 0, 1 / 8)} fill="#ffa98f" stroke={INK} strokeWidth={9} />
               <g transform={`translate(${dir(1 / 16, R * 0.66).join(' ')})`}><Eyes t={t} s={2.1} gap={27} lx={-0.4} ly={0.8} brow={-0.4} seed={1} /><path d="M-24 50Q0 74 24 50" fill="none" stroke={INK} strokeWidth={8} /></g>
@@ -536,7 +536,7 @@ const Hill: React.FC<T & {v: View; crane: number; spoon: number; pc?: number; ps
   </Set>
 );
 const craneAt = (t: number) => pr(t, wd(14, 'turns') - 0.15, wd(14, 'one-eighth') + 0.25) / 8, spoonAt = (t: number) => pr(t, wd(14, 'turns', 2) - 0.1, wd(14, 'quarter') + 0.1) / 4;
-const HILL = (t: number) => fly(t, [[L(14) - 0.4, 960, 560, 1.06], [wd(14, 'giant'), 880, 560, 1.09], [wd(14, 'one-eighth') + 0.5, 885, 560, 1.12], [wd(14, 'teaspoon') + 0.2, 1440, 680, 2], [wd(14, 'quarter') + 0.2, 1450, 680, 2.1], [wd(14, 'makes') + 0.2, 960, 560, 1.06], [L(15) - 0.3, 960, 570, 1.13], [wd(15, 'teaspoon') + 0.4, 1330, 640, 1.5], [wd(15, 'turn') + 0.3, 1330, 640, 1.52], [wd(15, 'one-eighth') - 0.1, 900, 560, 1.12], [wd(15, 'longer') + 0.3, 960, 560, 1.12], [wd(15, 'Squirt') - 0.2, 1000, 580, 1.42], [LE(15) + 0.7, 960, 570, 1.5]], 0.7);
+const HILL = (t: number) => fly(t, [[L(14) - 0.4, 960, 560, 1.06], [wd(14, 'giant'), 880, 560, 1.09], [wd(14, 'one-eighth') + 0.5, 885, 560, 1.12], [wd(14, 'teaspoon') + 0.2, 1440, 680, 2], [wd(14, 'quarter') + 0.2, 1450, 680, 2.1], [wd(14, 'makes') + 0.2, 960, 560, 1.06], [L(15) - 0.3, 960, 570, 1.13], [wd(15, 'teaspoon') + 0.4, 1330, 640, 1.5], [wd(15, 'turn') + 0.3, 1330, 640, 1.52], [wd(15, 'one-eighth') - 0.1, 900, 560, 1.12], [wd(15, 'longer') + 0.3, 960, 560, 1.12], [wd(15, 'Squirt') - 0.4, 980, 640, 1.23], [LE(15) + 0.7, 970, 642, 1.26]], 0.7);
 /* 14  Your turn. A giant crane turns by one-eighth. A teaspoon turns by a quarter. Who makes the bigger angle? */
 const S14: React.FC<T> = ({t}) => {
   const who = wd(14, 'Who') - 0.1, beat = t > who + 0.3 ? Math.sin((t - who) * Math.PI * 2) : 0, bk = t > who + 0.5 ? Math.pow(Math.max(0, beat), 3) * 0.6 : 0;
@@ -591,7 +591,7 @@ const Empty: React.FC<T & {x: number; y: number}> = ({t, x, y}) => { const d = (
 /* 17  "You can shut now," says Dev. "Please?" Wait for it. "No." Squirt! */
 const S17: React.FC<T> = ({t}) => {
   const pl = wd(17, 'Please') - 0.1, wait = wd(17, 'Wait') - 0.1, it = wd(17, 'it') + 0.05, no = wd(17, 'No'), hit = wd(17, 'Squirt'), end = hit + 2.2, last = hit + 3.55, D0 = 1090, Y = 1030;
-  const v = knock(fly(t, [[L(17) - 0.4, 840, 560, 1.12], [pl + 0.3, 860, 560, 1.18], [wait + 0.2, 640, 505, 1.42], [it + 0.1, 640, 500, 1.45], [no, 460, 398, 2.05], [hit - 0.35, 460, 398, 2.1], [hit, 960, 540, 1.04], [end - 0.3, 960, 545, 1.08], [end + 0.4, 500, 300, 1.86], [last + 1.5, 500, 300, 1.9]]), t, hit, 14);
+  const v = knock(fly(t, [[L(17) - 0.4, 840, 560, 1.12], [pl + 0.3, 860, 560, 1.18], [wait + 0.2, 615, 505, 1.44], [it + 0.1, 610, 500, 1.47], [no, 460, 398, 2.05], [hit - 0.35, 460, 398, 2.1], [hit, 960, 540, 1.04], [end - 0.3, 960, 545, 1.08], [end + 0.4, 500, 300, 1.86], [last + 1.5, 500, 300, 1.9]]), t, hit, 14);
   const lean = kf(t, [[pl - 0.1, 0], [pl + 0.2, -6], [hit, -4], [hit + 0.12, 9], [hit + 0.7, 0]]), wet = t > hit + 0.14, face = at(wet ? 'wet' : 'ask', D0, Y, wet ? 366 : 340, 270, {flip: true, lean}), smile = kf(t, [[wait + 0.2, -0.5], [no - 0.1, 1]]), wink = pr(t, end + 0.7, end + 0.85) * (1 - pr(t, end + 1.15, end + 1.3));
   const zu = at('zoyastick', 1440, Y, ...UMB.zoya, {flip: true}), uo = popIn(t, hit - 0.12, 0.22) * (1 - pr(t, hit + 1.4, hit + 2.2)), outs = (i: number) => outAt(t, it + 0.1 + i * 0.13, i === 4 ? 1e4 : hit + 1.5 + i * 0.1), lens = t - last;
   return (
