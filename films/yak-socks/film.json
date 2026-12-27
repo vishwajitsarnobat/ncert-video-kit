@@ -1,0 +1,38 @@
+{
+ "title": "How Many Socks Do Three Yaks Need?",
+ "chapter": "2-bejm1-08",
+ "topic": "Equal groups: 3 groups of 4 make 12",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5,
+ "concepts": [
+  "For equal groups, add the same number once for each group: 3 groups of 4 is 4 + 4 + 4, which is 3 times 4"
+ ],
+ "mustSay": [
+  "group",
+  "equal",
+  "Three groups of four make twelve",
+  "Three times four is twelve"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.6,
+  "3": 0.6,
+  "4": 0.6,
+  "8": 0.8,
+  "9": 2.0
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a slapstick animated comedy about yaks on a frozen lake at a sunny Himalayan snow festival, no vocals, 118 BPM, C major. Tuba, xylophone, sleigh bells, pizzicato strings, bamboo flute, a clacking machine rhythm. 0-9s wobbling, sliding, crash; 9-39s cheerful and clumsy, each try ends in a comic fall; 39-59s neat, even steps in groups; 59-65s a graceful, slow, beautiful ice waltz; 65-77s a ticking thinking pause then a cheer; 77-89s lively, surprised, happy ending.",
+  "dips": [
+   {
+    "from": "9:how",
+    "to": "9:end",
+    "level": 0.4
+   }
+  ]
+ }
+}
