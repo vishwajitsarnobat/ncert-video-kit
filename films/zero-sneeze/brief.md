@@ -100,6 +100,8 @@ At the start a zero causes a sneeze that wrecks the café. At the end the sneeze
 
 The café, the people and the cash register are invented. Dust and pepper make a cartoon machine sneeze; a real one does not.
 
+Checked later against the official NCERT PDF itself: pdf pages 3 (economic activities, money or money’s worth) and 4 (non-economic activities, love and care, cooking for the family).
+
 ## 9. Who and where
 
 **Place:** the Glasshouse Café: a tall white iron-and-glass plant house full of palms, with a garden and a lily pond. No real place.
