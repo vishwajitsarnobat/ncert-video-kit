@@ -75,19 +75,19 @@ export const Hammer: React.FC<{x: number; y: number; a: number}> = ({x, y, a}) =
   <g transform={`translate(${x} ${y}) rotate(${a})`} strokeLinejoin="round"><rect x={-9} y={-112} width={18} height={130} rx={8} fill="url(#mWood)" stroke={INK} strokeWidth={5} /><path d="M-36 -136H26L46 -122V-104H-36Z" fill="url(#mSteel)" stroke={INK} strokeWidth={5} /></g>
 );
 /** a small open shop front with a striped awning; the keeper is drawn by the scene, between back and front */
-export const Stall: React.FC<{x: number; y: number; part: 'back' | 'front'; c?: string; w?: number; counter?: boolean}> = ({x, y, part, c = '#ff8a73', w = 520, counter = true}) => (
+export const Stall: React.FC<{x: number; y: number; part: 'back' | 'front'; c?: string; w?: number; counter?: boolean; top?: number}> = ({x, y, part, c = '#ff8a73', w = 520, counter = true, top = 0}) => (
   <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
     {part === 'back' ? (
       <g>
         <ellipse cy={2} rx={w / 2 + 30} ry={14} fill="#33406e" opacity={0.22} />
-        <rect x={-w / 2} y={-520} width={w} height={520} fill="#fff1d2" stroke={INK} strokeWidth={6} /><rect x={-w / 2 + 28} y={-400} width={w - 56} height={400} fill="#cfe9ee" stroke={INK} strokeWidth={4} />
+        <rect x={-w / 2} y={-520 - top} width={w} height={520 + top} fill="#fff1d2" stroke={INK} strokeWidth={6} /><rect x={-w / 2 + 28} y={-400 - top} width={w - 56} height={400 + top} fill="#cfe9ee" stroke={INK} strokeWidth={4} />
         <path d={`M${-w / 2 + 28} -250H${w / 2 - 28}`} stroke="#b87a3f" strokeWidth={11} opacity={0} />
       </g>
     ) : (
       <g>
         {counter && <><rect x={-w / 2 - 12} y={-176} width={w + 24} height={176} fill="url(#mWood)" stroke={INK} strokeWidth={6} />{[-0.36, -0.18, 0, 0.18, 0.36].map((q) => <path key={q} d={`M${q * w} -150V-8`} stroke="#7a4823" strokeWidth={4} opacity={0.6} />)}<rect x={-w / 2 - 24} y={-194} width={w + 48} height={28} rx={9} fill="#f3d19a" stroke={INK} strokeWidth={6} /></>}
-        {!counter && [-1, 1].map((d) => <rect key={d} x={d * (w / 2 - 12) - 16} y={-430} width={32} height={430} fill="#ffd98a" stroke={INK} strokeWidth={5} />)}
-        {[...Array(7)].map((_, i) => { const u = (w + 60) / 7, X = -(w + 60) / 2 + i * u; return <path key={i} d={`M${X + 12} -540H${X + u + (i === 6 ? -12 : 0)}L${X + u} -420Q${X + u / 2} -372 ${X} -420Z`} fill={i % 2 ? '#fffaf0' : c} stroke={INK} strokeWidth={5} />; })}
+        {!counter && [-1, 1].map((d) => <rect key={d} x={d * (w / 2 - 12) - 16} y={-430 - top} width={32} height={430 + top} fill="#ffd98a" stroke={INK} strokeWidth={5} />)}
+        {[...Array(7)].map((_, i) => { const u = (w + 60) / 7, X = -(w + 60) / 2 + i * u; return <path key={i} transform={`translate(0 ${-top})`} d={`M${X + 12} -540H${X + u + (i === 6 ? -12 : 0)}L${X + u} -420Q${X + u / 2} -372 ${X} -420Z`} fill={i % 2 ? '#fffaf0' : c} stroke={INK} strokeWidth={5} />; })}
       </g>
     )}
   </g>
@@ -130,14 +130,18 @@ export const Disc: React.FC<{id: string; name: string; x: number; y: number; r: 
 );
 /** the tomato plant that grows while we watch. grow 0..1; pick: the tomato has gone */
 export const Plant: React.FC<{t: number; grow: number; ripe: number; picked?: boolean}> = ({t, grow: g, ripe, picked}) => {
-  const sw = sn(t, 3) * 5, leaf = (x: number, y: number, a: number, s: number) => <path d="M0 0Q-34 -34 -6 -92Q8 -112 14 -92Q46 -40 0 0Z" transform={`translate(${x} ${y}) rotate(${a + sw * 0.5}) scale(${s * cl(g * 1.4)})`} fill="#63b84d" stroke="#22662f" strokeWidth={5} strokeLinejoin="round" />;
+  const sw = sn(t, 3) * 5, top = mix(880, 330, g), C: [number, number][] = [[1040, 930], [1010, 930 - (930 - top) * 0.28], [1060 + sw, 930 - (930 - top) * 0.62], [1010 + sw, top]];
+  /** a point of the stem as it is now, so that the leaves always sit on it */
+  const on = (u: number) => [0, 1].map((i) => (1 - u) ** 3 * C[0][i] + 3 * u * (1 - u) ** 2 * C[1][i] + 3 * u * u * (1 - u) * C[2][i] + u ** 3 * C[3][i]);
+  const leaf = (u: number, from: number, a: number, s: number) => { const [x, y] = on(u), k = cl((g - from) * 3.2); return k <= 0 ? null : <path d="M0 0Q-34 -34 -6 -92Q8 -112 14 -92Q46 -40 0 0Z" transform={`translate(${x} ${y}) rotate(${a + sw * 0.5}) scale(${s * k})`} fill="#63b84d" stroke="#22662f" strokeWidth={5} strokeLinejoin="round" />; };
+  const d = `M${C[0]}C${C[1]} ${C[2]} ${C[3]}`, [bx, by] = on(0.6), ty = 612 + by - 591;
   return (
     <g strokeLinecap="round">
-      <path d={`M1040 930C1010 760 ${1060 + sw} 560 ${1010 + sw} ${mix(880, 330, g)}`} stroke="#22662f" strokeWidth={26} fill="none" /><path d={`M1040 930C1010 760 ${1060 + sw} 560 ${1010 + sw} ${mix(880, 330, g)}`} stroke="#5fae48" strokeWidth={16} fill="none" />
-      {g > 0.4 && <>{leaf(1034, 760, -62, 1.4)}{leaf(1040, 700, 58, 1.3)}{leaf(1040, 560, -50, 1.5)}{leaf(1034, 470, 44, 1.5)}{leaf(1016, 380, -34, 1.3)}{leaf(1012, 350, 24, 1.2)}</>}
-      {g > 0.6 && <path d={`M1036 590Q960 560 ${930 + sw} 620`} stroke="#22662f" strokeWidth={12} fill="none" />}
+      <path d={d} stroke="#22662f" strokeWidth={26} fill="none" /><path d={d} stroke="#5fae48" strokeWidth={16} fill="none" />
+      {leaf(0.3, 0.02, -62, 1.4)}{leaf(0.4, 0.1, 58, 1.3)}{leaf(0.66, 0.25, -50, 1.5)}{leaf(0.78, 0.4, 44, 1.5)}{leaf(0.94, 0, -34, 1.3)}{leaf(0.98, 0, 24, 1.2)}
+      {g > 0.6 && <path d={`M${bx} ${by}Q${bx - 76} ${by - 30} ${930 + sw} ${ty + 8}`} stroke="#22662f" strokeWidth={12} fill="none" />}
       {!picked && g > 0.6 && (
-        <g transform={`translate(${930 + sw} 612) scale(${mix(0.3, 1.75, ripe)}) translate(0 92)`}>
+        <g transform={`translate(${930 + sw} ${ty}) scale(${mix(0.3, 1.75, ripe)}) translate(0 92)`}>
           <ellipse cy={-37} rx={43} ry={37} fill="#8fd05a" stroke="#22662f" strokeWidth={5} /><path d="M-30 -48Q-32 -36 -25 -24" stroke="#fff" strokeWidth={6} fill="none" opacity={0.7} />
           <g opacity={cl(ripe * 1.8 - 0.7)}><Tomato x={0} y={0} /></g>
         </g>

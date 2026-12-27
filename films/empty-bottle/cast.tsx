@@ -113,7 +113,7 @@ export const Guests: React.FC<{t: number; x: number; y: number; k: number; id?: 
     {/* back to front, so that nobody's shoulder is cut */}
     {[0, 1, 3, 5, 2, 4].map((i) => {
       if (miss.includes(i)) return null;
-      const h = GUESTS[id][i], m = Array.isArray(moods) ? moods[i] : moods, l = typeof lean === 'function' ? lean(i) : lean, [lx, ly] = typeof look === 'function' ? look(i) : look, q = 1 + l * 0.07, up = jump ? jump(i) : 0;
+      const h = GUESTS[id][i], m = Array.isArray(moods) ? moods[i] : moods, l = typeof lean === 'function' ? lean(i) : lean, [lx, ly] = typeof look === 'function' ? look(i) : look, q = 1 + l * 0.12, up = jump ? jump(i) : 0;
       return (
         <g key={i} transform={`translate(${h.x} ${410 + l * 16 - up}) scale(${q} ${q * (1 + sn(t, 2.7, i * 0.21) * 0.004)}) rotate(${sn(t, 3.7, i * 0.3) * 0.5}) translate(${-h.x} -410)`}>
           <clipPath id={`seat${id}${i}`}><rect x={SEATS[i][0]} y={0} width={SEATS[i][1] - SEATS[i][0]} height={650} /></clipPath>
@@ -481,7 +481,7 @@ export const Tractor: React.FC<Machine & {flag?: number; lost?: boolean; smoke?:
           <Shades d={44} r={37} k={shades} />
         </g>
         <g transform="translate(94 -122)"><Mouth m={m} w={76} k={0.95} /></g>
-        {dab > 0 && <g transform={`translate(20 ${-242 + dab * 8})`}><path d={blob(26, 9, 4)} transform={`scale(${cl(dab * 3)})`} fill="url(#kRed)" stroke="#8f1714" strokeWidth={4} /></g>}
+        {dab > 0 && <g transform={`translate(-38 ${-236 + dab * 5})`}><path d={blob(26, 9, 4)} transform={`scale(${cl(dab * 3)})`} fill="url(#kRed)" stroke="#8f1714" strokeWidth={4} /></g>}
       </g>
       {/* front wheel */}
       {lost ? <g><rect x={122} y={-76} width={40} height={24} rx={8} fill="url(#mSteel)" stroke={INK} strokeWidth={6} /></g> : <Wheel x={140} y={-61} r={61} a={roll * 1.7 + (p.wheelA ?? 0)} red={red} />}
@@ -566,7 +566,7 @@ export const Truck: React.FC<Machine & {sign?: number; load?: React.ReactNode; t
         {sign > 0 && !red && (
           <Right flip={flip} x={-128} y={-153}>
             <clipPath id="tertiary"><rect x={-165} y={-60} width={330 * cl(sign)} height={120} /></clipPath>
-            <g clipPath="url(#tertiary)"><Txt x={0} y={29} s={fit(word, 82, 292)} c={SECTOR.Tertiary}>{word}</Txt></g>
+            <g clipPath="url(#tertiary)"><Txt x={0} y={29} s={fit(word, 82, 292)} c="#c2520a">{word}</Txt></g>
           </Right>
         )}
         {/* cab */}
@@ -580,7 +580,7 @@ export const Truck: React.FC<Machine & {sign?: number; load?: React.ReactNode; t
         {[106, 258].map((q) => <circle key={q} cx={q} cy={-142} r={13} fill="#ff9c86" opacity={red ? 0 : 0.85} />)}
       </g>
       {[-222, -86, 178].map((q) => <Wheel key={q} x={q} y={-51} r={51} a={roll * 1.9} red={red} />)}
-      {hands && hands.map((h, i) => h && <Arm key={i} a={[i ? 220 : 70, -110]} b={inM(p, h)} c={red ? '#e23a28' : '#ffc05a'} fist={p.fist} />)}
+      {hands && hands.map((h, i) => h && <Arm key={i} a={[i ? 268 : 70, -112]} b={inM(p, h)} c={red ? '#e23a28' : '#ffc05a'} fist={p.fist} />)}
       {plate > 0 && <Right flip={flip} x={-128} y={-153}><Plate t={t} k={plate} q="Truck" s={70} /></Right>}
     </Body>
   );
