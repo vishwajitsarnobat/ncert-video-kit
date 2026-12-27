@@ -43,7 +43,7 @@ export const Kid: React.FC<KidP> = ({t, id, x, y, gh, mood = 'calm', was = mood,
         <Pic id={id} x={0} y={0} w={W} />
         <PaintedFace t={t} head={h} mood={mood} was={was} p={pr(t, since, since + 0.2, eio)} lx={lx} ly={ly} seed={seed} />
         {cap !== undefined && (
-          <g transform={`translate(${h.x + (h.turn ? 0 : 1) + (h.tilt ? 16 : 0) + (h.turn ? -14 : 0)} ${h.y - 74}) rotate(${h.tilt || 0})`}>
+          <g transform={`translate(${h.x + (h.turn ? 0 : 1) + (h.tilt ? 16 : 0) + (h.turn ? -14 : 0)} ${h.y - 86}) rotate(${h.tilt || 0})`}>
             <Cap turn={cap} s={1.12} side={h.turn ? -0.3 : 0} />
           </g>
         )}
@@ -222,7 +222,7 @@ export const Reach: React.FC<{x: number; y: number; from: P; bend?: number; k?: 
 /* ==== small props ==== */
 /** Dev's cap. 0,0 = the middle of its lower edge; about 220 wide. turn 0 = visor in front, 1 = at the back */
 export const Cap: React.FC<{turn?: number; s?: number; side?: number; short?: boolean}> = ({turn = 0, s = 1, side = 0, short}) => {
-  const f = turn * Math.PI, vx = Math.sin(f + side) * 104, front = Math.cos(f + side), vis = <path d={`M${vx - 84} 0Q${vx} ${-16} ${vx + 84} 0Q${vx + 70} ${10 + (short ? 12 : 30) * Math.abs(front)} ${vx} ${12 + (short ? 14 : 34) * Math.abs(front)}Q${vx - 70} ${10 + (short ? 12 : 30) * Math.abs(front)} ${vx - 84} 0Z`} fill="url(#cCoral)" stroke={OUT} strokeWidth={5.5} strokeLinejoin="round" />;
+  const f = turn * Math.PI, vx = Math.sin(f + side) * 104, front = Math.cos(f + side), vis = <path d={`M${vx - 84} 0Q${vx} ${-16} ${vx + 84} 0Q${vx + 70} ${10 + (short ? 12 : 20) * Math.abs(front)} ${vx} ${12 + (short ? 14 : 23) * Math.abs(front)}Q${vx - 70} ${10 + (short ? 12 : 20) * Math.abs(front)} ${vx - 84} 0Z`} fill="url(#cCoral)" stroke={OUT} strokeWidth={5.5} strokeLinejoin="round" />;
   return (
     <g transform={`scale(${s})`} strokeLinejoin="round">
       {front < 0 && front > -0.45 && vis}
@@ -267,7 +267,7 @@ export const Lid: React.FC<{x: number; y: number; R: number; rot?: number; ky?: 
   const c = Math.cos((flip * Math.PI) / 180), face = c >= 0 ? up : !up, sy = Math.max(0.05, Math.abs(c)), mir = (up ? 1 : -1) * (c < 0 ? -1 : 1), d = lidPath(R);
   const T = `scale(1 ${ky * sy}) rotate(${rot}) scale(${mir} 1)`, side = face ? '#c57a12' : '#1d5b97', hi = face ? '#fff7bf' : '#c8ecff';
   return (
-    <g>
+    <g data-lid={`${face ? 'yellow' : 'blue'} ${rot.toFixed(1)}`}>
       {shadow > 0 && <g transform={`translate(${x + shadow * 0.4} ${y + shadow}) scale(1 ${ky * sy}) rotate(${rot}) scale(${mir} 1)`}><path d={d} fill="#46467a" opacity={0.26} /></g>}
       <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
         {[1, 0.75, 0.5, 0.25].map((k) => <g key={k} transform={`translate(0 ${th * k}) ${T}`}><path d={d} fill={side} stroke={INK} strokeWidth={k === 1 ? 10 : 0} strokeLinejoin="round" /></g>)}
@@ -297,7 +297,7 @@ export const Hole: React.FC<{t: number; x: number; y: number; R: number; ky?: nu
 /** the ring of tiles round the hole, seen from above. on = which angle is lit; full = 0..1 the top tile turns over from 0° to 360°; mid = 0..1 the small 45° tile */
 export const TILE = 398;
 export const Tiles: React.FC<{t: number; x?: number; y?: number; lit?: Record<number, number>; full?: number; mid?: number; show?: number; part?: 'ring' | 'words'}> = ({t, x = 960, y = 540, lit = {}, full = 0, mid = 0, show = 1, part}) => (
-  <g transform={`translate(${x} ${y})`}>
+  <g transform={`translate(${x} ${y})`} data-lit={part === 'ring' ? undefined : [0, 90, 180, 270].filter((d) => (lit[d] || 0) > 0.5).join('+')}>
     {part !== 'words' && <g><circle r={466} fill="#5a5a86" opacity={0.16} cy={8} /><circle r={460} fill="#fdfaf0" stroke={INK} strokeWidth={6} />
     {[...Array(32)].map((_, i) => { const a0 = ((i * 11.25 - 90) * Math.PI) / 180, a1 = a0 + 0.186, p = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`; return <path key={i} d={`M${p(346, a0)}L${p(450, a0)}A450 450 0 0 1 ${p(450, a1)}L${p(346, a1)}A346 346 0 0 0 ${p(346, a0)}Z`} fill={i % 2 ? '#8fdde6' : '#4dbfd0'} stroke="#eafcff" strokeWidth={4} opacity={0.92} />; })}
     <circle r={338} fill="#fbf0d8" stroke="#c8b48c" strokeWidth={5} /></g>}
@@ -309,23 +309,23 @@ export const Tiles: React.FC<{t: number; x?: number; y?: number; lit?: Record<nu
           <rect x={-88} y={-39} width={176} height={86} rx={16} fill="#a1522d" opacity={0.35} />
           <rect x={-88} y={-44} width={176} height={86} rx={16} fill={k > 0.5 || (d === 0 && turned > 0.5) ? '#ffd23f' : CREAM} stroke={INK} strokeWidth={6} />
           <path d="M-72 -33H72" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
-          <Txt x={6} y={21} s={62} c={INK}>{word}</Txt>
+          <Txt x={-2} y={21} s={62} c={INK}>{word}</Txt>
         </g>
       );
     })}
     {part !== 'ring' && mid > 0 && (
       <g transform={`translate(${TILE * 0.7071} ${-TILE * 0.7071}) scale(${mid})`}>
-        <rect x={-74} y={-42} width={148} height={84} rx={16} fill="#ff8f77" stroke={INK} strokeWidth={6} /><path d="M-60 -31H60" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.7} /><Txt x={5} y={19} s={56} c={INK}>45°</Txt>
+        <rect x={-74} y={-42} width={148} height={84} rx={16} fill="#ff8f77" stroke={INK} strokeWidth={6} /><path d="M-60 -31H60" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.7} /><Txt x={-1} y={19} s={56} c={INK}>45°</Txt>
       </g>
     )}
   </g>
 );
 /** the slice of the turn already made: from 0° to `to` */
 export const Sweep: React.FC<{x: number; y: number; r: number; to: number; from?: number; o?: number; c?: string; fill?: number}> = ({x, y, r, to, from = 0, o = 1, c = '#ff7a5c', fill = 0.17}) => {
-  if (Math.abs(to - from) < 0.5 || o <= 0) return null;
+  if (Math.abs(to - from) < 13 || o <= 0) return null;
   const p = (a: number, R = r): P => [x + R * Math.sin((a * Math.PI) / 180), y - R * Math.cos((a * Math.PI) / 180)], e = Math.max(from, Math.min(to, from + 359.9) - 11), [x0, y0] = p(from), [x1, y1] = p(e), big = e - from > 180 ? 1 : 0, h = p(e - 0), t1 = p(e - 8, r - 26), t2 = p(e - 8, r + 26);
   return (
-    <g opacity={o}>
+    <g opacity={o} data-turn={to.toFixed(1)}>
       <path d={`M${x} ${y}L${x0} ${y0}A${r} ${r} 0 ${big} 1 ${x1} ${y1}Z`} fill={c} opacity={fill} />
       <path d={`M${x0} ${y0}A${r} ${r} 0 ${big} 1 ${x1} ${y1}`} fill="none" stroke={INK} strokeWidth={22} strokeLinecap="round" /><path d={`M${t1.join(' ')}L${h.join(' ')}L${t2.join(' ')}`} fill="none" stroke={INK} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
       <path d={`M${x0} ${y0}A${r} ${r} 0 ${big} 1 ${x1} ${y1}`} fill="none" stroke={c} strokeWidth={12} strokeLinecap="round" /><path d={`M${t1.join(' ')}L${h.join(' ')}L${t2.join(' ')}`} fill="none" stroke={c} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
@@ -401,7 +401,7 @@ export const Squirt: React.FC<{t: number; p: P; q: P; k: number; off?: number; w
 };
 
 /* ==== the crane ==== x = the trolley, hy = the hook; its lamp eyes look at lx,ly */
-export const Crane: React.FC<{t: number; x: number; hy: number; mast?: number; floor?: number; lx?: number; ly?: number; shut?: number; end?: number}> = ({t, x, hy, mast = 1720, floor = 915, lx = -0.4, ly = 1, shut = 0, end = 760}) => {
+export const Crane: React.FC<{t: number; x: number; hy: number; mast?: number; floor?: number; lx?: number; ly?: number; shut?: number; end?: number}> = ({t, x, hy, mast = 1720, floor = 915, lx = -0.4, ly = 1, shut = 0, end = 1180}) => {
   const bar = (len: number) => { const n = Math.round(len / 62); return <g><rect x={0} y={-24} width={len} height={48} rx={6} fill="url(#cGold)" stroke={INK} strokeWidth={6} /><path d={[...Array(n)].map((_, i) => `M${(i * len) / n + 5} 18L${((i + 0.5) * len) / n} -18L${((i + 1) * len) / n - 5} 18`).join('')} fill="none" stroke="#a9660c" strokeWidth={6} strokeLinejoin="round" /></g>; };
   return (
     <g>
@@ -509,7 +509,7 @@ export const Scoop: React.FC<{x: number; y: number; r?: number; c: string; a?: n
 
 /** a blown-up swim ring with a white floor: "order" and the number */
 export const SwimRing: React.FC<{t: number; x: number; y: number; s?: number; n: number; word?: number; hop?: number; a?: number}> = ({t, x, y, s = 1, n, word = 0, hop = 0, a = 0}) => (
-  <g transform={`translate(${x} ${y}) rotate(${a + sn(t, 3.4) * 2}) scale(${s * (1 + 0.14 * hop)} ${s * (1 - 0.08 * hop)})`}>
+  <g data-ring={n} transform={`translate(${x} ${y}) rotate(${a + sn(t, 3.4) * 2}) scale(${s * (1 + 0.14 * hop)} ${s * (1 - 0.08 * hop)})`}>
     <circle r={206} cx={8} cy={18} fill="#46467a" opacity={0.22} /><circle r={150} fill="#fffdf4" />
     {[...Array(10)].map((_, i) => { const p = (r: number, q: number) => `${r * Math.cos(q)} ${r * Math.sin(q)}`, a0 = (i * 36 * Math.PI) / 180, a1 = a0 + (36 * Math.PI) / 180; return <path key={i} d={`M${p(142, a0)}L${p(200, a0)}A200 200 0 0 1 ${p(200, a1)}L${p(142, a1)}A142 142 0 0 0 ${p(142, a0)}Z`} fill={i % 2 ? '#fffaf0' : '#f2705c'} />; })}
     <circle r={200} fill="none" stroke={INK} strokeWidth={7} /><circle r={142} fill="none" stroke={INK} strokeWidth={6} /><circle r={180} fill="none" stroke="#fff" strokeWidth={11} strokeDasharray="230 900" strokeDashoffset={-560} strokeLinecap="round" opacity={0.8} />
@@ -527,7 +527,7 @@ export const Banner: React.FC<{t: number; a: number; x0: number; x1: number; y: 
       <g transform={`translate(${cx} ${y}) scale(${p} 1)`}>
         <path d={d} transform="translate(6 16)" fill="#46467a" opacity={0.2} /><path d={d} fill="#fffaf0" stroke={INK} strokeWidth={6.5} strokeLinejoin="round" />
         <path d={`M${-w / 2 + 16} ${T + 18}Q0 ${T + 50 + f(0)} ${w / 2 - 16} ${T + 18}M${-w / 2 + 16} ${-T - 14}Q${-w * 0.25} ${-T + 14} 0 ${-T + 14 + f(0.4)}T${w / 2 - 16} ${-T - 14}`} fill="none" stroke="#f2705c" strokeWidth={9} strokeLinecap="round" />
-        <Txt x={0} y={58} s={s} c="#1f5f8e">{children}</Txt>
+        <Txt x={0} y={49} s={s * 0.94} c="#1f5f8e">{children}</Txt>
       </g>
     </g>
   );
