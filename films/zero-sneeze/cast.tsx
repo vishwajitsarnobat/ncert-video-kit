@@ -238,8 +238,8 @@ const Wig: React.FC<{t: number; d: number}> = ({t, d}) => (
     </g>
   </g>
 );
-export const ZeroTag: React.FC<{q?: string}> = ({q = '0'}) => (
-  <g strokeLinejoin="round"><path d="M-46 -34H34L52 -16V34H-46Z" transform="translate(3 7)" fill="#2b1a10" opacity={0.2} /><path d="M-46 -34H34L52 -16V34H-46Z" fill="url(#zPaper)" stroke={LINE} strokeWidth={5} /><circle cx={34} cy={-16} r={6} fill="#fff" stroke={LINE} strokeWidth={4} /><Txt x={-6} y={21} s={58} c="#c23a28">{q}</Txt></g>
+export const ZeroTag: React.FC<{q?: string; cord?: number}> = ({q = '0', cord}) => (
+  <g strokeLinejoin="round">{cord ? <g fill="none"><path d={`M34 -16Q${40} ${-16 - cord * 0.6} 4 ${-16 - cord}`} stroke={LINE} strokeWidth={9} /><path d={`M34 -16Q${40} ${-16 - cord * 0.6} 4 ${-16 - cord}`} stroke="#ffe9bd" strokeWidth={4} /></g> : null}<path d="M-46 -34H34L52 -16V34H-46Z" transform="translate(3 7)" fill="#2b1a10" opacity={0.2} /><path d="M-46 -34H34L52 -16V34H-46Z" fill="url(#zPaper)" stroke={LINE} strokeWidth={5} /><circle cx={34} cy={-16} r={6} fill="#fff" stroke={LINE} strokeWidth={4} /><Txt x={-6} y={21} s={58} c="#c23a28">{q}</Txt></g>
 );
 
 /* ---- small actors ---- */
@@ -303,7 +303,7 @@ export const Flower: React.FC<{t: number; x: number; y: number; s?: number; droo
         {mood === 'happy' || mood === 'wind' ? <g><g transform="translate(0 -10)"><Dots t={t} d={23} r={15} lx={wind ? 0.7 : sn(t, 3.3)} seed={1} /></g><path d={wind ? 'M-22 16Q2 52 28 14Z' : 'M-20 18Q0 40 20 18'} fill={wind ? '#5c1d24' : 'none'} stroke="#fff3cf" strokeWidth={6} />{wind && <path d="M-4 32Q-18 58 -34 48Q-28 32 -10 30Z" fill="#f58f8f" strokeWidth={4} />}</g>
           : mood === 'shock' ? <g><g transform="translate(0 -10)"><Dots t={t} d={24} r={19} seed={1} /></g><ellipse cy={28} rx={9} ry={13} fill="#5c1d24" /></g>
           : <g stroke="#fff3cf" strokeWidth={7} fill="none">{[-1, 1].map((d) => <path key={d} d={`M${d * 24 - 14} -8Q${d * 24} ${mood === 'tired' && yawn < 0.3 ? -2 : 6} ${d * 24 + 14} -8`} />)}{yawn > 0.05 ? <ellipse cy={24} rx={8 + 10 * yawn} ry={4 + 20 * yawn} fill="#5c1d24" /> : mood === 'sleep' ? <path d="M-10 24Q0 32 10 24" /> : <path d="M-14 30Q0 20 14 30" />}</g>}
-        {mood === 'sleep' && <circle cx={26} cy={8} r={10 + 16 * Math.abs(sn(t, 2.2))} fill="#dff5ff" opacity={0.85} stroke="#6fb4dc" strokeWidth={4} />}
+        {mood === 'sleep' && <circle cx={24 + 13 * Math.abs(sn(t, 2.2))} cy={34 + 9 * Math.abs(sn(t, 2.2))} r={7 + 15 * Math.abs(sn(t, 2.2))} fill="#dff5ff" opacity={0.85} stroke="#6fb4dc" strokeWidth={4} />}
       </g>
     </g>
   );
@@ -380,7 +380,7 @@ export const Card: React.FC<{t: number; job: Job; x: number; y: number; s?: numb
       {job === 'garden' && <g><Can t={t} x={-30} y={6} s={0.62} a={14} /><g transform="translate(70 80) scale(.3)"><Flower t={t} x={0} y={0} pot={false} /></g>{[0, 1, 2].map((i) => { const k = (t * 1.2 + i / 3) % 1; return <circle key={i} cx={56 + i * 8} cy={-16 + k * 40} r={5} fill="#59b7e0" stroke="none" opacity={1 - k} />; })}</g>}
       {job === 'dust' && <g><Total t={t} x={-34} y={80} s={0.3} mood="warm" shadow={false} /><g transform={`translate(58 -34) rotate(${-34 + sn(t, 0.9) * 9})`}><Duster s={0.62} /></g></g>}
     </g>
-    {price ? <g transform="translate(0 282)"><circle cx={0} cy={4} r={54} fill="#a8641f" /><circle r={54} fill="url(#zBell)" /><circle r={44} fill="none" stroke="#d3902f" strokeWidth={3} /><g stroke="none"><Txt x={0} y={15} s={price.length > 1 ? 42 : 50} c="#7a2f1c">{price}</Txt></g></g> : blank ? null : <Heart x={0} y={280} s={0.52} />}
+    {price ? <g transform="translate(0 282)"><circle cx={0} cy={4} r={68} fill="#a8641f" /><circle r={68} fill="url(#zBell)" /><circle r={58} fill="none" stroke="#d3902f" strokeWidth={3} /><g stroke="none"><Txt x={0} y={19} s={54} c="#7a2f1c">{price}</Txt></g></g> : blank ? null : <Heart x={0} y={280} s={0.52} />}
   </g>
 );
 export const Duster: React.FC<{s?: number}> = ({s = 1}) => <g transform={`scale(${s})`} stroke={LINE} strokeWidth={6} strokeLinejoin="round"><rect x={-7} y={36} width={14} height={92} rx={7} fill="url(#zWood)" /><path d={fluff(44, 13, 0, 4, 0.3, 0.82, 1.5)} transform="translate(0 -24)" fill="url(#zPetal)" /><path d="M-14 -50Q-6 -20 -12 14M12 -56Q8 -20 12 16" fill="none" stroke="#d9891c" strokeWidth={5} strokeLinecap="round" /><rect x={-15} y={30} width={30} height={20} rx={7} fill={RED} /></g>;
@@ -394,7 +394,7 @@ export const Plank: React.FC<{x: number; y: number; w: number; h?: number; name:
       <g fill="none" stroke="#8a5228" strokeWidth={3.5} opacity={0.45} strokeLinecap="round"><path d={`M${-w / 2 + 24} ${-h * 0.24}Q${-w * 0.2} ${-h * 0.36} ${w * 0.1} ${-h * 0.26}T${w / 2 - 30} ${-h * 0.28}M${-w / 2 + 26} ${h * 0.3}Q${-w * 0.1} ${h * 0.2} ${w * 0.15} ${h * 0.32}T${w / 2 - 24} ${h * 0.26}`} /></g>
       <path d={`M${-w / 2 + 18} ${-h / 2 + 11}H${w / 2 - 18}`} stroke="#ffdca6" strokeWidth={6} strokeLinecap="round" opacity={0.7} />
       {pegs.map((q) => <g key={q}><rect x={q - 9} y={h / 2 - 12} width={18} height={34} rx={8} fill="url(#zBrass)" strokeWidth={5} /></g>)}
-      {flash > 0 && <ellipse rx={W * 0.62} ry={h * 0.62} fill="#fff2a0" stroke="none" opacity={flash * 0.6} />}
+      {flash > 0 && <ellipse rx={Math.min(W * 0.62, w / 2 - 10)} ry={h * 0.46} fill="#fff2a0" stroke="none" opacity={flash * 0.6} />}
       {hot > 0 && <g stroke="none"><clipPath id={id}><rect x={-W / 2 - 14} y={-h} width={(W + 28) * hot} height={h * 2} /></clipPath><g clipPath={`url(#${id})`}><Txt x={0} y={s * 0.33 + 3} s={s} c="#ffe6bb">{name}</Txt><Txt x={0} y={s * 0.33} s={s} c="#4a1f0c">{name}</Txt></g>{hot < 1 && <g><circle cx={-W / 2 - 14 + (W + 28) * hot} r={26} fill="#ffb13d" opacity={0.6} /><circle cx={-W / 2 - 14 + (W + 28) * hot} r={12} fill="#fff6c2" /></g>}</g>}
     </g>
   );
@@ -497,8 +497,13 @@ export const HeartHand: React.FC<{t: number; x: number; y: number; s?: number; b
 export const Splash: React.FC<{t: number; a: number; x: number; y: number; s?: number; c?: string; n?: number; seed?: number}> = ({t, a, x, y, s = 1, c = '#8ed4ee', n = 22, seed = 0}) => {
   const d = t - a;
   if (d < 0 || d > 1.3) return null;
+  const h = bump(d, 0, 0.78), edge = mixc(c, '#1f3a5a', 0.55);
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {d < 0.75 && <path d={`M-150 10Q-90 ${-60 - 340 * bump(d, 0, 0.75)} -56 ${-190 * bump(d, 0, 0.75)}Q-20 ${-520 * bump(d, 0, 0.75)} 0 ${-460 * bump(d, 0, 0.75)}Q24 ${-560 * bump(d, 0, 0.75)} 60 ${-200 * bump(d, 0, 0.75)}Q96 ${-50 - 330 * bump(d, 0, 0.75)} 150 10Q0 44 -150 10Z`} fill={c} stroke={mixc(c, '#1f4a6a', 0.6)} strokeWidth={6} strokeLinejoin="round" opacity={0.92} />}
+    {d < 0.78 && [0, 1].map((top) => <g key={top} fill={top ? c : edge} stroke={top ? c : edge} strokeWidth={top ? 0 : 13} strokeLinejoin="round">
+      <ellipse cy={8} rx={150 * Math.min(1, 0.6 + h)} ry={26 + 20 * h} />
+      {[-3, -2, -1, 0, 1, 2, 3].map((q) => { const H = (470 - 34 * q * q + 70 * (rnd(q + 9 + seed) - 0.5)) * bump(d, 0.012 * Math.abs(q), 0.78), x0 = q * 34, x1 = q * (44 + 62 * cl(d / 0.5)) + 10 * sn(t, 0.5, q * 0.2), w = 34, n1 = 11, r = 15 + 9 * rnd(q + 20 + seed); return H < 24 ? null : <g key={q}><path d={`M${x0 - w} 12Q${x0 - n1 * 1.4 + (x1 - x0) * 0.12} ${-H * 0.5} ${x1 - n1} ${-H}L${x1 + n1} ${-H}Q${x0 + n1 * 1.4 + (x1 - x0) * 0.12} ${-H * 0.5} ${x0 + w} 12Z`} /><circle cx={x1} cy={-H} r={r} /></g>; })}
+    </g>)}
+    {d < 0.6 && <g fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.6}>{[-1, 1].map((q) => <path key={q} d={`M${q * 34 - 8} -30Q${q * 34 - 6} ${-170 * h} ${q * 60 - 6} ${-330 * h}`} />)}</g>}
     {[...Array(n)].map((_, i) => { const g = -Math.PI * (0.12 + 0.76 * rnd(i + seed)), v = 420 + 520 * rnd(i * 3 + seed), X = Math.cos(g) * v * d, Y = Math.sin(g) * v * d + 900 * d * d; return Y > 60 ? null : <circle key={i} cx={X} cy={Y} r={7 + 14 * rnd(i * 7 + seed)} fill={c} stroke={mixc(c, '#1f4a6a', 0.6)} strokeWidth={4} />; })}
   </g>;
 };
