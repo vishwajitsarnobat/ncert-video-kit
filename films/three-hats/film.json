@@ -1,0 +1,59 @@
+{
+ "title": "Can a Goose Be the Thief, the Police and the Judge?",
+ "chapter": "6-fees1-10",
+ "topic": "Three Organs of Government",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4,
+ "concepts": [
+  "The legislature makes laws, the executive puts them into action, the judiciary decides if a law has been broken",
+  "If one person or group holds all three powers, nobody can stop them when they go wrong",
+  "The three organs work together but are kept separate, so that each can check the others"
+ ],
+ "mustSay": [
+  "legislature",
+  "executive",
+  "judiciary",
+  "three organs of government",
+  "separate",
+  "checks and balances"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.7,
+  "5": 0.6,
+  "6": 0.6,
+  "8": 0.7,
+  "9": 0.5,
+  "10": 0.6,
+  "16": 2.0
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright comic crime story about a pompous goose in a garden skyscraper, no vocals, 114 BPM, B flat major. Clarinet and bass clarinet for the goose, pizzicato strings, brushed drums, light tabla, vibraphone, toy trumpet. 0-10s sly detective tiptoe; 10-44s pompous little march, slightly too grand; 44-53s silly chase in circles; 53-86s the march grows huge, lopsided and wobbly; 86-92s it leans, topples and stops; 92-123s fresh and clear, three instruments taking turns and then fitting together; 123-138s confident and playful; 138-154s a ticking thinking pause and a bright answer; 154-170s sly tiptoe again, one held breath, clean comic ending.",
+  "dips": [
+   {
+    "from": "0:So",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "8:start",
+    "to": "8:end",
+    "level": 0.4
+   },
+   {
+    "from": "10:Flop",
+    "to": "10:end",
+    "level": 0.3
+   },
+   {
+    "from": "16:start",
+    "to": "16:end",
+    "level": 0.5
+   }
+  ]
+ }
+}

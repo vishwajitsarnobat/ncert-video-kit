@@ -1,0 +1,98 @@
+{
+ "palette": "clear sky blue, sunny marigold yellow, crisp white marble, fresh leaf green plants, coral, polished brass, lilac, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "TOP ROW: figures 1 to 6. BOTTOM ROW: figures 7 to 11. Figures 1 to 3 are the same Indian girl of eleven, identical in all three: light-brown skin, short straight black hair cut in a neat bob to the chin, a mustard-yellow sleeveless dress to the knee over a white T-shirt, white socks, coral shoes. Figures 4 and 5 are the same Indian boy of twelve, identical in both: warm brown skin, short wavy black hair, a royal-blue cotton kurta to the knee, slim white trousers, tan sandals. Figures 6 to 8 are the same Indian girl of twelve, identical in all three: medium-brown skin, long black hair in one low side plait, thin round gold spectacle frames with clear empty lenses, a lilac kurta to the knee with white embroidery, white trousers, white shoes. All three children are the same height and have children's proportions: a big head, narrow shoulders, short legs. The top of every head is smooth and free, with no hats, hairbands or caps. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes, feet flat on the ground, with a wide empty gap to its neighbours; no figure touches another. EVERY face, also of old people and of people in a group, is an empty oval of plain skin: no mouth, no closed eyes, no eyebrows, no nose, no wrinkles, no beard, no moustache, no red cheeks.",
+   "items": [
+    {
+     "name": "riyacross",
+     "draw": "the girl in mustard standing, very cross, body and head turned three-quarters to the viewer's right, one arm stretched straight out to the right at shoulder height with a pointing finger, the other fist on her hip"
+    },
+    {
+     "name": "riyathink",
+     "draw": "the girl in mustard standing, facing the viewer, thinking: one hand on her chin below the face, the other arm folded across her waist"
+    },
+    {
+     "name": "riyalaugh",
+     "draw": "the girl in mustard doubled up with fun, facing the viewer, both hands on her stomach, shoulders raised, the face still a completely blank oval WITHOUT a mouth"
+    },
+    {
+     "name": "zubinready",
+     "draw": "the boy standing, facing the viewer, both forearms held out in front of him at waist height, a little apart, both palms open and up as if ready to receive something, hands EMPTY"
+    },
+    {
+     "name": "zubinspoon",
+     "draw": "the boy standing proudly, body and head turned three-quarters to the viewer's left, one arm raised high holding up one large shiny silver spoon like a detective's proof, the other hand on his hip"
+    },
+    {
+     "name": "meenalready",
+     "draw": "the girl in lilac standing, facing the viewer, both forearms held out in front of her at waist height, a little apart, both palms open and up as if ready to receive something, hands EMPTY"
+    },
+    {
+     "name": "meenallisten",
+     "draw": "the girl in lilac standing calmly, body and head turned three-quarters to the viewer's right, head tipped a little to one side, listening, hands folded together in front of her waist"
+    },
+    {
+     "name": "meenaltip",
+     "draw": "the girl in lilac standing, body and head turned three-quarters to the viewer's right, one arm stretched straight forward to the right at chest height with a flat palm facing right as if pushing a board over, the hand EMPTY, the other hand relaxed at her side"
+    },
+    {
+     "name": "lift",
+     "draw": "three grown-up Indian neighbours standing in a row very close together, shoulders touching, so that they are one single connected group, all facing the viewer, every face fully visible: on the left a very serious tall man in a navy suit holding a brown briefcase, in the middle a clean-shaven grandfather with white hair in a cream kurta and coral waistcoat with both arms spread out wide like the wings of a bird IN FRONT of his two neighbours, on the right a very serious woman in a sky-blue sari with a handbag"
+    },
+    {
+     "name": "team",
+     "draw": "a team of four Indian children of about ten standing close together with their arms round each other's shoulders, one single connected group, all facing the viewer, every face fully visible and the space above every head free: a boy in a coral shirt and navy shorts, a girl in a yellow frock, a boy in a white kurta, a girl in a sky-blue top and navy skirt with two short plaits"
+    },
+    {
+     "name": "officer",
+     "draw": "a friendly young Indian traffic police officer, an adult, a head taller than the children, bareheaded with short neat black hair, crisp plain white uniform shirt with short sleeves, navy trousers, black belt and shoes, white gloves, no badge and no writing, standing facing the viewer, one arm raised in front with the flat gloved palm towards the viewer as a stop sign beside the head, not hiding the face, the other arm relaxed"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one tall, bright, elegant garden apartment tower in a modern Indian city, with plants on every balcony. No flags, no emblems, no statues.",
+   "items": [
+    {
+     "name": "hall",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the entrance hall of the tower seen exactly straight on: high white walls, a glass roof with blue sky, big plants and flowering creepers at the far left and far right; in the exact centre, far back, one round low white marble fountain with a small sparkling jet and one clean simple round basin; a very wide polished pale marble floor fills the bottom third from edge to edge and is completely EMPTY, no furniture"
+    },
+    {
+     "name": "tower",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the tower from outside on a brilliant sunny day, seen straight on from mid-height, filling the picture: white walls with rows of balconies full of flowers and small trees on the left and on the right, and in the exact centre one broad straight vertical glass lift shaft with slim white frames running from the bottom edge to the top edge of the picture, the shaft EMPTY with no lift cabin in it; narrow strips of blue sky with far city towers at both side edges"
+    },
+    {
+     "name": "roof",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the roof garden of the tower set for a birthday party, seen exactly straight on: huge blue sky with small clouds and a far-away soft city skyline, a white pergola with flower garlands, plain coloured balloons and plain triangle bunting at the far left and far right, fruit trees in white pots; in the centre one long table with a clean white cloth and NOTHING on it, its flat top at one third of the picture height from the bottom; a pale stone terrace floor along the bottom"
+    },
+    {
+     "name": "kitchen",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a bright modern kitchen in the tower seen exactly straight on: a big window with blue sky and herbs in the middle of the back wall, white cupboards, brass pans and copper bowls on shelves at the far left and far right, a big white oven at the right edge; across the lower third a long pale marble worktop running from edge to edge, seen from the front, its top completely EMPTY"
+    }
+   ]
+  }
+ ]
+}
