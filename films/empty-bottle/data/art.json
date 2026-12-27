@@ -1,0 +1,82 @@
+{
+ "farmer": [
+  831,
+  1471,
+  "webp"
+ ],
+ "farmerup": [
+  758,
+  1438,
+  "webp"
+ ],
+ "farmerlaugh": [
+  626,
+  1452,
+  "webp"
+ ],
+ "fix": [
+  848,
+  1109,
+  "webp"
+ ],
+ "farida": [
+  704,
+  1480,
+  "webp"
+ ],
+ "raincoats": [
+  889,
+  962,
+  "webp"
+ ],
+ "hungry": [
+  1400,
+  637,
+  "webp"
+ ],
+ "frozen": [
+  1400,
+  641,
+  "webp"
+ ],
+ "farm": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "farm_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "factory": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "factory_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "terrace": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "terrace_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "road": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "road_blur": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}

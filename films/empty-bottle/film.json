@@ -1,0 +1,59 @@
+{
+ "title": "Who Stopped the Ketchup?",
+ "chapter": "6-fees1-14",
+ "topic": "Interdependence Among Sectors",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "concepts": [
+  "Primary activities take things straight from nature, secondary activities turn raw materials into new products, tertiary activities give services",
+  "If any one sector stops, the others are stuck",
+  "The sectors form a circle, not a line: this is called interdependence"
+ ],
+ "mustSay": [
+  "primary sector",
+  "secondary sector",
+  "tertiary sector",
+  "raw materials",
+  "services",
+  "interdependence"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.7,
+  "5": 0.5,
+  "8": 0.6,
+  "9": 1.0,
+  "10": 0.6,
+  "13": 2.0,
+  "15": 1.0
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a fast, colourful animated comedy about a tractor, a tomato-squashing machine and a truck, no vocals, 120 BPM, G major. Tuba for the tractor, bouncy synth-marimba for the machine, muted trumpet for the truck, pizzicato strings, dholak, hand claps, ukulele. 0-10s party that deflates; 10-50s three cheeky solos, each trying to be louder; 50-94s holiday ukulele interrupted three times by growing chaos; 94-102s a quiet, sorry hush; 102-122s warm, one instrument helping another; 122-129s all three lock together in one perfect groove; 129-144s a ticking thinking pause and a bright answer; 144-165s party build-up, a held breath, one giant splat, happy clean ending.",
+  "dips": [
+   {
+    "from": "0:That",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "9:start",
+    "to": "9:end",
+    "level": 0.3
+   },
+   {
+    "from": "13:start",
+    "to": "13:end",
+    "level": 0.5
+   },
+   {
+    "from": "15:Shake",
+    "to": "15:end",
+    "level": 0.35
+   }
+  ]
+ },
+ "ending": 7.4
+}
