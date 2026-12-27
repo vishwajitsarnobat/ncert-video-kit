@@ -66,6 +66,8 @@ export const Paint: React.FC = () => (
     <R2 id="rBrass" c={['#fff6cf', '#f3c552', '#b4781f']} />
     <R2 id="rDial" c={['#ffffff', '#fff7e2', '#f1dfb8']} />
     <R2 id="rEye" c={['#ffffff', '#fffaf0', '#e6dcc8']} />
+    <radialGradient id="rGlow"><stop offset="0" stopColor="#fffbe0" /><stop offset="0.5" stopColor="#fffbe0" stopOpacity="0.8" /><stop offset="1" stopColor="#fffbe0" stopOpacity="0" /></radialGradient>
+    <radialGradient id="rPink"><stop offset="0" stopColor="#ff9db8" stopOpacity="0.95" /><stop offset="1" stopColor="#ffd0dc" stopOpacity="0" /></radialGradient>
     <R2 id="rCherry" c={['#ff9a8a', '#e8323c', '#a3162b']} />
     <R2 id="rMango" c={['#fff0a0', '#ffc63d', '#f39a1e']} />
     <V2 id="gTub" c={['#d9fff0', '#8fe0c4', '#58bfa0']} />
@@ -166,7 +168,7 @@ const DoorFace: React.FC<Look & {t: number}> = ({t, lid = 0.62, lx = 0, ly = 0, 
           {happy > 0.5 && <path d="M-36 14Q0 -36 36 14" fill="none" stroke={INK} strokeWidth={11} />}
           <circle r={56} fill="none" stroke={INK} strokeWidth={5} />
           {/* a carved wooden brow */}
-          <g transform={`translate(0 ${-72 - brow * 14}) rotate(${d * brow * -13})`}><path d={`M${-d * 66} 14Q${-d * 30} -20 ${d * 58} -12Q${d * 74} -4 ${d * 62} 8Q${d * 10} 2 ${-d * 60} 26Q${-d * 74} 26 ${-d * 66} 14Z`} fill="url(#gWoodV)" stroke={INK} strokeWidth={6} /></g>
+          <g transform={`translate(0 ${-72 - brow * 14}) rotate(${d * brow * 11})`}><path d={`M${-d * 66} 14Q${-d * 30} -20 ${d * 58} -12Q${d * 74} -4 ${d * 62} 8Q${d * 10} 2 ${-d * 60} 26Q${-d * 74} 26 ${-d * 66} 14Z`} fill="url(#gWoodV)" stroke={INK} strokeWidth={6} /></g>
         </g>
       ))}
       {/* the knocker is a nose */}
@@ -261,7 +263,7 @@ export const Frame: React.FC<{t: number; heart?: number}> = ({t, heart = 0}) => 
     <path d="M-372 -800H372V-842Q372 -852 356 -852H-356Q-372 -852 -372 -842Z" fill="url(#gWoodV)" stroke={INK} strokeWidth={6} />
     <path d="M-210 -852C-150 -856 -110 -905 0 -908C110 -905 150 -856 210 -852Z" fill="url(#gWoodV)" stroke={INK} strokeWidth={6} />
     {[-316, 316].map((x) => <g key={x}><path d={`M${x - 14} -30V-770M${x + 14} -30V-770`} stroke="#8a4d20" strokeWidth={4} opacity={0.5} />{[-740, -60].map((y) => <circle key={y} cx={x} cy={y} r={11} fill="url(#rBrass)" stroke={INK} strokeWidth={4} />)}<rect x={x - 44} y={-26} width={88} height={26} rx={5} fill="url(#gBrass)" stroke={INK} strokeWidth={5} /></g>)}
-    {heart > 0 && <circle cy={-872} r={120 * heart} fill="#ffd0dc" opacity={0.55 * heart} />}
+    {heart > 0 && <circle cy={-872} r={150 * heart} fill="url(#rPink)" opacity={0.9 * heart} />}
     <g transform={`translate(0 -872) scale(${1 + 0.35 * heart * (1 + 0.25 * sn(t, 0.7))})`}><path d="M0 22C-34 0 -26 -24 -11 -22C-4 -21 0 -14 0 -10C0 -14 4 -21 11 -22C26 -24 34 0 0 22Z" fill={mixc('#c98a7a', '#ff3f6e', heart)} stroke={INK} strokeWidth={4.5} /><path d="M-13 -13q4 -5 7 -1" stroke="#fff" strokeWidth={3.5} opacity={0.3 + 0.7 * heart} fill="none" strokeLinecap="round" /></g>
   </g>
 );
@@ -308,7 +310,7 @@ export const Drips: React.FC<{t: number; x: number; y: number; w: number; h: num
 );
 
 /* ==== seen from above: the hinge is at 0,0; the shut door points left and opens clockwise ==== */
-export const Plan: React.FC<{t: number; open: number; len?: number; part?: number; ghost?: number; path?: number; eyes?: P; marks?: number; r?: number}> = ({t, open, len = 560, part = 0, ghost = 0, path = 0, eyes = [0, 0], marks = 0, r = 1900}) => {
+export const Plan: React.FC<{t: number; open: number; len?: number; part?: number; ghost?: number; path?: number; eyes?: P; marks?: number; r?: number; bold?: number}> = ({t, open, len = 560, part = 0, ghost = 0, path = 0, eyes = [0, 0], marks = 0, r = 1900, bold = 1}) => {
   const id = uid(), T = 140;
   const at = (q: number, d: number): P => { const [x, y] = dir(q - 0.25, d); return [x, y]; };
   const sec = (d: number, q: number) => { const [x, y] = at(q, d); return `M0 0H${-d}A${d} ${d} 0 0 1 ${n1(x)} ${n1(y)}Z`; };
@@ -325,8 +327,8 @@ export const Plan: React.FC<{t: number; open: number; len?: number; part?: numbe
       {part > 0 && open > 0.002 && <path data-wedge={open.toFixed(4)} d={sec(len * 0.96 * part, open)} fill={PART} opacity={0.62} stroke="#b83f28" strokeWidth={6} />}
       <path d={`M0 0H${-len}`} stroke="#fff" strokeWidth={15} strokeLinecap="round" /><path d={`M0 0H${-len}`} stroke="#d8403a" strokeWidth={8} strokeDasharray="20 16" strokeLinecap="round" />
       {marks > 0 && [0.25, 0.5].map((q) => { const [x, y] = at(q, len); return <path key={q} d={`M0 0L${x} ${y}`} stroke={NAVY} strokeWidth={7} strokeDasharray="6 18" strokeLinecap="round" opacity={0.6 * marks} />; })}
-      {path > 0 && (() => { const q = path, [x, y] = at(q, len + 6); return <g><path d={`M${-len - 6} 0A${len + 6} ${len + 6} 0 0 1 ${x} ${y}`} fill="none" stroke="#fff" strokeWidth={18} strokeLinecap="round" /><path d={`M${-len - 6} 0A${len + 6} ${len + 6} 0 0 1 ${x} ${y}`} fill="none" stroke="#2f7fd0" strokeWidth={10} strokeDasharray="4 26" strokeLinecap="round" /></g>; })()}
-      {ghost > 0 && <g transform={`rotate(${ghost * 360})`} opacity={0.55}><rect x={-len} y={-20} width={len} height={40} rx={8} fill="#9fe6df" stroke="#fff" strokeWidth={6} strokeDasharray="18 12" /></g>}
+      {path > 0 && (() => { const q = path, [x, y] = at(q, len + 6); return <g><path d={`M${-len - 6} 0A${len + 6} ${len + 6} 0 0 1 ${x} ${y}`} fill="none" stroke="#fff" strokeWidth={18 * bold} strokeLinecap="round" /><path d={`M${-len - 6} 0A${len + 6} ${len + 6} 0 0 1 ${x} ${y}`} fill="none" stroke="#2f7fd0" strokeWidth={10 * bold} strokeDasharray={`${4 * bold} ${22 * bold}`} strokeLinecap="round" /></g>; })()}
+      {ghost > 0 && <g transform={`rotate(${ghost * 360})`} opacity={0.8}><rect x={-len} y={-20 - 4 * bold} width={len} height={40 + 8 * bold} rx={8} fill="#7fdcd4" stroke="#fff" strokeWidth={6 * bold} strokeDasharray="18 12" /></g>}
       <g transform={`rotate(${open * 360})`} data-plan={open.toFixed(4)}>
         <rect x={-len} y={-12} width={len + 6} height={48} rx={9} fill="#2b1a10" opacity={0.2} />
         <rect x={-len} y={-23} width={len + 6} height={46} rx={9} fill="url(#gPanel)" stroke={INK} strokeWidth={6} /><path d={`M${-len + 14} -12H-14`} stroke="#aef3ea" strokeWidth={6} strokeLinecap="round" />
@@ -467,8 +469,8 @@ export const Arm: React.FC<{len: number; d: number}> = ({len, d}) => (
     <path d={`M2 44L7 ${-len * 0.62}Q34 ${-len * 0.65} 63 ${-len * 0.62}L80 44Z`} fill="#ffc83f" stroke={INK} strokeWidth={6} /><path d={`M7 ${-len * 0.58}Q34 ${-len * 0.61} 63 ${-len * 0.58}`} fill="none" stroke="#e4583f" strokeWidth={9} /><path d={`M18 20L20 ${-len * 0.52}`} stroke="#fff0b5" strokeWidth={8} opacity={0.8} />
   </g>
 );
-export const Halo: React.FC<{t: number; x: number; y: number; r: number; o?: number}> = ({t, x, y, r, o = 1}) => o <= 0 ? null : (
-  <g opacity={o} transform={`translate(${x} ${y}) rotate(${t * 9})`}>{[...Array(14)].map((_, i) => <path key={i} d={`M0 0L${-r * 0.1} ${-r}H${r * 0.1}Z`} fill="#fff7c9" opacity={0.55} transform={`rotate(${(i * 360) / 14})`} />)}<circle r={r * 0.55} fill="#fffbe0" opacity={0.7} /></g>
+export const Halo: React.FC<{t: number; x: number; y: number; r: number; o?: number; rays?: boolean}> = ({t, x, y, r, o = 1, rays = true}) => o <= 0 ? null : (
+  <g opacity={o} transform={`translate(${x} ${y}) rotate(${t * 9})`}>{rays && [...Array(14)].map((_, i) => <path key={i} d={`M0 0L${-r * 0.1} ${-r}H${r * 0.1}Z`} fill="#fff7c9" opacity={0.55} transform={`rotate(${(i * 360) / 14})`} />)}<circle r={r * 0.95} fill="url(#rGlow)" /></g>
 );
 export const Puff: React.FC<{t: number; a: number; x: number; y: number; d?: number; s?: number}> = ({t, a, x, y, d = 1, s = 1}) => { const q = (t - a) / 0.8; return q <= 0 || q >= 1 ? null : <g opacity={1 - q * q}>{[0, 1, 2].map((i) => <circle key={i} cx={x + d * (20 + eo(q) * (50 + i * 26)) * s} cy={y - i * 7 * s - q * 20} r={(12 + 15 * eo(q) - i * 2) * s} fill="#fff" stroke="#b9cbd6" strokeWidth={3} />)}</g>; };
 export const Twinkle: React.FC<{t: number; a: number; x: number; y: number; r?: number}> = ({t, a, x, y, r = 30}) => <Spark x={x} y={y} r={r * bump(t, a, a + 0.6)} c="#fff" />;
