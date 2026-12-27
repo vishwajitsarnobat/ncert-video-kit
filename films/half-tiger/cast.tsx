@@ -226,9 +226,11 @@ export const Easel: React.FC<{plain?: boolean}> = () => (
 /** a mirror standing on the drawing along x = m, seen from the left: its glass shows exactly what is on its left, reflected (x goes to 2m - x).
  *  children = the drawing on the board, in steps. up = 0 standing .. 1 lifted off */
 export const MW = 14;
-export const Mirror: React.FC<{m: number; up?: number; o?: number; children: any}> = ({m, up = 0, o = 1, children}) => {
+/** grip = where his two hands are (in steps): the soft strap of the mirror runs through both */
+export const Mirror: React.FC<{m: number; up?: number; o?: number; grip?: P[]; children: any}> = ({m, up = 0, o = 1, grip, children}) => {
   const id = uid(), T = -12.4, B = 10.4, s = 0.5;
   if (up >= 1 || o <= 0) return null;
+  const [[gx, gy], [hx, hy]] = grip ?? [[m + MW + 0.9, 0.6], [m + MW + 1.4, 5.6]], e = m + MW + 0.2, strap = `M${e} ${gy - 0.7}C${mix(e, gx, 0.6)} ${gy - 0.9} ${gx + 0.35} ${gy - 0.3} ${gx + 0.45} ${gy + 0.5}C${gx + 0.7} ${mix(gy, hy, 0.5)} ${hx + 0.15} ${mix(gy, hy, 0.6)} ${hx} ${hy}C${hx - 0.2} ${hy + 0.7} ${mix(e, hx, 0.4)} ${hy + 1} ${e} ${hy + 1}`;
   const pane = `M${m} ${T}L${m + MW} ${T - s}V${B - s}L${m} ${B}Z`;
   return (
     <g transform={`translate(0 ${-up * 32})`} opacity={o} strokeLinejoin="round" strokeLinecap="round">
@@ -243,8 +245,8 @@ export const Mirror: React.FC<{m: number; up?: number; o?: number; children: any
       {[[1.02, INK], [0.68, '#f0705a'], [0.2, '#ffc2b2']].map(([w, c], i) => <path key={i} d={`M${m} ${T}L${m + MW} ${T - s}V${B - s}L${m} ${B}`} fill="none" stroke={c as string} strokeWidth={w as number} transform={i === 2 ? 'translate(-.08 -.12)' : undefined} />)}
       {/* the edge of the glass, standing on the drawing */}
       <path d={`M${m} ${T}V${B}`} stroke="#3f8fb5" strokeWidth={0.34} opacity={0.75} /><path d={`M${m} ${T}V${B}`} stroke="#f4feff" strokeWidth={0.17} />
-      {/* a smooth handle for the lower hand */}
-      {[[0.95, INK], [0.6, '#f0705a']].map(([w, c], i) => <path key={i} d={`M${m + MW + 0.2} 0.4C${m + MW + 2.4} 0.2 ${m + MW + 2.4} 6.6 ${m + MW + 0.2} 6.4`} fill="none" stroke={c as string} strokeWidth={w as number} />)}
+      {/* a soft strap for both hands */}
+      {[[0.95, INK], [0.6, '#f0705a']].map(([w, c], i) => <path key={i} d={strap} fill="none" stroke={c as string} strokeWidth={w as number} />)}
       {[T, B].map((y) => <rect key={y} x={m - 0.55} y={y - 0.5} width={1.1} height={1} rx={0.35} fill="url(#wood)" stroke={INK} strokeWidth={0.17} />)}
     </g>
   );
@@ -389,7 +391,7 @@ export const Pot: React.FC<{x: number; y?: number; s?: number; c?: string; tip?:
   </g>
 );
 /** an hour glass with golden sand. a = its turn in degrees, p = how much has run down */
-export const Timer: React.FC<{x: number; y: number; s?: number; a?: number; p?: number}> = ({x, y, s = 1, a = 0, p = 0}) => (
+export const Timer: React.FC<{x: number; y: number; s?: number; a?: number; p?: number; awake?: number; look?: number}> = ({x, y, s = 1, a = 0, p = 0, awake = 0, look = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${a} 0 -90)`} stroke={INK} strokeWidth={5} strokeLinejoin="round">
     <path d="M-46 -166C-46 -110 -8 -104 -8 -90C-8 -76 -46 -70 -46 -14H46C46 -70 8 -76 8 -90C8 -104 46 -110 46 -166Z" fill="#eafaff" fillOpacity={0.85} />
     <path d={`M${-40 + p * 26} ${-140 + p * 30}Q0 ${-146 + p * 34} ${40 - p * 26} ${-140 + p * 30}C36 -112 8 -106 7 -92H-7C-8 -106 -36 -112 ${-40 + p * 26} ${-140 + p * 30}Z`} fill="url(#sand)" stroke="none" />
@@ -398,6 +400,9 @@ export const Timer: React.FC<{x: number; y: number; s?: number; a?: number; p?: 
     {[-172, -8].map((q) => <rect key={q} x={-60} y={q - 10} width={120} height={20} rx={8} fill="url(#wood)" />)}
     {[-54, 54].map((q) => <path key={q} d={`M${q} -162V-18`} stroke="url(#brass)" strokeWidth={8} />)}
     <path d="M-28 -148Q-30 -124 -16 -112" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+    {/* it sleeps upside down, and wakes with a fright */}
+    {[-17, 17].map((q) => <g key={q} transform={`translate(${q} -138)`}>{awake > 0.5 ? <><ellipse rx={13 + awake * 2} ry={15 + awake * 3} fill="#fff" strokeWidth={4} /><circle cx={look * 5} cy={3} r={6} fill={INK} stroke="none" /></> : <path d="M-10 -2Q0 -11 10 -2" fill="none" strokeWidth={4.5} strokeLinecap="round" />}</g>)}
+    {awake > 0.5 && <ellipse cx={0} cy={-112} rx={5} ry={7} fill="#8f2f55" strokeWidth={3} />}
   </g>
 );
 /** striped pyjama trousers; 0,0 = the middle of the waist */
@@ -451,6 +456,21 @@ const D2 = 6 * 6 + 4 * 4;
 /** fold over the corner-to-corner line: what is across the line shrinks by the cosine of the turn. cos -1 = the exact reflection */
 export const turnOver = (x: number, y: number, cos: number): P => { const k = (6 * x + 4 * y) / D2, ax = 6 * k, ay = 4 * k; return [ax + (x - ax) * cos, ay + (y - ay) * cos]; };
 export const tri = (pts: P[], cos?: number) => 'M' + pts.map(([x, y]) => fp(...(cos === undefined ? ([x, y] as P) : turnOver(x, y, cos))).map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z';
+
+/** the flag is alive too: eyes that follow the pencil. x,y in flag units */
+export const FlagFace: React.FC<{t: number; x: number; y: number; r?: number; s?: number; lx?: number; ly?: number; cross?: number; lid?: number}> = ({t, x, y, r = 0, s = 1, lx = 0, ly = 0, cross = 0, lid = 0}) => {
+  const [ex, ey] = fp(x, y);
+  return s <= 0 ? null : (
+    <g transform={`translate(${ex} ${ey}) rotate(${r}) scale(${s})`} stroke={INK} strokeWidth={6} strokeLinecap="round">
+      {[-34, 34].map((q, i) => <g key={q}><ellipse cx={q} cy={0} rx={18} ry={(t % 2.3 < 0.13 ? 3 : 21) * (1 - lid * 0.5)} fill="#fff" />{t % 2.3 >= 0.13 && <circle cx={q + lx * 8} cy={2 + ly * 9} r={8} fill={INK} stroke="none" />}
+        <path d={`M${q - 24} ${mix(-34, i ? -20 : -36, cross)}L${q + 24} ${mix(-34, i ? -36 : -20, cross)}`} strokeWidth={9} /></g>)}
+      <path d={`M-22 ${mix(36, 48, cross)}Q0 ${mix(54, 30, cross)} 22 ${mix(36, 48, cross)}`} fill="none" strokeWidth={7} />
+    </g>
+  );
+};
+/** the sewn hem along the two outer sides of each half */
+export const HEM: Record<'low' | 'top', P[]> = {low: [[0.52, 0.17], [5.83, 0.17], [5.83, 3.7]], top: [[0.17, 0.3], [0.17, 3.83], [5.48, 3.83]]};
+export const hem = (pts: P[], cos?: number) => tri(pts, cos).replace('Z', '');
 
 /* ---- paint on a clean sheet: blobs left of, right of and on the fold line. After folding and pressing, every blob is on both sides ---- */
 export const SX = 935, SY = 470, SW = 12.6, SH = 9.8; // the sheet: its middle, half its width and height in steps of U
