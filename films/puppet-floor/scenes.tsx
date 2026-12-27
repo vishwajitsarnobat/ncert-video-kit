@@ -379,7 +379,7 @@ const S13: S = ({t}) => {
       {SIX.map((q, i) => { const [x, y] = rows(i), k = t < L(13) - 0.1 + i * 0.09 + 0.3 ? 0 : 1, u = 1 - p; return k ? <g key={i} data-sixrope={i}><Rope t={t} p={unroll(q.w, q.h, u, Q)} cx={mix(x, 960, u)} cy={mix(y, 712 + i * 49, u)} metres={24} s={0.75} c={TINT[i]} /></g> : null; })}
       {SIX.map((q, i) => { const a = wd(13, 'areas') - 0.1 + i * 0.1, n = popIn(t, a), [x, y] = rows(i), s = i === 0 ? 66 : 80, big = i === 0 ? cl((t - least) * 5) * cl((most - t) * 5) : i === 5 ? cl((t - most) * 5) : 0; return n > 0 && <g key={i} transform={`translate(${x} ${y}) scale(${n * (1 + big * 0.18)})`}><rect x={-s * 0.8} y={-s * 0.56} width={s * 1.6} height={s * 1.12} rx={14} fill="#fffaf0" stroke={TINT[i]} strokeWidth={6} /><Txt x={0} y={s * 0.355} s={s} c={TINT[i]}>{String(q.w * q.h)}</Txt></g>; })}
       {line > 0 && [-1, 1].map((d) => <path key={d} d={`M${960 + d * 12 * Q} 684V985`} stroke="#fff8e4" strokeWidth={7} strokeDasharray="4 16" strokeLinecap="round" opacity={line} />)}
-      {t > hop - 0.4 && <King t={t} x={1662} y={mix(-60, 640, pr(t, hop - 0.3, hop + 0.2, back))} s={2.2} string={700} mood="happy" pose="wave" lx={-0.7} />}
+      {t > hop - 0.4 && <King t={t} x={1712} y={mix(-60, 640, pr(t, hop - 0.3, hop + 0.2, back))} s={2.2} string={700} mood="happy" pose="wave" lx={-0.7} />}
       {inside(least, t, most + 0.2) && <Puppet t={t} id={3} x={250} y={mix(-60, 226, pr(t, least, least + 0.35, back) - pr(t, most, most + 0.2, ei))} s={1.35} string={400} arms={0.1} oh lx={0} />}
     </Set></g>
   );
@@ -391,6 +391,7 @@ const Yours: React.FC<{t: number}> = ({t}) => {
   const k5 = popIn(t, wd(14, 'Which') - 0.4);
   return (
     <g><Paint /><Set id={TOP} v={fly(t, [[L(14) - 0.3, 960, 540, 1.02], [ans, 960, 540, 1.05], [LE(15), 960, 540, 1.03]], 0.4)} blur={1}><Carpet w={1740} h={1000} />
+      <Confetti t={t} a={win} x={1330} y={600} n={90} v={820} />
       {YOURS.map((q, i) => {
         const a = can[i], p = pr(t, a, a + 0.8, eio), r = curl(20, q.w, q.h, p, V, 62), tie = along(r, mix(0.5, q.w / 40, p)), cx = mix(960, q.cx, p) + x, cy = mix(300, q.cy, p) - (i ? 560 * (1 - pr(t, a - 0.4, a, eo)) : 0), all = lands(i), on = all.filter((d) => t >= d.land), label = 1 - pr(t, q.a + 0.1, q.a + 0.3), last = on.length ? t - on[on.length - 1].land : 9;
         if (i && t < a - 0.4) return null;
@@ -409,7 +410,6 @@ const Yours: React.FC<{t: number}> = ({t}) => {
       {t < can[0] + 0.3 && (() => { const big = wd(14, 'turn') + 0.3, hop = lay + 0.85, land = hop + 0.35, off = ei(cl((t - can[0] + 0.12) / 0.32)); return t < hop
         ? <King t={t} x={960} y={mix(-200, 900, pr(t, L(14) - 0.35, L(14) + 0.05, back)) - 1300 * ei(cl((t - big) / 0.35))} s={5} mood={t < big ? 'happy' : 'shock'} was="proud" since={t < big ? L(14) : big} pose="point" string={600} />
         : <King t={t} x={1260} y={mix(-60, sit - 9, ei(cl((t - hop) / 0.35))) - off * 900} s={1.85} string={400} mood={t < land + 0.4 ? 'proud' : 'hope'} was="proud" since={land + 0.4} pose={t < land ? 'fold' : 'shrug'} a={t > land ? Math.sin((t - land) * 8) * 11 * (1 - off) : 0} ly={0.9} lx={-0.5} squash={t > land ? 0.25 * Math.exp(-(t - land) * 7) : -0.1} />; })()}
-      <Confetti t={t} a={win} x={1330} y={640} n={40} v={430} />
     </Set></g>
   );
 };
@@ -443,8 +443,8 @@ const S16: S = ({t}) => {
 const S17: S = ({t}) => {
   const top = wd(17, 'back') - 0.3;
   if (t < top) return <g><Paint /><Set id="evening" v={fly(t, [[L(17) - 0.3, 900, 640, 1.15], [top, 880, 640, 1.26]])}><Mirrors t={t} n={26} /><Pulling t={t} tug={0.2 + 0.8 * pr(t, wd(17, 'pulls') - 0.1, top, eio)} mood="happy" run={(t * 0.8) % 1} /><King t={t} x={1330} y={600 + sn(t, 2) * 8} s={2.6} mood={t < wd(17, 'pulls') ? 'proud' : 'hope'} was="proud" since={wd(17, 'pulls')} string={700} lx={-0.8} ly={0.5} kick={0.6} a={sn(t, 2.7) * 4} /></Set></g>;
-  const p = pr(t, top + 0.15, wd(17, 'one') + 0.1, eio), w = mix(6, 11, p), h = 12 - w, x0 = 960 - (w * U) / 2, y0 = 540 - (h * U) / 2, bad = wd(17, 'terrible') - 0.05, but = wd(17, 'But') - 0.05, queue = wd(17, 'queue') - 0.35, ice = wd(17, 'ice'), eleven = wd(17, 'eleven', 2), king = wd(17, 'The', 3) - 0.15, twelve = wd(17, 'twelve') - 0.1, card = LE(17) + 0.1, gift = card + 1.7;
-  const flags = popIn(t, wd(17, 'eleven') - 0.1) * (1 - pr(t, but, but + 0.25)), one = popIn(t, wd(17, 'one') - 0.1) * (1 - pr(t, but, but + 0.25)), roll = pr(t, but + 0.05, but + 1.15, eo), kx = 1694;
+  const p = pr(t, top + 0.1, wd(17, 'eleven') + 0.25, eio), w = mix(6, 11, p), h = 12 - w, x0 = 960 - (w * U) / 2, y0 = 540 - (h * U) / 2, bad = wd(17, 'terrible') - 0.05, but = wd(17, 'But') - 0.05, queue = wd(17, 'queue') - 0.35, ice = wd(17, 'ice'), eleven = wd(17, 'eleven', 2), king = wd(17, 'The', 3) - 0.15, twelve = wd(17, 'twelve') - 0.1, card = LE(17) + 0.1, gift = card + 1.7;
+  const flags = popIn(t, wd(17, 'eleven') + 0.2) * (1 - pr(t, but, but + 0.25)), one = popIn(t, wd(17, 'one') - 0.1) * (1 - pr(t, but, but + 0.25)), roll = pr(t, but + 0.05, but + 1.15, eo), kx = 1694;
   // the king: he looks at the thin stage and is not pleased; then he is number twelve
   const kv = t < but + 0.3 ? {x: 1260, y: mix(-60, 440, pr(t, wd(17, 'one') + 0.15, bad + 0.15, back)) - 900 * ei(cl((t - but) / 0.3)), s: 2.2} : {x: kx, y: mix(-80, 560, pr(t, king, king + 0.7, eo)), s: 2.45};
   const coney = mix(-120, 338, pr(t, gift, gift + 0.8, back)), got = gift + 0.95;
