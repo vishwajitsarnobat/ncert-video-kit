@@ -789,7 +789,7 @@ const S16a: React.FC<T> = ({t}) => {
 const S16b: React.FC<T> = ({t}) => {
   const a = wd(16, 'And') - 0.2, ta = wd(16, 'tastes') - 0.15, h = wd(16, 'Hic'), k = hic(t, h), rec = h + 1.02, bite = rec + 2.1;
   const v = fly(t, [[a - 0.2, 960, 560, 1.05], [ta, 960, 500, 1.2], [h - 0.2, 960, 480, 1.24], [h + 0.5, 960, 480, 1.1]]);
-  const lick = t > ta && t < h - 0.5 ? 0.55 + 0.45 * sn(t, 0.5) : 0, s = 1.95, X = 960 + 86 * s, Y = 1190, peek = pr(t, rec + 0.95, rec + 1.4, back), chomp = t > bite, nose = bump(t, bite - 0.25, bite + 0.25);
+  const lick = t > ta && t < h - 0.5 ? 0.55 + 0.45 * sn(t, 0.5) : 0, s = 1.95, X = 960 + 86 * s, Y = 1190, peek = pr(t, rec + 0.95, rec + 1.4, eo), chomp = t > bite, nose = bump(t, bite - 0.25, bite + 0.25);
   const mini = (q: any) => <g transform="scale(1)">{q}</g>;
   return (
     <g>
@@ -811,8 +811,8 @@ const S16b: React.FC<T> = ({t}) => {
               {q: 'Add some, take it away: 100 − 10 = 90', pic: mini(<Mini x={0} y={-62} s={0.14}><Part k="r3" x={-250} y={0} /><Ghosts x={-250} y={18 * PH + 46} /></Mini>)},
             ]} />
           </g>
-          {/* and it is hungry again */}
-          <g transform={`translate(${mix(2200, 1830, peek) - nose * 90 + pr(t, bite + 0.1, bite + 0.5) * 10} ${mix(1010, 860, peek) + nose * 60 - pr(t, bite + 0.1, bite + 0.5) * 90}) rotate(${-12 - nose * 8}) scale(1.05)`}><GoatHead t={t} hat={1} open={bump(t, bite - 0.3, bite + 0.05)} chew={chomp ? 1.4 : 0} lid={chomp ? 0.5 : 0.85} lx={chomp && t > bite + 0.5 ? -0.1 : -1} ly={chomp && t > bite + 0.5 ? 0 : -0.1} one={chomp && t > bite + 0.5 ? 1 : 0} /></g>
+          {/* and it is hungry again. It bites the corner from below, at least 60 from all writing */}
+          <g transform={`translate(${mix(2200, 1850, peek) - nose * 30} ${mix(1010, 890, peek) + nose * 75}) rotate(${-12 - nose * 8}) scale(1.05)`}><GoatHead t={t} hat={1} open={bump(t, bite - 0.3, bite + 0.05)} chew={chomp ? 1.4 : 0} lid={chomp ? 0.5 : 0.85} lx={chomp && t > bite + 0.5 ? -0.1 : -1} ly={chomp && t > bite + 0.5 ? 0 : -0.1} one={chomp && t > bite + 0.5 ? 1 : 0} /></g>
         </g>
       )}
     </g>
