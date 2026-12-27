@@ -7,7 +7,7 @@
  "speed": 1.05,
  "look": "bright",
  "budget": 1.0,
- "ending": 5,
+ "ending": 8,
  "concepts": [
   "To grow a square by one on each side, add a corner-shaped layer: one side, the other side, and one for the corner",
   "Each new layer needs two more than the last, because the square grows on two sides, so the layers are the odd numbers 1, 3, 5, 7, 9, 11",
