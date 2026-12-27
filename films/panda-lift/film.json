@@ -1,0 +1,44 @@
+{
+ "title": "How Many Can Fit in the Lift?",
+ "chapter": "1-aejm1-05",
+ "topic": "Adding and taking away with small numbers",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5,
+ "concepts": [
+  "When some come in we add and there are more; when some go out we take away and there are fewer, and big or small, each one counts as one"
+ ],
+ "mustSay": [
+  "altogether",
+  "Three and two make five",
+  "Seven take away two",
+  "Five take away three",
+  "left"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.6,
+  "4": 0.6,
+  "6": 0.6,
+  "7": 0.9,
+  "9": 2.2
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a funny, sunny animated story for six-year-olds in a tall glass hotel by the sea, no vocals, 110 BPM, F major. Marimba, glockenspiel lift dings, clarinet, tuba for an elephant, soft claps. 0-13s bright and bouncing upwards; 13-34s each new guest adds one instrument; 34-51s tiptoe, holding breath, silence, then a big burst; 51-67s light and splashy, instruments dropping out, a thinking pause; 67-89s warm rooftop party and a deep friendly last note.",
+  "dips": [
+   {
+    "from": "7:start",
+    "to": "7:end",
+    "level": 0.25
+   },
+   {
+    "from": "9:how",
+    "to": "9:end",
+    "level": 0.4
+   }
+  ]
+ }
+}
