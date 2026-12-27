@@ -1,0 +1,96 @@
+{
+ "palette": "bright turquoise sea, clear sky blue, pale warm sand, crisp white, sunny yellow, orange, with violet for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Top row: figures 1 to 7, all children. Bottom row: figures 8 to 11, all the seated woman. All original characters. Figures 1 to 4 are the same Indian girl of eleven, identical every time: warm medium-brown skin, thick black hair in one high ponytail with a yellow band, a plain violet T-shirt, white knee-length shorts, white sandals. Figures 5 to 7 are the same Indian boy of ten, identical every time: deep brown skin, short curly black hair, a plain orange polo shirt, beige knee-length shorts, white sneakers. The two children have children's proportions: a big head, narrow shoulders and short legs, and the boy is a little shorter than the girl. Figures 8 to 11 are the same Indian woman of about forty-five, slim, elegant and relaxed, identical every time: light-brown skin, black hair in a low bun, a very wide round straw sun hat with a yellow ribbon, pushed back so that it never covers or shades her face, a loose white linen shirt with rolled sleeves, mustard-yellow ankle-length trousers, tan sandals. She always sits in the same folding beach chair: a pale wooden frame with long straight legs, thin wooden armrests, a plain white canvas seat and back, and a big open EMPTY space under the seat. The chair is identical in size, shape and angle in figures 8 to 11, and the four chair legs stand on the same level. The woman standing up would be clearly taller than the children: a child's head would reach her shoulder. Nothing on anybody is green or turquoise, and no clothing is red or blue. Clothes have no pictures, stripes or writing. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles, sand or marks around anybody. Every figure is complete from hair or hat to shoes, nothing cropped, no figure touches another, and no hand or object covers any part of a face.",
+   "items": [
+    {
+     "name": "juhithink",
+     "draw": "the girl standing, facing the viewer, head tipped a little to one side, one hand under her chin without covering the face, the other arm folded across her waist, thinking"
+    },
+    {
+     "name": "juhirope",
+     "draw": "the girl kneeling on both knees, body and head turned three-quarters to the viewer's right, both arms stretched forward to the right and low, both hands closed in loose fists side by side just above the ground as if holding a loop of rope down round the foot of a post, but there is NO rope and NO post and the fists are EMPTY"
+    },
+    {
+     "name": "juhipoint",
+     "draw": "the girl standing, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right at waist height with one finger pointing, the other arm relaxed, hands EMPTY"
+    },
+    {
+     "name": "juhijoy",
+     "draw": "the girl standing, facing the viewer, delighted, both arms raised high and apart, open hands, hands EMPTY"
+    },
+    {
+     "name": "sahilsure",
+     "draw": "the boy standing, facing the viewer, very sure of himself, chest out, both arms stretched down and out in front of him at waist height, both index fingers pointing at the same spot on the ground before his feet"
+    },
+    {
+     "name": "sahiloops",
+     "draw": "the boy standing, facing the viewer, shoulders raised, one hand scratching the back of his head, the other hand held out to the side with an open palm, a friendly mistake"
+    },
+    {
+     "name": "sahilturn",
+     "draw": "the boy standing, body and head turned three-quarters to the viewer's left, leaning forward a little, one arm half raised to the left with an open hand, as if he has just noticed something over there, the other arm relaxed"
+    },
+    {
+     "name": "leelacalm",
+     "draw": "the woman sitting back comfortably in the chair, body and head turned slightly to the viewer's right, legs crossed at the ankles with both feet on the ground, one hand raised at chest height with the fingers curled as if round the handle of a small cup, but there is NO cup, the other arm on the armrest"
+    },
+    {
+     "name": "leelafeet",
+     "draw": "the woman sitting in the chair, turned slightly to the viewer's right, both legs lifted straight out in front of her to the right at the height of the seat, feet together high above the ground, leaning back, both hands holding the armrests"
+    },
+    {
+     "name": "leelashock",
+     "draw": "the woman sitting bolt upright in the chair, turned slightly to the viewer's right, both feet on the ground, shoulders raised, both arms held out stiffly to the sides with spread fingers, as if something has just fallen on her, but nothing is on her"
+    },
+    {
+     "name": "leelahold",
+     "draw": "the woman sitting in the chair, turned slightly to the viewer's right, both feet on the ground, head bent gently down, both hands together in front of her chest, palms up and cupped as if holding a small ball, but the hands are EMPTY"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, beautiful, spotless sunny beach on a small tropical Indian island with an elegant white beach hotel. No people, no animals, no boats, no writing, no signs, no flags, no posts or poles, no chairs, no umbrellas, no holes or footprints in the sand.",
+   "items": [
+    {
+     "name": "beach",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the beach seen exactly straight on in brilliant late-morning sun: smooth, level, completely EMPTY pale sand fills the bottom half from edge to edge, behind it a calm turquoise sea and a straight horizon, a low white hotel with airy verandas and flowering bushes at the far left, a slim plain white lighthouse on a small rocky point at the far right, graceful coconut palms only at the far left and far right edges, a wide clear sky with a few small clouds, EMPTY in the middle"
+    },
+    {
+     "name": "sand",
+     "inset": 0.03,
+     "draw": "the same beach seen from directly above, looking straight down like a map: smooth, plain, evenly lit pale sand with only the very faintest ripples fills almost the whole picture and is completely EMPTY, a thin curve of white foam and turquoise water only along the very bottom edge, the tops of a few palms, some flowering bushes and a few shells only in the outermost corners"
+    },
+    {
+     "name": "paper",
+     "inset": 0.03,
+     "draw": "a white-painted wooden garden table on the hotel's veranda seen from directly above, looking straight down: one very large, completely BLANK sheet of smooth white drawing paper lies flat and straight in the middle and fills most of the picture, around it only at the outermost edges a few shells, two plain coloured pencils, a glass of lemonade and patches of leafy sunlight"
+    },
+    {
+     "name": "golden",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the same beach seen exactly straight on from the same place as in the first picture, late in the afternoon, still luminous and bright: warm golden light, a pale peach and light-blue sky, long soft lilac shadows of palms from the edges, glittering light on the calm sea, smooth, level, completely EMPTY golden sand filling the bottom half from edge to edge, the white hotel at the far left and the slim white lighthouse at the far right"
+    }
+   ]
+  }
+ ]
+}
