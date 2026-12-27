@@ -1,0 +1,110 @@
+{
+  "palette": "clear sky blue, sunny yellow, fresh leaf green, coral, crisp white, navy for small accents",
+  "look": "bright",
+  "sheets": [
+    {
+      "name": "people",
+      "kind": "people",
+      "key": "green",
+      "rows": 2,
+      "size": "4K",
+      "peel": 0.6,
+      "refs": [
+        "kit/style/people.jpg"
+      ],
+      "about": "TOP ROW: figures 1 to 7. BOTTOM ROW: figures 8 to 14. The rows are well apart and no figure touches another. Figures 1 to 7 are the same Indian girl of ten in all seven drawings, identical in size, face shape, hair and clothes: childlike proportions with a big round head, narrow shoulders and short legs, warm medium-brown skin with rosy cheeks, glossy black hair in TWO short neat plaits tied with yellow ribbons, a royal-blue knitted woollen cap pushed well back so that the whole forehead shows, a bright red woollen jacket with white knitted snowflake trim and round wooden buttons, navy-blue trousers, brown leather ankle boots. Whenever she is seated, she sits on the same small plain honey-coloured wooden crate, with both boots on the ground. Figures 8 to 10 are the same distinguished Indian man in his sixties, identical in size, face, hair and clothes: tall and slim, warm brown skin, neat silver hair and a small trimmed silver moustache painted on the otherwise blank face, slim round gold spectacle frames with completely clear empty lenses, a long elegant royal-purple woollen coat with gold buttons, a cream silk scarf, cream trousers, polished brown shoes. Figures 11 to 14 are four different Indian visitors at a mountain fair, each SEATED on the same kind of plain honey-coloured wooden stool. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes.",
+      "items": [
+        {
+          "name": "tired",
+          "draw": "the girl SEATED on the crate, body and head turned three-quarters to the viewer's right, worn out: shoulders drooping, both hands hanging loosely over her knees, hands EMPTY"
+        },
+        {
+          "name": "alarm",
+          "draw": "the girl STANDING, facing the viewer, leaning back in alarm, one arm stretched out straight to the viewer's right at shoulder height with a pointing finger, the other hand raised with spread fingers beside her shoulder, not covering the face"
+        },
+        {
+          "name": "hips",
+          "draw": "the girl STANDING, body and head turned three-quarters to the viewer's right, both hands on her hips, elbows out, unimpressed"
+        },
+        {
+          "name": "think",
+          "draw": "the girl SEATED on the crate, body and head turned three-quarters to the viewer's right, thinking: one elbow on her knee and the fist under her chin without covering the face, the other hand resting on her knee"
+        },
+        {
+          "name": "point",
+          "draw": "the girl SEATED upright on the crate, body and head turned three-quarters to the viewer's left, full of energy, one arm stretched forward to the left and a little down, pointing with one finger along the ground, the other hand holding the edge of the crate"
+        },
+        {
+          "name": "hide",
+          "draw": "the girl STANDING, body and head turned three-quarters to the viewer's left, acting innocent, one arm hanging relaxed in front, the other arm bent behind her back holding a tall clear glass of orange drink with a red and white striped straw; the glass sticks out clearly behind her back on the viewer's right side and is completely visible"
+        },
+        {
+          "name": "laugh",
+          "draw": "the girl STANDING, facing the viewer, laughing with her whole body, one hand on her stomach, the other arm thrown out to the side with an open hand, shoulders raised"
+        },
+        {
+          "name": "judge",
+          "draw": "the man STANDING, facing the viewer, very important and upright, one arm held out to the viewer's right with the elbow bent and the hand at shoulder height closed in a fist as if holding an upright pole, but the fist is EMPTY and there is no pole, the other hand behind his back"
+        },
+        {
+          "name": "judgebend",
+          "draw": "the man STANDING, body turned three-quarters to the viewer's left, bending far forward from the waist with straight legs to look down at something tiny on the ground, one arm reaching down to the left holding a small shiny steel teaspoon upright between two fingers, the other hand on his own back, the whole face still visible in three-quarter view"
+        },
+        {
+          "name": "judgecup",
+          "draw": "the man STANDING, body and head turned three-quarters to the viewer's left, both arms stretched forward to the left at waist height, the two hands far apart and closed as if holding a very big cup by its two handles, but both hands are EMPTY and there is no cup"
+        },
+        {
+          "name": "guesta",
+          "draw": "a stylish young Indian woman with long wavy black hair, a sunny-yellow wool coat, white scarf, navy trousers and white boots, SEATED on the stool facing the viewer, both hands on her knees, sitting very straight"
+        },
+        {
+          "name": "guestb",
+          "draw": "a cheerful plump Indian man of about forty with short black hair and a neat black beard, a coral-orange padded jacket, dark blue jeans and brown boots, SEATED on the stool, turned three-quarters to the viewer's right, one hand holding an orange ice lolly on a stick frozen halfway to his mouth, well below the chin, the other hand on his knee"
+        },
+        {
+          "name": "guestc",
+          "draw": "an elegant Indian grandmother with silver hair in a bun, a sky-blue woollen shawl with a white border over a cream long dress, brown shoes, SEATED on the stool, turned three-quarters to the viewer's left, both hands resting on her lap"
+        },
+        {
+          "name": "guestd",
+          "draw": "an Indian boy of eight, small and childlike with a big round head, short black hair, a white and navy striped woollen jumper, coral trousers and white sneakers, SEATED on the stool, facing the viewer, leaning forward with both hands on his knees"
+        }
+      ]
+    },
+    {
+      "name": "places",
+      "kind": "places",
+      "look": "bright",
+      "grid": "2x2",
+      "size": "4K",
+      "about": "All four pictures show one beautiful mountain meadow in the Himalaya in early spring, dressed for a small fair. There is NO sun disc, NO tower, NO snowman, no signs and no writing anywhere, and no long shadows lying on the grass in the middle.",
+      "items": [
+        {
+          "name": "meadow",
+          "inset": 0.03,
+          "blur": 9,
+          "draw": "the meadow at midday, seen exactly straight on from a little above: a big clear pale-blue sky with a few tiny clouds fills the upper half; a row of far white snow peaks and soft blue pine forests along the horizon at mid-height; a wide, smooth, level, evenly lit fresh green lawn fills the whole lower half from edge to edge and is completely EMPTY; only at the far left and far right edges a few spring flowers, small last patches of snow, slim poles with plain coloured bunting and one pretty wooden stall with a striped awning"
+        },
+        {
+          "name": "evening",
+          "inset": 0.03,
+          "blur": 9,
+          "draw": "exactly the same meadow from exactly the same viewpoint with the same peaks, forest, lawn, stalls and bunting in the same positions, now in bright golden early-evening light coming from the right: a pale gold and peach sky, peaks glowing gold, warm yellow-green lawn; still bright and cheerful, not dark; the lawn completely EMPTY"
+        },
+        {
+          "name": "stalls",
+          "inset": 0.03,
+          "blur": 9,
+          "draw": "the fair at the edge of the same meadow close up, seen exactly straight on at midday: a row of charming carved wooden stalls with coral, yellow and white striped awnings, heaps of oranges, woollen caps and flower garlands, plain coloured bunting above, snow peaks and blue sky behind; a wide level green lawn fills the bottom third from edge to edge and is completely EMPTY, no chairs and no benches"
+        },
+        {
+          "name": "grass",
+          "inset": 0.03,
+          "blur": 9,
+          "draw": "the same meadow seen from very low down, at the eye level of a small child sitting on the ground, at midday: a close, level, evenly lit green lawn fills the bottom third from edge to edge; at the far left and far right edges large yellow, white and coral spring flowers and a small patch of melting snow; the peaks and the stalls soft and far away; a wide open blue sky; the whole middle completely EMPTY"
+        }
+      ]
+    }
+  ]
+}
