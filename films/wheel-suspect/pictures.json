@@ -1,0 +1,61 @@
+{
+ "palette": "clear sky blue, sunny yellow, fresh leaf green, coral, crisp white, turquoise sea, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "size": "4K",
+   "rows": 2,
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Ten figures in two rows of exactly five, with wide empty gaps all around each one. Figures 1 to 4 are the same Indian grandfather of about seventy-five in all four drawings, identical in size, face shape, hair and clothes: warm medium-brown skin, kind round head, neat short snow-white hair, a big fluffy white moustache, a soft sea-green knitted sweater over a white collared shirt, cream trousers, polished tan shoes. Figures 5 and 6 are the same young Indian woman of about twenty-eight in both drawings, the operator of a fairground ride: a smart coral-red uniform jacket with brass buttons and a small round coral-red cap, navy trousers, white sneakers, black hair in a neat low bun. Figures 7 to 10 are four different fair visitors. Everybody sits or stands on nothing: no chairs, no benches, no props except those named. Nobody wears anything pink, purple or magenta. Every pose is lively, like a key pose from an animated feature film. All figures show the whole body from hair to shoes.",
+   "items": [
+    {"name": "gknit", "draw": "the grandfather sitting upright, facing the viewer, knees bent as if on a bench, both hands in front of his chest holding two long wooden knitting needles that cross, with a short piece of knitted scarf in wide coral and sunny-yellow stripes hanging from them down to his lap"},
+    {"name": "gwave", "draw": "the grandfather sitting, facing the viewer, one arm raised high and waving with an open hand, the other hand resting on his knee, no needles"},
+    {"name": "gscarf", "draw": "the grandfather sitting, facing the viewer, both arms held out wide to the sides at shoulder height with closed fists as if proudly holding up something very wide, hands EMPTY"},
+    {"name": "geat", "draw": "the grandfather sitting, facing the viewer, one hand at belly height holding an open round steel lunch box, the other hand holding a steel spoon at the height of his chest, well below his face"},
+    {"name": "opswitch", "draw": "the operator standing, body and head turned three-quarters to the right, one arm stretched straight forward to the right at chest height with a closed fist as if gripping a big lever, hand EMPTY, the other hand on her hip"},
+    {"name": "oplaugh", "draw": "the operator standing, facing the viewer, laughing with her shoulders up, one hand on her belly, the other arm relaxed away from her side"},
+    {"name": "fairgirl", "draw": "a cheerful Indian girl of about nine sitting, facing the viewer, two short plaits with yellow ribbons, a sunny yellow frock, white shoes, both arms thrown up in the air"},
+    {"name": "fairboy", "draw": "an Indian boy of about eight sitting, facing the viewer, short curly black hair, a sky-blue t-shirt and navy shorts, sneakers, both hands resting on his knees"},
+    {"name": "fairlady", "draw": "a graceful Indian woman of about thirty-five sitting, facing the viewer, long wavy black hair, a leaf-green kurta with white embroidery and white trousers, one hand raised to shade her forehead above her eyes without covering the face"},
+    {"name": "fairman", "draw": "a slim Indian man of about thirty-five sitting, facing the viewer, short black hair and a trimmed beard, a white linen shirt with rolled sleeves and tan trousers, arms folded"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four belong to one clean, elegant seaside fair on a broad beach on the west coast of India. Do NOT paint any sun, any big wheel, any windmill, any solar panels, any wires or poles: they are added later. All signboards, flags and awnings are blank, with no writing.",
+   "items": [
+    {
+     "name": "fair",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a seaside fair at late morning seen exactly straight on: a huge clear blue sky with a few small white clouds fills the upper two thirds, turquoise sea along the horizon on the left and in the middle, a soft green hill far away at the right; small elegant fair stalls with coral-and-white and yellow-and-white striped awnings, palm trees and string bunting only at the far left and far right edges; clean pale golden sand, completely flat, fills the bottom quarter from edge to edge; the wide middle is completely EMPTY"
+    },
+    {
+     "name": "hill",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the top of a smooth bright green grassy hill by the sea in clear daylight, seen from the side: the hilltop is a broad gentle dome across the lower third of the picture with little wild flowers, the sparkling turquoise sea with a pale beach far below at the left, a huge blue sky with small white clouds filling the upper two thirds; the hilltop and the sky are completely EMPTY"
+    },
+    {
+     "name": "office",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a pretty small ticket office building of the fair seen exactly straight on, standing in the centre: a wide low white building one storey high with a completely flat empty roof, whose roof edge runs perfectly straight and horizontal across the middle of the picture, coral trim, a wide window with a coral-and-white striped awning, a plain blank white wall on its left half, potted palms at its two sides; big clear blue sky above fills the upper half and is EMPTY; a glimpse of turquoise sea at the far left; clean flat pale golden sand fills the bottom fifth from edge to edge"
+    },
+    {
+     "name": "sunset",
+     "inset": 0.03,
+     "draw": "the same broad beach in warm glowing golden evening light, looking straight out to the open sea: a luminous peach, gold and pale pink sky fills the upper half with a few soft glowing clouds, a perfectly straight horizontal sea horizon in the middle of the picture, calm sparkling golden and turquoise sea below it, small palm trees at the far right edge only; smooth pale golden sand fills the bottom third from edge to edge; no sun visible, the sky and the sand are EMPTY"
+    }
+   ]
+  }
+ ]
+}
