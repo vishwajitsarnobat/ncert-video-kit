@@ -312,6 +312,6 @@ const S16: React.FC<T> = ({t}) => {
 void Rays; void GROUP; void at;
 
 export const SCENES: Scene[] = [
-  {C: S0}, {C: S1, from: ['#fffdf6', 700, 500]}, {C: S2, from: [CORAL, 560, 520]}, {C: S3, from: ['#ffffff', 960, 560]}, {C: S4, from: [GOLD, 960, 300]}, {C: S5, k: 'dis'}, {C: S6, k: 'cut'}, {C: S7, from: ['#ffc4d1', 960, 560]},
+  {C: S0}, {C: S1, from: ['#fffdf6', 700, 500]}, {C: S2, from: [CORAL, 560, 520]}, {C: S3, from: ['#ffffff', 960, 560]}, {C: S4, from: [GOLD, 960, 300]}, {C: S5, k: 'cut'}, {C: S6, k: 'cut'}, {C: S7, from: ['#ffc4d1', 960, 560]},
   {C: S8, k: 'cut'}, {C: S9, from: [GOLD, 960, 540]}, {C: S10, from: ['#4fb0cf', 1330, 400]}, {C: S11, from: ['#ffc4d1', 960, 500]}, {C: S12, from: [CORAL, 960, 300]}, {C: S13, from: [GOLD, 960, 540]}, {C: S14, from: ['#46b98c', 960, 540]}, {C: S15, k: 'cut'}, {C: S16, from: ['#ffb36b', 1090, 500]},
 ];
