@@ -1,0 +1,50 @@
+{
+ "title": "Where Is the Other Half of the Tiger?",
+ "chapter": "4-demm1-11",
+ "topic": "Mirror halves and the line of symmetry",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4,
+ "concepts": [
+  "The two sides of a symmetrical figure are mirror images, not slid copies",
+  "A line of symmetry is a line where the two halves land exactly on each other when folded; equal halves alone are not enough"
+ ],
+ "mustSay": [
+  "line of symmetry",
+  "mirror image",
+  "equal halves",
+  "rectangle",
+  "fold"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.8,
+  "2": 0.7,
+  "6": 1.6,
+  "11": 2.2,
+  "13": 0.8
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a cheerful animated comedy about a sneezing elephant in a rooftop kite studio in a sunny Indian city, no vocals, 112 BPM, F major. Marimba, ukulele, bansuri flute, light dholak, soft tuba for the elephant. Cheeky and guilty; clumsy, sliding, then a dizzy spiral; curious trying-things steps; a bright chord; a neat two-part melody that answers itself; a ticking pause; soaring and wide; a sudden stop, then a cheeky last tuba note.",
+  "dips": [
+   {
+    "from": "6:start",
+    "to": "7:tiger",
+    "level": 0.35
+   },
+   {
+    "from": "11:but",
+    "to": "11:end",
+    "level": 0.4
+   },
+   {
+    "from": "13:but",
+    "to": "14:Aaa-choo!",
+    "level": 0.3
+   }
+  ]
+ }
+}
