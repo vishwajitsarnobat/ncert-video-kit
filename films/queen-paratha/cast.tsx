@@ -122,7 +122,7 @@ export const Roti: React.FC<{x?: number; y?: number; r: number; piece?: Pt[]; a?
 /** a word pressed into the paratha like a baker's stamp */
 export const Stamp: React.FC<{t: number; a: number; x: number; y: number; s: number; r?: number; children: string}> = ({t, a, x, y, s, r = 0, children}) => {
   if (t < a - 0.16) return null;
-  const k = mix(1.9, 1, pr(t, a - 0.16, a, ei)) * (1 - 0.1 * bump(t, a, a + 0.18));
+  const k = mix(1.28, 1, pr(t, a - 0.16, a, ei)) * (1 - 0.1 * bump(t, a, a + 0.18));
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`} opacity={pr(t, a - 0.16, a - 0.04)} data-word={children}>
       <g transform="translate(0 3)"><Txt x={0} y={s * 0.33} s={s} c="#ffe9b4">{children}</Txt></g><Txt x={0} y={s * 0.33} s={s} c={BURN}>{children}</Txt>

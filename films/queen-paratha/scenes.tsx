@@ -183,7 +183,7 @@ const S2: React.FC<T> = ({t}) => {
   const v = fly(t, [[D, 1400, 622, 2.15], [LE(2) + 0.4, 1395, 622, 2.28]]), y = kf(t, [[D, 380], [ting, TY + 16]], ei), h = 26 * bump(t, ting, ting + 0.18) + 9 * bump(t, ting + 0.18, ting + 0.3);
   return <g><Paint /><Terrace t={t} v={v} boy={null} rose={{}} gold={{mood: t > ting + 0.1 ? 'worry' : 'happy', was: 'happy', since: ting + 0.1, seed: 1.1, lx: -0.7, ly: 0.8, lean: -3}}
     top={<><Dish /><Plate x={1270} y={22} r={100} c={SARI.gold} /></>}
-    over={<><g transform={`translate(1270 ${y - h}) rotate(${mix(60, 0, cl((t - D) / (ting - D))) + 8 * boing(t, ting, 30, 6)})`}><g transform="rotate(90)"><g transform="translate(-161 0)"><Roti r={170} piece={CRUMB} thick={5} /></g></g></g><Spark x={1230} y={TY + 2} r={44 * bump(t, ting, ting + 0.45)} c="#fff" /><Spark x={1322} y={TY - 6} r={28 * bump(t, ting + 0.08, ting + 0.5)} c="#fff" /></>} /></g>;
+    over={<><g transform={`translate(1270 ${y - h}) rotate(${mix(60, 0, cl((t - D) / (ting - D))) + 8 * boing(t, ting, 30, 6)})`}><g transform="rotate(90)"><g transform="translate(-161 0)"><Roti r={170} piece={CRUMB} thick={5} glow={0.55 * pr(t, ting, ting + 0.2)} /></g></g></g><Spark x={1230} y={TY + 2} r={44 * bump(t, ting, ting + 0.45)} c="#fff" /><Spark x={1322} y={TY - 6} r={28 * bump(t, ting + 0.08, ting + 0.5)} c="#fff" /></>} /></g>;
 };
 const back0 = (x: number) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
 
@@ -312,7 +312,7 @@ const S6: React.FC<T> = ({t}) => {
 const S7: React.FC<T> = ({t}) => {
   const up = wd(7, 'Sorry') - 0.05, pop = wd(7, 'Mithu') + 0.12, B = wd(7, 'Now') - 0.12, c0 = wd(7, 'cut') + 0.05, c1 = wd(7, 'fold') + 0.2, two = wd(7, 'Two') - 0.02, equal = wd(7, 'equal'), one = wd(7, 'half') - 0.2, half = wd(7, 'half') + 0.05, hal = wd(7, 'halves') - 0.05, whole = wd(7, 'whole') - 0.02, C = wd(7, 'Whoosh') - 0.16, whoosh = wd(7, 'Whoosh') + 0.02;
   if (t < B) {
-    const v = fly(t, [[start(7), 975, 585, 1.6], [pop, 980, 575, 1.7], [B, 980, 575, 1.78]]), flat = t < pop, spin = (t - up) * 15, st = pr(t, up, up + 0.3, eio);
+    const v = fly(t, [[start(7), 975, 585, 1.6], [pop, 980, 575, 1.7], [B, 980, 580, 1.78]]), flat = t < pop, spin = (t - up) * 15, st = pr(t, up, up + 0.3, eio);
     return <g><Paint /><Terrace t={t} v={v} up={0} boy={{id: 'worried', x: 860, mood: t > pop ? 'happy' : 'worry', was: 'worry', since: pop, lx: 0.8, ly: 0.3}} rose={{sulk: true}} gold={{sulk: true}}
       top={<><Dish r={215} y={2} /><Flat x={960} y={-10} k={0.28}><Roti r={196} thick={12} /></Flat></>}
       over={<>{flat ? <Mithu t={t} x={1080} y={TY + mix(4, -6, st)} s={0.85} mood="shock" flip sx={st < 1 ? mix(1.5, 1.1, st) : 0.12 + 0.98 * Math.abs(Math.cos(spin))} sy={mix(0.07, 1.12, st)} a={st < 1 ? 0 : 5 * Math.sin(spin)} feet={false} hat={false} lx={0} /> :
@@ -356,7 +356,7 @@ const S8: React.FC<T> = ({t}) => {
         <Kid t={t} id="jade" flip x={150} y={178} gh={520} seed={1.2} mood={t > more ? 'happy' : 'happy2'} was="happy2" since={more} lx={t > more ? 0 : -0.7} lean={2 * sn(t, 1.3)} dip={0.03 * bump(t, more + 0.12, more + 0.42)} />
       </Boat>
       <clipPath id="wl8"><rect width={1920} height={980} /></clipPath>
-      <g clipPath="url(#wl8)"><Fish t={t} x={1500 + 40 * pr(t, more, more + 0.5)} y={965 + 120 * (1 - pr(t, start(8) + 0.5, start(8) + 0.9, back0))} s={0.62} lx={-0.9} ly={-0.5} mouth={t > more ? 0.8 : 0.2} a={14 * bump(t, more - 0.1, more + 0.5)} /></g>
+      <g clipPath="url(#wl8)"><Fish t={t} x={1440 + 30 * pr(t, more, more + 0.5)} y={965 + 120 * (1 - pr(t, start(8) + 0.5, start(8) + 0.9, back0))} s={0.62} lx={-0.9} ly={-0.5} mouth={t > more ? 0.8 : 0.2} a={14 * bump(t, more - 0.1, more + 0.5)} /></g>
     </Set><Air t={t} /></g>;
   }
   const v = fly(t, [[B, 960, 590, 1.12], [one - 0.1, 960, 600, 1.16], [one + 0.35, 960, 752, 2.62], [feed - 0.05, 960, 752, 2.7], [four - 0.05, 960, 620, 1.22], [LE(8) + 0.4, 960, 620, 1.26]]), rum = t > hun - 0.05 && t < hun + 0.7 ? Math.sin(t * 55) * 1.3 : 0, scared = t > one, gulp = bump(t, must, must + 0.3);
@@ -380,7 +380,7 @@ const S9: React.FC<T> = ({t}) => {
   }
   if (t < C) {
     const r = 330, X = 960, Y = 520, snips = [1, 2, 3].map((n) => wd(9, 'snip', n) - 0.04), says = [1, 2, 3, 4].map((n) => wd(9, 'half', n)), blow = snips[2] + 0.24, not = wd(9, 'Not');
-    const v = knock(fly(t, [[B, 960, 540, 1.03], [C, 960, 540, 1.05]]), t, blow, 16), to: [number, number, number][] = [[330, 700, -14], [760, 740, 10], [1190, 735, -8], [1600, 690, 16]];
+    const v = knock(fly(t, [[B, 960, 540, 1.03], [C, 960, 540, 1.05]]), t, blow, 16), to: [number, number, number][] = [[330, 700, -14], [760, 712, 10], [1190, 690, -8], [1580, 690, 16]];
     const n = t < snips[0] ? -1 : t < snips[1] ? 0 : t < snips[2] ? 1 : 2, e = n < 0 ? 0 : cl((t - snips[n]) / 0.2), [ca, cd] = CUTS[Math.max(0, n)], g = (ca * Math.PI) / 180, hl = Math.sqrt(1 - (cd / 100) ** 2), end = (q: number): P => [X + (Math.cos(g) * cd / 100 - Math.sin(g) * hl * q) * r, Y + (Math.sin(g) * cd / 100 + Math.cos(g) * hl * q) * r], [p1, p2] = [end(-1), end(1)], flash = t > blow;
     return <g><Paint /><Above t={t} v={v}>
       {!flash && <Roti x={X} y={Y} r={r} />}
@@ -463,7 +463,7 @@ const S10: React.FC<T> = ({t}) => {
 };
 
 /* the four plates seen from above, each with its owner's colour */
-const SEATS: [keyof typeof SARI, number, number][] = [['violet', 470, 285], ['jade', 1450, 285], ['gold', 1450, 795], ['rose', 470, 795]];
+const SEATS: [keyof typeof SARI, number, number][] = [['violet', 470, 292], ['jade', 1450, 292], ['gold', 1450, 788], ['rose', 470, 788]];
 
 const Served: React.FC<{who: (keyof typeof SARI)[]}> = ({who}) => <>{(['violet', 'jade', 'rose', 'gold'] as const).map((w) => <g key={w}><Plate x={PLACES[w][0]} y={PLACES[w][1]} r={96} c={SARI[w]} />{who.includes(w) && <Flat x={PLACES[w][0]} y={PLACES[w][1] - 8} k={0.34}><g transform={`translate(${w === 'violet' || w === 'rose' ? 60 : -60} 58)`}><Roti r={132} piece={QUARTERS[w === 'violet' || w === 'rose' ? 0 : 1]} thick={12} /></g></Flat>}</g>)}</>;
 
@@ -473,17 +473,19 @@ const S11: React.FC<T> = ({t}) => {
   if (t < C) {
     const v = fly(t, [[start(11), 960, 535, 1.14], [q4 + 0.2, 960, 540, 1.02], [C, 960, 540, 1.02]]), k = pr(t, f4, qu, eio);
     return <g><Paint /><Above t={t} v={v}>
-      {SEATS.map(([w, x, y], i) => { const p = pr(t, q4 + i * 0.07, q4 + 0.4 + i * 0.07, back0); return <Thali key={w} x={mix(x < 960 ? -300 : 2220, x, p)} y={y} r={250} c={SARI[w]} />; })}
+      {SEATS.map(([w, x, y], i) => { const p = pr(t, q4 + i * 0.07, q4 + 0.4 + i * 0.07, back0); return <Thali key={w} x={mix(x < 960 ? -300 : 2220, x, p)} y={y} r={228} c={SARI[w]} />; })}
       <Halo t={t} x={QX} y={QY} r={430} o={0.7 * (1 - k)} rays={0.1} />
       <Quarters t={t} gap={26} to={SEATS.map(([, x, y]) => [x, y] as P)} k={k} words={STAMPS} />
       {k > 0.95 && SEATS.map(([w, x, y], i) => <Spark key={w} x={x + 180} y={y - 170} r={46 * bump(t, qu + i * 0.06, qu + 0.5 + i * 0.06)} />)}
     </Above></g>;
   }
-  const v = fly(t, [[C, 960, 580, 1.1], [quiet, 960, 590, 1.14], [chew0 + 0.3, 960, 610, 1.3], [LE(11) + 0.5, 960, 610, 1.34]], 0.5), full = pr(t, C, C + 0.9), ch = t > chew0 ? Math.max(0, Math.sin((t - chew0) * 12.6)) : 0;
-  const q = (lx: number): Q => ({mood: 'happy2', lx: t > chew0 ? 0 : lx, ly: t > chew0 ? 0 : 0.5, chew: ch, dip: 0.012 * ch});
+  const v = t < chew0 ? fly(t, [[C, 960, 580, 1.1], [chew0, 960, 595, 1.2]]) : fly(t, [[chew0, 520, 535, 1.95], [chew0 + 0.2, 530, 535, 1.95], [LE(11) + 0.1, 1400, 535, 1.95]], 0.2), full = pr(t, C, C + 0.9), ch = t > chew0 ? Math.max(0, Math.sin((t - chew0) * 12.6)) : 0;
+  const q = (lx: number): Q => ({mood: 'happy2', lx: t > chew0 ? 0 : lx, ly: t > chew0 ? 0 : 0.5, chew: ch, dip: 0.028 * ch, lean: lx * 2 * ch});
   return <g><Paint /><Terrace t={t} v={v} dry={1 - full} up={full} boy={{id: 'fold', mood: 'happy2', lx: sn(t, 1.9) * 0.9, ly: 0.2}} rose={q(0.7)} gold={q(-0.7)} violet={q(0.7)} jade={q(-0.7)}
     top={<Served who={['violet', 'jade', 'rose', 'gold']} />}
-    over={<Mithu t={t} x={1010} y={TY + 58} s={0.42} mood="calm" fat={0.6} lx={Math.floor(t * 2) % 2 ? 0.9 : -0.9} ly={-0.2} />} />
+    over={<><Mithu t={t} x={1010} y={TY + 58} s={0.42} mood="calm" fat={0.6} lx={Math.floor(t * 2) % 2 ? 0.9 : -0.9} ly={-0.2} />
+      {/* crumbs, on every munch */}
+      {t > chew0 && [[396, 536], [683, 486], [1237, 486], [1524, 536]].map(([x, y]) => { const b = (t - chew0) % 0.4987, d = b - 0.1; return d > 0 && [0, 1, 2].map((i) => <circle key={x + i} cx={x + (i - 1) * 60 * d + (x < 960 ? 6 : -6)} cy={y + 8 - 40 * d + 520 * d * d} r={3.4 - i * 0.5} fill="#d98f35" opacity={1 - d / 0.4} />); })}</>} />
     <rect width={1920} height={1080} fill="#ffb03c" opacity={0.4} style={{mixBlendMode: 'soft-light'}} /><Air t={t} n={34} c="#ffe08a" /></g>;
 };
 
@@ -533,7 +535,7 @@ const S13: React.FC<T> = ({t}) => {
     return <g><Paint /><Above t={t} v={v}>
       <Thali x={PV[0]} y={PV[1]} r={PR} c={SARI.violet} /><Thali x={PJ[0]} y={PJ[1]} r={PR} c={SARI.jade} />
       <Halo t={t} x={PJ[0]} y={PJ[1]} r={520} o={shut} rays={0.26} /><Pair t={t} go={1} shut={shut} />
-      <Sparks t={t} n={shut > 0.9 ? 12 : 0} x={960} y={560} w={680} h={260} c="#fff" r={28} />
+      <Sparks t={t} n={shut > 0.9 ? 12 : 0} x={960} y={640} w={680} h={210} c="#fff" r={28} />
       <Flag t={t} a={half + 0.02} x={PJ[0] + 4} y={PJ[1] - 60} s={1.5} r={3} off={off} />
       <Mithu t={t} x={580} y={945} s={0.95 + 0.1 * bump(t, half, half + 0.4)} mood={t > half ? 'proud' : 'shock'} open={t > half - 0.04 ? 1 - 0.8 * pr(t, half + 0.45, half + 0.65) : 0.4} wl={t > half ? 140 : 118} wr={t > half ? 100 : 8} fat={0.85} sy={1 + 0.16 * boing(t, half, 22, 5)} lx={0.8} ly={-0.6} />
     </Above></g>;
@@ -579,9 +581,9 @@ const S14: React.FC<T> = ({t}) => {
       <Mithu t={t} x={1500} y={900} flip s={1.1} mood="proud" wl={122} show={n} fat={0.6} lx={0.7} ly={-0.3} open={n && (bump(t, count, count + 0.25) || bump(t, count + 0.35, count + 0.6)) ? 0.5 : 0.05} /></Above></g>;
   }
   if (t < C) {
-    const X = 1000, Y = 550, r = 340, v = fly(t, [[B, 940, 545, 1.08], [C, 860, 550, 1.2]]), k = pr(t, B + 0.1, eq, eio), c = Math.cos(k * Math.PI), g = pr(t, eq, eq + 0.2);
+    const X = 1000, Y = 550, r = 340, v = fly(t, [[B, 940, 545, 1.08], [C, 930, 550, 1.16]]), k = pr(t, B + 0.1, eq, eio), c = Math.cos(k * Math.PI), g = pr(t, eq, eq + 0.2);
     return <g><Paint /><Above t={t} v={v}><Halo t={t} x={X - 150} y={Y} r={520} o={g} rays={0.24} /><Roti x={X} y={Y} r={r} piece={LEFT} glow={g} /><g transform={`translate(${X} ${Y}) scale(${Math.abs(c) < 0.03 ? 0.03 : c} ${1 + 0.06 * Math.sin(k * Math.PI)})`}><Roti r={r} piece={RIGHT} other={c < 0} thick={c < 0 ? 0 : 4} /></g>
-      <Spark x={X - r} y={Y} r={90 * bump(t, eq, eq + 0.5)} /><Mithu t={t} x={1530} y={910} flip s={1.05} mood={g ? 'happy' : 'calm'} fat={0.6} lx={0.8} open={0.5 * g} /></Above></g>;
+      <Spark x={X - r - 60} y={Y - 90} r={70 * bump(t, eq, eq + 0.5)} /><Mithu t={t} x={1530} y={910} flip s={1.05} mood={g ? 'happy' : 'calm'} fat={0.6} lx={0.8} open={0.5 * g} /></Above></g>;
   }
   if (t < open) {
     // he has come to the viewer's own plate
@@ -596,7 +598,7 @@ const S14: React.FC<T> = ({t}) => {
     </g>;
   }
   const o = pr(t, open, open + 0.3, eo);
-  return <g><Paint /><rect width={1920} height={1080} fill="#14304a" /><Iris x={960} y={520} p={o * 0.6 + (o >= 1 ? 1 : 0)} c="#ffd98a"><Farewell t={t} v={fly(t, [[open, 960, 580, 1.12], [129, 960, 570, 1.17]], 0.5)} x={960} tail /><rect width={1920} height={1080} fill="#ffc65c" opacity={0.1} /></Iris><Air t={t} n={30} c="#ffe08a" /></g>;
+  return <g><Paint /><rect width={1920} height={1080} fill="#14304a" /><Iris x={960} y={520} p={o * 0.6 + (o >= 1 ? 1 : 0)} c="#ffd98a"><Farewell t={t} v={fly(t, [[open, 960, 580, 1.12], [129, 960, 570, 1.17]], 0.5)} x={960} tail /><rect width={1920} height={1080} fill="#ffb03c" opacity={0.35} style={{mixBlendMode: 'soft-light'}} /></Iris><Air t={t} n={30} c="#ffe08a" /></g>;
 };
 
 export const SCENES: Scene[] = [
