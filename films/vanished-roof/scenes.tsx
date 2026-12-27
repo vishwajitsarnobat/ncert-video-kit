@@ -241,7 +241,7 @@ const S6: React.FC<T> = ({t}) => {
       <g transform={`translate(750 868) scale(${on(soft)}) scale(${1 + 0.22 * bump(t, soft, soft + 0.5)} ${1 - 0.36 * bump(t, soft, soft + 0.5)})`}><Sheet t={t} kind="cloth" x={0} y={0} s={1.75} limbs={false} mood="happy2" bow={0} /></g>
       <g transform={`translate(1170 868) scale(${on(clear)})`}><Hornbill t={t} x={-16} y={-150} s={0.7} fly={0} mood="happy2" /><Sheet t={t} kind="glass" x={0} y={0} s={1.75} limbs={false} face={0} shine={(t - clear) / 0.5} /></g>
       <g transform={`translate(1590 858) scale(${on(sol)})`}><ellipse cy={10} rx={mix(40, 170, pr(t, sol + 0.2, each + 1.6))} ry={mix(8, 28, pr(t, sol + 0.2, each + 1.6))} fill="#bfe6fa" stroke="#4a9cc6" strokeWidth={5} /><g transform={`translate(0 0) scale(1 ${mix(1, 0.32, pr(t, sol + 0.2, each + 1.8))})`}><Cube t={t} x={0} y={-104} s={1.65} mood={t < sol + 0.3 ? 'happy' : 'worry'} /></g></g>
-      {t > prop - 0.15 && <Plate t={t} a={prop - 0.15} x={960} y={972}>property</Plate>}
+      {t > prop - 0.15 && <Plate t={t} a={prop - 0.15} x={960} y={958} s={90}>property</Plate>}
     </Set></g>
   );
 };
