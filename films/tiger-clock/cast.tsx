@@ -103,9 +103,9 @@ const Arm: React.FC<{x: number; y: number; a: number; fill: string; hoof: string
   <g transform={`translate(${x} ${y}) rotate(${a})`} {...line}><path d={`M0 0V${l}`} stroke={LINE} strokeWidth={27} /><path d={`M0 0V${l}`} stroke={fill} strokeWidth={18} /><circle r={8} fill="url(#cBrass)" strokeWidth={3} /><ellipse cy={l + 5} rx={16} ry={14} fill={hoof} /></g>
 );
 export type Toy = {t: number; x: number; y: number; s?: number; rot?: number; sq?: number; lx?: number; ly?: number; roll?: number; seed?: number};
-export type GoatP = {mood?: 'smug' | 'shock' | 'shut' | 'soft' | 'dizzy'; meh?: number; wave?: number; helmet?: number; cream?: number; armL?: number; armR?: number; cart?: boolean; turn?: number};
+export type GoatP = {slip?: number; mood?: 'smug' | 'shock' | 'shut' | 'soft' | 'dizzy'; meh?: number; wave?: number; helmet?: number; cream?: number; armL?: number; armR?: number; cart?: boolean; turn?: number};
 /** the vain goat: 0,0 = under his wheels. meh 0..1 opens the mouth, wave = -1..1 swings the raised hoof (undefined = both down) */
-export const Goat: React.FC<Toy & GoatP> = ({t, x, y, s = 1, rot = 0, sq = 0, lx = 0, ly = 0, roll = 0, mood = 'smug', meh = 0, wave, helmet = 0, cream = 0, armL = 14, armR = -14, cart = true, turn = 0}) => {
+export const Goat: React.FC<Toy & GoatP> = ({t, x, y, s = 1, rot = 0, sq = 0, lx = 0, ly = 0, roll = 0, mood = 'smug', meh = 0, wave, helmet = 0, slip = 0, cream = 0, armL = 14, armR = -14, cart = true, turn = 0}) => {
   const shock = mood === 'shock', b = blinkOf(t, 0.7), lid = mood === 'smug' ? Math.max(0.36, b) : mood === 'soft' ? Math.max(0.22, b) : 0, br = shock ? -13 : mood === 'smug' ? 0 : -5, hx = turn * 8;
   return (
     <g data-toy="goat" transform={`translate(${x} ${y}) rotate(${rot}) scale(${s * (1 + sq * 0.35)} ${s * (1 - sq)})`}>
@@ -130,7 +130,7 @@ export const Goat: React.FC<Toy & GoatP> = ({t, x, y, s = 1, rot = 0, sq = 0, lx
         {meh > 0.05 ? <ellipse cx={0} cy={39} rx={13 + meh * 3} ry={2 + meh * 9} fill="#7a2530" strokeWidth={3.5} /> : shock ? <ellipse cx={0} cy={40} rx={8} ry={8} fill="#7a2530" strokeWidth={3.5} /> : <path d={mood === 'smug' ? 'M-15 38Q2 47 18 34' : mood === 'soft' ? 'M-15 37Q0 47 15 37' : 'M-14 41Q-7 36 0 41Q7 46 14 41'} fill="none" />}
         {[-1, 1].map((d) => mood === 'dizzy' ? <path key={d} d={`M${d * 21 - 9} -27L${d * 21 + 9} -9M${d * 21 + 9} -27L${d * 21 - 9} -9`} /> : <Eye key={d} x={d * 21} y={-17} r={15.5} lx={lx} ly={ly} lid={lid} shut={mood === 'shut'} bar wide={shock ? 1 : 0} skin="#ecc97e" />)}
         {[-1, 1].map((d) => <path key={'b' + d} d={mood === 'shut' ? `M${d * 9} -30L${d * 34} -40` : `M${d * 9} ${-40 + br + (shock ? 0 : 3)}Q${d * 22} ${-50 + br} ${d * 36} ${-40 + br}`} fill="none" strokeWidth={5.5} />)}
-        {helmet > 0 && <g transform={`translate(0 ${-(1 - helmet) * 210}) rotate(${(1 - helmet) * -20})`}>
+        {helmet > 0 && <g transform={`translate(0 ${-(1 - helmet) * 210 + slip * 30}) rotate(${(1 - helmet) * -20 + slip * 7})`}>
           <path d="M-52 -34C-50 10 -30 40 0 58C30 40 50 10 52 -34" fill="none" stroke={LINE} strokeWidth={10} /><path d="M-52 -34C-50 10 -30 40 0 58C30 40 50 10 52 -34" fill="none" stroke="#fff3d3" strokeWidth={4} />
           <path d="M-78 -28C-82 -96 -42 -124 0 -124C42 -124 82 -96 78 -28Q0 -44 -78 -28Z" fill="url(#cRed)" /><path d="M-86 -24Q0 -46 86 -24" fill="none" strokeWidth={16} /><path d="M-85 -24Q0 -46 85 -24" fill="none" stroke="#ffd76a" strokeWidth={8} />
           <path d="M-52 -84C-40 -104 -22 -110 -8 -111" stroke="#fff" strokeWidth={8} fill="none" opacity={0.75} /><path d="M0 -124V-46" stroke="#ffd76a" strokeWidth={10} />
@@ -255,7 +255,7 @@ export const Door: React.FC<{x: number; open: number; c: string; knob?: number; 
 /** the split-flap window; the card falls when the number changes */
 export const Flip: React.FC<{x: number; y: number; n: number | string; s?: number; drop?: number}> = ({x, y, n, s = 1, drop = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} data-min={n} {...line}><rect x={-88} y={-58} width={176} height={116} rx={20} fill="url(#cBrass)" /><rect x={-74} y={-46} width={148} height={92} rx={11} fill="#fffef6" strokeWidth={3.5} />
-    <g transform={`translate(0 ${(1 - drop) * -8}) scale(1 ${0.6 + 0.4 * drop})`} stroke="none"><Txt x={0} y={35} s={98} c={NAVY}>{n}</Txt></g><path d="M-74 0H-60M60 0H74" strokeWidth={3} opacity={0.5} /></g>
+    <g transform={`translate(0 ${(1 - drop) * -8}) scale(1 ${0.6 + 0.4 * drop})`} stroke="none"><Txt x={0} y={35} s={98} c={NAVY}>{n}</Txt></g>{[-81, 81].map((q) => <circle key={q} cx={q} r={6} fill="#c08524" strokeWidth={3} />)}</g>
 );
 export const Dial: React.FC<{m: number; hot?: number; say?: string}> = ({m, hot = 0, say}) => (
   <g transform={`translate(${DIAL.x} ${DIAL.y})`} {...line}><circle r={DIAL.r + 10} cy={9} fill={NAVY} opacity={0.18} stroke="none" /><circle r={DIAL.r} fill="url(#cBrass)" /><circle r={DIAL.r - 17} fill="#fffaf0" />
@@ -283,8 +283,8 @@ export const Strip: React.FC<{t: number; g: number; upto?: number; k?: number; b
       <Txt x={at(0)} y={SY + 32} s={50} c="#6b3d12">0</Txt>{k > 0.97 && <Txt x={at(60) - 1} y={SY + 32} s={50 * (1 + 0.3 * bump(t, 0, 0))} c="#6b3d12">60</Txt>}
       {ms.filter((m) => m % 6 === 0).map((m) => <Mark key={'t' + m} who="tiger" m={m} y={SY - 70} k={born(m)} />)}
       {ms.filter((m) => m % g === 0).map((m) => <Mark key={'g' + m} who="goat" m={m} y={SY + 78} k={born(m)} />)}
-      {star > 0 && <g transform={`translate(${at(star)} ${SY})`} data-star={star}>{star === 60 ? <circle r={50 + 5 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={11} /> : <><circle r={46 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={10} /><Glow x={0} y={0} r={110} c="#fff2a8" o={0.7} /><Spark x={0} y={0} r={36 + 5 * sn(t, 0.6)} c="#fff" /></>}</g>}
-      {flags.map(([m, q]) => q > 0 && <g key={m} transform={`translate(${at(m)} ${SY - 112}) scale(1 ${q})`} data-flag={m} {...line}><path d="M0 20V-92" strokeWidth={8} /><g transform={`scale(${m > 60 ? -1 : 1} 1)`}><path d={`M0 -94H104L${88 + 4 * sn(t, 1)} -56L104 -18H0Z`} fill="url(#cRed)" /></g><Txt x={m > 60 ? -46 : 46} y={-35} s={60} c={CREAM}>{m}</Txt></g>)}
+      {star > 0 && <g transform={`translate(${at(star)} ${SY})`} data-star={star}>{star === 60 ? <circle cx={-1} cy={13} r={55 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={11} /> : <><circle r={46 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={10} /><Glow x={0} y={0} r={110} c="#fff2a8" o={0.7} /><Spark x={0} y={0} r={36 + 5 * sn(t, 0.6)} c="#fff" /></>}</g>}
+      {flags.map(([m, q]) => q > 0 && <g key={m} transform={`translate(${at(m)} ${m > 60 ? SY - 112 : SY - 82}) scale(1 ${q})`} data-flag={m} {...line}><path d="M0 20V-92" strokeWidth={8} /><g transform={`scale(${m > 60 || m < 30 ? -1 : 1} 1)`}><path d={`M0 -94H104L${88 + 4 * sn(t, 1)} -56L104 -18H0Z`} fill="url(#cRed)" /></g><Txt x={m > 60 || m < 30 ? -46 : 46} y={-35} s={60} c={CREAM}>{m}</Txt></g>)}
     </g>
   );
 };
@@ -316,7 +316,7 @@ export const Facade: React.FC<{t: number; g: number; m: number; hot?: number; ti
 export const Wall: React.FC<{v: V; id?: string; warm?: number; children?: any; over?: any}> = ({v, id = 'tower', warm = 0, children, over}) => {
   const z = Math.max(0.93, v.z), cx = cl(v.cx, -94 + 960 / z, 2014 - 960 / z), cy = cl(v.cy, -52 + 540 / z, 1132 - 540 / z);
   return (
-    <g><Paint /><g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}><Pic id={id} x={-96} y={-54} w={2112} />{warm > 0 && <><linearGradient id="cDusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff9dab" /><stop offset="1" stopColor="#ffd28c" /></linearGradient><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={warm} /></>}{children}{warm > 0 && <rect x={-96} y={-54} width={2112} height={1190} fill="#ffd9b0" opacity={0.6} style={{mixBlendMode: 'multiply'}} />}</g>{over}</g>
+    <g><Paint /><g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}><Pic id={id} x={-96} y={-54} w={2112} />{warm > 0 && <><linearGradient id="cDusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff9dab" /><stop offset="1" stopColor="#ffd28c" /></linearGradient><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={warm * 0.36} /><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={0.75} style={{mixBlendMode: 'multiply'}} /></>}{children}{warm > 0 && <rect x={-96} y={-54} width={2112} height={1190} fill="#ffdfba" opacity={0.42} style={{mixBlendMode: 'multiply'}} />}</g>{over}</g>
   );
 };
 /** the impact: a star burst and flying bolts */
@@ -330,13 +330,14 @@ export const Bang: React.FC<{t: number; a: number; x: number; y: number; r?: num
   );
 };
 /** a cloth banner on two cords; the words are printed on it */
-export const Cloth: React.FC<{t: number; x: number; y: number; rows: string[]; s?: number; k?: number; r?: number; cords?: boolean; c?: string}> = ({t, x, y, rows, s = 100, k = 1, r = 0}) => {
+export const Cloth: React.FC<{t: number; x: number; y: number; rows: string[]; s?: number; k?: number; r?: number; cords?: boolean; c?: string}> = ({t, x, y, rows, s = 100, k = 1, r = 0, cords}) => {
   const w = Math.max(...rows.map((q) => widthOf(q, s))) + s * 1.3, h = s * (0.75 + rows.length * 1.12), f = (u: number) => sn(t, 2.4, u) * 7;
   return k <= 0 ? null : (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k} 1)`} {...line} strokeWidth={5.5}>
       <path d={`M${-w / 2} ${-h / 2}C${-w / 4} ${-h / 2 + 18 + f(0)} ${w / 4} ${-h / 2 - 14 + f(0.3)} ${w / 2} ${-h / 2}V${h / 2}C${w / 4} ${h / 2 - 14 + f(0.3)} ${-w / 4} ${h / 2 + 18 + f(0)} ${-w / 2} ${h / 2}Z`} transform="translate(0 13)" fill={NAVY} opacity={0.17} stroke="none" />
       <path d={`M${-w / 2} ${-h / 2}C${-w / 4} ${-h / 2 + 18 + f(0)} ${w / 4} ${-h / 2 - 14 + f(0.3)} ${w / 2} ${-h / 2}V${h / 2}C${w / 4} ${h / 2 - 14 + f(0.3)} ${-w / 4} ${h / 2 + 18 + f(0)} ${-w / 2} ${h / 2}Z`} fill="url(#cCloth)" />
       <path d={`M${-w / 2 + 14} ${-h / 2 + 18}C${-w / 4} ${-h / 2 + 36 + f(0)} ${w / 4} ${-h / 2 + 4 + f(0.3)} ${w / 2 - 14} ${-h / 2 + 18}M${-w / 2 + 14} ${h / 2 - 18}C${-w / 4} ${h / 2 + f(0)} ${w / 4} ${h / 2 - 32 + f(0.3)} ${w / 2 - 14} ${h / 2 - 18}`} fill="none" stroke="#ffd76a" strokeWidth={4} strokeDasharray="14 9" />
+      {cords && [-1, 1].map((d) => <g key={'c' + d}><path d={`M${(d * w) / 2 - d * 16} ${-h / 2 + 18}V-1100`} strokeWidth={9} /><path d={`M${(d * w) / 2 - d * 16} ${-h / 2 + 18}V-1100`} stroke="#f0d9a6" strokeWidth={4} /></g>)}
       {[-1, 1].map((d) => <circle key={d} cx={(d * w) / 2 - d * 16} cy={-h / 2 + 18} r={8} fill="url(#cBrass)" strokeWidth={3} />)}
       {rows.map((q, i) => <Txt key={i} x={0} y={(i - (rows.length - 1) / 2) * s * 1.12 + s * 0.35} s={s} c={CREAM}>{q}</Txt>)}
     </g>
@@ -360,7 +361,7 @@ export const Small: React.FC<{t: number; x: number; y: number; n: number; s?: nu
   <g transform={`translate(${x} ${y}) scale(${s})`} data-small={n} {...line}><g transform={`rotate(${r})`}>{[...Array(10)].map((_, i) => <rect key={i} x={-10} y={-72} width={20} height={26} rx={5} fill="url(#cRed)" transform={`rotate(${i * 36})`} />)}<circle r={56} fill="url(#cRed)" /></g><circle r={43} fill="#fffaf0" /><Txt x={0} y={24 + sad * 2 * sn(t, 0.2)} s={70} c={NAVY}>{n}</Txt></g>
 );
 /** a brass tape with numbers stamped at their true distance: x = x0 + m * k */
-export const Tape: React.FC<{t: number; y: number; x0: number; k: number; nums: [number, number][]; s: number; end: number; hot?: (m: number) => number; c: string; who: string}> = ({t, y, x0, k, nums, s, end, hot = () => 0, c, who}) => (
+export const Tape: React.FC<{t: number; y: number; x0: number; k: number; nums: [number, number][]; s: number; end: number; hot?: (m: number) => number; c: string; who: string}> = ({t, y, x0, k, nums, s, end, hot = () => 0, c, who}) => end < x0 + 24 ? null : (
   <g {...line}><rect x={x0 - 20} y={y - 72} width={Math.max(30, end - x0 + 20)} height={150} rx={10} fill={NAVY} opacity={0.15} stroke="none" /><path d={`M${x0 - 20} ${y - 75}H${end}q${14 + 3 * sn(t, 2)} 38 0 75t0 75H${x0 - 20}Z`} fill="url(#cTape)" /><path d={`M${x0} ${y - 58}H${end - 8}M${x0} ${y + 58}H${end - 8}`} stroke="#b9822c" strokeWidth={4} strokeDasharray="3 15" />
     {nums.map(([m, p]) => p > 0 && <g key={m} data-tape={who + ' ' + m} transform={`translate(${x0 + m * k} ${y}) scale(${p * (1 + 0.16 * hot(m))})`}>{hot(m) > 0 && <circle r={s * 0.86} fill="#fffef6" stroke={CORAL} strokeWidth={8} opacity={cl(hot(m) * 2)} />}<Txt x={0} y={s * 0.35} s={s} c={c}>{m}</Txt></g>)}</g>
 );
