@@ -1,0 +1,42 @@
+{
+ "palette": "clear turquoise and sky blue, sunny marigold yellow, warm coral-orange, fresh leaf green, crisp white and gold, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: five figures. Bottom row: five figures. Figures 1 to 5 are the same Indian girl of twelve, identical in size, face shape, hair and clothes: warm medium-brown skin, glossy black hair with a centre parting in one neat plait with a small gold tie, tiny gold earrings, a warm coral-orange silk kurta to the knee with gold trim at neck, cuffs and hem, slim white trousers, gold flat shoes. Figures 6 to 8 are the same Indian boy of twelve, identical in size, face shape, hair and clothes, exactly as tall as the girl: warm brown skin, thick wavy black hair neatly cut, a royal-blue bandhgala jacket with gold buttons, cream trousers, polished tan shoes. The two children have children's proportions: a big head, narrow shoulders, short legs. Figures 9 and 10 are the same Indian woman in her forties, one and a third times as tall as the children: graceful, black hair in a low bun with small white flowers, slim round gold spectacle frames, an emerald-green silk sari with a broad gold border, gold bangles. Nothing on anybody is magenta, pink or purple. Every pose is lively, like a key pose of an animated feature film. All figures show the whole body from hair to shoes, both feet on the ground, and no figure touches another.",
+   "items": [
+    {"name": "tara", "draw": "the girl standing calmly, facing the viewer, hands lightly folded together in front of her waist"},
+    {"name": "tarabuzz", "draw": "the girl standing, body and head turned three-quarters to the viewer's right, one arm reaching forward to the right and down at waist height, the palm flat and facing down as if pressing a button, the hand EMPTY with nothing under it, the other arm relaxed"},
+    {"name": "taradown", "draw": "the girl standing, head bent forward and to the viewer's right, looking down at her own shoes in mild surprise, both hands lifted a little away from her sides with spread fingers"},
+    {"name": "taracheer", "draw": "the girl delighted, facing the viewer with the head tipped slightly up, both arms raised up and apart with open hands as if to receive something from above, hands EMPTY"},
+    {"name": "taralaugh", "draw": "the girl laughing, facing the viewer, one hand on her stomach, the other arm relaxed, shoulders raised"},
+    {"name": "kabirbuzz", "draw": "the boy lunging eagerly to the viewer's left, body and head turned three-quarters to the viewer's left, front knee bent, one arm stretched forward to the left and down at waist height, the palm flat and facing down as if slapping a button, the hand EMPTY with nothing under it, the other arm thrown back"},
+    {"name": "kabirdance", "draw": "the boy in a proud funny victory dance, facing the viewer, one arm pointing straight up to the sky, the other hand on his hip, one hip pushed out, one heel lifted"},
+    {"name": "kabirup", "draw": "the boy standing frozen and stiff, body facing the viewer, head tipped back and turned three-quarters to the viewer's left, looking up, both arms hanging a little away from his sides"},
+    {"name": "judge", "draw": "the woman standing, facing the viewer, one arm held out to the viewer's right at chest height with an open upturned palm, presenting somebody, the other hand relaxed"},
+    {"name": "judgebook", "draw": "the woman standing, facing the viewer, head bent slightly down, holding a very thick open book with a plain red cover and blank cream pages in both hands at chest height, reading it, the whole face visible above the book"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one elegant floating quiz arena on a tropical Kerala lagoon on a brilliant sunny day.",
+   "items": [
+    {"name": "arena", "inset": 0.03, "blur": 9, "draw": "the lagoon arena seen exactly straight on from just above the water: a huge blue sky with small white clouds in the upper half, a graceful open white and gold pavilion ring with silk pennants and flower garlands across the middle distance, coconut palms, elegant wooden houseboats with bunting at the far left and far right, kept far away and soft; calm turquoise lagoon water fills the whole bottom quarter from edge to edge, perfectly level; the middle of the water is completely EMPTY, no platforms and no boats there"},
+    {"name": "under", "inset": 0.03, "blur": 9, "draw": "the same lagoon seen from UNDER the water, looking straight ahead: the bright rippling underside of the surface with sunbeams runs along the very top edge, undersides of water lilies and hanging stems at the top left and top right corners, luminous sunlit pale turquoise water in the wide EMPTY middle, soft coral gardens and sea grass only along the bottom and far sides, no fish"},
+    {"name": "pavilion", "inset": 0.03, "blur": 9, "draw": "inside the judge's open white marble pavilion on the lagoon, seen exactly straight on: slim white and gold columns, yellow silk drapes and marigold garlands at the far left and far right, sparkling blue lagoon and palms beyond, a pale marble floor filling the bottom quarter from edge to edge, the middle completely EMPTY, no furniture"},
+    {"name": "deep", "inset": 0.03, "blur": 9, "draw": "a deeper part of the lagoon reef seen from under the water, looking straight ahead: bright luminous blue-green water with long soft sunbeams from above, big colourful friendly coral towers in orange, yellow and pink at the far left and far right edges and along the bottom, the tall wide middle EMPTY and glowing, still bright and cheerful, never dark, no fish"}
+   ]
+  }
+ ]
+}

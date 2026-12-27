@@ -1,0 +1,26 @@
+{
+ "title": "How Did a Sleeping Cat Win the Quiz?",
+ "chapter": "6-fegp1-10",
+ "topic": "Bela’s Building of Fun",
+ "language": "en",
+ "voice": "indian-male",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 6,
+ "concepts": [
+  "Zero is the starting level: positive numbers are above it, negative numbers below it",
+  "The number after a minus sign tells how far below zero you are",
+  "Higher on the scale, or further right on the number line, is greater, so zero is greater than every negative number"
+ ],
+ "mustSay": ["zero", "positive", "negative", "minus sign", "greater", "number line"],
+ "pauses": {"default": 0.6, "0": 0.9, "8": 0.9, "11": 0.9, "14": 2.2},
+ "music": {
+  "prompt": "Instrumental underscore for a sunny, deadpan animated comedy about a floating quiz show on a Kerala lagoon, no vocals, 112 BPM, D major. Pizzicato strings, marimba, bansuri flute, light hand percussion, upright bass, small brass band. 0-10s sleepy, sly, one lazy flute; 10-45s bright game-show bounce; 45-80s playful steps up and down, comic slides downwards; 80-105s cheeky false victory, then curious and light; 105-125s small brass fanfare that stops dead, a hush, a warm reveal; 125-155s confident, clear, a ticking thinking pause; 155-175s cosy, sleepy lullaby ending with a smile.",
+  "dips": [
+   {"from": "0:How", "to": "0:end", "level": 0.3},
+   {"from": "11:stops", "to": "11:end", "level": 0.3},
+   {"from": "14:start", "to": "14:end", "level": 0.5}
+  ]
+ }
+}
