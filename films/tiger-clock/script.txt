@@ -1,0 +1,17 @@
+Watch this goat. Three. Two. One. Clang! That was a tiger. But Roshni did a sum, and her sum said that they could not meet yet. So what went wrong?
+Go back to the start. The harbour has a new clock, and its first show lasts sixty minutes. There are two doors, but only one tiny balcony.
+Every six minutes, the brass tiger comes out and roars. Every eight minutes, the brass goat comes out and says, "Meh." Then he waves. To the left. To the right. To a pigeon.
+But what if both come out together? Roshni looks after the clock. "Six times eight is forty-eight," she says. "So they cannot meet before that." And she goes to cut the cake.
+You be the clock. Six. Roar! Eight. Meh. Twelve. Roar! Sixteen. Meh. Eighteen. Roar! Lovely.
+Minute twenty-four. Look at the doors. Both of them. Roshni! Look up!
+Clang! Up goes the goat. Down comes the goat. "Meh," says the cake.
+So Roshni writes two lists. The tiger has the multiples of six. Six, twelve, eighteen, twenty-four. The goat has the multiples of eight. Eight, sixteen, twenty-four.
+Twenty-four is in both lists. It is a common multiple. Forty-eight is one too. It just is not the first.
+Why so early? Because six and eight share a factor. Two goes into both. When two numbers share a factor bigger than one, they meet early, before their product.
+So Roshni changes the goat's number to nine. But six and nine share a three. Minute eighteen. Clang! There was still some cake left. Not any more.
+Try seven. Six and seven share no factor except one. They are co-prime. So they first meet at six times seven. Forty-two. Better! But the show is longer. The goat puts on a helmet.
+Try eleven! Six and eleven are co-prime too. Six times eleven is sixty-six. By then, the show is over.
+So they start again. Roar. Meh. Roar. Meh. Sixty minutes, and not one clang! The goat waves to everybody. Twice.
+Your turn. In another clock, a peacock comes out every four minutes, and an elephant every ten. When do they first meet?
+Minute twenty. Not forty! Four and ten share a two. Somebody please warn the peacock.
+The show is over. But nobody has stopped the clock. Minute sixty-six. Both doors open. The goat shuts his eyes. But the tiger has saved him the last piece of cake. "Meh," says the goat. He means thank you.

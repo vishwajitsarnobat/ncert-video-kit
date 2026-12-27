@@ -1,0 +1,57 @@
+{
+ "title": "When Will the Goat Meet the Tiger?",
+ "chapter": "6-fegp1-05",
+ "topic": "Common Multiples and Common Factors",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1,
+ "ending": 4.5,
+ "concepts": [
+  "A common multiple of two numbers is in both of their lists of multiples",
+  "If two numbers share a factor bigger than 1, their first common multiple comes before their product",
+  "If two numbers are co-prime, their first common multiple is their product"
+ ],
+ "mustSay": [
+  "multiples of six",
+  "multiples of eight",
+  "common multiple",
+  "factor",
+  "co-prime"
+ ],
+ "pauses": {
+  "0": 0.6,
+  "4": 0.4,
+  "5": 0.8,
+  "6": 0.7,
+  "10": 0.5,
+  "14": 2.4,
+  "default": 0.3
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a clever, slightly nervous animated comedy about a grand mechanical clock on a sunny harbour, no vocals, 120 BPM, A major. Ticking woodblocks, celesta, pizzicato strings, bassoon for a proud goat, low brass for a tiger, santoor, light tabla. 0-10s a tiptoeing countdown, a comic crash, a puzzled stop; 10-48s festive, steady clockwork confidence; 48-58s a held breath, a crash, a silly silence; 58-90s thoughtful, detective-like, the pattern clicks into place; 90-122s trying keys in a lock, each try brighter; 122-132s proud festival fanfare; 132-145s ticking pause, happy answer; 145-165s quiet golden sunset over the harbour, tender, ends on one soft bell.",
+  "dips": [
+   {
+    "from": "0:start",
+    "to": "0:end",
+    "level": 0.4
+   },
+   {
+    "from": "5:start",
+    "to": "6:Clang",
+    "level": 0.2
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.5
+   },
+   {
+    "from": "16:Both",
+    "to": "16:end",
+    "level": 0.4
+   }
+  ]
+ }
+}

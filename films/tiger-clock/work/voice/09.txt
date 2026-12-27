@@ -1,0 +1,2 @@
+"indian-female"
+Why so early? Because six and eight share a factor. Two goes into both. When two numbers share a factor bigger than one, they meet early, before their product.
