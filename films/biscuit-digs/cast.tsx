@@ -36,7 +36,7 @@ const SHORE = 0.672; // where the dry sand begins in them
 const HZ = 0.5653; // where the horizon is in the two painted beaches
 /** the painted beach behind the plan, its horizon kept on the camera's horizon */
 export const Beach: React.FC<{c: Cam3; id?: string; soft?: number; big?: number; children?: any}> = ({c, id = 'beach', soft = 0, big = 1, children}) => {
-  const S = Math.max(big, 1.02, c.hy / (HZ * 1188 - 8), (1080 - c.hy) / ((1 - HZ) * 1188 - 8)) * (1 + (c.y + 9) * 0.012), W = 2112 * S, slack = (W - 1920) / 2 - 4,
+  const S = Math.max(big, 1.02, c.hy / (HZ * 1188 - 8), (1080 - c.hy) / ((1 - HZ) * 1188 - 22)) * (1 + (c.y + 9) * 0.012), W = 2112 * S, slack = (W - 1920) / 2 - 4,
     x = 960 - W / 2 + cl(-c.x * 26, -slack, slack);
   // the far edge of the sand must lie behind the far edge of the plan: squeeze the painted sea, stretch the sand
   const u = uid(), top = c.hy - HZ * 1188 * S, shore = (SHORE - HZ) * 1188 * S, want = (c.f * c.h) / (5.9 - c.y), q = cl(want / shore, 0.2, 1), B = top + 1188 * S;
@@ -494,8 +494,8 @@ export const Spray: React.FC<{t: number; a: number; b: number; x: number; y: num
 export const Dust: React.FC<{t: number; a: number; x: number; y: number; r?: number; n?: number; d?: number; seed?: number; c?: string}> = ({t, a, x, y, r = 90, n = 9, d = 0.7, seed = 0, c = '#fbe9c2'}) => {
   const p = (t - a) / d;
   if (p < 0 || p > 1) return null;
-  const puff = [...Array(n)].map((_, i) => { const g = (i / n) * 6.28 + rnd(i + seed); return [x + Math.cos(g) * r * eo(p) * 1.15, y + Math.sin(g) * r * eo(p) * 0.6, r * 0.46 * (0.5 + rnd(i * 3 + seed) * 0.6) * (1 - p * 0.5)]; });
-  return <g opacity={(1 - p * p) * 0.9}>{puff.map(([a, b, q], i) => <circle key={i} cx={a} cy={b + q * 0.16} r={q} fill="#e3c08a" />)}{puff.map(([a, b, q], i) => <circle key={'l' + i} cx={a - q * 0.06} cy={b - q * 0.04} r={q * 0.9} fill={c} />)}</g>;
+  const puff = [...Array(n)].map((_, i) => { const g = (i / n) * 6.28 + rnd(i + seed); return [x + Math.cos(g) * r * eo(p) * (0.5 + 0.5 * rnd(i * 5 + seed)), y + Math.sin(g) * r * eo(p) * 0.45, r * 0.5 * (0.55 + rnd(i * 3 + seed) * 0.5) * (1 - p * 0.3)]; });
+  return <g opacity={(1 - p) ** 1.3 * 0.95}>{puff.map(([a, b, q], i) => <circle key={i} cx={a} cy={b + q * 0.16} r={q} fill="#e3c08a" />)}{puff.map(([a, b, q], i) => <circle key={'l' + i} cx={a - q * 0.06} cy={b - q * 0.04} r={q * 0.9} fill={c} />)}</g>;
 };
 /** sand on the lens: k = how much is there; wiped 0..1 from left to right */
 export const LensSand: React.FC<{k: number; seed?: number; children?: any}> = ({k, seed = 0}) => k <= 0 ? null : (
@@ -604,7 +604,7 @@ export const MapTrail: React.FC<{post: XY; a: number; b: number; col: string; gl
     </g>
   );
 };
-export const MapHole: React.FC<{p: XY; k?: number; s?: number}> = ({p, k = 1, s = 1}) => { const [x, y] = M(p); return k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${k * s})`}><path d="M-34 6Q-40 -30 -4 -36Q38 -38 40 0Q38 34 4 36Q-30 34 -34 6Z" fill="#f6d9a0" stroke={SANDL} strokeWidth={3.5} /><circle r={23} fill="#8f5f32" stroke="#6f4522" strokeWidth={4} /><path d="M-17 9A20 20 0 0 0 19 6A24 24 0 0 1 -17 9Z" fill="#c89657" /></g>; };
+export const MapHole: React.FC<{p: XY; k?: number; s?: number}> = ({p, k = 1, s = 1}) => { const [x, y] = M(p); return k <= 0 ? null : <g data-hole={p.map((q) => q.toFixed(3)).join(' ')} transform={`translate(${x} ${y}) scale(${k * s})`}><path d="M-34 6Q-40 -30 -4 -36Q38 -38 40 0Q38 34 4 36Q-30 34 -34 6Z" fill="#f6d9a0" stroke={SANDL} strokeWidth={3.5} /><circle r={23} fill="#8f5f32" stroke="#6f4522" strokeWidth={4} /><path d="M-17 9A20 20 0 0 0 19 6A24 24 0 0 1 -17 9Z" fill="#c89657" /></g>; };
 export const MapPost: React.FC<{red?: boolean; x?: number; y?: number; s?: number}> = ({red, x, y, s = 1}) => { const [a, b] = M(red ? [-4, 0] : [4, 0]); return (
   <g transform={`translate(${x ?? a} ${y ?? b}) scale(${s})`}><path d="M0 -14L64 10Q70 26 54 30L0 14Z" fill="#8a78b0" opacity={0.32} /><circle r={20} fill={red ? '#a82a26' : '#1d5597'} stroke={INK} strokeWidth={5} /><circle r={red ? 15 : 17} fill={red ? '#f2604f' : '#7fbdf5'} stroke={INK} strokeWidth={red ? 3.5 : 2.5} /><circle cx={-5} cy={-6} r={4.5} fill="#fff" opacity={0.85} /></g>); };
 /** Aunt Meera from above: a big round straw hat, and the back of her chair */
@@ -641,7 +641,7 @@ export const MapGull: React.FC<{t: number; hop?: number}> = ({t, hop = 0}) => { 
     <path d="M-24 0Q-10 -15 12 -9Q24 -6 24 0Q24 6 12 9Q-10 15 -24 0Z" fill="#a9b8cc" /><path d="M-24 0L-36 -6V6Z" fill="#5b6b80" /><circle cx={20} r={9} fill="#fff" /><path d="M28 -3L38 0L28 3Z" fill="#ffb52e" />
   </g>); };
 /** a tight rope on the map */
-export const MapRope: React.FC<{a: P; b: P; w?: number; c?: string}> = ({a, b, w = 7, c}) => <RopeLine d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} w={w} c={c} />;
+export const MapRope: React.FC<{a: P; b: P; w?: number; c?: string}> = ({a, b, w = 7, c}) => <g data-metres={(Math.hypot(a[0] - b[0], a[1] - b[1]) / U).toFixed(3)}><RopeLine d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} w={w} c={c} /></g>;
 
 /* ================= the paper ================= */
 export const Paper: React.FC<{v: MapView; children?: any}> = ({v, children}) => (
@@ -659,7 +659,7 @@ export const Compass: React.FC<{t: number; n: P; q: P; h?: number; dog?: number;
   const nq = Math.hypot(q[0] - n[0], q[1] - n[1]) || 1, top: P = flat ? [(n[0] + q[0]) / 2 + ((q[1] - n[1]) / nq) * h, (n[1] + q[1]) / 2 - ((q[0] - n[0]) / nq) * h] : [(n[0] + q[0]) / 2 + 10, (n[1] + q[1]) / 2 - h], up = flat ? (Math.atan2(2 * top[0] - n[0] - q[0], n[1] + q[1] - 2 * top[1]) * 180) / Math.PI : 0, at = (a: P, b: P, k: number): P => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
   const an = (a: P, b: P) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, k1 = at(top, n, 0.86), k2 = at(top, q, 0.62), len = Math.hypot(q[0] - k2[0], q[1] - k2[1]), g = an(q, top) + 90;
   return (
-    <g strokeLinejoin="round" strokeLinecap="round">
+    <g strokeLinejoin="round" strokeLinecap="round" data-opening={nq.toFixed(2)}>
       <path d={flat ? `M${n[0] + 6} ${n[1] + 8}L${top[0] + 26} ${top[1] + 34}L${q[0] + 6} ${q[1] + 8}` : `M${n[0]} ${n[1]}L${top[0] + 150} ${top[1] + h * 0.72}L${q[0]} ${q[1]}`} fill="none" stroke="#7f88b0" strokeWidth={24} opacity={0.18} />
       {/* the leg with the sharp point */}
       <path d={`M${top[0]} ${top[1]}L${k1[0]} ${k1[1]}`} stroke={INK} strokeWidth={36} /><path d={`M${top[0]} ${top[1]}L${k1[0]} ${k1[1]}`} stroke="#ffc72e" strokeWidth={23} /><path d={`M${top[0] - 5} ${top[1]}L${k1[0] - 5} ${k1[1]}`} stroke="#fff3b8" strokeWidth={6} />
