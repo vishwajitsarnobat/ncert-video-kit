@@ -1,1 +1,102 @@
-{}
+{
+ "juhishout": [
+  681,
+  1167,
+  "webp"
+ ],
+ "juhidraw": [
+  840,
+  1164,
+  "webp"
+ ],
+ "juhishock": [
+  584,
+  1180,
+  "webp"
+ ],
+ "juhipoint": [
+  728,
+  1168,
+  "webp"
+ ],
+ "juhipin": [
+  589,
+  1169,
+  "webp"
+ ],
+ "juhihappy": [
+  400,
+  1179,
+  "webp"
+ ],
+ "cookstiff": [
+  802,
+  1339,
+  "webp"
+ ],
+ "cookserve": [
+  638,
+  1336,
+  "webp"
+ ],
+ "cookshock": [
+  816,
+  1306,
+  "webp"
+ ],
+ "cooklaugh": [
+  554,
+  1293,
+  "webp"
+ ],
+ "captainwave": [
+  616,
+  1343,
+  "webp"
+ ],
+ "captainwait": [
+  703,
+  1341,
+  "webp"
+ ],
+ "wall": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "wall_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "pier": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "pier_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "above": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "above_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "sunset": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "sunset_blur": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}
