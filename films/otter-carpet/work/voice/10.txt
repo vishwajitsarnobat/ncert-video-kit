@@ -1,0 +1,2 @@
+"indian-female"
+So start at one, and add the odd numbers in order. You always make a square. That is why one, four, nine, sixteen and twenty-five are square numbers.
