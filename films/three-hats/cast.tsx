@@ -474,8 +474,8 @@ export const Rules: React.FC<{t: number; x: number; y: number; s?: number; one?:
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${wob})`}>
     <ellipse cy={2} rx={330} ry={16} fill="#5a5a8c" opacity={0.25} />
     {[-1, 1].map((d) => <g key={d} transform={`translate(${d * 270} 0)`}><rect x={-15} y={-540} width={30} height={540} rx={8} fill="url(#tWood)" stroke={LINE} strokeWidth={6} /><path d="M-44 0H44L30 -24H-30Z" fill="url(#tWood)" stroke={LINE} strokeWidth={6} strokeLinejoin="round" /><circle cy={-544} r={17} fill="url(#tBrass)" stroke={LINE} strokeWidth={5} /></g>)}
-    <g transform="translate(0 -440)"><Plank w={BW} h={128} />{!blank && <Words t={t} y={0} q="No cake before 6" times={one} s={76} c="#fff8e4" room={BW - 92} />}</g>
     {second && <g transform={`translate(0 ${-300 - (1 - drop) * 800})`}><RuleTwo t={t} times={two} /></g>}
+    <g transform="translate(0 -440)"><Plank w={BW} h={128} />{!blank && <Words t={t} y={0} q="No cake before 6" times={one} s={76} c="#fff8e4" room={BW - 92} />}</g>
   </g>
 );
 /** a flip clock on little feet, with eyes that watch the room */
@@ -712,7 +712,7 @@ export const HatHouse: React.FC<{t: number; id: HatId; x: number; y: number; s: 
             <g>
               <Peg t={t} x={0} y={-36} s={0.26} c="#6a30a6" bun hair="#dfe1ea" /><rect x={-20} y={-41} width={40} height={24} rx={2} fill="url(#tWood)" stroke={LINE} strokeWidth={1.8} />
               <Peg t={t} x={-38} y={-18} s={0.23} c="#5fa8e0" lx={1} /><Peg t={t} x={38} y={-18} s={0.23} c="#f2a81d" lx={-1} skin="#a9683f" />
-              <Hammer x={30} y={-46} s={0.13} r={mix(38, -2, pr(p, 0.6, 0.7, ei))} />
+              <Hammer x={40} y={-49} s={0.13} r={mix(38, -2, pr(p, 0.6, 0.7, ei))} />
               {(() => { const g = p < 0.35 ? sn(t, 1.1) * 9 : mix(sn(t, 1.1) * 9, 15, pr(p, 0.35, 0.65)); return <g stroke={LINE} strokeWidth={1.8} strokeLinecap="round"><path d="M0 -20V-36M-6 -20H6" /><g transform={`rotate(${g} 0 -36)`}><path d="M-13 -36H13M-13 -36V-30M13 -36V-30" /><path d="M-18 -30H-8Q-13 -25 -18 -30ZM8 -30H18Q13 -25 8 -30Z" fill="#ffd02e" /></g></g>; })()}
             </g>
           )}
