@@ -1,0 +1,53 @@
+{
+ "title": "Who Stole the Snowman's Shade?",
+ "chapter": "4-deev1-10",
+ "topic": "Why shadows change length and direction during the day",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 7,
+ "concepts": [
+  "A shadow falls on the side away from the Sun",
+  "When the Sun is low the shadow is long; when it is high the shadow is short",
+  "Morning and evening shadows point opposite ways because the Sun is on opposite sides of the sky"
+ ],
+ "mustSay": [
+  "shadow",
+  "Sun",
+  "east",
+  "west",
+  "noon",
+  "long",
+  "short"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.8,
+  "3": 0.7,
+  "9": 2.2,
+  "10": 0.8,
+  "12": 0.6
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a sunny, deadpan animated comedy about a pompous snowman in a Himalayan flower meadow, no vocals, 100 BPM, C major. Bassoon for the snowman, pizzicato strings, celesta for drips, santoor, light hand percussion. Pompous little march; march gets smaller and faster; curious and clear, step by step; worried; a ticking thinking pause; slow creeping, then cool relief; tiny brass fanfare; golden evening, the march returns, warm clean ending.",
+  "dips": [
+   {
+    "from": "3:look",
+    "to": "3:end",
+    "level": 0.35
+   },
+   {
+    "from": "9:where",
+    "to": "9:end",
+    "level": 0.4
+   },
+   {
+    "from": "10:drip",
+    "to": "10:end",
+    "level": 0.4
+   }
+  ]
+ }
+}
