@@ -1,1 +1,97 @@
-{}
+{
+ "sanameasure": [
+  744,
+  1200,
+  "webp"
+ ],
+ "sanaalarm": [
+  762,
+  1301,
+  "webp"
+ ],
+ "sanadraw": [
+  624,
+  1199,
+  "webp"
+ ],
+ "sanashow": [
+  716,
+  1222,
+  "webp"
+ ],
+ "sanalaugh": [
+  454,
+  1202,
+  "webp"
+ ],
+ "sanaask": [
+  723,
+  1203,
+  "webp"
+ ],
+ "vikrambig": [
+  1197,
+  1340,
+  "webp"
+ ],
+ "vikramwheel": [
+  724,
+  1344,
+  "webp"
+ ],
+ "vikramsure": [
+  670,
+  1343,
+  "webp"
+ ],
+ "vikramoops": [
+  714,
+  1288,
+  "webp"
+ ],
+ "vikramsorry": [
+  514,
+  1308,
+  "webp"
+ ],
+ "pool": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "pool_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "sky": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "sky_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "table": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "table_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "evening": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "evening_blur": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}
