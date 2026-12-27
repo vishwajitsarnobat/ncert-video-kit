@@ -52,7 +52,7 @@ const S0: React.FC<T> = ({t}) => {
     <Wall v={v} over={<Pop t={t} a={hit} b={but - 0.05} x={1010} y={948} s={155} c={GOLD}>CLANG!</Pop>}>
       <Facade t={t} g={8} m={24} strip={null}
         goat={{out: 1, y: d > 0.09 ? FLOOR - 6 - (d - 0.09) * 2600 : FLOOR - 6, x: 980, rot: d > 0.09 ? d * 420 : 0, sq: d > 0 && d < 0.09 ? 0.3 : 0.03 * sn(t, 0.9), mood: d > 0 ? 'shock' : 'smug', wave: d < 0 && t > wd(0, 'goat') - 0.2 && t < two ? sn(t, 0.55) : undefined, open: 0}}
-        tiger={{out: creep, open: pr(t, two - 0.3, two + 0.9), lx: 0.9, x: d > 0 ? 850 - 60 * eo(cl(d / 0.3)) : undefined, sq: 0.25 * bump(t, hit, hit + 0.22), mood: d > 0 ? 'oops' : 'calm', armR: d > 0 ? -120 : -16, armL: d > 0 ? 120 : 16}} mid={<Bang t={t} a={hit} x={960} y={560} r={330} />} />
+        tiger={{out: creep, open: pr(t, two - 0.3, two + 0.9), lx: d > 0.95 ? 0 : 0.9, x: d > 0 ? 850 - 60 * eo(cl(d / 0.3)) : undefined, sq: 0.25 * bump(t, hit, hit + 0.22), mood: d > 0 ? 'oops' : 'calm', armR: d > 0.95 ? -140 + 20 * sn(t, 0.42) : d > 0 ? -120 : -16, armL: d > 0.95 ? 20 : d > 0 ? 120 : 16}} mid={<Bang t={t} a={hit} x={960} y={560} r={330} />} />
     </Wall>
   );
 };
@@ -120,7 +120,7 @@ const S5: React.FC<T> = ({t}) => {
 };
 
 /** she hums to herself: small notes float up */
-const Tune: React.FC<{t: number; x: number; y: number}> = ({t, x, y}) => <g>{[0, 1, 2].map((k) => { const u = (t / 2.1 + k / 3) % 1; return <g key={k} transform={`translate(${x + u * 60 + (k - 1) * 46 + 16 * sn(t, 1.1, k * 0.3)} ${y - u * 330}) rotate(${sn(t, 1.3, k * 0.4) * 12}) scale(${1.55 * Math.min(1, u * 5, (1 - u) * 5)})`} stroke={LINE} strokeWidth={5} strokeLinejoin="round"><path d="M10 0V-62L44 -52V-36L18 -44V0Z" fill={[CORAL, '#2f9ed0', '#8a5bd0'][k]} /><ellipse cx={2} cy={2} rx={17} ry={13} transform="rotate(-18 2 2)" fill={[CORAL, '#2f9ed0', '#8a5bd0'][k]} /></g>; })}</g>;
+const Tune: React.FC<{t: number; x: number; y: number}> = ({t, x, y}) => <g>{[0, 1, 2].map((k) => { const u = (t / 2.1 + k / 3) % 1; return <g key={k} transform={`translate(${x + u * 60 + (k - 1) * 46 + 16 * sn(t, 1.1, k * 0.3)} ${y - u * 265}) rotate(${sn(t, 1.3, k * 0.4) * 12}) scale(${1.55 * Math.min(1, u * 5, (1 - u) * 5)})`} stroke={LINE} strokeWidth={5} strokeLinejoin="round"><path d="M10 0V-62L44 -52V-36L18 -44V0Z" fill={[CORAL, '#2f9ed0', '#8a5bd0'][k]} /><ellipse cx={2} cy={2} rx={17} ry={13} transform="rotate(-18 2 2)" fill={[CORAL, '#2f9ed0', '#8a5bd0'][k]} /></g>; })}</g>;
 /** the tiger's folding arm: a pair of lazy tongs from his shoulder to the thing he wants */
 const Tongs: React.FC<{x1: number; y1: number; x2: number; y2: number}> = ({x1, y1, x2, y2}) => {
   const n = 5, L = Math.hypot(x2 - x1, y2 - y1), a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI, q = L / n, h = Math.sqrt(Math.max(64, 62 * 62 - q * q)) / 2, zig = (d: number) => 'M' + [...Array(n + 1)].map((_, i) => `${i * q} ${(i % 2 ? d : -d) * h}`).join('L');

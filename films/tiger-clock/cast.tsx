@@ -27,7 +27,7 @@ export type Act = {id: string; mood?: Mood; was?: Mood; since?: number; lx?: num
 export const Kid: React.FC<Act & {t: number; x: number; y: number; gh: number; children?: any; shadow?: boolean}> = ({t, id, x, y, gh, mood = 'calm', was = mood, since = 0, lx = 0, ly = 0, lean = 0, dip = 0, seed = 0.5, flip, children, shadow = true}) => {
   const W = 1 / sc(id, 1), H = hOf(id, W), k = gh / RULER, f = flip ? -1 : 1;
   return (
-    <g>
+    <g stroke="none">
       {shadow && <ellipse cx={x} cy={y - 4} rx={gh * 0.24} ry={gh * 0.026} fill={NAVY} opacity={0.17} />}
       <g transform={`translate(${x} ${y}) skewX(${-lean}) scale(${f * k * (1 + dip * 0.3)} ${k * (1 - dip) * (1 + sn(t, 2.8, seed) * 0.004)}) translate(${-W / 2} ${-H})`}>
         <Pic id={id} x={0} y={0} w={W} />
@@ -284,7 +284,7 @@ export const Strip: React.FC<{t: number; g: number; upto?: number; k?: number; b
       {ms.filter((m) => m % 6 === 0).map((m) => <Mark key={'t' + m} who="tiger" m={m} y={SY - 70} k={born(m)} />)}
       {ms.filter((m) => m % g === 0).map((m) => <Mark key={'g' + m} who="goat" m={m} y={SY + 78} k={born(m)} />)}
       {star > 0 && <g transform={`translate(${at(star)} ${SY})`} data-star={star}>{star === 60 ? <circle cx={-1} cy={13} r={55 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={11} /> : <><circle r={46 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={10} /><Glow x={0} y={0} r={110} c="#fff2a8" o={0.7} /><Spark x={0} y={0} r={36 + 5 * sn(t, 0.6)} c="#fff" /></>}</g>}
-      {flags.map(([m, q]) => q > 0 && <g key={m} transform={`translate(${at(m)} ${m > 60 ? SY - 112 : SY - 82}) scale(1 ${q})`} data-flag={m} {...line}><path d="M0 20V-92" strokeWidth={8} /><g transform={`scale(${m > 60 || m < 30 ? -1 : 1} 1)`}><path d={`M0 -94H104L${88 + 4 * sn(t, 1)} -56L104 -18H0Z`} fill="url(#cRed)" /></g><Txt x={m > 60 || m < 30 ? -46 : 46} y={-35} s={60} c={CREAM}>{m}</Txt></g>)}
+      {flags.map(([m, q]) => q > 0 && <g key={m} transform={`translate(${at(m)} ${m > 60 ? SY - 112 : SY - 82}) scale(1 ${q})`} data-flag={m} {...line}><path d={`M0 ${m > 60 ? 20 : -10}V-92`} strokeWidth={8} /><g transform={`scale(${m > 60 || m < 30 ? -1 : 1} 1)`}><path d={`M0 -94H104L${88 + 4 * sn(t, 1)} -56L104 -18H0Z`} fill="url(#cRed)" /></g><Txt x={m > 60 || m < 30 ? -46 : 46} y={-35} s={60} c={CREAM}>{m}</Txt></g>)}
     </g>
   );
 };
