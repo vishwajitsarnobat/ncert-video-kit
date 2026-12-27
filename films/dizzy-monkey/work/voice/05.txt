@@ -1,0 +1,2 @@
+"indian-female"
+Less than a full turn, and it looks the same. That is rotational symmetry. Its smallest angle of symmetry is ninety degrees. It fits four times in a full turn, so its order is four.

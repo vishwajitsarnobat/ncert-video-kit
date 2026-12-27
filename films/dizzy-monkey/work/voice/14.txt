@@ -1,0 +1,2 @@
+"indian-female"
+Your turn. This screen is a rectangle. In one full turn, how many times does it fit its outline?
