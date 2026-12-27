@@ -156,7 +156,7 @@ export const Camel: React.FC<CamelProps> = ({t, kind, x, y, s = 1, flip, a = 0, 
       </g>
     );
   };
-  const G = (o: number | undefined, w: number, p: string[], key: string) => !!o && o > 0 && <g key={key} opacity={o} fill="#ffe066" stroke="#ffe066" strokeLinejoin="round" strokeLinecap="round">{[[w + 46, 0.28], [w + 26, 0.45], [w + 10, 0.8]].map(([q, op]) => p.map((v, i) => <path key={i + 'g' + q} d={v} strokeWidth={q} opacity={op} fill="none" />))}</g>;
+  const G = (o: number | undefined, w: number, p: string[], key: string) => !!o && o > 0 && <g key={key} opacity={o} fill="#ffe066" stroke="#ffe066" strokeLinejoin="round" strokeLinecap="round">{([[w + 66, 0.35, '#ffffff'], [w + 42, 0.7, '#fff9cf'], [w + 18, 1, '#ffcf1a']] as [number, number, string][]).map(([q, op, gc]) => p.map((v, i) => <path key={i + 'g' + q} d={v} stroke={gc} strokeWidth={q} opacity={op} fill="none" />))}</g>;
   const footP = [0, 1, 2, 3].map((i) => { const q = leg(i); return `M${f1(q.f[0] - d.foot + 6)} ${f1(q.f[1] + 4)}h${d.foot * 2}`; });
   const ht = `translate(${f1(H[0])} ${f1(H[1])}) rotate(${ha})`, hc = momo ? '#6d4126' : '#c4873f', L = hair;
   return (

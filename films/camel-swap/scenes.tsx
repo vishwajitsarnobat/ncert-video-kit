@@ -37,7 +37,7 @@ const Cloud: React.FC<{x: number; y: number; s?: number; children?: any}> = ({x,
 const S0: React.FC<T> = ({t}) => {
   const out = wd(0, 'And') + 0.05, yes = wd(0, 'Yes') - 0.25, he = wd(0, 'He') - 0.15, so = wd(0, 'So') - 0.1;
   const v = t < yes ? fly(t, [[out, 960, 560, 1.12], [yes, 960, 640, 1.3]]) : t < he ? fly(t, [[yes, 960, 700, 1.95], [he, 960, 690, 2.1]]) : fly(t, [[he, 960, 540, 1.04], [so, 990, 600, 1.18], [LE(0), 1010, 640, 1.42]]);
-  const shrug = pr(t, so + 0.3, so + 0.55, back);
+  const shrug = pr(t, so + 0.3, so + 0.55, back), peek = popIn(t, wd(0, 'says') - 0.2) * (1 - pr(t, wd(0, 'well') + 0.35, wd(0, 'And') - 0.05, ei));
   return (
     <g><Paint />
       <Set id="ladakh" v={v}>
@@ -46,6 +46,7 @@ const S0: React.FC<T> = ({t}) => {
         <Marmot t={t} x={1400} y={985} s={1.15} lx={t > so ? 0 : -0.8} ly={t > so ? 0 : -0.3} shrug={shrug} wide={t < he ? 1.3 : 1.05} />
       </Set>
       <Snowfall t={t} n={50} />
+      {peek > 0 && <Marmot t={t} x={mix(1540, 1742, peek)} y={1030} s={1.9} lx={t > wd(0, 'is') ? 0 : -1} ly={-0.3} wide={t > wd(0, 'is') ? 1.35 : 1} />}
       <Card t={t} a={-1} turn={wd(0, 'Lovely')} w0={-2} w1={-1} out={out} x={960} y={540} s={1.62} r={-1.5} pose="cool" who="toofan" />
     </g>
   );
@@ -53,7 +54,7 @@ const S0: React.FC<T> = ({t}) => {
 
 /* 1 ---- Toofan at home */
 const S1: React.FC<T> = ({t}) => {
-  const a = START(1), legs = wd(1, 'long'), feet = wd(1, 'wide'), hump = wd(1, 'one'), say = wd(1, 'A') - 0.2;
+  const a = START(1), legs = wd(1, 'long'), feet = wd(1, 'wide'), hump = wd(1, 'one', 2), say = wd(1, 'A') - 0.2;
   const w = walk(t, a - 0.6, wd(1, 'hot') + 0.4, -420, 700, 1.05);
   const v = t < legs - 0.12 ? fly(t, [[a, 960, 540, 1.02], [legs, 985, 550, 1.05]]) : t < say ? fly(t, [[legs - 0.12, 740, 720, 1.6], [legs + 0.4, 740, 800, 1.75], [feet - 0.1, 740, 860, 1.95], [feet + 0.5, 740, 880, 2.15], [hump - 0.15, 700, 470, 1.8], [say, 700, 460, 1.9]]) : fly(t, [[say, 740, 470, 1.62], [LE(1) + 0.3, 745, 455, 1.7]]);
   const pose = pr(t, say + 0.1, say + 0.5, back);
@@ -63,8 +64,8 @@ const S1: React.FC<T> = ({t}) => {
         <Sunny x={1180} y={150} r={76} t={t} />
         <Milestone x={1530} y={985} s={1.12}>{['Hot', 'desert']}</Milestone>
         <Lizard t={t} x={1540} y={602} s={0.8} flip up={0} lx={0.7} ly={-0.2} wide={t > wd(1, 'desert', 3) ? 1.25 : 1} />
-        {t > say && <Lizard t={t} x={620} y={470 + (1 - popIn(t, wd(1, 'desert', 3) - 0.1)) * 190} s={0.72} up={1} lx={t > wd(1, 'he') ? 0 : 0.8} ly={0} wide={1.25} />}
-        <Camel t={t} kind="toofan" x={w.x} y={985} s={1.05} go={w.go} hy={-34 * pose} hx={-26 * pose} ha={-13 * pose} look={{smile: 0.6 + pose, lid: t > say ? 0.6 : 0.3, lx: t > say ? 0 : 0.4, gape: t > say && t < wd(1, 'he') ? 0.35 * Math.abs(Math.sin(t * 9)) : 0}} glow={{legs: bump(t, legs, feet + 0.1), feet: bump(t, feet, hump - 0.1), hump: bump(t, hump, say)}} />
+        {t > say && <Lizard t={t} x={620} y={470 + (1 - popIn(t, wd(1, 'desert', 3) - 0.1)) * 190} s={0.72} up={1} lx={t > wd(1, 'he', 2) ? 0 : 0.8} ly={0} wide={1.25} />}
+        <Camel t={t} kind="toofan" x={w.x} y={985} s={1.05} go={w.go} hy={-34 * pose} hx={-26 * pose} ha={-13 * pose} look={{smile: 0.6 + pose, lid: t > say ? 0.6 : 0.3, lx: t > say ? 0 : 0.4, gape: t > say && t < wd(1, 'he', 2) ? 0.35 * Math.abs(Math.sin(t * 9)) : 0}} glow={{legs: bump(t, legs, feet + 0.1), feet: bump(t, feet, hump - 0.1), hump: bump(t, hump, say)}} />
       </Set>
     </g>
   );
@@ -82,7 +83,7 @@ const S2: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const w = walk(t, a - 0.6, wd(2, 'desert') + 0.3, 2340, 1220, 1.2), v = t < legs - 0.1 ? fly(t, [[a, 960, 540, 1.02], [legs, 930, 520, 1.07]]) : fly(t, [[legs - 0.1, 1200, 800, 1.7], [legs + 0.4, 1200, 850, 1.9], [hair - 0.05, 1250, 700, 1.55], [hump - 0.1, 1220, 480, 1.75], [so, 1220, 470, 1.85]]);
+  const w = walk(t, a - 0.6, wd(2, 'desert') + 0.3, 2340, 1220, 1.2), v = t < legs - 0.1 ? fly(t, [[a, 960, 540, 1.02], [legs, 930, 520, 1.07]]) : fly(t, [[legs - 0.1, 1200, 800, 1.7], [legs + 0.4, 1200, 850, 1.9], [hair - 0.05, 1250, 700, 1.55], [hump - 0.1, 1190, 490, 1.58], [so, 1190, 480, 1.66]]);
   return (
     <g><Paint />
       <Set id="ladakh" v={v}>
@@ -110,7 +111,7 @@ const S3: React.FC<T> = ({t}) => {
         <Plane t={t} x={1130} y={inn ? 806 : 800} s={1.15} sag={k} splay={cl(k)} hole={inn ? 1 : 0} spin={inn ? 0 : 0} mood={inn ? 'shock' : t > wd(3, 'small') ? 'worry' : 'calm'} was={t > wd(3, 'small') && !inn ? 'calm' : undefined} since={wd(3, 'small')} lx={inn ? (t > cr + 0.8 ? 0 : -0.9) : -0.9} ly={-0.4}
           inside={inn && <Camel t={t} kind="toofan" x={-130} y={150 + k * 14} s={0.74} shadow={false} hy={k * 20} look={{lid: t > cr + 0.75 ? 0.35 : 0, smile: t > cr + 0.75 ? 1.5 : -0.4, brow: t > cr + 0.75 ? 0 : 1, lx: t > cr + 0.75 ? 0 : 0.7, big: t > cr + 0.75 ? 1 : 1.25}} />} />
         {tiny > 0 && <Camel t={t} kind="toofan" x={430 + jump * 520} y={985 - Math.sin(jump * Math.PI * 0.8) * 150} s={1.05} sq={crouch * 0.16 - jump * 0.1} hx={t > wd(3, 'small') ? 20 : 0} hy={t > wd(3, 'very') ? 60 * (1 - jump) : 0} look={{lx: 0.9, ly: 0.7, lid: 0.12, smile: 0.4}} />}
-        <Suitcase x={inn ? 560 : 250} y={1000} s={0.9} />
+        <Suitcase x={inn ? 560 : 660} y={1012} s={0.9} />
         <Puff t={t} a={cr - 0.03} x={1050} y={860} r={340} c="#ffe3ab" e="#c98f45" n={18} d={0.8} />
         {inn && [0, 1, 2, 3].map((i) => { const d = t - cr; return <rect key={i} x={-12} y={-12} width={24} height={16} rx={3} fill="#fbeccb" stroke={INK} strokeWidth={4} transform={`translate(${1000 + (i - 1.5) * 330 * d} ${Math.min(985, 660 - (520 + i * 60) * d + 900 * d * d)}) rotate(${d < 1 ? d * 420 : 420})`} />; })}
       </Set>
@@ -122,7 +123,7 @@ const S3: React.FC<T> = ({t}) => {
 const S4: React.FC<T> = ({t}) => {
   const a = START(4), short = wd(4, 'short') - 0.1, teeth = wd(4, 'teeth') - 0.25, so = wd(4, 'So') - 0.2, card = wd(4, 'postcard') - 0.1;
   const play = t > teeth + 0.15, beat = play ? Math.sin(t * 17) : 0, drums = t > teeth && t < so;
-  const v = t < teeth ? t < short - 0.05 ? fly(t, [[a, 960, 540, 1.02], [short, 970, 550, 1.06]]) : fly(t, [[short - 0.05, 545, 540, 1.8], [teeth, 545, 530, 1.92]]) : t < so ? fly(t, [[teeth, 1090, 560, 1.36], [so, 1110, 560, 1.52]]) : fly(t, [[so, 900, 550, 1.06], [LE(4), 900, 550, 1.09]]);
+  const v = t < teeth ? t < short - 0.05 ? fly(t, [[a, 960, 540, 1.02], [short, 970, 550, 1.06]]) : fly(t, [[short - 0.05, 545, 540, 1.8], [teeth, 545, 530, 1.92]]) : t < so ? fly(t, [[teeth, 1090, 625, 1.32], [so, 1100, 640, 1.42]]) : fly(t, [[so, 900, 550, 1.06], [LE(4), 900, 550, 1.09]]);
   const sn1 = 0.25 + 0.75 * pr(t, a, LE(4), lin), hd = headAt({kind: 'toofan', x: 640, y: 985, s: 1.08}, 90, 30);
   return (
     <g><Paint />
@@ -132,8 +133,8 @@ const S4: React.FC<T> = ({t}) => {
         {t < so && <Icicle t={t} x={1236} y={812} s={1.15} face={1} look={-1} a={drums ? beat * 24 : sn(t, 3) * 2} />}
         <Camel t={t} kind="toofan" x={t > so ? 330 : 640} y={985} s={1.08} shiver={0.6 + 0.4 * cl(sn(t, 1.1))} snow={sn1} tail={sn(t, 0.2) * 5} hy={drums ? beat * 5 : 0} look={{chatter: play && t < card + 0.3 ? 1 : t < teeth ? 0.35 : 0.6, brow: 1, lid: drums ? 0.1 : 0.05, lx: drums ? 0.8 : t > card ? 1 : 0, ly: drums ? -0.2 : 0, smile: -0.6, pencil: t > so + 0.1}} ha={t > so ? 8 : 0} />
         {t > short && t < teeth + 0.1 && [0, 1, 2].map((i) => <path key={i} d={`M${600 + i * 34} ${404 + Math.abs(i - 1) * 10}q${8 + sn(t, 0.3, i * 0.2) * 14} -22 ${4 + sn(t, 0.3, i * 0.2) * 22} -40`} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />)}
-        <Suitcase x={1030} y={1010} s={0.9} />
-        <Marmot t={t} x={1030} y={896} s={0.82} drum={drums ? 1 : 0} lx={-0.8} ly={-0.3} />
+        <Suitcase x={t > so ? 760 : 1030} y={1010} s={0.9} />
+        <Marmot t={t} x={t > so ? 760 : 1030} y={896} s={0.82} drum={drums ? 1 : 0} lx={-0.8} ly={-0.3} />
         {drums && [0, 1, 2, 3, 4].map((i) => { const q = ((t - teeth) * 0.9 + i * 0.21) % 1; return <Note key={i} x={hd[0] + 60 + q * 180 + i * 16} y={hd[1] - 20 - q * 230} s={0.8} r={sn(t, 0.7, i) * 16} o={cl((1 - q) * 3) * cl(q * 6)} />; })}
       </Set>
       <Card t={t} a={card} turn={wd(4, 'cool') - 0.05} w0={wd(4, 'All') - 0.5} w1={wd(4, 'well') - 0.05} x={1395} y={540} s={0.94} pose="icecream" who="toofan" />
@@ -144,19 +145,19 @@ const S4: React.FC<T> = ({t}) => {
 /* 5 ---- skiing */
 const SL = 17; // the steepness of the path, in degrees
 const S5: React.FC<T> = ({t}) => {
-  const a = START(5), l = wd(5, 'left') - 0.45, r = wd(5, 'right') - 0.4, two = wd(5, 'Two') - 0.1, wh = wd(5, 'Whoosh') - 0.12, end = wd(5, 'I') - 0.02;
+  const a = START(5), l = wd(5, 'left') - 0.45, r = wd(5, 'right') - 0.4, two = wd(5, 'Two') - 0.1, wh = wd(5, 'Whoosh') - 0.12, end = wd(5, 'skiing') - 0.1;
   if (t >= end) {
-    const v = knock(fly(t, [[end, 940, 560, 1.12], [LE(5), 960, 570, 1.16]]), t, end, 30, 0.4), up = pr(t, end + 0.15, end + 0.5, back);
+    const v = knock(fly(t, [[end, 880, 560, 1.12], [LE(5), 895, 570, 1.14]]), t, end, 30, 0.4), up = pr(t, end + 0.15, end + 0.5, back);
     return (
       <g><Paint />
         <Set id="ladakh" v={v}>
           <LegsUp t={t} x={350} y={905} s={1.3} kick={1.2 * bump(t, end - 0.4, end + 0.9)} />
           <HeadOut t={t} kind="toofan" x={690} y={935 + (1 - up) * 330} s={1.0} up={0.8} bend={10} ha={14} look={{pencil: true, lid: 0.4, smile: 0.9, lx: 0.9, ly: 0.4}} /><Mound x={700} y={1030} w={200} h={140} />
-          <Marmot t={t} x={1790} y={985} s={0.8} flip lx={0.8} dizzy={1} wide={1.3} />
+          <Marmot t={t} x={1545} y={1000} s={0.8} flip lx={0.8} dizzy={1} wide={1.3} />
           <Puff t={t} a={end - 0.05} x={380} y={860} r={330} n={18} />
         </Set>
         <Snowfall t={t} n={40} />
-        <Card t={t} a={wd(5, 'went')} turn={wd(5, 'skiing') + 0.1} w0={wd(5, 'All') - 0.5} w1={wd(5, 'well') - 0.05} x={1425} y={540} s={0.93} r={3} pose="ski" who="toofan" />
+        <Card t={t} a={end} turn={wd(5, 'All') - 0.4} w0={wd(5, 'All') - 0.15} w1={wd(5, 'well') + 0.05} x={1425} y={540} s={0.93} r={3} pose="ski" who="toofan" />
       </g>
     );
   }
@@ -184,8 +185,8 @@ const S5: React.FC<T> = ({t}) => {
 
 /* 6 ---- the camel kettle */
 const S6: React.FC<T> = ({t}) => {
-  const a = START(6), sun = wd(6, 'the') - 0.1, coat = wd(6, 'and') - 0.15, st = wd(6, 'Steam') - 0.1, card = wd(6, 'A') - 0.15;
-  const v = t < st ? fly(t, [[a, 960, 560, 1.15], [sun, 960, 520, 1.04], [wd(6, 'blazing') + 0.3, 1060, 430, 1.16], [coat + 0.25, 860, 640, 1.55], [st, 850, 640, 1.65]]) : t < card ? fly(t, [[st, 1010, 460, 1.55], [card, 1020, 450, 1.7]]) : fly(t, [[card, 930, 548, 1.05], [LE(6), 930, 548, 1.08]]);
+  const a = START(6), sun = wd(6, 'the') - 0.1, coat = wd(6, 'and', 2) - 0.15, st = wd(6, 'Steam') - 0.1, card = wd(6, 'A') - 0.15;
+  const v = t < st ? fly(t, [[a, 960, 560, 1.15], [sun, 960, 520, 1.04], [wd(6, 'blazing') + 0.3, 1060, 430, 1.16], [coat + 0.25, 860, 640, 1.55], [st, 850, 640, 1.65]]) : t < card ? fly(t, [[st, 1010, 460, 1.55], [wd(6, 'out'), 1015, 455, 1.62], [wd(6, 'ears') + 0.1, 1040, 560, 1.13], [card, 1040, 560, 1.15]]) : fly(t, [[card, 930, 548, 1.05], [LE(6), 930, 548, 1.08]]);
   const hot = pr(t, sun, st + 0.4), boil = pr(t, st - 0.2, st + 0.4), M = {kind: 'momo' as Kind, x: t > card ? 330 : 640, y: 985, s: 1.18, hy: t > coat && t < st ? 50 * pr(t, coat, coat + 0.4) : 0}, e1 = headAt(M, -40, -84), e2 = headAt(M, 6, -108), shake = boil * Math.sin(t * 60) * 5;
   const run = pr(t, wd(6, 'out') - 0.2, wd(6, 'her', 2) + 0.2, eo);
   return (
@@ -197,9 +198,9 @@ const S6: React.FC<T> = ({t}) => {
         {t < card && <Suitcase x={250} y={1010} s={0.95} c="#3a86c4" />}
         <Camel t={t} {...M} x={M.x + shake} sq={hot * 0.02} look={{lid: t > st ? 0 : t > sun ? 0.3 : 0.1, brow: t > coat ? 1 : 0.4, lx: t > card ? 1 : t > coat && t < st ? -0.2 : t > sun ? 0.9 : 0, ly: t > coat && t < st ? 1 : t > sun && t < coat ? -0.9 : 0, smile: t > card ? 0.8 : -0.7, blush: hot, gape: t > st && t < card ? 0.45 : 0, big: t > st ? 1.25 : 1, ears: boil * 1.4 * (0.7 + 0.3 * Math.sin(t * 40)), pencil: t > card}} hair={1} />
         {/* sweat */}
-        {t > sun && [0, 1, 2].map((i) => { const q = ((t - sun) * 0.9 + i / 3) % 1, p = headAt(M, 40 + i * 26, -20); return <path key={i} transform={`translate(${p[0] + (i - 1) * 40 * q} ${p[1] - 60 + q * 230}) scale(1.5)`} d="M0 -14C9 0 9 10 0 11C-9 10 -9 0 0 -14Z" fill="#8fd6f7" stroke="#3a86c4" strokeWidth={3} opacity={cl((1 - q) * 4)} />; })}
+        {t > sun && [0, 1, 2].map((i) => { const q = ((t - sun) * 0.9 + i / 3) % 1, p = headAt(M, [-34, 104, 146][i], [-4, -44, 24][i]); return <path key={i} transform={`translate(${p[0] + [-16, 40, 26][i] * q} ${p[1] + q * q * 230}) scale(1.5)`} d="M0 -14C9 0 9 10 0 11C-9 10 -9 0 0 -14Z" fill="#8fd6f7" stroke="#3a86c4" strokeWidth={3} opacity={cl((1 - q) * 4)} />; })}
         <Steam t={t} a={st + 0.1} at={[e1[0] + shake, e1[1]]} d={-1} s={1.2} /><Steam t={t} a={st + 0.1} at={[e2[0] + shake, e2[1]]} d={1} s={1.2} />
-        {t < st ? <Lizard t={t} x={1020} y={985} s={0.95} flip lx={0.5} ly={-0.9} up={t > coat ? 1 : 0} /> : <Lizard t={t} x={mix(1560, 1330, run)} y={985 - 250 * 0} s={1.2} flip cup={2} run={run > 0.02 && run < 0.96 ? 1 : 0} lx={0.6} ly={-0.8} />}
+        {t < st ? <Lizard t={t} x={1020} y={985} s={0.95} flip lx={0.5} ly={-0.9} up={t > coat ? 1 : 0} /> : <Lizard t={t} x={t > card ? 892 : mix(1620, 1330, run)} y={985} s={t > card ? 1.02 : 1.2} flip cup={2} run={run > 0.02 && run < 0.96 ? 1 : 0} lx={0.6} ly={-0.8} />}
       </Set>
       <Card t={t} a={card} turn={wd(6, 'welcome') + 0.05} w0={wd(6, 'All') - 0.5} w1={wd(6, 'well') - 0.05} x={1420} y={540} s={0.93} r={2} pose="welcome" who="momo" />
     </g>
@@ -231,7 +232,7 @@ const S7: React.FC<T> = ({t}) => {
     <g><Paint />
       <Set id="dunes" v={v}>
         <Castle t={t} x={600} y={985} s={1.12} eyes={eyes} lx={t > card ? 0.9 : t > bl + 0.3 ? 0.8 : 0} ly={t > card ? -0.2 : 0.1} />
-        <Lizard t={t} x={1080} y={985 - hop * 130} s={0.95} flip lx={0.5} ly={-0.4} wide={t > bl ? 1.6 : 1} />
+        {t < card ? <Lizard t={t} x={1080} y={985 - hop * 130} s={0.95} flip lx={0.5} ly={-0.4} wide={t > bl ? 1.6 : 1} /> : <Lizard t={t} x={600} y={724} s={0.62} lx={t > wd(7, 'well') ? 0 : 0.7} ly={0} wide={1.15} />}
         <Suitcase x={150} y={1015} s={0.9} c="#3a86c4" />
       </Set>
       <rect width={1920} height={1080} fill="#f3cf8a" opacity={0.95 * (1 - pr(t, lk, lk + 0.5))} />
@@ -407,8 +408,8 @@ const S13: React.FC<T> = ({t}) => {
     <g><Paint />
       <Set id="ladakh" v={on > 0 ? {...v, cx: v.cx + w * 6} : v}>
         <Camel t={t} kind="momo" x={700} y={985} s={1.2} a={w * 2} wind={w * 80} hx={w * 26} ha={w * 14} tail={w * 40} look={{lid: on > 0.3 ? 0.95 : 0.1, smile: t > fall ? 1.5 : 0.4, lx: t > fall ? 0.9 : 0, ly: t > fall ? 0.5 : 0, brow: 0, big: t > fall ? 1.15 : 1}} humps={[0.85, 0.85]} />
-        <Mound x={1440} y={1010} w={360 * (0.3 + 0.7 * d)} h={290 * d} c="cSand" />
-        {t > sh && [...Array(90)].map((_, i) => { const b = sh + rnd(i) * (fall - sh + 0.1), q = t - b; if (q < 0 || q > 0.85) return null; const X0 = 560 + rnd(i * 3) * 330, vx = 480 + rnd(i * 5) * 700; return <circle key={i} cx={X0 + vx * q} cy={Math.min(1000, 640 + rnd(i * 7) * 130 - 520 * q + 1050 * q * q)} r={6 + rnd(i * 9) * 13} fill={i % 3 ? '#f3bf6b' : '#dc9a45'} stroke="#b97532" strokeWidth={3} />; })}
+        {d > 0.02 && <Mound x={1440} y={1010} w={360 * (0.3 + 0.7 * d)} h={290 * d} c="cSand" />}
+        {t > sh && [...Array(260)].map((_, i) => { const b = sh + rnd(i) * (fall - sh + 0.1), q = t - b; if (q < 0 || q > 0.85) return null; const X0 = 560 + rnd(i * 3) * 330, vx = 480 + rnd(i * 5) * 700; return <circle key={i} cx={X0 + vx * q} cy={Math.min(1000, 640 + rnd(i * 7) * 130 - 520 * q + 1050 * q * q)} r={6 + rnd(i * 9) ** 2 * 26} fill={i % 3 ? '#f3bf6b' : '#dc9a45'} stroke="#b97532" strokeWidth={3} />; })}
         {t > raj && <Cactus x={1560} y={840} s={1.05} k={popIn(t, raj + 0.15, 0.4)} />}
         {t > fall && <g transform={`translate(0 ${(1 - popIn(t, fall + 0.25, 0.4)) * 160})`}><clipPath id="liz"><path d="M1100 300H1800V1100H1100Z" /></clipPath><Lizard t={t} x={1345} y={792} s={1} cup={2} lx={t > fall + 0.8 ? 0 : -0.8} ly={0} wide={1.35} /></g>}
         <Marmot t={t} x={1810} y={985} s={0.8} flip lx={0.8} wide={t > raj ? 1.5 : 1} />
@@ -420,25 +421,24 @@ const S13: React.FC<T> = ({t}) => {
 
 /* 14, 15 ---- which tree is ready for snow? */
 const FX = 430, DX = 1410, CX = 990, GY = 985;
-const Trees: React.FC<{t: number; v: View; snow: number; bend: number; drop: number; happy: number; shake?: number; cap: any; children?: any}> = ({t, v, snow, bend, drop, happy, shake, cap, children}) => (
-  <Set id="slope" v={v} blur={0.1}><FlatTree t={t} x={FX} y={GY} s={1.12} snow={snow} bend={bend} sad={bend} /><Deodar t={t} x={DX} y={GY} s={1.18} snow={snow} drop={drop} happy={happy} shake={shake} />{cap}{children}</Set>
+const Trees: React.FC<{t: number; v: View; snow: number; bend: number; drop: number; happy: number; shake?: number; flakes: any; cap: any; children?: any}> = ({t, v, snow, bend, drop, happy, shake, flakes, cap, children}) => (
+  <Set id="slope" v={v} blur={0.1}><FlatTree t={t} x={FX} y={GY} s={1.12} snow={snow} bend={bend} sad={bend} /><Deodar t={t} x={DX} y={GY} s={1.18} snow={snow} drop={drop} happy={happy} shake={shake} />{flakes}<ellipse cx={CX} cy={GY + 8} rx={105} ry={13} fill="#2c4a78" opacity={0.24} />{cap}{children}</Set>
 );
 const S14: React.FC<T> = ({t}) => {
   const a = START(14), flat = wd(14, 'flat') - 0.1, one2 = wd(14, 'One', 2) - 0.1, here = wd(14, 'Here', 2) - 0.1, which = wd(14, 'Which') - 0.1, s = pr(t, here + 0.2, LE(14) + 1.8, lin);
   const v = fly(t, [[a, 960, 540, 1.02], [flat - 0.2, 900, 560, 1.06], [flat + 0.4, 610, 540, 1.28], [one2, 610, 540, 1.3], [one2 + 0.6, 1290, 560, 1.26], [here, 1290, 560, 1.3], [here + 0.7, 960, 540, 1.02], [LE(14) + 2.2, 960, 560, 1.08]]), fl = t > one2 && t < which, w = t > which;
-  return <g><Paint /><Trees t={t} v={v} snow={s * 0.75} bend={0.12 * s} drop={0} happy={0} cap={<Cap t={t} id="explain" x={CX} y={GY + 14} gh={455} flip={fl} mood={w ? 'happy2' : 'happy'} was="happy" since={which} lx={w ? 0 : fl ? 0.8 : -0.8} ly={w ? 0 : -0.3} />} /><Snowfall t={t} n={Math.round(10 + 130 * pr(t, here, here + 1.2))} vy={230} r={8} /></g>;
+  return <g><Paint /><Trees t={t} v={v} snow={s * 0.75} bend={0.12 * s} drop={0} happy={0} flakes={<Snowfall t={t} n={Math.round(10 + 130 * pr(t, here, here + 1.2))} vy={230} r={8} />} cap={<Cap t={t} id="explain" x={CX} y={GY + 14} gh={455} flip={fl} mood={w ? 'happy2' : 'happy'} was="happy" since={which} lx={w ? 0 : fl ? 0.8 : -0.8} ly={w ? 0 : -0.3} />} /></g>;
 };
 const S15: React.FC<T> = ({t}) => {
-  const a = START(15), deo = wd(15, 'deodar') - 0.1, sl = wd(15, 'slides') - 0.15, wh = wd(15, 'Whoomp') + 0.02, sorry = wd(15, 'Sorry') - 0.1, laugh = LE(15) - 0.2;
+  const a = START(15), deo = wd(15, 'deodar') - 0.1, sl = wd(15, 'slides') - 0.15, wh = wd(15, 'Whoomp') + 0.02, sorry = wd(15, 'Sorry') - 0.1, laugh = wd(15, 'Captain') + 0.3;
   const v = knock(fly(t, [[a, 960, 550, 1.06], [a + 0.7, 1330, 560, 1.24], [sl - 0.1, 1330, 580, 1.28], [wh - 0.35, 1080, 570, 1.1], [wh, 1060, 580, 1.12], [sorry - 0.1, 1010, 620, 1.2], [sorry + 0.3, 990, 780, 2.05], [laugh + 0.7, 990, 780, 2.1]]), t, wh, 44, 0.55);
-  const drop = pr(t, sl, wh - 0.05, lin), f = pr(t, wh - 0.42, wh, ei), burst = pr(t, laugh, laugh + 0.22, lin);
+  const drop = pr(t, sl, wh - 0.45, lin), f = pr(t, wh - 0.62, wh, lin), up = Math.sin(Math.PI * cl(f * 0.86 + 0.1)), burst = pr(t, laugh, laugh + 0.22, lin);
   return (
     <g><Paint />
-      <Trees t={t} v={v} snow={1} bend={mix(0.12, 1, pr(t, a + 0.2, a + 1.4, back))} drop={drop} happy={1} shake={bump(t, sl - 0.3, wh)}
+      <Trees t={t} v={v} snow={1} bend={mix(0.12, 1, pr(t, a + 0.2, a + 1.4, back))} drop={drop} happy={1} shake={bump(t, sl - 0.3, wh)} flakes={<Snowfall t={t} n={110} vy={230} r={8} />}
         cap={t < wh ? <Cap t={t} id="explain" x={CX} y={GY + 14} gh={455} flip mood={f > 0 ? 'shock' : 'happy'} was="happy" since={wh - 0.42} lx={0.8} ly={f > 0 ? -1 : -0.4} /> : <>{burst > 0 && <Cap t={t} id="giggle" x={CX} y={GY + 14} gh={455} mood="laugh" lx={0} lean={sn(t, 0.32) * 1.2} />}<SnowCap t={t} x={CX} y={GY + 20} s={1.06 * (1 + 0.1 * boing(t, wh, 16, 5))} look={t > sorry + 0.5 ? 0.9 : 0} burst={burst} /></>}>
-        {f > 0 && f < 1 && <g transform={`translate(${mix(1190, CX, f)} ${mix(500, 830, f * f)}) rotate(${-f * 50})`}><path d="M-150 40C-190 -40 -90 -120 -10 -100C80 -140 180 -50 150 40C90 90 -90 90 -150 40Z" fill="url(#cSnow)" stroke="#8fb4d4" strokeWidth={7} /></g>}
+        {f > 0 && f < 1 && <g transform={`translate(${mix(1140, CX, f)} ${mix(840, 720, f) - up * 430}) rotate(${-f * 200}) scale(${mix(0.45, 1.05, cl(f * 2))})`}><path d="M-150 40C-190 -40 -90 -120 -10 -100C80 -140 180 -50 150 40C90 90 -90 90 -150 40Z" fill="url(#cSnow)" stroke="#8fb4d4" strokeWidth={7} /></g>}
         <Puff t={t} a={wh} x={CX} y={900} r={300} n={18} /><Puff t={t} a={laugh} x={CX} y={960} r={170} n={14} d={0.55} />
-        <Snowfall t={t} n={110} vy={230} r={8} />
         <Point t={t} a={deo} b={sorry - 0.3} x={DX + 16} y={GY - 62} dx={262} dy={14} s={64}>deodar</Point>
       </Trees>
     </g>
@@ -450,8 +450,8 @@ const Home: React.FC<{t: number; pen?: boolean; sun?: boolean; tl?: any; tr?: an
   <Split left={<Set id="dunes" v={{cx: 960, cy: 545, z: 1.03}}>{sun && <Sunny x={1210} y={150} r={66} t={t} face={1} />}<Camel t={t} kind="toofan" x={740} y={985} s={0.98} {...tl} look={{smile: 1.4, lx: 0.5, pencil: pen, ...tl.look}} /></Set>} right={<><Set id="ladakh" v={{cx: 960, cy: 545, z: 1.03}}><Camel t={t} kind="momo" x={1190} y={985} s={1.08} flip {...tr} look={{smile: 1.4, lx: 0.5, pencil: pen, ...tr.look}} /></Set><Snowfall t={t} n={24} /></>} />
 );
 const S16: React.FC<T> = ({t}) => {
-  const a = START(16), dear = wd(16, 'Dear') - 0.15, ice = wd(16, 'tired') - 0.2, shall = wd(16, 'Shall') - 0.2, wr = wd(16, 'The') - 0.12, d2 = wd(16, 'Dear', 2) - 0.12, no = wd(16, 'No') - 0.05, end = LE(16) + 1.15;
-  if (t < dear) return <g><Paint /><Home t={t} sun={false} tl={{x: 500, look: {ly: -0.5, pencil: false}}} tr={{x: 1430, look: {ly: -0.5, pencil: false}}} /><g transform={`translate(0 ${sn(t, 3) * 6})`}><Card t={t} a={wd(16, 'postcard') - 0.15} turn={1e8} x={960} y={390} s={0.78} r={-3} from={[0, -900]} pose="penguin" who="both" /></g></g>;
+  const a = START(16), dear = wd(16, 'Dear') - 0.15, ice = wd(16, 'tired') - 0.2, shall = wd(16, 'Shall') - 0.2, wr = wd(16, 'The') - 0.12, d2 = wd(16, 'Dear', 2) - 0.12, no = wd(16, 'No') - 0.05, end = LE(16) + 0.75;
+  if (t < dear) return <g><Paint /><Home t={t} sun={false} tl={{x: 670, s: 0.8, look: {ly: -0.5, pencil: false}}} tr={{x: 1262, s: 0.84, look: {ly: -0.5, pencil: false}}} /><g transform={`translate(0 ${sn(t, 3) * 6})`}><Card t={t} a={wd(16, 'postcard') - 0.15} turn={1e8} x={960} y={390} s={0.78} r={-3} from={[0, -900]} pose="penguin" who="both" /></g></g>;
   if (t < wr) {
     const back2 = pr(t, wd(16, 'swap') + 0.15, wr + 0.5, ei);
     return (
@@ -464,18 +464,19 @@ const S16: React.FC<T> = ({t}) => {
   }
   if (t < d2) return <g><Paint /><Home t={t} pen tl={{hy: 60, ha: 12, look: {ly: 0.8}}} tr={{hy: 60, ha: 12, look: {ly: 0.8}}} /></g>;
   if (t < end) {
-    const p = t > no, away = pr(t, d2 + 0.3, no + 0.1, ei);
-    return <g><Paint /><Set id="slope" v={fly(t, [[d2, 960, 560, 1.06], [end, 960, 560, 1.12]])}><ellipse cx={360} cy={1010} rx={400} ry={46} fill="url(#cIce)" stroke="#7cc4ec" strokeWidth={6} />
-      <Plane t={t} x={1230 + away * 1150} y={806} s={1.05} flip spin={1} mood="shock" lx={-0.9} ly={0.3} a={sn(t, 0.16) * 0.8} />{t < no && [0, 1, 2].map((i) => <Puff key={i} t={t} a={d2 + 0.3 + i * 0.25} x={1120 + i * 180} y={960} r={90} n={8} d={0.6} />)}
-      <Penguin t={t} x={380} y={1000} s={1.55} suit={1} mood={p ? -1 : 1} lx={p ? 0 : 0.9} ly={p ? 0 : -0.1} wave={p ? 0 : 1} /></Set>
-      <Card t={t} a={no - 0.3} turn={no - 2} w0={wd(16, 'All') - 0.05} w1={wd(16, 'well') + 0.15} x={1225} y={530} s={1.24} r={2} pose="cool" who="both" from={[0, -1000]} /></g>;
+    const p = t > no, away = pr(t, d2 + 0.05, no - 0.15, ei);
+    return <g><Paint /><Set id="slope" v={fly(t, [[d2, 960, 560, 1.06], [end, 960, 560, 1.12]])}><ellipse cx={440} cy={1010} rx={400} ry={46} fill="url(#cIce)" stroke="#7cc4ec" strokeWidth={6} />
+      <Plane t={t} x={1230 + away * 1150} y={806} s={1.05} flip spin={1} mood="shock" lx={-0.9} ly={0.3} a={sn(t, 0.16) * 0.8} />{t < no && [0, 1, 2].map((i) => <Puff key={i} t={t} a={d2 + 0.1 + i * 0.22} x={1120 + i * 180} y={960} r={90} n={8} d={0.6} />)}
+      <Penguin t={t} x={472} y={1000} s={1.55} suit={1} open={0.75 * pr(t, no, no + 0.12, back)} mood={p ? -1 : 1} lx={p ? 0 : 0.9} ly={p ? 0 : -0.1} wave={p ? 0 : 1} /></Set>
+      <Card t={t} a={no - 0.3} turn={no - 2} w0={wd(16, 'All') - 0.05} w1={wd(16, 'well') + 0.15} x={1262} y={530} s={1.2} r={2} pose="cool" who="both" from={[0, -1000]} /></g>;
   }
-  const px = mix(-300, 2500, (t - end) / 4.6);
+  const px = mix(-300, 2500, (t - end) / 5.4), v: View = {cx: 960, cy: 545, z: 1.03};
   return (
     <g><Paint />
-      <Split left={<Set id="dunes" v={{cx: 960, cy: 545, z: 1.03}}><Camel t={t} kind="toofan" x={560} y={985} s={0.98} look={{smile: 1.6, lx: 0.4, lid: 0.3}} /></Set>} right={<><Set id="ladakh" v={{cx: 960, cy: 545, z: 1.03}}><Camel t={t} kind="momo" x={1360} y={985} s={1.06} flip look={{smile: 1.6, lx: 0.4}} /></Set><Snowfall t={t} n={24} /></>} />
+      <Split left={<Set id="dunes" v={v}><Camel t={t} kind="toofan" x={668} y={985} s={0.76} look={{smile: 1.6, lx: 0.7, lid: 0.3}} /></Set>} right={<><Set id="ladakh" v={v}><Camel t={t} kind="momo" x={1282} y={985} s={0.78} flip look={{smile: 1.6, lx: 0.7}} /></Set><Snowfall t={t} n={24} /></>} />
       <Plane t={t} x={px} y={170 + sn(t, 1.7) * 8} s={0.6} mood="happy" />
-      <Card t={t} a={end + 0.15} turn={end + 0.2} w0={end + 0.55} w1={end + 1.75} x={960} y={715} s={0.86} r={-1.5} pose="cool" who="both" from={[0, 900]} lines={['Right features,', 'right habitat.']} />
+      <Lizard t={t} x={640} y={1030} s={0.62} cup={2} lx={0} ly={0} /><Marmot t={t} x={1285} y={1030} s={0.72} shrug={bump(t % 1.4, 0.2, 1) > 0.3 ? 1 : 0} lx={-0.3} />
+      <Card t={t} a={end + 0.05} turn={end - 2} w0={end + 0.35} w1={end + 1.1} x={960} y={596} s={0.9} r={-1.5} pose="cool" who="both" from={[0, 900]} lines={['Right features,', 'right habitat.']} />
     </g>
   );
 };
