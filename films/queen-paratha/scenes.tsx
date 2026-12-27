@@ -380,7 +380,7 @@ const S9: React.FC<T> = ({t}) => {
   }
   if (t < C) {
     const r = 330, X = 960, Y = 520, snips = [1, 2, 3].map((n) => wd(9, 'snip', n) - 0.04), says = [1, 2, 3, 4].map((n) => wd(9, 'half', n)), blow = snips[2] + 0.24, not = wd(9, 'Not');
-    const v = knock(fly(t, [[B, 960, 540, 1.03], [C, 960, 540, 1.05]]), t, blow, 16), to: [number, number, number][] = [[330, 700, -14], [760, 712, 10], [1190, 690, -8], [1580, 690, 16]];
+    const v = knock(fly(t, [[B, 960, 540, 1.03], [C, 960, 540, 1.05]]), t, blow, 16), to: [number, number, number][] = [[330, 700, -14], [760, 712, 10], [1190, 690, -8], [1510, 690, 16]];
     const n = t < snips[0] ? -1 : t < snips[1] ? 0 : t < snips[2] ? 1 : 2, e = n < 0 ? 0 : cl((t - snips[n]) / 0.2), [ca, cd] = CUTS[Math.max(0, n)], g = (ca * Math.PI) / 180, hl = Math.sqrt(1 - (cd / 100) ** 2), end = (q: number): P => [X + (Math.cos(g) * cd / 100 - Math.sin(g) * hl * q) * r, Y + (Math.sin(g) * cd / 100 + Math.cos(g) * hl * q) * r], [p1, p2] = [end(-1), end(1)], flash = t > blow;
     return <g><Paint /><Above t={t} v={v}>
       {!flash && <Roti x={X} y={Y} r={r} />}
@@ -391,7 +391,7 @@ const S9: React.FC<T> = ({t}) => {
       {n >= 0 && !flash && CUTS.slice(0, n + (e >= 1 ? 1 : 0)).map(([a, d], i) => { const q = (a * Math.PI) / 180, h = Math.sqrt(1 - (d / 100) ** 2); return <path key={i} d={`M${X + (Math.cos(q) * d / 100 + Math.sin(q) * h) * r} ${Y + (Math.sin(q) * d / 100 - Math.cos(q) * h) * r}L${X + (Math.cos(q) * d / 100 - Math.sin(q) * h) * r} ${Y + (Math.sin(q) * d / 100 + Math.cos(q) * h) * r}`} stroke="#5a2408" strokeWidth={8} />; })}
       {!flash && [0.16, 0.08, 0].map((lag, i) => { const k = cl((t - lag * 0.5 - (n < 0 ? snips[0] : snips[n])) / 0.2); return <g key={i} opacity={[0.25, 0.45, 1][i]}><Cutter t={t} k={n < 0 ? 0 : k} x1={p1[0]} y1={p1[1]} x2={p2[0]} y2={p2[1]} s={0.95} mood="sly" /></g>; })}
       {flash && <Mithu t={t} x={960} y={420} s={0.95} flip={Math.floor(t * 3) % 2 === 0 && t < says[3]} mood="proud" open={says.some((q) => t > q - 0.03 && t < q + 0.2) ? 1 : 0.1} wl={110} wr={110} fat={0.4} sy={1 + 0.08 * Math.max(...says.map((q) => bump(t, q, q + 0.25)))} lx={0} />}
-      {says.map((q, i) => <Flag key={i} t={t} a={q} x={to[i][0] - [62, 62, 62, 90][i]} y={to[i][1] + [6, -20, -20, 20][i]} s={1.06} r={[-5, 3, -3, 4][i]} c={['url(#coral)', '#2f8f8f', '#7a4db0', '#d9780f'][i]} />)}
+      {says.map((q, i) => <Flag key={i} t={t} a={q} x={to[i][0] - [62, 62, 62, 20][i]} y={to[i][1] + [6, -20, -20, 52][i]} s={1.06} r={[-5, 3, -3, 4][i]} c={['url(#coral)', '#2f8f8f', '#7a4db0', '#d9780f'][i]} />)}
       {says.map((q, i) => <Puff key={i} t={t} a={q - 0.06} x={to[i][0]} y={to[i][1]} r={190} seed={i} />)}
     </Above></g>;
   }
