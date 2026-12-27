@@ -1,0 +1,18 @@
+{
+ "title": "Who Sewed This Leaf?",
+ "chapter": "3-ceev1-05",
+ "topic": "How animals use plants for food, shelter and rest",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4.5,
+ "concepts": ["Animals, birds and insects use different parts of plants for food, shelter and resting"],
+ "mustSay": ["food", "shelter", "rest", "nectar", "nest", "tree hollow", "tailorbird"],
+ "pauses": {"default": 0.45, "0": 0.8, "2": 0.7, "7": 1.0, "8": 1.1, "9": 0.8},
+ "music": {
+  "prompt": "Instrumental underscore for a warm, funny animated garden mystery for children, no vocals, 104 BPM, G major. Pizzicato strings, marimba, bansuri flute, light tabla, soft hand claps. 0-25s curious and tiptoeing; 25-63s playful, bouncing, each new animal gets its own small instrument; 63-72s a little hurried, then a sudden hush at 72s; 75-92s tender and full of wonder, bansuri and soft strings; 92-119s joyful, elegant, sunny, with a clean resolved ending.",
+  "dips": [{"from": "7:sorry", "to": "8:end", "level": 0.3}]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "palette": "sunny marigold yellow, fresh leaf green, coral, ivory silk, crisp white marble, polished brass, clear pale blue sky, peacock blue and navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "size": "4K",
+   "rows": 2,
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "The cast of an elegant Indian garden fashion show; all original characters. TOP ROW: figures 1 to 7. BOTTOM ROW: figures 8 to 12. Rows are well apart and no figure touches another. Figures 1 to 7 are the same Indian girl of eight in all seven drawings, identical in size, face shape, hair and clothes: a small child with childlike proportions, warm medium-brown skin, big round head, glossy black hair with a side parting in ONE long neat plait tied with a coral ribbon, tiny gold stud earrings, a marigold-yellow cotton kurta to the knee printed with small white flowers, slim peacock-blue trousers, clean white shoes, and a white tailor's measuring tape hanging round her neck. Her scissors are always the same big steel dressmaking scissors with coral-red handles. Nothing on anybody is green. Every pose is lively, like a key pose from an animated feature film. Every figure shows the whole body from hair to shoes, both feet flat on the ground.",
+   "items": [
+    {"name": "stand", "draw": "the girl standing proudly, facing the viewer, both hands on her hips, hands EMPTY"},
+    {"name": "look", "draw": "the girl turned three-quarters to the right, bending forward from the waist to look closely at something at the height of her face, both hands behind her back, hands EMPTY"},
+    {"name": "snip", "draw": "the girl standing turned three-quarters to the right, one arm stretched forward to the right at shoulder height holding the big scissors by the handles, blades OPEN and pointing to the right, the other arm bent at her side"},
+    {"name": "ask", "draw": "the girl standing turned three-quarters to the right, leaning a little forward, one arm stretched forward to the right with the open palm up as if politely asking a question, the other hand relaxed at her side, hands EMPTY"},
+    {"name": "shock", "draw": "the girl standing turned three-quarters to the right, startled, leaning back a little, one hand raised near her chest with spread fingers, the other arm hanging straight down holding the closed scissors pointing to the ground"},
+    {"name": "peep", "draw": "the girl turned three-quarters to the right, bending forward gently with wonder, both hands pressed softly against her own cheeks below the ears without covering the face, hands EMPTY"},
+    {"name": "clap", "draw": "the girl standing turned three-quarters to the right, clapping silently: both hands in front of her chest, palms facing each other with a clear gap between them, shoulders raised in delight"},
+    {"name": "mother", "draw": "the mother, a graceful, slim Indian woman of about thirty-six, a famous fashion designer: an exquisite ivory silk sari with a fine gold zari border, falling in elegant pleats, a coral blouse with elbow sleeves, black hair in a low bun with white jasmine flowers, gold jhumka earrings, warm medium-brown skin; standing facing the viewer, one arm stretched out to the viewer's right at waist height with an open palm as if presenting something, the other hand on her heart"},
+    {"name": "motherclap", "draw": "the same mother in the same ivory sari and coral blouse, standing facing the viewer, clapping silently: both hands in front of her chest, palms facing each other with a clear gap between them"},
+    {"name": "guestman", "draw": "a distinguished Indian gentleman of about sixty with neat silver hair and a trimmed silver moustache, navy velvet bandhgala jacket with gold buttons and an ivory pocket square, cream trousers, polished tan shoes, SEATED on a slim gold chair with a white cushion, whole body and chair turned three-quarters to the right, clapping silently with a clear gap between his palms"},
+    {"name": "guestlady", "draw": "a stylish young Indian woman, coral-pink silk lehenga richly embroidered in gold, matching blouse, ivory dupatta, long loose wavy black hair, statement earrings, SEATED on a slim gold chair with a white cushion, facing the viewer, clapping silently with a clear gap between her palms"},
+    {"name": "guestaunt", "draw": "an elegant Indian woman of about fifty with a chic short black bob, royal-blue silk sari with a silver border, a string of pearls, SEATED on a slim gold chair with a white cushion, whole body and chair turned three-quarters to the left, clapping silently with a clear gap between her palms"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything is in one luxurious walled garden of an Indian fashion house on a sunny late afternoon: white marble paths, a big old tree, flowers, flowing silk drapes, polished brass lamps. Bright warm light, never evening-dark.",
+   "items": [
+    {"name": "garden", "inset": 0.03, "blur": 9, "draw": "the whole garden prepared for a couture show, seen exactly straight on: a white garden wall with scalloped arches, trees and a big pale blue sky behind; ivory and coral silk drapes hanging from the arches; at the far left, two headless dress forms on brass stands wearing breathtaking Indian couture: a marigold lehenga with gold embroidery and a coral silk gown with a long flowing train; at the far right, two more headless dress forms wearing an ivory sherwani with gold buttons and a peacock-blue embroidered anarkali; flower pots; the pale marble floor fills the bottom quarter from edge to edge; the wide middle of the garden is completely EMPTY"},
+    {"name": "tree", "inset": 0.03, "blur": 9, "draw": "inside the crown of a magnificent old mango tree, close up: a very thick trunk along the right edge with ONE big round hollow in it at mid-height, the hollow empty with a warm honey-brown inside; ONE thick, smooth, almost horizontal branch runs from the trunk to the left edge across the middle of the picture, its top completely clear and EMPTY; a few leaf clusters only along the top edge; behind it a bright pale blue sky, soft sunny garden and white wall far away"},
+    {"name": "bed", "inset": 0.03, "blur": 9, "draw": "a flower bed close up at the eye level of a small child: at the far left and far right edges tall flowering shrubs with coral hibiscus, marigolds and white jasmine; lush fresh green leaves along the bottom edge; the white garden wall, silk drapes and sunny lawn soft and far away behind; the wide middle is open, airy and EMPTY"},
+    {"name": "runway", "inset": 0.03, "blur": 9, "draw": "the garden at golden hour, dressed for a couture fashion show, seen exactly straight on: a broad white marble runway coming straight towards the viewer in the middle, a grand arch of ivory silk drapes and marigold and white flowers at the back, headless dress forms in jewel-coloured embroidered silk gowns standing in the arches on both sides, small glowing brass lanterns, warm golden sunlight and a bright pale golden-blue sky; the marble runway fills the bottom third in the middle and is completely EMPTY, no chairs"}
+   ]
+  }
+ ]
+}
