@@ -316,7 +316,7 @@ export const Facade: React.FC<{t: number; g: number; m: number; hot?: number; ti
 export const Wall: React.FC<{v: V; id?: string; warm?: number; children?: any; over?: any}> = ({v, id = 'tower', warm = 0, children, over}) => {
   const z = Math.max(0.93, v.z), cx = cl(v.cx, -94 + 960 / z, 2014 - 960 / z), cy = cl(v.cy, -52 + 540 / z, 1132 - 540 / z);
   return (
-    <g><Paint /><g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}><Pic id={id} x={-96} y={-54} w={2112} />{warm > 0 && <><linearGradient id="cDusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff9dab" /><stop offset="1" stopColor="#ffd28c" /></linearGradient><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={warm * 0.36} /><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={0.75} style={{mixBlendMode: 'multiply'}} /></>}{children}{warm > 0 && <rect x={-96} y={-54} width={2112} height={1190} fill="#ffdfba" opacity={0.42} style={{mixBlendMode: 'multiply'}} />}</g>{over}</g>
+    <g><Paint /><g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}><Pic id={id} x={-96} y={-54} w={2112} />{warm > 0 && <><linearGradient id="cDusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff93a6" /><stop offset="1" stopColor="#ffbe5c" /></linearGradient><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={0.7} style={{mixBlendMode: 'color'}} /><rect x={-96} y={-54} width={2112} height={1190} fill="url(#cDusk)" opacity={warm * 0.5} /></>}{children}{warm > 0 && <rect x={-96} y={-54} width={2112} height={1190} fill="#ffe3c4" opacity={0.4} style={{mixBlendMode: 'multiply'}} />}</g>{over}</g>
   );
 };
 /** the impact: a star burst and flying bolts */
