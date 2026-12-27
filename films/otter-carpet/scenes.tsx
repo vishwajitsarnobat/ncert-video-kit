@@ -63,8 +63,8 @@ const Ticket: React.FC<{x: number; y: number; s: number; l: number; a?: number; 
   <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s / 100})`} strokeLinejoin="round"><rect x={-50} y={-50} width={100} height={100} rx={7} fill={LAYER[l]} stroke={LINE} strokeWidth={4} /><rect x={-39} y={-39} width={78} height={78} rx={4} fill="#ffffff" fillOpacity={0.25} stroke="#fff8e4" strokeWidth={3.4} strokeDasharray="8 6" />{stamp > 0 && <g transform="rotate(-9)" opacity={0.95}><rect x={-21} y={-21} width={42} height={42} rx={5} fill="none" stroke="#b5301c" strokeWidth={6} /><path d="M-10 1l8 9l14 -19" fill="none" stroke="#b5301c" strokeWidth={6} strokeLinecap="round" /></g>}</g>
 );
 const S1: React.FC<T> = ({t}) => {
-  const board = wd(1, 'Carpet') - 0.35, every = wd(1, 'Every') - 0.25, patch = wd(1, 'square') - 0.1, tick = wd(1, 'That') - 0.3, hit = wd(1, 'ticket') + 0.08, nose = hit + 0.42, join = wd(1, 'The', 2) - 0.12, click = wd(1, 'click') + 0.05, up = wd(1, 'up') - 0.15, bow = wd(1, 'Fringe') - 0.05;
-  const v = fly(t, [[L(1) - 0.4, 960, 640, 1.3], [board + 0.5, 960, 540, 1.04], [every, 960, 560, 1.06], [every + 0.7, 1085, 800, 1.72], [tick, 1100, 800, 1.8]]);
+  const board = wd(1, 'Carpet') - 0.35, every = wd(1, 'Every') - 0.25, patch = wd(1, 'square') - 0.1, tick = wd(1, 'That') - 0.3, hit = wd(1, 'the') - 0.02, nose = wd(1, 'ticket') + 0.14, join = wd(1, 'click') - 0.36, click = wd(1, 'click') + 0.05, up = wd(1, 'up') - 0.15, bow = wd(1, 'Fringe') - 0.05;
+  const v = fly(t, [[L(1) - 0.4, 960, 560, 1.1], [board + 0.5, 960, 540, 1.04], [every, 960, 560, 1.06], [every + 0.7, 1085, 800, 1.72], [tick, 1100, 800, 1.8]]);
   const mv = (t - 9) * 95;
   if (t < tick) return (
     <g><Paint />
@@ -90,14 +90,14 @@ const S1: React.FC<T> = ({t}) => {
   );
   if (t < join) { // a stamp on the ticket, and a stamp on the nose
     const w = knock(knock(fly(t, [[tick, 960, 540, 1.04], [join, 990, 520, 1.12]]), t, hit, 14), t, nose, 14);
-    const sx = kf(t, [[tick, 1900], [hit - 0.2, 880], [hit, 745], [hit + 0.12, 780], [nose - 0.12, 1090], [nose, 1040], [nose + 0.15, 1090], [join, 1500]]), sy = kf(t, [[tick, 120], [hit - 0.2, 480], [hit, 560], [hit + 0.12, 420], [nose - 0.12, 240], [nose, 425], [nose + 0.15, 300], [join, 60]]);
+    const sx = kf(t, [[tick, 900], [hit - 0.3, 745], [hit, 745], [hit + 0.07, 760], [nose - 0.09, 1040], [nose, 1040], [nose + 0.12, 1060], [join, 1500]]), sy = kf(t, [[tick, -60], [hit - 0.3, 190], [hit - 0.13, 190], [hit, 560], [hit + 0.07, 330], [nose - 0.09, 170], [nose, 425], [nose + 0.12, 120], [nose + 0.3, -120], [join, -300]]);
     return (
       <g><Paint />
         <Set id="terrace" v={w} blur={1}>
           <Glow x={1000} y={520} r={620} c="#fffbe0" o={0.7} />
           <Otter t={t} x={1040} y={600} s={8.4} seed={11} sy={1 - 0.1 * bump(t, nose, nose + 0.25)} k={{al: 62, ar: 28, eye: t > nose ? 'wide' : 'happy', lx: t > nose ? 0 : -0.7, ly: t > nose ? 0.9 : 0.5, mouth: t > nose ? 'o' : 'smile', stamp: t > nose ? 1 : 0}} />
           <Ticket x={745} y={680} s={300} l={0} a={-6 + bump(t, hit, hit + 0.25) * -5} stamp={t > hit ? 1 : 0} />
-          <Cord x={2100} y={-160} tx={sx + 10} ty={sy - 104} s={2} a={t > hit + 0.05 && t < nose ? 14 : 4} sag={-60} />
+          <Cord x={1150} y={-420} tx={sx + 10} ty={sy - 104} s={2} a={t > hit + 0.05 && t < nose ? 14 : 4} sag={-60} />
           <g transform={`translate(${sx} ${sy})`} strokeLinejoin="round"><rect x={-20} y={-110} width={40} height={70} rx={14} fill="#c98034" stroke={LINE} strokeWidth={7} /><rect x={-70} y={-48} width={140} height={34} rx={10} fill="#e9a95a" stroke={LINE} strokeWidth={7} /><rect x={-60} y={-16} width={120} height={14} fill="#b5301c" stroke={LINE} strokeWidth={5} /></g>
           <Click t={t} a={hit} x={745} y={620} s={1.6} /><Click t={t} a={nose} x={1040} y={510} s={1.5} />
         </Set>
@@ -105,7 +105,7 @@ const S1: React.FC<T> = ({t}) => {
     );
   }
   if (t < up - 0.35) { // two patches find each other
-    const g = kf(t, [[join, 260], [click - 0.25, 330], [click, 0]], ei), w = knock(fly(t, [[join, 960, 540, 1.03], [up, 960, 540, 1.1]]), t, click, 20), q = squeeze(t, click, 0.06);
+    const g = kf(t, [[join, 260], [click - 0.2, 320], [click, 0]], ei), w = knock(fly(t, [[join, 960, 540, 1.03], [up, 960, 540, 1.1]]), t, click, 20), q = squeeze(t, click, 0.06);
     return (
       <g><Paint />
         <Set id="floor" v={w} blur={0.6}>
@@ -198,7 +198,7 @@ const S2: React.FC<T> = ({t}) => {
 const S3: React.FC<T> = ({t}) => {
   const so = wd(3, 'So') - 0.05, add = wd(3, 'three', 2) - 0.1, four = wd(3, 'Four') - 0.25, is7 = wd(3, 'seven') - 0.08, but = wd(3, 'But') - 0.2, out = wd(3, 'out') - 0.2, ton = wd(3, 'tongue') - 0.1, no = wd(3, 'No') - 0.05, sky = wd(3, 'no', 2) - 0.05, spl = wd(3, 'Splash'), ag = wd(3, 'Again', 2) - 0.05, says = wd(3, 'says', 2) - 0.1;
   if (t < four) {
-    const w = fly(t, [[L(3) - 0.4, 1180, 560, 1.25], [so, 1180, 570, 1.32], [four, 1160, 580, 1.42]]), m = flat(690, 400 + sn(t, 2.4) * 8, 150, {t, wave: 4, w: 2, h: 2});
+    const w = fly(t, [[L(3) - 0.4, 1130, 580, 1.15], [so, 1140, 578, 1.18], [four, 1140, 575, 1.21]]), m = flat(690, 400 + sn(t, 2.4) * 8, 150, {t, wave: 4, w: 2, h: 2});
     return (
       <g><Paint />
         <Set id="terrace" v={w}>
@@ -217,8 +217,8 @@ const S3: React.FC<T> = ({t}) => {
     return (
       <g><Paint />
         <Set id="floor" v={w}>
-          <Things />
-          <Carpet t={t} m={m} shadow={[26, 40]} cells={seven((i) => { const s = start[i], a = i === 3 ? arr(1) : i === 6 ? arr(6) : arr(0), p = s ? pr(t, a - 0.1, a + 0.28, eio) : 1; return {x: s ? (1 - p) * s[0] : 0, y: s ? (1 - p) * s[1] : 0, ot: s && p < 1 ? {eye: 'wide', mouth: 'open', al: 110, ar: 110} : {lx: 0, ly: 0}, hop: bump(t, is7 + i * 0.03, is7 + 0.4 + i * 0.03) * 0.5}; })} w={3} h={2} fs={1.2} face={{lx: 0.5, ly: 0.9, lid: 0.15}} />
+          <Things t={t} />
+          <Carpet t={t} m={m} shadow={[26, 40]} cells={seven((i) => { const s = start[i], a = i === 3 ? arr(1) : i === 6 ? arr(6) : arr(0), p = s ? pr(t, a - 0.1, a + 0.28, eio) : 1; return {x: s ? (1 - p) * s[0] : 0, y: s ? (1 - p) * s[1] : 0, ot: s && p < 1 ? {eye: 'wide', mouth: 'open', al: 110, ar: 110} : {lx: 0, ly: 0}, hop: bump(t, is7 + i * 0.03, is7 + 0.4 + i * 0.03) * 0.5}; })} w={3} h={2} tassels={t > arr(1) + 0.25} fs={1.2} face={{lx: 0.5, ly: 0.9, lid: 0.15}} />
           {[3, 6, 0].map((i) => { const p = m(i === 0 ? 0.5 : 2, i === 3 ? 0.5 : i === 6 ? 1.5 : 2); return <Click key={i} t={t} a={(i === 3 ? arr(1) : i === 6 ? arr(6) : arr(0)) + 0.26} x={p[0]} y={p[1]} />; })}
         </Set>
         <FlipBoard t={t} a={four - 0.5} b={1e9} x={1430} y={130} s={92} flaps={[{v: [[0, '4']]}, {op: true, v: [[arr(1), '+']]}, {c: LAYER[2], v: [[arr(1), '3']]}, {op: true, v: [[is7, '=']]}, {v: [[is7, '7']]}]} />
@@ -228,13 +228,13 @@ const S3: React.FC<T> = ({t}) => {
   if (t < spl - 0.22) { // a carpet sticking its tongue out
     const w = fly(t, [[but, 1000, 540, 1.1], [out, 1000, 580, 1.2], [no, 1010, 500, 1.28], [sky, 1000, 520, 1.24], [spl, 1000, 540, 1.18]]);
     const y = kf(t, [[but, -0.8], [out, -0.8], [out + 0.16, 0.16], [out + 0.3, 0], [ton - 0.24, 0], [ton - 0.12, -0.82], [ton, -0.82], [ton + 0.14, 0.2], [ton + 0.3, 0]], eio);
-    const m = flat(735, 330, 150, {t, wave: 4, w: 3, h: 2, shiver: 15 * pr(t, sky, sky + 0.6, ei)}), flop = Math.sin((t - ton) * 11) * 12 * Math.exp(-Math.max(0, t - ton) * 1.6) * (t > ton ? 1 : 0), deadly = t > no - 0.1;
+    const m = flat(735, 330, 150, {t, wave: 4, w: 3, h: 2, shiver: 17 * pr(t, sky, sky + 0.2, eo), a: Math.sin(t * 38) * 3.5 * pr(t, sky, sky + 0.2)}), flop = Math.sin((t - ton) * 11) * 12 * Math.exp(-Math.max(0, t - ton) * 1.6) * (t > ton ? 1 : 0), deadly = t > no - 0.1;
     return (
       <g><Paint />
         <Set id="terrace" v={w}>
           <Gull t={t} x={450} y={GULL[1]} flip lx={-0.6} shock={bump(t, no, sky + 1.2)} />
           <Under x={960} y={985} w={230} />
-          <Kid t={t} id="rohanshock" x={1560} y={1000} gh={500} flip mood={t > no ? 'shock' : 'worry'} was="worry" since={no} lx={0.6} lean={-3} />
+          <Kid t={t} id="rohanshock" x={1560} y={1000} gh={500} flip mood={t > no ? 'shock' : 'worry'} was="worry" since={no} lx={0.6} lean={kf(t, [[but, -1], [out, -1], [out + 0.18, -7], [ton - 0.1, -3], [ton + 0.18, -9], [no, -5], [sky, -3], [sky + 0.3, -8]])} />
           <Carpet t={t} m={m} cells={seven((i) => ({...(i === 0 ? {y, a: flop, k: 1 + 0.12 * bump(t, ton, ton + 0.3)} : {}), ot: i === 0 ? {eye: 'happy', mouth: 'open', al: deadly ? 160 : 60, ar: deadly ? 160 : 60} : deadly ? {eye: 'wide', mouth: 'o', al: 90, ar: 90} : {ly: 0.9, lx: i % 3 === 1 ? 0 : -0.6}}))} w={3} h={2} fs={1.2} face={{lx: deadly ? 0 : -0.1, ly: deadly ? 0.1 : 1, wide: t > out && t < no - 0.1 ? 0.8 : 0, lid: deadly ? 0.45 : 0.05, la: deadly ? 20 : 0, brow: deadly ? [0, 0] : [0.8, 0.8], wag: deadly ? 1 : 0}} />
         </Set>
       </g>
@@ -298,7 +298,7 @@ const S5: React.FC<T> = ({t}) => {
   const st = wd(5, 'Straight') - 0.3, hit = wd(5, 'ice') + 0.12, nine = wd(5, 'Nine') - 0.18, hats = wd(5, 'Nine', 2) - 0.02, ag = wd(5, 'Again') - 0.05;
   const spin = -(t - L(5)) * 11 - 5, dizzy = tailed((i) => ({ot: i === 8 ? JOY : {eye: i % 2 ? 'dizzy' : 'wide', mouth: 'o', al: 130, ar: 130}}));
   if (t < nine) {
-    const run = t < st, X = run ? kf(t, [[L(5) - 0.4, 900], [L(5) + 0.5, 720], [L(5) + 1.1, 1170], [st - 0.2, 700], [st, 640]]) : kf(t, [[st, 420], [st + 0.25, 330], [hit, 1180], [hit + 0.42, 2300]], lin), Y = run ? 540 + sn(t, 1.1) * 50 : 610;
+    const run = t < st, X = run ? kf(t, [[L(5) - 0.4, 900], [L(5) + 0.5, 810], [L(5) + 1.1, 1160], [st - 0.2, 800], [st, 760]]) : kf(t, [[st, 420], [st + 0.25, 330], [hit, 1180], [hit + 0.42, 2300]], lin), Y = run ? 540 + sn(t, 1.1) * 50 : 610;
     const w = knock(run ? fly(t, [[L(5) - 0.4, 960, 560, 1.03], [st, 960, 560, 1.06]]) : fly(t, [[st, 940, 600, 1.05], [hit, 1080, 600, 1.16], [nine, 1100, 600, 1.12]]), t, hit, 40, 0.7), sq = 1 + bump(t, hit - 0.09, hit + 0.02) * 0.1;
     return (
       <g><Paint />
@@ -327,6 +327,13 @@ const S5: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       <Set id="terrace" v={w}>
+        {/* the hats fall from behind the board, never over its letters */}
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+          const x = 328 + i * 158, me = i === 8, h = land(i), hop = me ? Math.abs(Math.sin(Math.max(0, t - ag) * 8)) * 34 * (t > ag ? 1 : 0) : 0, sq = 1 - 0.22 * bump(t, h, h + 0.2);
+          return <g key={i}><ellipse cx={x} cy={me ? 962 : 974} rx={me ? 40 : 58} ry={9} fill="#6b5a86" opacity={0.25} />
+            <Otter t={t} x={x} y={(me ? 928 : 912) - hop + (1 - sq) * 40} s={1.62} sy={sq} seed={i + 3} tiny={me} k={{al: me && t > ag ? 160 : 14, ar: me && t > ag ? 160 : 14, eye: t > h && t < h + 0.45 ? 'wide' : me && t > ag ? 'happy' : 'open', mouth: me && t > ag ? 'open' : 'flat', lx: t > ag + 0.1 && !me ? 0.95 : 0, ly: t > h - 0.25 && t < h ? -1 : 0, hat: t < h - 0.32 ? 0 : Math.max(0.0001, pr(t, h - 0.32, h, ei))}} />
+          </g>;
+        })}
         <g transform={`rotate(${-3 + sn(t, 3) * 0.6} 960 0)`}><Board t={t} a={-9} x={960} y={155} s={80}>Carpet Airport</Board>
           <path transform="translate(36 -14)" d="M1190 92C1196 60 1286 58 1296 92C1300 116 1284 124 1280 160C1276 176 1262 170 1262 150C1258 122 1246 118 1240 138C1236 150 1224 146 1222 130C1218 112 1190 116 1190 92Z" fill="url(#scoop0)" stroke={LINE} strokeWidth={5} /></g>
         <Gull t={t} x={GULL[0] + 60} y={GULL[1]} lx={-0.4} shock={bump(t, ag - 0.5, ag - 0.2)} hat={t > ag - 0.45} />
@@ -334,12 +341,6 @@ const S5: React.FC<T> = ({t}) => {
         <Carpet t={t} m={m} cells={tailed(() => ({ot: null}))} w={2} h={2} fs={0.98} tassels={false} face={{lx: 0.1, ly: 0.8, lid: 0.45, brow: [-0.2, 0.4]}} />
         {/* one on every corner */}
         {([[2, 0], [7, 1], [0.02, 0.1]] as P[]).map(([u, q], i) => { const p = m(u, q); return <Cone key={i} x={p[0]} y={p[1] - 14} s={0.8} up flavour={i} a={sn(t, 2, i * 0.3) * 4 + (i ? -10 : 8)} />; })}
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
-          const x = 328 + i * 158, me = i === 8, h = land(i), hop = me ? Math.abs(Math.sin(Math.max(0, t - ag) * 8)) * 34 * (t > ag ? 1 : 0) : 0, sq = 1 - 0.22 * bump(t, h, h + 0.2);
-          return <g key={i}><ellipse cx={x} cy={me ? 962 : 974} rx={me ? 40 : 58} ry={9} fill="#6b5a86" opacity={0.25} />
-            <Otter t={t} x={x} y={(me ? 928 : 912) - hop + (1 - sq) * 40} s={1.62} sy={sq} seed={i + 3} tiny={me} k={{al: me && t > ag ? 160 : 14, ar: me && t > ag ? 160 : 14, eye: t > h && t < h + 0.45 ? 'wide' : me && t > ag ? 'happy' : 'open', mouth: me && t > ag ? 'open' : 'flat', lx: t > ag + 0.1 && !me ? 0.95 : 0, ly: t > h - 0.25 && t < h ? -1 : 0, hat: t < h - 0.32 ? 0 : Math.max(0.0001, pr(t, h - 0.32, h, ei))}} />
-          </g>;
-        })}
       </Set>
     </g>
   );
@@ -370,9 +371,9 @@ const S6: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       <Set id="terrace" v={v}>
-        <Gull t={t} x={done ? 1300 : 1505} y={GULL[1]} s={0.88} lx={-0.7} hat />
+        {(done || t < bend + 0.3) && <Gull t={t} x={done ? 1300 : 1505} y={GULL[1]} s={0.88} lx={-0.7} hat />}
         <Under x={840} y={1000} w={g > 0 ? Math.max(0, 260 - g * 500) : 260} />
-        <Kid t={t} id={kneel ? 'leelabend' : done ? 'leelajoy' : 'leelapoint'} x={kneel ? 290 : done ? 270 : 270} y={1020} gh={560} mood={done ? 'laugh' : kneel ? 'happy2' : t > wrong ? 'worry' : 'happy'} was={done ? 'happy2' : 'happy'} since={done ? click : kneel ? so : wrong} lx={0.8} ly={kneel ? -0.2 : 0} lean={kneel ? kf(t, [[so, 0], [bend, -3], [tail + 0.4, 6], [round, -1], [round + 0.6, 6], [side + 0.3, 1]]) : done ? 3 * sn(t, 0.7) : kf(t, [[L(6), -2], [right, 3], [wrong, 0], [wrong + 0.3, 4]])} />
+        <Kid t={t} id={kneel ? 'leelabend' : done ? 'leelajoy' : 'leelapoint'} x={kneel ? 290 : done ? 228 : 270} y={1020} gh={560} mood={done ? 'laugh' : kneel ? 'happy2' : t > wrong ? 'worry' : 'happy'} was={done ? 'happy2' : 'happy'} since={done ? click : kneel ? so : wrong} lx={0.8} ly={kneel ? -0.2 : 0} lean={kneel ? kf(t, [[so, 0], [bend, -3], [tail + 0.4, 6], [round, -1], [round + 0.6, 6], [side + 0.3, 1]]) : done ? 3 * sn(t, 0.7) : kf(t, [[L(6), -2], [right, 3], [wrong, 0], [wrong + 0.3, 4]])} />
         <Kid t={t} id={done ? 'rohansee' : 'rohanshock'} flip={!done} x={1690} y={1020} gh={575} mood={done ? 'happy' : t > tail ? 'shock' : 'calm'} was={done ? 'shock' : 'calm'} since={done ? click : tail} lx={done ? -0.6 : 0.7} lean={done ? -3 : 0} />
         {Y > -900 && <g>
           <Carpet t={t} m={m} cells={cells} w={2} h={2} fs={1.05} tassels={false} face={{lx: done ? (mir > 0.5 ? 1 : kf(t, [[click, 0], [click + 0.2, -0.9], [click + 0.45, 0.9], [tbt, 1]])) : t > wrong && t < so ? -0.6 : 0.8, ly: done ? (mir > 0.5 ? 0.6 : 0.6) : 0.5, lid: done ? 0 : t > wrong ? 0.3 : 0.12, wide: bump(t, click, click + 0.8), smile: done ? 1 : t > wrong && t < so ? -0.7 : 0, brow: [bump(t, click, click + 1), pr(t, tbt, tbt + 0.2)]}} />
@@ -427,7 +428,7 @@ const S7: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       <Set id="floor" v={v}>
-        <Things />
+        <Things t={t} steal={c1 - 0.2} />
         <Carpet t={t} m={m} cells={cells} shadow={[24, 36]} w={4} h={4} fs={1.1} tassels={false} face={{lx: t < s2 ? 0.95 : t < c1 ? 0.2 : 0.7, ly: t < s1 + 0.5 ? 0.3 : 0.9, happy: t > six ? 1 : 0, smile: pr(t, sev, sev + 0.3)}} />
         <Tags t={t} m={m} n={4} a={(l) => (l < 3 ? -9 : sev)} r={46} bounce={(l) => (l === 3 ? bump(t, sev + 0.1, sev + 0.5) : 0)} />
         <Joins t={t} m={m} l={3} when={when} />
@@ -525,7 +526,7 @@ const S10: React.FC<T> = ({t}) => {
       </Sky></g>
     );
   }
-  const U = 76, base = 830, xs = [150, 338, 602, 944, 1362], num = ['one', 'four', 'nine', 'sixteen', 'twenty-five'].map((w, i) => wd(10, w, i === 0 ? 2 : 1) - 0.08), v = fly(t, [[that, 960, 545, 1.03], [LE(10) + 0.8, 960, 545, 1.05]], 0.5);
+  const U = 74, base = 830, xs = [95, 306, 562, 886, 1320], num = ['one', 'four', 'nine', 'sixteen', 'twenty-five'].map((w, i) => wd(10, w, i === 0 ? 2 : 1) - 0.08), v = fly(t, [[that, 960, 545, 1.03], [LE(10) + 0.8, 960, 545, 1.05]], 0.5);
   const kb = pr(t, ban, ban + 0.5, back), bw = widthOf('square numbers', 108) + 120, bx = 330, by = 215;
   const cloth = (e: number) => [...Array(13)].map((_, i) => { const u = i / 12; return `${bx + bw * u} ${by + e + Math.sin(u * 7 - t * 4) * 9 * u}`; });
   return (
@@ -540,7 +541,7 @@ const S10: React.FC<T> = ({t}) => {
       </g>}
       {t < that + 1 && (() => { const e = Math.max(0, t - that); return <Carpet t={t} m={flat(700 + 2600 * e * e, 360 - 500 * e * e, 104, {t, wave: 5, w: 5, h: 5, a: 14 * e})} cells={square(5, () => ({ot: JOY}))} w={1} h={1} fs={1} tassels={false} face={{happy: 1, smile: 1}} />; })()}
       {[1, 2, 3, 4, 5].map((n, i) => {
-        const a = num[i], x = mix(2300, xs[i], pr(t, a - 0.75, a + 0.05, eo)), m = flat(x, base - n * U + sn(t, 2.3, i * 0.2) * 5, U, {t, wave: 3, w: n, h: n, a: 9 * bump(t, a - 0.7, a + 0.2)}), p = m(n - 0.1, 0);
+        const a = num[i], x = mix(2300, xs[i], pr(t, a - 0.75, a + 0.05, eo)), m = flat(x, base - n * U + sn(t, 2.3, i * 0.2) * 5, U, {t, wave: 3, w: n, h: n, a: 9 * bump(t, a - 0.7, a + 0.2)}), p = m(n === 1 ? 1.3 : n - 0.1, 0);
         return t > a - 0.8 && <g key={n}><Carpet t={t} m={m} cells={square(n, (c, r) => ({ot: t > ban ? JOY : {eye: 'happy', lx: -0.5}, hop: bump(t, a + 0.05 + (c + r) * 0.02, a + 0.4 + (c + r) * 0.02) * 0.6}))} w={n} h={n} fs={0.66} tassels={false} face={{lx: -0.6, smile: 1, happy: t > ban ? 1 : 0}} /><ClothFlag t={t} x={p[0]} y={p[1]} a={a} q={String(n * n)} c={LAYER[i]} /></g>;
       })}
     </Sky></g>
@@ -596,7 +597,7 @@ const S12: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       <Set id="floor" v={v}>
-        <Things />
+        <Things t={t} steal={0} />
         <Carpet t={t} m={m} cells={cells} shadow={[24, 34]} w={6} h={6} fs={0.98} tassels={false} face={face} />
         <Tags t={t} m={m} n={6} a={() => -9} r={44} dx={0.68} />
       </Set>
@@ -626,7 +627,7 @@ const S13: React.FC<T> = ({t}) => {
         {e > 0 && e < 1 && <path d={edge} pathLength={100} fill="none" stroke="#ffffff" strokeWidth={14} strokeLinecap="round" strokeDasharray={`${e * 100} 200`} opacity={0.95} />}
         {e >= 1 && <path d={edge} fill="none" stroke="#ffffff" strokeWidth={14} strokeLinejoin="round" opacity={0.95 * (1 - pr(t, sq + 1, sq + 1.5))} />}
         {gl > 0 && gl < 1 && <path d={`M${p(gl * 6 - 0.0, 0)}L${p(Math.min(6, gl * 6 + 0.5), 0)}L${p(Math.min(6, gl * 6 + 0.5), 6)}L${p(gl * 6, 6)}Z`} fill="#ffffff" opacity={0.6} />}
-        {[[1, 0], [3, 1], [5, 0], [0, 3], [4, 3], [2, 4]].map(([c, r], i) => { const q = m(c + 0.7, r + 0.1); return <Zzz key={i} t={t} x={q[0]} y={q[1] - 50 * s} s={0.9 * s} seed={i * 0.17} />; })}
+        {[[1, 0], [3, 0], [5, 0]].map(([c, r], i) => { const q = m(c + 0.7, r + 0.1); return <Zzz key={i} t={t} x={q[0]} y={q[1] - 50 * s} s={0.9 * s} seed={i * 0.17} />; })}
         <Brass t={t} a={num} x={f[0]} y={f[1]} tx={f[0]} ty={f[1] + 62} r={48} q="36" />
         <FlyGull t={t} x={mix(-100, 330, pr(t, L(13), num, eo))} y={430} s={0.8} />
       </Set>
@@ -646,7 +647,7 @@ const S14: React.FC<T> = ({t}) => {
       <g><Paint /><Set id="coast" v={v} blur={0}><Glow x={1300} y={690} r={520} c="#fff3c4" o={0.6} /><Sea t={t} />
         <path d={(() => { const s = deep(960, 1060, 160, 6, t, 0, 0.16); return `M${s(0, 0).join(' ')}L${s(6, 0).join(' ')}L${s(6, 6).join(' ')}L${s(0, 6).join(' ')}Z`; })()} fill="#17507a" opacity={0.24} />
         <Carpet t={t} m={m} sit cells={square(6, (c, r) => ({ot: c === 5 && r === 5 ? {lx: sn(t, 1.3), al: 20, ar: 20, mouth: 'smile'} : {...SLEEP, al: 30 + rnd(c * 3 + r) * 20}, hop: c === 5 && r === 5 ? popIn(t, th + 0.1, 0.3) * 0.5 : 0, oa: c === 5 && r === 5 ? 0 : (rnd(c * 5 + r * 3) - 0.5) * 16}))} w={6} h={6} fs={0.98} tassels={false} face={DozeSir} />
-        {[[1, 0], [3, 1], [5, 0], [0, 3], [4, 3], [2, 4]].map(([c, r], i) => { const q = m(c + 0.7, r + 0.1); return <Zzz key={i} t={t} x={q[0]} y={q[1] - 58} s={1} seed={i * 0.17} />; })}
+        {[[1, 0], [3, 0], [5, 0]].map(([c, r], i) => { const q = m(c + 0.7, r + 0.1); return <Zzz key={i} t={t} x={q[0]} y={q[1] - 58} s={1} seed={i * 0.17} />; })}
         <Brass t={t} a={-9} x={f[0]} y={f[1]} tx={f[0]} ty={f[1] + 62} r={48} q="36" />
       </Set></g>
     );
@@ -711,7 +712,7 @@ const S15: React.FC<T> = ({t}) => {
         {/* one patch is a square: she may fly */}
         <Patches t={t} m={flat(mix(1140, 1330, away), mix(790, 806, away) + sn(t, 1.9) * 9, 104, {t, wave: 3, a: sn(t, 2.3) * 5})} cells={[{c: 0, r: 0, n: 5, tiny: true, ot: {eye: 'happy', mouth: 'open', al: 40, ar: 140 + sn(t, 0.45) * 28}}]} />
         <Brass t={t} a={-9} x={f[0]} y={f[1]} tx={f[0]} ty={f[1] + 66} r={50} q={q} spin={pr(t, n35 - 0.28, n35, lin)} />
-        <Zzz t={t} x={760} y={440} s={1.1} /><Zzz t={t} x={1080} y={560} s={1.1} seed={0.4} />
+        <Zzz t={t} x={885} y={246} s={1.1} /><Zzz t={t} x={1100} y={250} s={1.1} seed={0.4} />
       </Set></g>
     );
   }

@@ -21,9 +21,9 @@ export const HEADS: Record<string, Head> = {
   leelajoy: {x: 463, y: 200, r: 95, nose: 48, lips: 78, turn: -28, tilt: 9, skin: '#d88e5e', build: 'child'},
   leelalook: {x: 163, y: 246, r: 95, nose: 46, lips: 76, turn: -30, tilt: -8, skin: '#d58b5b', build: 'child'},
   rohanthree: {x: 348, y: 236, r: 103, nose: 49, lips: 82, skin: '#b06c4c', build: 'child'},
-  rohanplace: {x: 388, y: 224, r: 95, nose: 52, lips: 88, turn: -30, tilt: -9, skin: '#b26c4d', build: 'child'},
+  rohanplace: {x: 391, y: 224, r: 95, nose: 52, lips: 88, turn: -30, tilt: -9, skin: '#b26c4d', build: 'child'},
   rohanshock: {x: 374, y: 228, r: 95, nose: 50, lips: 84, turn: 28, tilt: -5, skin: '#af6b49', build: 'child'},
-  rohansee: {x: 406, y: 232, r: 95, nose: 51, lips: 86, turn: -30, tilt: -6, skin: '#b06c4a', build: 'child'},
+  rohansee: {x: 413, y: 232, r: 95, nose: 51, lips: 86, turn: -30, tilt: -6, skin: '#b06c4a', build: 'child'},
 };
 export type Who = 'leelapoint' | 'leelabend' | 'leelaflags' | 'leelajoy' | 'leelalook' | 'rohanthree' | 'rohanplace' | 'rohanshock' | 'rohansee';
 const FOOT: Record<Who, number> = {leelapoint: 300, leelabend: 380, leelaflags: 517, leelajoy: 355, leelalook: 236, rohanthree: 330, rohanplace: 480, rohanshock: 440, rohansee: 480};
@@ -481,13 +481,30 @@ export const Bits: React.FC<{t: number; a: number; x: number; y: number}> = ({t,
   );
 };
 /** what lies about on the terrace, seen from straight above */
-export const Things: React.FC = () => (
+/** a small crab that takes the dropped ice cream for a hat. p = how far his feet have gone */
+const Crab: React.FC<{t: number; x: number; y: number; p: number; hat?: boolean; happy?: number}> = ({t, x, y, p, hat, happy = 0}) => (
+  <g data-crab="1" transform={`translate(${f1(x)} ${f1(y - Math.abs(Math.sin(p * 9)) * 5 - Math.abs(Math.sin(t * 7)) * 12 * happy)})`} strokeLinejoin="round" strokeLinecap="round">
+    <ellipse cx={8} cy={24} rx={48} ry={13} fill="#5d4d7c" opacity={0.22} />
+    {[-1, 1].map((d) => [0, 1, 2].map((i) => <path key={`${d}${i}`} d={`M${d * 24} ${2 + i * 8}q${d * 14} ${-6 + Math.sin(p * 9 + i * 2 + d) * 6} ${d * 24} ${10 + Math.sin(p * 9 + i * 2 + d) * 6}`} fill="none" stroke={LINE} strokeWidth={6} />))}
+    {[-1, 1].map((d) => <g key={d} transform={`translate(${d * 42} ${-16 - 12 * happy}) rotate(${d * (18 + Math.sin(t * 8) * 16 * happy)})`}><path d={`M${d * -14} 12L0 0`} stroke={LINE} strokeWidth={9} /><path d="M-13 -2C-16 -24 -6 -28 -3 -14C2 -30 16 -22 12 -2C8 8 -8 8 -13 -2Z" fill="#f26f5c" stroke={LINE} strokeWidth={4.4} /></g>)}
+    <path d="M-34 4C-36 -20 36 -20 34 4C30 26 -30 26 -34 4Z" fill="#f26f5c" stroke={LINE} strokeWidth={4.6} /><path d="M-22 -4Q-14 -12 -4 -12" fill="none" stroke="#ffc4b5" strokeWidth={5} />
+    {[-1, 1].map((d) => <g key={d}><path d={`M${d * 11} -12V-24`} stroke={LINE} strokeWidth={5} /><circle cx={d * 11} cy={-28} r={8.5} fill="#fff" stroke={LINE} strokeWidth={3.4} /><circle cx={d * 11 + 2} cy={-28} r={4} fill="#22130f" /></g>)}
+    <path d="M-8 6Q0 14 8 6" fill="none" stroke={LINE} strokeWidth={3.6} />
+    {hat && <Cone x={0} y={-58} s={0.72} up flavour={0} a={-6} />}
+  </g>
+);
+/** steal = when the crab comes for the ice cream; 0 = he has had it for a while and is proud of it */
+export const Things: React.FC<{t: number; steal?: number}> = ({t, steal}) => {
+  const s = steal ?? 1e9, come = pr(t, s, s + 1.3, eio), go = pr(t, s + 2, s + 3.4, eio), got = steal === 0 || t > s + 1.55;
+  return (
   <g strokeLinejoin="round">
     <g transform="translate(300 760)"><circle cx={16} cy={22} r={74} fill="#5d4d7c" opacity={0.22} /><circle r={74} fill="#fffaf0" stroke={LINE} strokeWidth={6} />{[0, 120, 240].map((g, i) => <path key={g} d="M0 0C-8 -34 -30 -58 -42 -61A74 74 0 0 1 26 -69C22 -44 14 -20 0 0Z" fill={['#f26f5c', '#48aeea', '#f7bd2b'][i]} stroke={LINE} strokeWidth={4} transform={`rotate(${g})`} />)}<circle r={11} fill="#fffaf0" stroke={LINE} strokeWidth={4} /><path d="M-48 -22Q-38 -44 -18 -52" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={0.7} /></g>
     {([[1545, 700, 14, '#1fa39a', 1], [1640, 850, -20, '#e4583f', 0.8]] as [number, number, number, string, number][]).map(([x, y, a, c, k]) => <g key={x} transform={`translate(${x} ${y}) rotate(${a}) scale(${k})`}><rect x={-58} y={-28} width={148} height={102} rx={16} fill="#5d4d7c" opacity={0.22} /><path d="M-24 -50v-20h48v20" fill="none" stroke={LINE} strokeWidth={11} /><rect x={-74} y={-50} width={148} height={100} rx={14} fill={c} stroke={LINE} strokeWidth={6} /><path d="M-42 -50v100M42 -50v100" stroke={CREAM} strokeWidth={10} /><rect x={-14} y={-8} width={28} height={18} rx={5} fill="url(#brass)" stroke={LINE} strokeWidth={4} /></g>)}
-    <g transform="translate(395 930)"><ellipse cx={-6} cy={26} rx={64} ry={26} fill="#ffb9c6" stroke={LINE} strokeWidth={4} /><Cone x={0} y={0} s={1.1} a={-112} flavour={0} /></g>
+    <g transform="translate(395 930)"><ellipse cx={-6} cy={26} rx={64} ry={26} fill="#ffb9c6" stroke={LINE} strokeWidth={4} />{!got && <Cone x={0} y={0} s={1.1} a={-112} flavour={0} />}</g>
+    {steal === 0 ? <Crab t={t} x={425 + sn(t, 1.6) * 20} y={968} p={sn(t, 1.6) * 3} hat happy={1} /> : t > s && go < 1 && <Crab t={t} x={mix(-80, 385, come) - 520 * go} y={912} p={come * 6 + go * 7} hat={got} happy={bump(t, s + 1.5, s + 2.1)} />}
   </g>
-);
+  );
+};
 /** the soft shadow a hovering carpet throws on the terrace */
 export const Under: React.FC<{x: number; y: number; w: number; o?: number}> = ({x, y, w, o = 0.24}) => <ellipse cx={x} cy={y} rx={w} ry={w * 0.1} fill="#6b5a86" opacity={o} />;
 /** empty dotted places where patches are still missing */
