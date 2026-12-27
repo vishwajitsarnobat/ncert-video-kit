@@ -81,12 +81,12 @@ const skinOf = (q: Tube, a = 0, b = q.c.length - 1) => 'M' + q.l.slice(a, b + 1)
 
 /* ---- eyes for everything drawn here ---- */
 export type Feel = 'calm' | 'happy' | 'laugh' | 'shock' | 'sly' | 'worry' | 'wink' | 'shut' | 'squint';
-export const Eyes: React.FC<{t: number; x?: number; y: number; r: number; gap: number; lx?: number; ly?: number; feel?: Feel; skin: string; seed?: number; white?: string}> = ({t, x = 0, y, r, gap, lx = 0, ly = 0, feel = 'calm', skin, seed = 0, white = '#fffdf6'}) => {
+export const Eyes: React.FC<{t: number; x?: number; y: number; r: number; gap: number; lx?: number; ly?: number; feel?: Feel; skin: string; seed?: number; white?: string; steady?: boolean}> = ({t, steady, x = 0, y, r, gap, lx = 0, ly = 0, feel = 'calm', skin, seed = 0, white = '#fffdf6'}) => {
   const id = uid();
   return (
     <g transform={`translate(${x} ${y})`}>
       {[-1, 1].map((d) => {
-        const arc = feel === 'laugh' || (feel === 'wink' && d > 0), line = feel === 'shut' || feel === 'squint', R = r * (feel === 'shock' ? 1.2 : 1), b = blink(t, seed);
+        const arc = feel === 'laugh' || (feel === 'wink' && d > 0), line = feel === 'shut' || feel === 'squint', R = r * (feel === 'shock' ? 1.2 : 1), b = steady ? 0 : blink(t, seed);
         const lid = Math.max(feel === 'sly' || (feel === 'wink' && d < 0) ? 0.34 : feel === 'worry' ? 0.12 : 0, b), pu = R * (feel === 'shock' ? 0.36 : 0.62);
         const px = cl(lx, -1, 1) * R * 0.34, py = cl(ly, -1, 1) * R * 0.34;
         return (
@@ -429,7 +429,7 @@ export const Tower: React.FC<{t: number; v: View; d: number; blow?: number; r?: 
       <rect x={-200} y={-200} width={2320} height={1500} fill="url(#sky)" /><g transform={`translate(0 ${Math.min(420, d * 0.045)})`}><rect x={-200} y={760} width={2320} height={900} fill="url(#sea)" /><path d="M-200 760H2120" stroke="#e8fbff" strokeWidth={5} opacity={0.7} />{[...Array(24)].map((_, i) => <path key={i} d={`M${rnd(i) * 2200 - 140} ${790 + rnd(i * 3) * 300}h${30 + rnd(i * 5) * 70}`} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.25 + 0.4 * Math.abs(sn(t, 2.5, rnd(i * 7)))} />)}</g>
       {[...Array(8)].map((_, i) => { const y = ((rnd(i * 3) * 1500 + d * (0.25 + rnd(i) * 0.2)) % 1500) - 190, side = i % 2; return <Puff key={i} x={(side ? 1810 : 110) + (rnd(i * 5) - 0.5) * 190 + sn(t, 9, rnd(i)) * 20 + (side ? 1 : -1) * blow * (900 + 500 * rnd(i))} y={y} s={0.7 + rnd(i * 9) * 0.6} />; })}
       <clipPath id={id}><rect x={0} y={0} width={1} height={1} transform={`translate(214 -80) scale(1492 1260)`} /></clipPath>
-      <g clipPath={`url(#${id})`}>{[-1, 0, 1, 2, 3].map((k) => { const Y = -80 + (k - 1) * PER + off; return Y > 1190 || Y + PER < -90 ? null : <Band key={k} id={id + 'b' + (k + 1)} y={Y} src={y0} />; })}</g>
+      <g clipPath={`url(#${id})`}>{[-1, 0, 1, 2, 3, 4].map((k) => { const Y = -80 + (k - 1) * PER + off; return Y > 1190 || Y + PER < -90 ? null : <Band key={k} id={id + 'b' + (k + 1)} y={Y} src={y0} />; })}</g>
       {[196, 1690].map((x) => <g key={x}><rect x={x} y={-90} width={34} height={1280} fill="url(#shaft)" stroke="#8d7462" strokeWidth={4} /><path d={`M${x + 11} -90V1190`} stroke="#e0ba6a" strokeWidth={4} /></g>)}
       {children}{over}
     </g>
@@ -456,7 +456,7 @@ export const Streaks: React.FC<{t: number; o: number; seed?: number; n?: number;
 export const Beam: React.FC<{x: number; y: number; w: number; top?: number; o: number}> = ({x, y, w, top = -900, o}) => o <= 0 ? null : <g opacity={o}><path d={`M${x - 30} ${top}L${x - w} ${y}A${w} ${w * 0.16} 0 0 0 ${x + w} ${y}L${x + 30} ${top}Z`} fill="url(#beam)" opacity={0.62} /><ellipse cx={x} cy={y} rx={w} ry={w * 0.16} fill="#fffbd0" opacity={0.55} /></g>;
 
 /* ---- the whale. 0,0 = between its eyes; its face is about 1000 wide ---- */
-export const Whale: React.FC<{t: number; x: number; y: number; s?: number; smile?: number; feel?: Feel; lx?: number; ly?: number; spout?: number; wave?: number}> = ({t, x, y, s = 1, smile = 1, feel = 'calm', lx = 0, ly = 0, spout = 0, wave = 0}) => {
+export const Whale: React.FC<{t: number; x: number; y: number; s?: number; smile?: number; feel?: Feel; lx?: number; ly?: number; spout?: number; wave?: number; steady?: boolean}> = ({t, steady, x, y, s = 1, smile = 1, feel = 'calm', lx = 0, ly = 0, spout = 0, wave = 0}) => {
   const id = uid(), br = 1 + sn(t, 3.4) * 0.01, m = `M${mix(-150, -400, smile)} ${mix(210, 150, smile)}Q0 ${mix(220, 420, smile)} ${mix(150, 400, smile)} ${mix(210, 150, smile)}`, low = `Q0 ${mix(228, 640, smile)} ${mix(-150, -400, smile)} ${mix(210, 150, smile)}Z`;
   return (
     <g transform={`translate(${x} ${y}) scale(${s * br} ${s})`} strokeLinejoin="round">
@@ -466,7 +466,7 @@ export const Whale: React.FC<{t: number; x: number; y: number; s?: number; smile
       <path d="M-540 190C-380 330 380 330 540 190C552 430 520 700 500 900H-500C-520 700 -552 430 -540 190Z" fill="url(#wbelly)" />{[-330, -220, -110, 0, 110, 220, 330].map((q) => <path key={q} d={`M${q * 1.06} ${430 - Math.abs(q) * 0.16}Q${q * 1.1} 600 ${q} 900`} stroke="#9cc6de" strokeWidth={7} fill="none" />)}
       <path d="M-330 -210C-200 -268 -60 -276 40 -270" stroke="#d6f1ff" strokeWidth={26} strokeLinecap="round" fill="none" opacity={0.6} />
       {[[-120, -190, 13], [-60, -214, 9], [-160, -150, 8], [330, -120, 12], [372, -74, 8]].map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r} fill="#b9e4fa" opacity={0.75} />)}
-      <Eyes t={t} y={0} r={74} gap={270} lx={lx} ly={ly} feel={feel} skin="#4f9fe0" seed={0.9} />
+      <Eyes t={t} steady={steady} y={0} r={74} gap={270} lx={lx} ly={ly} feel={feel} skin="#4f9fe0" seed={0.9} />
       {[-1, 1].map((d) => <ellipse key={d} cx={d * 420} cy={96} rx={58} ry={34} fill="#ff9fb0" opacity={0.6} />)}
       <clipPath id={id}><path d={m + low} /></clipPath><path d={m + low} fill="#7d2236" stroke="#23406e" strokeWidth={11} />
       <g clipPath={`url(#${id})`}>{smile > 0.25 && <path d={`M-420 100Q0 ${mix(220, 420, smile) - 36} 420 100V${mix(170, 200, smile)}Q0 ${mix(240, 520, smile)} -420 ${mix(170, 200, smile)}Z`} fill="#fffdf6" stroke="#23406e" strokeWidth={5} />}{smile > 0.25 && [-300, -200, -100, 0, 100, 200, 300].map((q) => <path key={q} d={`M${q} 100V560`} stroke="#b5c8d8" strokeWidth={5} />)}</g><path d={m + low} fill="none" stroke="#23406e" strokeWidth={11} />

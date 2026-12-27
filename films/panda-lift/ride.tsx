@@ -183,12 +183,13 @@ export const antAt = (t: number): (AntP & {inn: boolean}) | null => {
 /* ---- the sums on little flags ---- */
 const FX = [-368, -270, -172, -74, 24], FY = -352;
 const row = (q: string[], at: number[], b: number, hands: P[], y = FY): FlagP[] => q.map((s, i) => ({q: s, hand: hands[i], at: [FX[i], y], a: at[i], b, w: 92, c: i % 2 ? '#3f8fdb' : '#e8604c'}));
+const antHand = (t: number): P => { const a = antAt(t); return a ? [a.x - 14, a.y - 44] : [128, -262]; };
 const SH: P[] = [0, 1, 2, 3, 4].map((i) => [SEAT[i] + (i < 3 ? -44 : -46), TOP - 62] as P);
 export const flagsAt = (t: number): FlagP[] => [
   ...row(['3', '+', '2', '=', '5'], [wd(3, 'Three'), wd(3, 'and'), wd(3, 'two', 2), wd(3, 'make'), wd(3, 'five', 1)], L(4) - 0.12, SH),
   ...row(['5', '+', '1', '=', '6'], [wd(4, 'Five'), wd(4, 'and'), wd(4, 'one', 3), wd(4, 'make'), wd(4, 'six')], wd(5, 'six') + 0.35, SH.map((p, i) => [p[0] - [10, 15, 20, 18, 28][i], p[1]] as P)),
   ...row(['6', '+', '1', '=', '7'], [wd(6, 'Six'), wd(6, 'and'), wd(6, 'one', 3), wd(6, 'make'), wd(6, 'seven')], wd(6, 'the', 1) + 0.05, SH),
-  ...(t < L(8) ? [] : row(['7', '−', '2', '=', '5'], [wd(8, 'Seven'), wd(8, 'take'), wd(8, 'two', 2), wd(8, 'Five'), wd(8, 'Five') + 0.08], wd(8, 'Now') + 0.08, [SH[0], SH[1], SH[2], [SEAT[2] + 42, TOP - 58], [128, -262]])),
+  ...(t < L(8) ? [] : row(['7', '−', '2', '=', '5'], [wd(8, 'Seven'), wd(8, 'take'), wd(8, 'two', 2), wd(8, 'Five'), wd(8, 'Five') + 0.08], wd(8, 'Now') + 0.4, [SH[0], SH[1], SH[2], [SEAT[2] + 42, TOP - 58], antHand(t)])),
 ];
 
 /* ---- the panda ---- */

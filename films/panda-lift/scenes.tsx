@@ -30,15 +30,17 @@ const S0: React.FC<T> = ({t}) => {
   // he drops off the edge of the roof and hangs by his feet in front of the glass
   const d = pr(t, a - 0.62, a - 0.16, ei), dn = d > 0 ? 1 : 0, sw = 11 * Math.exp(-Math.max(0, t - a + 0.16) * 1.1) * Math.sin((t - a) * 6) + sn(t, 2.6) * 3, lean = pr(t, near, more - 0.1, back);
   const hold: any = dn ? {x: mix(PX, 120, d), y: mix(ROOF, -556, d) - 150 * Math.sin(d * Math.PI), a: 180 * d + (d >= 1 ? sw : 0), s: mix(1.05, 1.32, d) * (1 + 0.42 * lean), r: d >= 1 ? [122 + 12 * Math.sin(t * 15), -176 + 30 * Math.sin(t * 15)] : [60, -190], l: d >= 1 ? [-112, -128 - 16 * lean] : [-60, -190], feel: t < a - 0.16 ? 'shock' : t > near && t < more - 0.1 ? 'sly' : t > SAY[1][1] + 0.4 ? 'wink' : 'happy', grin: 1, talk: 0.7 * Math.max(...[...SAY[0], ...SAY[1]].map((q) => bump(t, q - 0.03, q + 0.4))), lx: 0, ly: 0, head: 5 * sn(t, 1.1), tail: 0.3} : null;
-  const v = go(t, [cut, ...all(TOW, 40, 0.96)] as Stop, [a - 0.6, ...see(TOW, 40, -590, 1.36)] as Stop, [a, ...room(TOW, 195, 1.07)] as Stop, [near, ...room(TOW, 185, 1.09)] as Stop, [more, ...room(TOW, 150, 1.16)] as Stop, [L(1), ...room(TOW, 145, 1.18)] as Stop);
+  const v = go(t, [cut, ...all(TOW, 40, 0.96)] as Stop, [a - 0.6, ...see(TOW, 40, -610, 1.3)] as Stop, [a, ...room(TOW, 195, 1.07)] as Stop, [near, ...room(TOW, 185, 1.09)] as Stop, [more, ...room(TOW, 150, 1.16)] as Stop, [L(1), ...room(TOW, 145, 1.18)] as Stop);
   return <g><Paint /><Tower t={t} v={v} d={far(t)}><Ride t={t} q={TOW} seats={false} panda={dn ? null : {lx: t < a - 1 ? 0.6 : -0.7, ly: 0, tail: -0.6}} hanging={hold} /></Tower></g>;
 };
 
 /* 1 ---- six seats */
 const S1: React.FC<T> = ({t}) => {
   const six = wd(1, 'Six'), ira = wd(1, 'Ira') - 0.25;
+  // he looks down from the edge of the roof and counts the seats with his nose
+  const pk = pr(t, six + 0.55, six + 0.9, back) * (1 - pr(t, ira - 0.12, ira + 0.12)), at0 = wd(1, 'One'), eye = mix(-1, 1, cl((t - at0) / 1.25));
   const v = go(t, [L(1), ...all(TOW, 0, 0.96)] as Stop, [six - 0.35, ...all(TOW, 0)] as Stop, [six + 0.3, ...room(TOW, -70)] as Stop, [ira, ...room(TOW, -70, 1.02)] as Stop, [ira + 0.7, ...room(TOW, -400, 1.12)] as Stop, [L(2), ...room(TOW, -410, 1.18)] as Stop);
-  return <g><Paint /><Tower t={t} v={v} d={far(t)}><Ride t={t} q={TOW} glow={bump(t, six - 0.2, six + 1.2)} panda={{feel: t > ira ? 'calm' : 'happy', lx: -0.8, ly: 0.4}} /></Tower></g>;
+  return <g><Paint /><Tower t={t} v={v} d={far(t)}><Ride t={t} q={TOW} glow={bump(t, six - 0.2, six + 1.2)} hanging={pk > 0.01 ? {x: 20, y: mix(-900, -640, pk), a: 180 + 9 * eye, s: 1.15, l: [-104, -140], r: [104, -140], lx: eye, ly: 0.8, feel: 'happy', grin: 1, talk: 0.35 * bump(t, at0 - 0.1, at0 + 1.3), head: 6 * sn(t, 0.5)} : null} panda={pk > 0.01 ? null : {feel: t > ira ? 'calm' : 'happy', lx: -0.8, ly: 0.4}} /></Tower></g>;
 };
 
 /* 2 ---- three frogs */
@@ -72,7 +74,7 @@ const S4: React.FC<T> = ({t}) => {
 /* 5 ---- full */
 const S5: React.FC<T> = ({t}) => {
   const stop = wd(5, 'Stop') - 0.2, but = wd(5, 'But') - 0.1, one = SAY[3][0], more = SAY[3][1];
-  const v = t < stop ? go(t, [L(5) - 0.3, ...see(TOW, 87, -292, 1.95)] as Stop, [wd(5, 'six') + 0.35, ...see(TOW, 87, -292, 1.96)] as Stop, [wd(5, 'full'), ...see(TOW, 88, -290, 2.08)] as Stop, [stop, ...see(TOW, 88, -290, 2.1)] as Stop)
+  const v = t < stop ? go(t, [L(5) - 0.3, ...see(TOW, 77, -292, 1.93)] as Stop, [wd(5, 'six') + 0.35, ...see(TOW, 78, -292, 1.94)] as Stop, [wd(5, 'full'), ...see(TOW, 88, -290, 2.08)] as Stop, [stop, ...see(TOW, 88, -290, 2.1)] as Stop)
     : t < but ? go(t, [stop, ...room(TOW, -430, 1.16)] as Stop, [but, ...room(TOW, -425, 1.24)] as Stop)
     : go(t, [but, ...see(TOW, 190, -735, 2.1)] as Stop, [more + 0.3, ...see(TOW, 190, -740, 2.35)] as Stop);
   const near = t > one + 0.12 && t < more - 0.1;
@@ -120,7 +122,7 @@ const S8: React.FC<T> = ({t}) => {
       <Hen t={t} i={0} x={690 + sn(t, 2.4) * 26} y={mix(480, 670, p)} s={1.55} umb={1} rot={7 * sn(t, 1.7)} feel="happy" ly={0.6} hat={false} /><Hen t={t} i={1} x={1200 + sn(t, 2.4, 0.4) * 26} y={mix(440, 610, p)} s={1.55} umb={1} rot={7 * sn(t, 1.7, 0.5)} feel="laugh" wave={1} hat={false} /></Set></g>;
   }
   const v = t <= roof ? go(t, [L(8) - 0.3, 960, 540, 1.05], [FLY[0], 900, 470, 1.06], [roof, 860, 330, 1.2])
-    : go(t, [back_, ...all(TOW, 40, 0.97)] as Stop, [now + 0.05, ...all(TOW, 40)] as Stop, [now + 0.65, ...see(TOW, 115, -254, 1.95)] as Stop, [L(9), ...see(TOW, 105, -250, 2.02)] as Stop);
+    : go(t, [back_, ...all(TOW, 40, 0.97)] as Stop, [now + 0.38, ...all(TOW, 40)] as Stop, [now + 0.92, ...see(TOW, 115, -254, 1.95)] as Stop, [L(9), ...see(TOW, 105, -250, 2.02)] as Stop);
   return <g><Paint /><Tower t={t} v={v} d={far(t) + 260} blow={-1.3 * (1 - pr(t, back_, back_ + 1))}><Ride t={t} q={TOW} /></Tower></g>;
 };
 
@@ -134,8 +136,8 @@ const swim = (i: number, t: number): (FrogP & {on: boolean}) | null => {
   const hold = t > wd(9, 'How') && t < TWO;
   return {x: PF[i][0] + sn(t, 3.1, i * 0.3) * 5, y: PF[i][1] + 54 + 190 * (1 - up) + sn(t, 1.7, i * 0.3) * 5, s: 1.25, feel: hold ? (i === 1 ? 'calm' : 'happy') : t < s + 1.5 ? 'laugh' : 'happy', open: t < s + 1.5 || t > TWO ? 0.5 : 0, lx: hold ? -0.8 : 0, ly: hold ? -0.5 : 0, hat: false, goggles: true, water: true, arms: 0.15, on: true};
 };
-const Pool: React.FC<{t: number; v: View; flags?: boolean; lens?: boolean}> = ({t, v, flags = true, lens}) => {
-  const F = [0, 1, 2].map((i) => swim(i, t)), five = wd(9, 'Five'), end = wd(10, 'elephant');
+const Pool: React.FC<{t: number; v: View; flags?: boolean; lens?: boolean; close?: boolean}> = ({t, v, flags = true, lens, close}) => {
+  const F = [0, 1, 2].map((i) => (close ? null : swim(i, t))), five = wd(9, 'Five'), end = wd(10, 'elephant');
   const hand = (i: number): P => [PF[i][0] - 78, PF[i][1] - 34], fy = 640;
   return (
     <g><Paint /><Set id="pool" v={v}>
@@ -151,7 +153,7 @@ const Pool: React.FC<{t: number; v: View; flags?: boolean; lens?: boolean}> = ({
   );
 };
 const S9: React.FC<T> = ({t}) => {
-  let v = go(t, [L(9) - 0.3, 930, 540, 1.1], [wd(9, 'pool') + 0.3, 960, 540, 1.03], [LEAP[0], 960, 540, 1.03], [wd(9, 'How'), 960, 540, 1.03], [L(10), 930, 530, 1.06]);
+  let v = go(t, [L(9) - 0.3, ...all(POOL, 130, 0.96)] as Stop, [wd(9, 'jump') - 0.1, ...all(POOL, 130)] as Stop, [LEAP[0] - 0.05, 960, 540, 1.03], [wd(9, 'How'), 960, 540, 1.03], [L(10), 930, 530, 1.06]);
   v = knock(v, t, SPL[2], 22, 0.5);
   return <Pool t={t} v={v} lens />;
 };
@@ -159,7 +161,7 @@ const S9: React.FC<T> = ({t}) => {
 const S10: React.FC<T> = ({t}) => {
   const one = wd(10, 'elephant') - 0.1, and = wd(10, 'and') - 0.1;
   const v = t < one ? go(t, [L(10) - 0.32, 930, 530, 1.06], [one, 925, 525, 1.09]) : t < and ? go(t, [one, ...room(POOL)] as Stop, [and, ...room(POOL, -45, 1.03)] as Stop) : go(t, [and, ...see(POOL, -250, -225, 2.62)] as Stop, [L(11), ...see(POOL, -256, -222, 2.72)] as Stop);
-  return <Pool t={t} v={v} />;
+  return <Pool t={t} v={v} close={t >= one} />;
 };
 
 /* 11 ---- in is add, out is take away; and the top */
@@ -204,11 +206,11 @@ const S12: React.FC<T> = ({t}) => {
   const it = wd(12, 'It') - 0.02, k = pr(t, it, whale + 0.05, eio), rise = pr(t, who + 0.05, who + 0.55, eo);
   const win = at(TOP_, 0, -357), ws = mix(2.55, 0.86, k), W0: P = [win[0] + 270 * 2.55 + 10, win[1] + (1 - rise) * 900], wx = mix(W0[0], 1125, k), wy = mix(W0[1], 318, k) + sn(t, 3) * 6;
   const smile = pr(t, whale - 0.02, whale + 0.42, back), gaze = t < it ? sn(t, 1.1) * 0.7 : 0;
-  const Wh = t > who && <Whale t={t} x={wx} y={wy} s={ws} smile={Math.max(0, smile)} feel={t > whale && t < whale + 0.7 ? 'laugh' : 'happy'} lx={t < it ? gaze : t < well ? -0.3 : 0} ly={t > well ? 0.3 : 0} wave={bump(t, last, last + 1.4) + (t > card ? 0.5 + 0.3 * sn(t, 1.2) : 0)} />;
+  const Wh = t > who && <Whale t={t} steady={t < whale + 0.5} x={wx} y={wy} s={ws} smile={Math.max(0, smile)} feel={t > whale && t < whale + 0.7 ? 'laugh' : 'happy'} lx={t < it ? gaze : t < well ? -0.3 : 0} ly={t > well ? 0.3 : 0} wave={bump(t, last, last + 1.4) + (t > card ? 0.5 + 0.3 * sn(t, 1.2) : 0)} />;
   const v = t < but ? go(t, [L(12) - 0.32, 960, 560, 1.03], [empty - 0.35, 960, 560, 1.03], [empty + 0.1, ...all(TOP_, 40, 0.97)] as Stop, [but, ...all(TOP_, 40)] as Stop)
     : t < who ? go(t, [but, ...see(TOP_, 200, -740, 2.6)] as Stop, [who, ...see(TOP_, 200, -745, 3)] as Stop)
     : t < it ? go(t, [who, ...all(TOP_, 0, 0.97)] as Stop, [it, ...all(TOP_, 0)] as Stop)
-    : t >= well && t < last ? go(t, [well, ...see(TOP_, 470, -800, 1.75)] as Stop, [last, ...see(TOP_, 480, -800, 1.85)] as Stop) : go(t, [it, ...all(TOP_, 0)] as Stop, [whale, 960, 520, 1.03], [LE(12) + 6, 960, 520, 1.03]);
+    : t >= well && t < last ? go(t, [well, ...see(TOP_, 600, -857, 1.4)] as Stop, [last, ...see(TOP_, 600, -860, 1.44)] as Stop) : go(t, [it, ...all(TOP_, 0)] as Stop, [whale, 960, 520, 1.03], [LE(12) + 6, 960, 520, 1.03]);
   const look = t < but + 0.34 ? -1 : t < but + 0.68 ? 1 : 0;
   const pd: any = t < but ? {lx: 0.9, ly: 0.5, feel: 'happy'} : t < who ? {lx: look, ly: 0, feel: t < but + 0.7 ? 'sly' : t < one ? 'calm' : t > more ? 'laugh' : 'happy', grin: t < but + 0.7 ? 0.1 : mix(0.1, 1, pr(t, but + 0.75, one)), l: t < one - 0.15 ? [-22, -86] : [-66, -170 + 14 * Math.sin(t * 15)], head: look * 6}
     : t < whale + 0.3 ? {lx: -0.5, ly: 0.6, feel: 'shock', grin: 0.2, l: [-60, -60]} : {lx: 0.8, ly: t > well ? 0 : -0.3, feel: t > only ? 'worry' : 'shock', grin: 0, sad: 0.6 * pr(t, whale + 0.25, whale + 0.5), l: t > well ? [-30, -108] : [-60, -60], head: 6};
