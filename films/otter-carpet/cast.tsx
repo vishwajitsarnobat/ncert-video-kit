@@ -119,7 +119,7 @@ export const Otter: React.FC<{t: number; x?: number; y?: number; s?: number; a?:
         <path d={`M${cx - 6.5} ${cy - 5}q3 -4 7 -3.6`} fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.9} />
       </g>
     );
-    if (eye === 'dizzy') return <path key={d} d={`M${cx - 4.5} ${cy - 4.5}l9 9m0 -9l-9 9`} stroke="#2b1a14" strokeWidth={2.8} strokeLinecap="round" />;
+    if (eye === 'dizzy') return <g key={d} transform={`translate(${cx} ${cy}) rotate(${t * 420 * d})`}><circle r={8.4} fill="#fff" stroke={LINE} strokeWidth={2} /><path d="M0 0C2 -3 5 0 3 3C0 6 -5 4 -5 -1C-5 -5 0 -7 4 -5" fill="none" stroke="#22130f" strokeWidth={2} strokeLinecap="round" /></g>;
     if (sleepy) return <path key={d} d={`M${cx - 5} ${cy - 1}q5 5 10 0`} fill="none" stroke="#2b1a14" strokeWidth={2.6} strokeLinecap="round" />;
     if (eye === 'happy') return <path key={d} d={`M${cx - 5.5} ${cy + 2.5}q5.5 -8.5 11 0`} fill="none" stroke="#2b1a14" strokeWidth={2.9} strokeLinecap="round" />;
     return open ? (
@@ -152,7 +152,7 @@ export const Otter: React.FC<{t: number; x?: number; y?: number; s?: number; a?:
       <path d={`M${X - 5} ${-13.5 + Y * 0.7}Q${X} ${-16 + Y * 0.7} ${X + 5} ${-13.5 + Y * 0.7}Q${X + 3} ${-8 + Y * 0.7} ${X} ${-7.6 + Y * 0.7}Q${X - 3} ${-8 + Y * 0.7} ${X - 5} ${-13.5 + Y * 0.7}Z`} fill="#2b1a1c" />
       {stamp > 0 && <rect x={X - 6} y={-17.5} width={12} height={12} rx={2} fill="#e4583f" fillOpacity={0.92} stroke="#a52d1d" strokeWidth={1.6} transform={`rotate(-9 ${X} -11)`} />}
       <path d={`M${X - 13} -8l-13 -3M${X - 13} -5l-13 2M${X + 13} -8l13 -3M${X + 13} -5l13 2`} stroke={LINE} strokeWidth={1.1} strokeLinecap="round" opacity={0.6} />
-      {hat > 0 && <Cone x={0} y={mix(-330, -38, hat)} s={0.62} up flavour={Math.floor(seed) % 3} a={sn(t, 1.7, seed) * 2.5} />}
+      {hat > 0 && <Cone x={0} y={mix(tiny ? -1000 : -640, -38, hat)} s={0.62} up flavour={Math.floor(seed) % 3} a={sn(t, 1.7, seed) * 2.5} />}
     </g>
   );
 };
@@ -222,8 +222,8 @@ export const Patches: React.FC<{t: number; m: M; cells: Cell[]; shadow?: [number
         const c = LAYER[layerOf(q)], z = size(m, q).s, g = q.glow || 0;
         return (
           <g key={i} data-patch={layerOf(q)}>
-            <path d={box(m, q, 0.5)} fill={mixc(c, '#ffffff', g * 0.45)} stroke={mixc(c, '#3a1f10', 0.62)} strokeWidth={z * 0.036} />
-            <path d={box(m, q, 0.41)} fill={mixc(c, '#ffffff', 0.24 + g * 0.4)} stroke="#fff8e4" strokeWidth={z * 0.026} strokeDasharray={`${f1(z * 0.075)} ${f1(z * 0.05)}`} />
+            <path d={box(m, q, 0.5)} fill={mixc(c, '#ffffff', g * 0.18)} stroke={mixc(c, '#3a1f10', 0.62)} strokeWidth={z * 0.036} />
+            <path d={box(m, q, 0.41)} fill={mixc(c, '#ffffff', 0.24 + g * 0.15)} stroke="#fff8e4" strokeWidth={z * 0.026} strokeDasharray={`${f1(z * 0.075)} ${f1(z * 0.05)}`} />
             <path d={([[-0.31, -0.31], [0.31, -0.31], [0.31, 0.31], [-0.31, 0.31]] as P[]).map(([a, b]) => poly(([[0, -0.07], [0.07, 0], [0, 0.07], [-0.07, 0]] as P[]).map(([x, y]) => m(...loc(q, a + x, b + y))))).join('')} fill={mixc(c, '#3a1f10', 0.3)} opacity={0.8} />
             {g > 0.05 && <path d={box(m, q, 0.5)} fill="none" stroke="#fffdf0" strokeWidth={z * 0.085} opacity={cl(g)} />}
           </g>
@@ -259,8 +259,8 @@ export const inFrom = (c: number, r: number, l: number, p: number, far = 7): Par
 };
 
 /** Sir Fringe's face: two eyes on springy tassels and a moustache. It sits on the top edge, over the first patch, and covers nothing. x,y = the point on the edge. */
-export const Sir: React.FC<{t: number; x: number; y: number; s?: number; a?: number; lx?: number; ly?: number; lid?: number; la?: number; wide?: number; brow?: [number, number]; smile?: number; shut?: number; happy?: number; wag?: number; wet?: number}> = ({t, x, y, s = 1, a = 0, lx = 0, ly = 0, lid = 0.12, la = 0, wide = 0, brow = [0, 0], smile = 0, shut = 0, happy = 0, wag = 0, wet = 0}) => {
-  const bl = Math.max(shut, blink(t, 0.7));
+export const Sir: React.FC<{t: number; x: number; y: number; s?: number; a?: number; lx?: number; ly?: number; lid?: number; la?: number; wide?: number; brow?: [number, number]; smile?: number; shut?: number; happy?: number; wag?: number; wet?: number; stare?: boolean}> = ({t, x, y, s = 1, a = 0, stare, lx = 0, ly = 0, lid = 0.12, la = 0, wide = 0, brow = [0, 0], smile = 0, shut = 0, happy = 0, wag = 0, wet = 0}) => {
+  const bl = Math.max(shut, stare ? 0 : blink(t, 0.7));
   return (
     <g data-sir="1" transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
       {[-1, 1].map((d) => {
@@ -389,6 +389,15 @@ export const sumFlaps = (n: number, when: (l: number) => number, total: [number,
 
 /* ==== water ==== */
 export const Drop: React.FC<{x: number; y: number; s: number; a?: number; o?: number}> = ({x, y, s, a = 0, o = 1}) => <path d="M0 -13C5 -4 8 0 8 5A8 8 0 0 1 -8 5C-8 0 -5 -4 0 -13Z" transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${s})`} fill="#d9f6ff" stroke="#3aa5cf" strokeWidth={2.4} opacity={o} />;
+/** a crown of round tongues of water, leaning outwards */
+const crown = (s: number, H: number, k: number, seed: number) => {
+  let d = `M${f1(-66 * s)} ${f1(5 * s)}`;
+  for (let i = 0; i < 5; i++) {
+    const u = (i - 2) / 2, h = H * k * (0.96 - Math.abs(u) * 0.36 + (rnd(seed + i * 1.7) - 0.5) * 0.3), tx = u * 108 * s + (rnd(seed + i) - 0.5) * 14 * s, l = (i - 2.5) * 27 * s, r = (i - 1.5) * 27 * s, w = 10 * s, up = h - w;
+    d += `C${f1(l + u * 6 * s)} ${f1(-h * 0.5)} ${f1(tx - w * 1.2)} ${f1(-h * 0.6)} ${f1(tx - w)} ${f1(-up)}A${f1(w)} ${f1(w)} 0 0 1 ${f1(tx + w)} ${f1(-up)}C${f1(tx + w * 1.2)} ${f1(-h * 0.6)} ${f1(r + u * 10 * s)} ${f1(-h * 0.5)} ${f1(r)} ${f1(i < 4 ? -H * 0.26 : 5 * s)}`;
+  }
+  return d + `Q0 ${f1(22 * s)} ${f1(-66 * s)} ${f1(5 * s)}Z`;
+};
 /** a splash at moment a: a crown of water, flying drops, rings. s = 1 for one otter */
 export const Splash: React.FC<{t: number; a: number; x: number; y: number; s?: number; seed?: number; n?: number}> = ({t, a, x, y, s = 1, seed = 0, n = 14}) => {
   const d = t - a;
@@ -397,16 +406,17 @@ export const Splash: React.FC<{t: number; a: number; x: number; y: number; s?: n
   return (
     <g data-splash="1">
       {[0, 0.16, 0.34].map((q, i) => d > q && <ellipse key={i} cx={x} cy={y} rx={(40 + (d - q) * 190) * s} ry={(10 + (d - q) * 42) * s} fill="none" stroke="#f4fdff" strokeWidth={7 * s * (1 - (d - q) / 1.7)} opacity={1 - (d - q) / 1.6} />)}
-      {up > 0.02 && d < 0.62 && (
-        <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
-          <path d={`M${-60 * s} 6C${-66 * s} ${-H * 0.4} ${-84 * s} ${-H * 0.5} ${-100 * s} ${-H * 0.62}C${-96 * s} ${-H * 0.8} ${-70 * s} ${-H * 0.76} ${-52 * s} ${-H * 0.42}C${-46 * s} ${-H * 0.7} ${-52 * s} ${-H * 0.9} ${-36 * s} ${-H * 1.04}C${-16 * s} ${-H * 1.06} ${-20 * s} ${-H * 0.7} ${-2 * s} ${-H * 0.5}C${14 * s} ${-H * 0.7} ${10 * s} ${-H * 1.02} ${30 * s} ${-H * 1.12}C${52 * s} ${-H * 1.06} ${42 * s} ${-H * 0.7} ${48 * s} ${-H * 0.4}C${62 * s} ${-H * 0.7} ${84 * s} ${-H * 0.86} ${102 * s} ${-H * 0.7}C${96 * s} ${-H * 0.5} ${68 * s} ${-H * 0.4} ${60 * s} 6Q0 ${22 * s} ${-60 * s} 6Z`} fill="#c6f0fb" stroke="#38a3cd" strokeWidth={4.5 * Math.min(1, s)} opacity={0.96} />
-          <path d={`M${-34 * s} 4Q${-30 * s} ${-H * 0.5} ${-24 * s} ${-H * 0.7}M${20 * s} 4Q${26 * s} ${-H * 0.5} ${30 * s} ${-H * 0.74}`} fill="none" stroke="#fff" strokeWidth={8 * s} strokeLinecap="round" opacity={0.85} />
-        </g>
-      )}
       {[...Array(n)].map((_, i) => {
         const vx = (rnd(i * 3.1 + seed) - 0.5) * 520 * s, vy = -(380 + rnd(i * 5.7 + seed) * 460) * Math.sqrt(s), Y = vy * d + 900 * d * d;
-        return Y > 10 ? null : <Drop key={i} x={x + vx * d} y={y + Y} s={(0.5 + rnd(i * 9 + seed) * 0.9) * Math.sqrt(s) * cl(d * 9)} a={Math.atan2(vy + 1800 * d, vx) / DEG - 90 + 180} />;
+        return Y > 10 ? null : <Drop key={i} x={x + vx * d} y={y + Y} s={(0.5 + rnd(i * 9 + seed) * 0.9) * Math.sqrt(s) * cl(d * 9)} a={Math.atan2(vy + 1800 * d, vx) / DEG - 90} />;
       })}
+      {up > 0.02 && d < 0.62 && (
+        <g transform={`translate(${f1(x)} ${f1(y)})`} strokeLinejoin="round">
+          <path d={crown(s, H, 1, seed)} fill="#a9e6f8" stroke="#38a3cd" strokeWidth={4.5 * Math.min(1, s)} />
+          <path d={crown(s * 0.7, H * 0.6, 0.9, seed)} transform={`translate(0 ${4 * s})`} fill="#e3f8ff" opacity={0.85} />
+          {[0, 1, 2, 3, 4].map((i) => { const u = (i - 2) / 2; return <circle key={i} cx={u * 122 * s} cy={-H * (1.2 - Math.abs(u) * 0.34)} r={(6 + rnd(seed + i * 3) * 5) * s * cl(up * 1.4)} fill="#d9f6ff" stroke="#38a3cd" strokeWidth={3.4 * Math.min(1, s)} />; })}
+        </g>
+      )}
     </g>
   );
 };
@@ -459,7 +469,7 @@ export const Bits: React.FC<{t: number; a: number; x: number; y: number}> = ({t,
   if (d < 0 || d > 2.4) return null;
   return (
     <g>
-      {[...Array(34)].map((_, i) => {
+      {[...Array(58)].map((_, i) => {
         const g = rnd(i * 2.3) * Math.PI * 1.2 - Math.PI * 1.1, v = 500 + rnd(i * 4.1) * 900, X = x + Math.cos(g) * v * d, Y = y + Math.sin(g) * v * d + 900 * d * d, r = d * 500 * (rnd(i) - 0.5);
         if (Y > 1180) return null;
         if (i % 4 === 0) return <Cone key={i} x={X} y={Y} s={0.9} a={r} flavour={i % 3} />;
@@ -470,6 +480,14 @@ export const Bits: React.FC<{t: number; a: number; x: number; y: number}> = ({t,
     </g>
   );
 };
+/** what lies about on the terrace, seen from straight above */
+export const Things: React.FC = () => (
+  <g strokeLinejoin="round">
+    <g transform="translate(300 760)"><circle cx={16} cy={22} r={74} fill="#5d4d7c" opacity={0.22} /><circle r={74} fill="#fffaf0" stroke={LINE} strokeWidth={6} />{[0, 120, 240].map((g, i) => <path key={g} d="M0 0C-8 -34 -30 -58 -42 -61A74 74 0 0 1 26 -69C22 -44 14 -20 0 0Z" fill={['#f26f5c', '#48aeea', '#f7bd2b'][i]} stroke={LINE} strokeWidth={4} transform={`rotate(${g})`} />)}<circle r={11} fill="#fffaf0" stroke={LINE} strokeWidth={4} /><path d="M-48 -22Q-38 -44 -18 -52" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={0.7} /></g>
+    {([[1545, 700, 14, '#1fa39a', 1], [1640, 850, -20, '#e4583f', 0.8]] as [number, number, number, string, number][]).map(([x, y, a, c, k]) => <g key={x} transform={`translate(${x} ${y}) rotate(${a}) scale(${k})`}><rect x={-58} y={-28} width={148} height={102} rx={16} fill="#5d4d7c" opacity={0.22} /><path d="M-24 -50v-20h48v20" fill="none" stroke={LINE} strokeWidth={11} /><rect x={-74} y={-50} width={148} height={100} rx={14} fill={c} stroke={LINE} strokeWidth={6} /><path d="M-42 -50v100M42 -50v100" stroke={CREAM} strokeWidth={10} /><rect x={-14} y={-8} width={28} height={18} rx={5} fill="url(#brass)" stroke={LINE} strokeWidth={4} /></g>)}
+    <g transform="translate(395 930)"><ellipse cx={-6} cy={26} rx={64} ry={26} fill="#ffb9c6" stroke={LINE} strokeWidth={4} /><Cone x={0} y={0} s={1.1} a={-112} flavour={0} /></g>
+  </g>
+);
 /** the soft shadow a hovering carpet throws on the terrace */
 export const Under: React.FC<{x: number; y: number; w: number; o?: number}> = ({x, y, w, o = 0.24}) => <ellipse cx={x} cy={y} rx={w} ry={w * 0.1} fill="#6b5a86" opacity={o} />;
 /** empty dotted places where patches are still missing */
