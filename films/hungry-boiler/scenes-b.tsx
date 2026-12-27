@@ -57,12 +57,12 @@ export const S10: React.FC<T> = ({t}) => {
 const Drop: React.FC<T & {x: number; y: number; s: number}> = ({t, x, y, s}) => <g transform={`translate(${x} ${y}) scale(${s * (1 + sn(t, 3.1) * 0.02)} ${s * (1 - sn(t, 3.1) * 0.02)})`} {...J}><path d="M0 -190Q96 -70 96 -4Q92 86 0 88Q-92 86 -96 -4Q-96 -70 0 -190Z" fill="url(#oil)" stroke={INK} strokeWidth={8} /><path d="M-62 -10Q-60 -60 -30 -96" stroke="#a79bb8" strokeWidth={13} fill="none" /><g transform="translate(0 -10)"><Eyes t={t} gap={32} r={22} lid={1} seed={1} /></g><path d="M-12 36Q0 46 12 36" stroke="#efeaf6" strokeWidth={6} fill="none" /></g>;
 const Bubble: React.FC<T & {x: number; y: number; s: number}> = ({t, x, y, s}) => <g transform={`translate(${x} ${y}) scale(${s * (1 + sn(t, 2.8, 0.3) * 0.03)})`} {...J}><path d={fluff(92, 8, t, 2, 0.26)} fill="#c9f2f8" stroke={INK} strokeWidth={8} opacity={0.96} /><path d="M-54 -20Q-46 -56 -14 -66" stroke="#fff" strokeWidth={14} fill="none" /><g transform="translate(0 0)"><Eyes t={t} gap={30} r={21} lid={1} seed={2} /></g><path d="M-12 36Q0 46 12 36" stroke={INK} strokeWidth={6} fill="none" /></g>;
 const Ages: React.FC<T & {a: number; b: number}> = ({t, a, b}) => {
-  const p = cl((t - a) / (b - a)), q = p * 7, z = 1.04 + 0.08 * p;
+  const p = cl((t - a) / (b - a)), q = p * 3, z = 1.04 + 0.08 * p;
   return (
     <g transform={`translate(960 600) scale(${z}) translate(-960 -600)`}>
-      <rect x={-100} y={-100} width={2120} height={700} fill="#a9def5" /><rect x={-100} y={-100} width={2120} height={700} fill="#ffcf9a" opacity={0.5 + 0.5 * Math.cos(q * 6.283)} />
+      <rect x={-100} y={-100} width={2120} height={700} fill="#a9def5" /><rect x={-100} y={-100} width={2120} height={700} fill="#ffcf9a" opacity={0.22 + 0.16 * Math.cos(q * 6.283)} />
       {(() => { const d = q % 1, x = mix(-160, 2080, d), y = 330 - Math.sin(d * 3.14) * 210; return <g><Glow x={x} y={y} r={250} c="#fff3b0" o={0.9} /><circle cx={x} cy={y} r={72} fill="url(#sunG)" stroke="#f5a93c" strokeWidth={6} /></g>; })()}
-      {[0, 1, 2, 3, 4].map((i) => <path key={i} d={fluff(52, 8, 0, i, 0.34, 1.7, 0.62)} transform={`translate(${((i * 470 + t * 900) % 2500) - 260} ${110 + (i % 3) * 66})`} fill="#fff" opacity={0.9} />)}
+      {[0, 1, 2, 3, 4].map((i) => <path key={i} d={fluff(52, 8, 0, i, 0.34, 1.7, 0.62)} transform={`translate(${((i * 470 + t * 500) % 2500) - 260} ${110 + (i % 3) * 66})`} fill="#fff" opacity={0.9} />)}
       <Earth y0={430} hs={[90, 110, 430, 200]} cs={['#d79f66', '#efc98a', '#e3b094', '#cbb2cf']} />
       {[[430, 0], [960, 1], [1490, 2]].map(([x, i]) => <g key={x}><ellipse cx={x} cy={764} rx={215} ry={128} fill={['#6f6880', '#5e566c', '#8fcbd4'][i]} stroke={INK} strokeWidth={7} /><ellipse cx={x} cy={772} rx={190} ry={106} fill={['#8f889e', '#7d748c', '#b9e4ea'][i]} /></g>)}
       <Coaly t={t} x={430} y={862} s={0.62} arms={false} /><Drop t={t} x={960} y={794} s={0.86} /><Bubble t={t} x={1490} y={770} s={0.88} />
@@ -75,7 +75,7 @@ export const S11: React.FC<T> = ({t}) => {
   const c = wd(11, 'Coal') - 0.02, p = wd(11, 'petroleum') + 0.05, g = wd(11, 'natural') + 0.05, fos = wd(11, 'fossil') + 0.05, mil = wd(11, 'take') - 0.05, use = wd(11, 'Use') - 0.2, up = wd(11, 'up') + 0.3, gone = wd(11, 'gone'), non = wd(11, 'non-renewable') - 0.25;
   const v = knock(knock(knock(knock(fly(t, [[L(11) - 0.4, 520, 640, 1.35], [c, 520, 640, 1.35], [p, 740, 620, 1.25], [g, 860, 600, 1.18], [fos - 0.1, 860, 600, 1.12], [fos + 0.5, 800, 660, 1.25], [mil, 800, 660, 1.28]]), t, c, 14), t, p, 18), t, g, 14), t, fos, 22);
   const u = knock(fly(t, [[use, 1000, 620, 1.12], [use + 0.6, 1100, 620, 1.16], [gone, 1000, 600, 1.1], [non, 940, 530, 1.05], [LE(11) + 0.6, 940, 530, 1.06]]), t, gone, 10);
-  const fall = (a: number) => mix(-900, 0, pr(t, a - 0.3, a, ei)), sq = (a: number) => 0.1 * ring(t, a, 24, 7), lev = 1 - pr(t, use + 0.12, up, eio), sag = pr(t, up - 0.1, gone + 0.05, back) * 0.1;
+  const fall = (a: number) => mix(-900, 0, pr(t, a - 0.3, a, ei)), sq = (a: number) => 0.1 * ring(t, a, 24, 7), lev = 1 - pr(t, use + 0.12, up, eio), sag = pr(t, up - 0.1, gone + 0.05, back) * 0.19;
   const slurp = pr(t, use, use + 0.15) * (1 - pr(t, up, up + 0.12)), front = pr(t, fos - 0.3, fos, ei), hoist = pr(t, non, non + 0.4, eo), X = [430, 770, 1090], Y = 882, BXX = 1560, bs = 0.95, by = 1005;
   const box = (k: number, El: React.ReactNode, a: number) => <g key={k} transform={`translate(${X[k]} ${Y + fall(a)}) scale(${1 + sq(a) + sag * 0.4} ${1 - sq(a) - sag})`}>{El}</g>;
   const Shelf = ({f}: {f: number}) => (
@@ -100,6 +100,8 @@ export const S11: React.FC<T> = ({t}) => {
           {/* one long slurp: coal, oil and gas */}
           {slurp > 0.05 && [...Array(24)].map((_, i) => { const k = i % 3, q = (t * 2.6 + rnd(i)) % 1, from: P = [X[k] + 40, Y - [210, 290, 370][k]], [x, y] = arc(q, from, M, -30 - k * 45), s = mix(1, 0.3, q ** 2) * cl(q * 6); return k === 0 ? <Lump key={i} x={x} y={y} s={s * 0.8} k={i} a={q * 500} /> : k === 1 ? <circle key={i} cx={x} cy={y} r={22 * s} fill="url(#oil)" stroke={INK} strokeWidth={5} /> : <circle key={i} cx={x} cy={y} r={28 * s} fill="#c9f2f8" stroke="#35889f" strokeWidth={5} />; })}
           <Zing t={t} a={gone} x={770} y={620} r={230} n={12} c="#fff3d3" />{t > gone && t < gone + 0.9 && [0, 1, 2].map((i) => <Puff key={i} t={t} a={gone + i * 0.08} x={X[i]} y={Y - [150, 300, 370][i]} s={0.6} c="#d8cfc4" />)}
+          {/* the only thing left in the sack is a moth */}
+          {t > gone && (() => { const q = t - gone, x = X[0] + 40 * Math.sin(q * 2.6) + 20 * q, y = Y - 100 - 150 * eo(cl(q / 1.4)) + 14 * Math.sin(q * 11); return <g transform={`translate(${x} ${y}) scale(${cl(q * 6) * 1.15})`} {...J}>{[-1, 1].map((d) => <path key={d} d="M0 0Q14 -46 50 -38Q58 -8 0 6Q40 10 30 34Q8 36 0 8Z" transform={`scale(${d * (0.35 + 0.65 * Math.abs(Math.sin(q * 19)))} 1)`} fill="#e9d6b4" stroke={INK} strokeWidth={5} />)}<ellipse rx={8} ry={20} fill="#b98a5a" stroke={INK} strokeWidth={4} /><g transform="translate(0 -22)"><Eyes t={t} gap={9} r={8} lx={0.6} seed={3} /></g></g>; })()}
           <Flag t={t} a={non} x={210} y={mix(1300, 150, hoist)} word="Non-renewable" c={BROWN} s={84} up={pr(t, non + 0.15, non + 0.5, back)} />
         </Set>)},
     ]} /></g>
@@ -147,7 +149,7 @@ const Streaks: React.FC<T & {o: number; y0?: number; y1?: number; n?: number}> =
 
 /* 13  So they need a sail. A very big one. The captain turns pink. And up go her pyjamas. Whoosh! */
 export const S13: React.FC<T> = ({t}) => {
-  const sail = wd(13, 'sail') - 0.08, big = wd(13, 'very') - 0.15, one = wd(13, 'one') - 0.05, cap = wd(13, 'captain'), pink = wd(13, 'turns') - 0.08, and = wd(13, 'And') - 0.12, up = wd(13, 'up'), go_ = wd(13, 'go'), pj = wd(13, 'pyjamas'), wh = wd(13, 'Whoosh');
+  const sail = wd(13, 'sail') - 0.08, big = wd(13, 'very') - 0.15, one = wd(13, 'one') - 0.05, cap = wd(13, 'captain'), pink = wd(13, 'captain') - 0.06, and = wd(13, 'And') - 0.06, up = wd(13, 'up'), go_ = wd(13, 'go'), pj = wd(13, 'pyjamas'), wh = wd(13, 'Whoosh');
   const v = fly(t, [[L(13) - 0.4, 960, 560, 1.12], [sail, 960, 500, 1.4], [big, 960, 540, 1.3], [big + 0.45, 960, 560, 1.08], [one + 0.1, 960, 560, 1.08], [cap + 0.2, 1170, 600, 1.22]]), z = fly(t, [[pink, 960, 520, 1.25], [pink + 0.4, 960, 470, 1.55], [and + 0.4, 960, 460, 1.66]]);
   const S = 0.66, SX = kf(t, [[wh, 640], [wh + 0.12, 610], [wh + 0.9, 1050]]), SY = 985, open = kf(t, [[up, 0.1], [up + 0.18, 0.3], [go_ - 0.05, 0.3], [go_ + 0.12, 0.62], [pj - 0.05, 0.62], [pj + 0.16, 1]], back), hoist = kf(t, [[and, 0], [up + 0.1, 0.55], [pj, 1]]), fill = kf(t, [[wh - 0.35, 0], [wh - 0.05, -0.12], [wh + 0.13, 1.14], [wh + 0.35, 0.96], [wh + 0.6, 1]]);
   const u = knock(fly(t, [[and, 700, 560, 1.7], [up, 690, 520, 1.7], [pj + 0.2, 690, 420, 1.62], [wh - 0.2, 690, 440, 1.5], [wh + 0.35, 900, 540, 1.04], [LE(13) + 0.7, 960, 540, 1.02]]), t, wh, 34, 0.8);
@@ -187,7 +189,7 @@ export const S14: React.FC<T> = ({t}) => {
   const n = t < n2 - 0.04 ? 3 : t < n1 - 0.04 ? 2 : 1, beat = [n3, n2, n1].reduce((q, a) => q + ring(t, a, 22, 7), 0);
   const v1 = fly(t, [[L(14) - 0.4, 960, 560, 1.04], [sn2, 960, 560, 1.06]]), roll = (a: number) => (t - a) * 1250;
   const run = (t: number) => { const a = but - 0.4, k = cl((t - a) / (stop + 0.35 - a)); let x = 0; const N = 24; for (let i = 0; i < N; i++) { const u = a + ((t - a) * (i + 0.5)) / N, w = 1 - cl((u - stop + 0.3) / 0.65); x += w * ((t - a) / N) * 1000; } return k >= 0 ? x : 0; };
-  const v2 = fly(t, [[but, 960, 540, 1.03], [stop, 960, 540, 1.04], [stop + 0.6, 900, 560, 1.12]]), v3 = knock(fly(t, [[th, 960, 580, 1.08], [n3, 960, 590, 1.14], [n2, 960, 600, 1.2], [n1, 960, 610, 1.28], [wh, 960, 610, 1.34]]), t, n1, 6), v4 = knock(fly(t, [[wh - 0.1, 960, 540, 1.03], [it, 860, 520, 1.04], [it + 0.6, 520, 400, 1.5], [LE(14) + 0.7, 500, 390, 1.56]]), t, wh, 36, 0.8);
+  const v2 = fly(t, [[but, 960, 540, 1.03], [stop, 960, 540, 1.04], [stop + 0.6, 900, 560, 1.12]]), v3 = knock(fly(t, [[th, 960, 580, 1.08], [n3, 960, 590, 1.14], [n2, 960, 600, 1.2], [n1, 960, 610, 1.28], [wh, 960, 610, 1.34]]), t, n1, 6), v4 = knock(fly(t, [[wh - 0.1, 960, 540, 1.03], [LE(14) + 0.7, 960, 540, 1.05]]), t, wh, 36, 0.8);
   const sagf = 1 - pr(t, stop - 0.05, stop + 0.4, eio), shipX = mix(-1300, 3100, cl((t - pass + 0.3) / 1.05)), spinT = pass + 0.15, spin = t < spinT ? 0 : 5.5 * (1 - Math.exp(-(t - spinT) * 1.9)), f2 = kf(t, [[wh - 0.06, -0.1], [wh + 0.1, 1.16], [wh + 0.3, 0.95], [wh + 0.5, 1]]);
   const sx4 = kf(t, [[wh, 820], [wh + 0.1, 790], [wh + 0.8, 1130]]), roll4 = t < wh ? 0 : (t - wh) * 700;
   return (
@@ -224,7 +226,7 @@ export const S14: React.FC<T> = ({t}) => {
         <g><Roll id="river" x={500 + roll4} v={v4} d={1} /><Streaks t={t} o={pr(t, wh, wh + 0.1) * (1 - 0.6 * pr(t, it, it + 0.5))} />
           <g transform={`translate(960 540) scale(${pin(v4).z}) translate(${-pin(v4).cx} ${-pin(v4).cy})`}>
             <Sails t={t} x={sx4} y={975 + 16 * ring(t, wh, 9, 2)} s={0.66} fill={f2} go={1.6} a={-5 * bump(t, wh, wh + 0.6)} feel="laugh" deck={<Bow t={t} />} /><Spray t={t} x={sx4 - 380} y={1010} s={2.2} />
-            <Wind t={t} x={kf(t, [[wh, 300], [wh + 0.2, 400], [it, 380]])} y={350} s={0.95} blow={1 - pr(t, it, it + 0.3)} lx={t < it ? 0.8 : 0} ly={0} wink={t > rest && t < rest + 0.55} />
+            <Wind t={t} x={kf(t, [[wh, 300], [wh + 0.2, 400], [it, 380], [it + 0.45, 500]])} y={350} s={kf(t, [[it, 0.95], [it + 0.45, 1.4]])} blow={1 - pr(t, it, it + 0.3)} lx={t < it ? 0.8 : 0} ly={0} wink={t > rest && t < rest + 0.55} />
             <Zing t={t} a={wh} x={870} y={420} r={430} n={20} c="#ffffff" d={0.5} /></g></g>)},
     ]} /></g>
   );

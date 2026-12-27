@@ -14,7 +14,7 @@ export const Eyes: React.FC<{t: number; gap: number; r: number; lx?: number; ly?
   return <g>{[-1, 1].map((d) => happy ? <path key={d} d={`M${d * gap - r * 0.7} ${r * 0.3}Q${d * gap} ${-r * 0.8} ${d * gap + r * 0.7} ${r * 0.3}`} stroke={INK} strokeWidth={r * 0.32} fill="none" strokeLinecap="round" /> : (
     <g key={d} transform={`translate(${d * gap} 0)`}><clipPath id={id + (d < 0 ? 'l' : 'r')}><circle r={R} /></clipPath><circle r={R} fill="#fffdf4" stroke={INK} strokeWidth={r * 0.24} />
       <g clipPath={`url(#${id}${d < 0 ? 'l' : 'r'})`}><circle cx={lx * R * 0.42} cy={ly * R * 0.42} r={R * 0.52 * (1 - wide * 0.25)} fill="#2a1a16" /><circle cx={lx * R * 0.42 - R * 0.17} cy={ly * R * 0.42 - R * 0.2} r={R * 0.16} fill="#fff" />
-        {q > 0.02 && <g transform={`rotate(${tilt * d})`}><rect x={-R * 1.6} y={-R * 2} width={R * 3.2} height={R * (1 + 2 * q)} fill="#b98a5a" stroke={INK} strokeWidth={r * 0.2} /></g>}</g></g>
+        {q > 0.02 && <g transform={`rotate(${tilt * d})`}><rect x={-R * 1.6} y={-R * 2} width={R * 3.2} height={R * (1 + 2 * q)} fill="#b98a5a" stroke={INK} strokeWidth={r * 0.2} /></g>}{q > 0.9 && <path d={`M${-R * 0.72} ${R * 0.12}Q0 ${R * 0.72} ${R * 0.72} ${R * 0.12}`} stroke={INK} strokeWidth={r * 0.26} fill="none" strokeLinecap="round" />}</g></g>
   ))}</g>;
 };
 

@@ -94,6 +94,7 @@ export const Bholu: React.FC<BholuProps> = ({
             <g clipPath={`url(#${q})`}>
               <g transform={`translate(${cl(lx, -1, 1) * 22} ${cl(ly, -1, 1) * 20})`}><circle r={pr0} fill="#2a1a16" /><circle cx={-7} cy={-8} r={7} fill="#fff" /><circle cx={7} cy={8} r={3.5} fill="#fff" opacity={0.8} /></g>
               <g transform={`rotate(${m.la * d})`}><rect x={-70} y={-R - 34} width={140} height={34 + lid * R * 2} fill="#d9824e" stroke={INK} strokeWidth={5} /><path d={`M-60 ${-R + lid * R * 2 - 12}H60`} stroke="#f7c094" strokeWidth={5} opacity={0.7} /></g>
+              {lid > 0.9 && <path d="M-32 6Q0 30 32 6" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />}
               {m.low > 0.02 && <rect x={-70} y={R - m.low * R * 1.4} width={140} height={90} fill="#c9713f" stroke={INK} strokeWidth={5} />}
             </g>
             <circle r={R} fill="none" stroke={INK} strokeWidth={4} />
