@@ -39,13 +39,16 @@ const Hang: React.FC<{t: number; x?: number; y?: number; s?: number; by?: number
 /* 0  It rained all night. The garden is a lake, and the sofa is floating out of the gate. But the well is empty. How? */
 const S0: React.FC<T> = ({t}) => {
   const but = wd(0, 'But') - 0.25, em = wd(0, 'empty') - 0.75, how = wd(0, 'How');
-  const x = kf(t, [[0, 620], [wd(0, 'sofa'), 1080], [wd(0, 'gate') + 0.5, 1990]], lin), bob = sn(t, 1.9) * 9;
-  const v = fly(t, [[0, 700, 800, 1.7], [wd(0, 'garden') - 0.2, 860, 720, 1.35], [wd(0, 'lake') + 0.1, 960, 560, 1.03], [wd(0, 'floating'), 1240, 640, 1.2], [but, 1330, 660, 1.3], [but + 0.6, 560, 690, 1.65], [em + 0.45, 560, 745, 4.2]], 0.7);
+  const x = kf(t, [[0, 1040], [wd(0, 'sofa'), 1220], [wd(0, 'gate') + 0.5, 1990]], lin), bob = sn(t, 1.9) * 9;
+  const v = fly(t, [[0, 900, 800, 1.6], [wd(0, 'garden') - 0.2, 940, 720, 1.35], [wd(0, 'lake') + 0.1, 960, 560, 1.03], [wd(0, 'floating'), 1240, 640, 1.2], [but, 1330, 660, 1.3], [but + 0.6, 560, 690, 1.65], [em + 0.45, 560, 745, 4.2]], 0.7);
   const p = pr(t, em, em + 0.45, ei), [ix, iy] = spot(v, 560, 745);
   return (
     <g><Paint />
       {p < 1 && <Set id="tiles" v={v}>
         <Well t={t} x={560} y={985} s={1.18} /><Flood t={t} />
+        {/* a duckling is towed along on a string */}
+        <path d={`M${x - 212} ${950 + bob}Q${x - 290} ${1000 - bob} ${x - 352} ${986 - bob}`} stroke={INK} strokeWidth={8} fill="none" /><path d={`M${x - 212} ${950 + bob}Q${x - 290} ${1000 - bob} ${x - 352} ${986 - bob}`} stroke="#fff6e2" strokeWidth={4} fill="none" />
+        <Duck t={t} x={x - 390} y={1030 - bob} s={0.62} a={sn(t, 1.4) * 9} seed={0.7} look={1} quack={bump((t * 0.8) % 1, 0, 0.3)} />
         <Sofa t={t} x={x} y={1005 + bob} s={0.95} a={sn(t, 2.7) * 3.5} captain />
         <path d={`M${x - 250} ${1004}q250 -26 500 0`} stroke="#fff" strokeWidth={8} fill="none" opacity={0.75} strokeLinecap="round" /><path d={`M${x - 330} ${1030}q-120 -8 -210 10M${x - 320} 1052q-80 0 -150 12`} stroke="#fff" strokeWidth={6} fill="none" opacity={0.6} strokeLinecap="round" />
       </Set>}
@@ -61,7 +64,7 @@ const S0: React.FC<T> = ({t}) => {
 /* 1  Balti the bucket found out first. She hates the dark. "I can't look!" she says. Down she goes. Clonk. */
 const S1: React.FC<T> = ({t}) => {
   const hate = wd(1, 'hates') - 0.15, cant = wd(1, 'can\'t') - 0.1, down = wd(1, 'Down') - 0.05, hit = wd(1, 'Clonk');
-  const v = fly(t, [[L(1) - 0.4, 900, 560, 1.5], [L(1) + 0.4, 900, 580, 1.9], [hate, 900, 600, 2], [cant, 900, 590, 2.5], [down, 900, 595, 2.6], [down + 0.35, 900, 740, 3.6]], 0.6);
+  const v = fly(t, [[L(1) - 0.4, 900, 560, 1.5], [L(1) + 0.4, 900, 580, 1.9], [hate, 900, 630, 2], [cant, 900, 645, 2.25], [down, 900, 645, 2.3], [down + 0.35, 900, 740, 3.6]], 0.6);
   const p = pr(t, down + 0.1, down + 0.38, ei), hi = bump(t, wd(1, 'bucket') - 0.1, wd(1, 'bucket') + 0.4);
   return (
     <g><Paint />
@@ -75,9 +78,9 @@ const S1: React.FC<T> = ({t}) => {
 
 /* 2  This is a grand garden hotel. Mrs Rao, the manager, hates mud. So she has put down shiny new tiles, from wall to wall. */
 const S2: React.FC<T> = ({t}) => {
-  const open = wd(2, 'grand') - 0.15, rao = wd(2, 'Mrs') - 0.25, mud = wd(2, 'mud'), mops = mud + 0.38, so = wd(2, 'put') - 0.4, a = wd(2, 'shiny') - 0.1, z = wd(2, 'wall', 2) + 0.15;
+  const open = wd(2, 'grand') - 0.15, rao = wd(2, 'Mrs') - 0.25, mud = wd(2, 'mud'), mops = mud + 0.3, so = wd(2, 'put') - 0.12, a = wd(2, 'shiny') - 0.1, z = wd(2, 'wall', 2) + 0.15;
   const p = pr(t, open, open + 0.6, ei), q = pr(t, so, so + 0.45, ei);
-  const v = fly(t, [[open, 960, 300, 2], [open + 1.1, 960, 480, 1.25], [rao, 960, 500, 1.12], [rao + 0.5, 1290, 690, 1.6], [mud - 0.35, 1290, 690, 1.62], [mud - 0.05, 1150, 730, 1.5], [so, 1140, 725, 1.5]], 0.7);
+  const v = fly(t, [[open, 960, 300, 2], [open + 1.1, 960, 480, 1.25], [rao, 960, 500, 1.12], [rao + 0.5, 1290, 690, 1.6], [mud - 0.35, 1290, 690, 1.62], [mud - 0.05, 1185, 730, 1.5], [so, 1180, 725, 1.52]], 0.7);
   const w = knock(fly(t, [[so, 960, 640, 1.2], [z, 960, 560, 1.04]], 0.6), t, z, 10);
   const mx = 985, my = 985, X = mix(-140, 2060, pr(t, a, z, lin));
   return (
@@ -85,7 +88,7 @@ const S2: React.FC<T> = ({t}) => {
       {p < 1 && <Fallen t={t} a={0} hit={wd(1, 'Clonk')} dents={0} ly={-1} mood={t > wd(1, 'Clonk') + 0.45 ? 'flat' : 'dizzy'} />}
       <Iris id="i2" x={960} y={60} p={p} c="#bfeaff">
         {q < 1 && <Set id="tiles" v={v}>
-          <Well t={t} x={480} y={960} s={1.1} />
+          <Well t={t} x={390} y={960} s={1.1} />
           <Sparks t={t} n={12} x={300} y={870} w={1400} h={190} c="#ffffff" r={24} />
           {t > mud && <g transform={`translate(${mx} ${my}) scale(${popIn(t, mud, 0.16)})`} opacity={1 - pr(t, mops + 0.35, mops + 0.6)}><path d="M-46 4Q-52 -16 -22 -14Q-10 -28 10 -16Q44 -22 46 0Q50 18 16 16Q-6 26 -20 16Q-44 20 -46 4Z" fill="#7a4a28" stroke={INK} strokeWidth={5} /><ellipse cx={-12} cy={-4} rx={12} ry={4} fill="#b98456" /></g>}
           <Kid t={t} id={t > mud + 0.12 ? 'shocked' : 'proud'} x={1330} y={1000} gh={GH} mood={t > mud + 0.12 ? 'shock' : 'happy2'} lx={t > mud ? -0.9 : 0} ly={t > mud ? 0.6 : 0} lean={t > mud ? -3 * Math.exp(-(t - mud) * 4) + Math.sin(t * 50) * 0.5 * cl((mud + 0.7 - t) * 3) : sn(t, 3) * 0.6} />
@@ -111,7 +114,7 @@ const Set2: React.FC<{v: View; children: any}> = ({v, children}) => { const [a, 
 /* 3  "A well is only a big cup," she says. "So fill it up!" In goes a whole truck of water. Glug, glug, glug. The well burps. */
 const S3: React.FC<T> = ({t}) => {
   const cup = wd(3, 'cup') - 0.3, fill = wd(3, 'So') - 0.1, go = wd(3, 'In') - 0.25, g = [wd(3, 'Glug'), wd(3, 'glug', 2), wd(3, 'glug', 3)], burp = wd(3, 'burps') + 0.05;
-  const WXX = 620, v = knock(fly(t, [[L(3) - 0.4, 1000, 640, 1.35], [cup, 940, 660, 1.45], [go, 940, 650, 1.4], [go + 0.5, 1010, 600, 1.12], [g[0] - 0.35, 960, 600, 1.12], [g[0] + 0.1, 650, 800, 1.7], [g[2], 620, 840, 1.95], [burp - 0.1, 620, 850, 2.05], [burp + 0.12, 680, 740, 1.4], [LE(3) + 0.6, 680, 730, 1.36]], 0.6), t, burp, 22);
+  const WXX = 620, v = knock(fly(t, [[L(3) - 0.4, 1000, 640, 1.35], [cup, 940, 660, 1.45], [go - 0.01, 940, 650, 1.42], [go, 760, 640, 1.3], [go + 0.7, 1010, 600, 1.12], [g[0] - 0.35, 960, 600, 1.12], [g[0] + 0.1, 650, 800, 1.7], [g[2], 620, 840, 1.95], [burp - 0.1, 620, 850, 2.05], [burp + 0.12, 680, 740, 1.4], [LE(3) + 0.6, 680, 730, 1.36]], 0.6), t, burp, 22);
   const tr = kf(t, [[go, 2700], [go + 1.0, 1460]], eo), flow = cl((t - wd(3, 'water') + 0.15) * 5) * cl((g[2] + 0.45 - t) * 6);
   const ch = kf(t, [[g[0] - 0.1, 0], [g[0] + 0.12, 0.42], [g[1] - 0.05, 0.36], [g[1] + 0.12, 0.72], [g[2] - 0.05, 0.66], [g[2] + 0.14, 1.05], [burp, 1.15], [burp + 0.1, 0]]), bd = t - burp;
   const awake = pr(t, wd(3, 'truck') - 0.2, wd(3, 'truck') + 0.1);
@@ -120,14 +123,14 @@ const S3: React.FC<T> = ({t}) => {
     <g><Paint />
       <Set id="tiles" v={v} blur={0}>
         {t > go && <Truck t={t} x={tr} y={1010} s={0.98} roll={(tr - 1460) / 1.1} />}
-        <Well t={t} x={WXX} y={985} s={1.12} cup={t < go + 0.25 ? popIn(t, cup, 0.4) * (1 - out) : 0} face={awake} cheeks={Math.min(ch, 1.15)} mouth={bd > 0 ? cl(1 - (bd - 0.55) * 3) * (0.85 + 0.15 * Math.sin(t * 46)) : 0} sq={bd > 0 ? -0.1 * Math.exp(-bd * 6) * Math.cos(bd * 22) : 0.05 * Math.sin(ch * 3)} look={t < g[0] ? 1 : 0}>
-          {t > cup && t < go + 0.2 && <Balti t={t} x={0} y={-332} s={0.8} rope={196} lx={0.8} mood={t > fill ? 'worry' : 'flat'} />}
+        <Well t={t} x={WXX} y={985} s={1.12} cup={t < go ? popIn(t, cup, 0.4) * (1 - out) : 0} face={awake} cheeks={Math.min(ch, 1.15)} mouth={bd > 0 ? cl(1 - (bd - 0.55) * 3) * (0.85 + 0.15 * Math.sin(t * 46)) : 0} sq={bd > 0 ? -0.1 * Math.exp(-bd * 6) * Math.cos(bd * 22) : 0.05 * Math.sin(ch * 3)} look={t < g[0] ? 1 : 0}>
+          {t > cup && t < go && <Balti t={t} x={0} y={-332} s={0.8} rope={196} lx={0.8} mood={t > fill ? 'worry' : 'flat'} />}
         </Well>
         {/* the hose: from the top of the tank into the well */}
         {t > go + 0.7 && t < burp - 0.15 && <g fill="none" strokeLinecap="round"><path d={`M${tr - 90} 640C${tr - 260} 380 640 420 622 ${732}`} stroke={INK} strokeWidth={46} /><path d={`M${tr - 90} 640C${tr - 260} 380 640 420 622 ${732}`} stroke="#ff9d3c" strokeWidth={32} />
           {flow > 0 && <path d={`M${tr - 90} 640C${tr - 260} 380 640 420 622 ${732}`} stroke="#ffc787" strokeWidth={40} strokeDasharray="46 90" strokeDashoffset={-t * 420} />}
           {flow > 0 && [...Array(9)].map((_, i) => { const q = (t * 2.2 + i / 9) % 1; return <ellipse key={i} cx={622 + (rnd(i) - 0.5) * 330 * q} cy={742 - Math.sin(q * 3.1) * 80} rx={11} ry={15} fill="url(#dropg)" stroke="#1c7fc6" strokeWidth={3} opacity={flow} />; })}</g>}
-        {t < go + 0.3 && <Kid t={t} id="proud" x={1260 } y={1000} gh={GH} mood={t > fill ? 'happy' : 'happy2'} was="happy2" since={fill} lx={-0.9} dip={0.03 * bump(t, fill, fill + 0.35)} seed={0.3} />}
+        {t < go && <Kid t={t} id="proud" x={1260 } y={1000} gh={GH} mood={t > fill ? 'happy' : 'happy2'} was="happy2" since={fill} lx={-0.9} dip={0.03 * bump(t, fill, fill + 0.35)} seed={0.3} />}
         {bd > 0 && <g>
           {[0, 1, 2].map((i) => { const q = cl((bd - i * 0.07) / 0.7); return q > 0 && q < 1 ? <ellipse key={i} cx={WXX} cy={920 - 60 * q} rx={60 + 330 * q} ry={24 + 120 * q} fill="none" stroke="#ffffff" strokeWidth={18 * (1 - q)} /> : null; })}
           {[...Array(12)].map((_, i) => { const g0 = -Math.PI * (0.15 + 0.7 * rnd(i)), q = bd * (500 + 500 * rnd(i * 3)); return <ellipse key={i} cx={WXX + Math.cos(g0) * q} cy={900 + Math.sin(g0) * q + 900 * bd * bd} rx={9} ry={12} fill="url(#dropg)" />; })}
@@ -141,7 +144,7 @@ const S3: React.FC<T> = ({t}) => {
 /* 4  Next morning. "I can't look!" Clonk. Where did all that water go? */
 const S4: React.FC<T> = ({t}) => {
   const hel = wd(4, 'morning') - 0.05, cant = wd(4, 'can\'t') - 0.1, down = wd(4, 'look') + 0.12, hit = wd(4, 'Clonk'), wh = wd(4, 'Where');
-  const v = fly(t, [[L(4) - 0.4, 900, 520, 1.6], [hel, 900, 560, 2], [cant, 900, 580, 2.4], [down + 0.25, 900, 720, 3.6]], 0.6), p = pr(t, down, down + 0.24, ei);
+  const v = fly(t, [[L(4) - 0.4, 900, 520, 1.6], [hel, 900, 625, 2], [cant, 900, 645, 2.2], [down + 0.25, 900, 720, 3.6]], 0.6), p = pr(t, down, down + 0.24, ei);
   return (
     <g><Paint />
       {p < 1 && <Set id="tiles" v={v} blur={0.5}><Glow x={1500} y={160} r={330} c="#fff3b0" o={0.9} /><Rays x={1500} y={160} c="#fff6cf" o={0.25} a={t * 5} />
@@ -174,7 +177,7 @@ const S5: React.FC<T> = ({t}) => {
           {gapsY.map((y, i) => <g key={i}>
             {/* the gaps light up one after another */}
             {t > gaps && <ellipse cx={WX + WR + 18} cy={y} rx={30} ry={11} fill="#fffbe0" stroke="#ff8b2c" strokeWidth={4} opacity={bump(t, gaps + i * 0.07, gaps + 1 + i * 0.07)} />}
-            {t > out && (() => { const a = out + i * 0.16, q = t < inn ? pr(t, a, a + 1.5, eo) : 1, back0 = pr(t, last, last + 0.55, eio), g = gapAt(Math.max(0, i - 1), WX + WR + 130 + rnd(i) * 130), x = mix(WX + 40, g[0], q) - back0 * 30; return t > a ? <Drop t={t} x={x} y={mix(y, g[1], cl(q * 1.6 - 0.6))} s={0.42} look={t > inn ? -1 : 1} mood={t > inn ? 'o' : 'smile'} seed={i} a={(t > inn ? -1 : 1) * 14 * (1 - back0 * 2) * bump(q, 0, 1)} /> : null; })()}
+            {t > out && (() => { const a = out + i * 0.16, q = t < inn ? pr(t, a, a + 1.5, eo) : 1, back0 = pr(t, last, last + 0.55, eio), g = gapAt(Math.max(0, i - 1), WX + WR + 130 + rnd(i) * 130), x = mix(WX + 40, g[0], q) - back0 * 30; return t > a ? <Drop t={t} x={x} y={mix(y, g[1], cl(q * 1.6 - 0.6)) - (t > inn ? Math.abs(Math.sin((t - inn) * 6 + i)) * 7 : 0)} s={0.42} look={t > inn ? -1 : t > dry + 0.5 ? sn(t, 1.4, i * 0.21) : 1} mood={t > inn ? 'o' : 'smile'} seed={i} a={sn(t, 0.9, i * 0.3) * 7 * cl(q * 4 - 3) + (t > inn ? -1 : 1) * 14 * (1 - back0 * 2) * bump(q, 0, 1)} /> : null; })()}
           </g>)}
         </Cut>
       </Iris>
@@ -202,13 +205,13 @@ const BIG: [number, number, number, number][] = [];
 for (let j = 0; j < 7; j++) for (let k = -1; k < 10; k++) BIG.push([k * 236 + (j % 2 ? 118 : 0) + (rnd(j * 9 + k) - 0.5) * 22, -20 + j * 196, 112 + rnd(k * 5 + j) * 8, k + j * 3 + 30]);
 const S6: React.FC<T> = ({t}) => {
   const full = wd(6, 'Is') - 0.2, watch = wd(6, 'Watch') - 0.05, dive = wd(6, 'finds') - 0.35, sand = pr(t, L(6) + 0.1, wd(6, 'sand') + 0.3, lin), wat = pr(t, watch + 0.45, LE(6) + 0.2, lin);
-  const v = fly(t, [[L(6) - 0.4, GX, 700, 2.1], [full - 0.1, GX, 730, 1.95], [full + 0.45, 960, 520, 1.03], [watch, 960, 520, 1.03], [dive - 0.12, 965, 522, 1.05], [dive + 0.1, 1040, 640, 1.5], [dive + 0.5, GX, 800, 5]], 0.5);
+  const v = fly(t, [[L(6) - 0.4, 1205, 705, 1.8], [full - 0.01, 1205, 725, 1.72], [full, 960, 540, 1.1], [watch, 960, 520, 1.03], [dive - 0.12, 965, 522, 1.05], [dive + 0.1, 1040, 640, 1.5], [dive + 0.5, GX, 800, 5]], 0.5);
   const p = pr(t, dive + 0.1, dive + 0.5, ei), w = fly(t, [[dive, 960, 480, 1.25], [LE(6) + 0.6, 960, 600, 1]], 0.6), lev = kf(t, [[dive, 900], [LE(6) + 0.1, 120]], lin);
   const kx = 650, [jx, jy] = at('pour', kx, 1167, 1500, [707, 446]);
   return (
     <g><Paint />
       {p < 1 && <Set id="pool" v={v} blur={0.75}>
-        {t > full - 0.3 && <Kid t={t} id="pour" x={kx} y={1167} gh={1500} mood={t > watch ? 'happy2' : 'sly'} was="sly" since={watch} lx={0.7} ly={0.6} lean={2 * pr(t, watch + 0.2, watch + 0.6)} shade={false} />}
+        {t >= full && <Kid t={t} id="pour" x={kx} y={1167} gh={1500} mood={t > watch ? 'happy2' : 'sly'} was="sly" since={watch} lx={0.7} ly={0.6} lean={2 * pr(t, watch + 0.2, watch + 0.6)} shade={false} />}
         {/* the stone table in front */}
         <path d="M-200 922H2120V1240H-200Z" fill="url(#rimtop)" stroke={INK} strokeWidth={8} /><path d="M-200 944H2120" stroke="#fff" strokeWidth={8} opacity={0.7} />
         {t < wd(6, 'sand') + 0.3 && <g>{[...Array(70)].map((_, i) => { const q = (t * 2.4 + rnd(i)) % 1; return <ellipse key={i} cx={GX + (rnd(i * 3) - 0.5) * 44} cy={mix(150, GY - 40 - 270 * sand, q)} rx={7} ry={8} fill={['#f3cf8c', '#e4b566', '#fae0ae'][i % 3]} />; })}</g>}
@@ -232,7 +235,7 @@ const S6: React.FC<T> = ({t}) => {
 /* 7  Under your feet, too. Rain soaks into the soil, and sinks through gaps and cracks, deep down. The water stored there is called groundwater. */
 const S7: React.FC<T> = ({t}) => {
   const cut = wd(7, 'feet') + 0.25, rain = wd(7, 'Rain') - 0.1, soak = wd(7, 'soaks') + 0.1, soil = wd(7, 'soil'), gap = wd(7, 'gaps') - 0.7, cr = wd(7, 'cracks') - 0.1, join = wd(7, 'down') + 0.15, gw = wd(7, 'groundwater') - 0.3, lev = 1130;
-  const p = pr(t, cut, cut + 0.45, ei), v = fly(t, [[L(7) - 0.4, 760, 740, 1.4], [L(7) + 0.35, 760, 760, 1.5], [cut, 730, 930, 2.2], [cut + 0.4, 700, 990, 2.8]], 0.5);
+  const p = pr(t, cut, cut + 0.45, ei), v = fly(t, [[L(7) - 0.4, 760, 740, 1.4], [L(7) + 0.35, 760, 760, 1.5], [cut + 0.05, 760, 765, 1.55], [cut + 0.45, 745, 900, 2.1]], 0.5);
   // the way of one drop: down the soil, from gap to gap in the gravel, then along a crack in the rock
   const way: [number, P][] = [[soak - 0.35, [880, 60]], [soak, [880, SURF - 22]], [soak + 0.35, [880, SURF - 16]], [soil + 0.2, [874, 455]]];
   for (let j = 0; j < ROWS; j++) way.push([mix(gap, cr - 0.05, (j + 0.5) / ROWS), gapAt(j, 868)]);
@@ -242,7 +245,7 @@ const S7: React.FC<T> = ({t}) => {
   const zoom = kf(t, [[cut, 1.35], [rain, 1.35], [soak + 0.3, 2.3], [cr, 2.5], [join + 0.2, 2.1], [gw - 0.3, 1.45]]), follow = cl((t - soak + 0.5) / 0.6) * (1 - pr(t, join + 0.2, gw)), c: View = {cx: mix(mix(960, 960, 0), X, follow) + sn(t, 6) * 6, cy: mix(t < join ? 330 : 1170, Y + 20, follow), z: zoom};
   return (
     <g><Paint />
-      {p < 1 && <Set id="lawn" v={v}><Kid t={t} id="point" x={760} y={1010} gh={GH} mood="happy2" flip lx={-0.4} ly={0.8} />{t > cut - 0.35 && [0, 1, 2].map((i) => <path key={i} d={`M${700 + i * 60} 1030q10 14 0 28`} stroke="#fff" strokeWidth={6} fill="none" opacity={bump(t, cut - 0.35, cut + 0.3)} strokeLinecap="round" />)}</Set>}
+      {p < 1 && <Set id="lawn" v={v}><Kid t={t} id="point" x={760} y={1010} gh={GH} mood="happy2" flip lx={-0.4} ly={0.8} /></Set>}
       <Iris id="i7" x={960} y={820} p={p} c="#a6dd58">
         <Cut v={c}><Above /><Cloud x={620} y={60} s={1.1} c="#e4ecf8" /><Cloud x={1130} y={20} s={1.4} c="#d3dff2" /><Cloud x={1560} y={90} s={1} c="#e4ecf8" />
           <Ground t={t} lev={lev} well={false} cover="grass" />
@@ -268,13 +271,18 @@ const Sponge: React.FC<{t: number; x: number; y: number; s?: number; a?: number;
   </g>
 );
 const S8: React.FC<T> = ({t}) => {
-  const no = wd(8, 'no') - 0.2, sp = wd(8, 'sponge') - 0.2, well = wd(8, 'And') - 0.2, hole = wd(8, 'hole') - 0.15, wet = wd(8, 'wet', 2) + 0.35, cr = wd(8, 'Water') + 0.1, lev = 640;
+  const no = wd(8, 'no') - 0.2, sp = wd(8, 'sponge') - 0.2, well = wd(8, 'well') - 0.5, hole = wd(8, 'well') + 0.02, wet = wd(8, 'wet', 2) + 0.35, cr = wd(8, 'Water') + 0.1, lev = 640;
   const wx = kf(t, [[no - 0.25, -400], [no + 0.65, 1520]], eio), press = bump(t, sp - 0.15, sp + 0.5) + 0.7 * bump(t, sp + 0.5, sp + 0.95), gone = pr(t, well, well + 0.4, ei);
   const v = fly(t, [[L(8) - 0.4, 960, 620, 1.25], [no, 960, 640, 1.15], [no + 0.8, 960, 660, 1.1], [well, 960, 660, 1.1], [hole, 960, 560, 1.15], [wet, 960, 640, 1.3], [cr, 960, 660, 1.75], [LE(8) + 0.6, 960, 660, 1.85]], 0.6);
   const dig = kf(t, [[hole, 0], [wet, 1]], (x) => x), inside = kf(t, [[cr, BOT - 2], [LE(8) + 0.15, lev]], eo), sw = t < well;
   return (
     <g><Paint />
-      <Cut v={v}><Above /><Ground t={t} lev={lev} well={t > hole - 0.05} dig={dig} inside={inside} cover="grass" head={t > wet} />
+      <Cut v={v}><Above /><Ground t={t} lev={lev} well={t > hole - 0.05} dig={dig} inside={inside} cover="grass" head={t > wet}>
+          {/* a duck in a hard hat digs, and is still down there when the water comes */}
+          {t > hole + 0.1 && (() => { const bot = mix(SURF, BOT, dig), wetY = Math.min(bot - (dig > 0.98 ? 16 : 2), inside + 20), dg = t < wet, k = popIn(t, hole + 0.1, 0.3); return <g transform={`translate(${WX - 8} ${wetY}) scale(${k * 1.05})`}><Duck t={t} x={0} y={0} s={1} a={dg ? Math.sin(t * 17) * 9 : sn(t, 1.6) * 6} look={1} quack={!dg && inside < bot - 30 ? bump((t * 1.6) % 1, 0, 0.4) : 0} seed={0.5} />
+            <g transform={dg ? `rotate(${Math.sin(t * 17) * 9})` : `rotate(${sn(t, 1.6) * 6})`} strokeLinejoin="round"><path d="M-8 -104C-8 -146 64 -146 64 -104Z" fill="url(#helmet)" stroke={INK} strokeWidth={5} /><path d="M-18 -104H78" stroke={INK} strokeWidth={13} strokeLinecap="round" /><path d="M-18 -104H78" stroke="#ffd23a" strokeWidth={6} strokeLinecap="round" />
+              {dg && <g transform={`translate(52 -36) rotate(${18 + Math.sin(t * 17) * 26})`}><path d="M0 -34V22" stroke={INK} strokeWidth={13} strokeLinecap="round" /><path d="M0 -34V22" stroke="#d9a566" strokeWidth={6} strokeLinecap="round" /><path d="M-15 14H15V34Q0 54 -15 34Z" fill="#c6d4df" stroke={INK} strokeWidth={5} /></g>}</g></g>; })()}
+        </Ground>
         {t > hole && t < wet + 0.1 && [...Array(14)].map((_, i) => { const q = (t * 2 + rnd(i)) % 1, d = i % 2 ? 1 : -1; return <circle key={i} cx={WX + d * (70 + 200 * q * rnd(i * 3))} cy={SURF - 130 - Math.sin(q * 3.14) * 170 + q * 100} r={8 + rnd(i * 5) * 9} fill={['#b87a48', '#f0cf9a', '#a5683a'][i % 3]} stroke={INK} strokeWidth={3} />; })}
         {t > wet && [...Array(10)].map((_, i) => { const d = i % 2 ? 1 : -1, q = (t * 0.9 + i * 0.1) % 1, y = lev + 20 + Math.floor(i / 2) * 32, x = WX + d * mix(WR + LINW + 70, WR - 26, q); return <path key={i} d={`M${x} ${y}q${-d * 13} -9 ${-d * 24} 0q${d * 11} 9 ${d * 24} 0Z`} fill="#eaf9ff" stroke="#12598f" strokeWidth={2.5} opacity={Math.sin(q * 3.14)} />; })}
       </Cut>
@@ -339,22 +347,25 @@ const Jets: React.FC<T & {o: number}> = ({t, o}) => o <= 0 ? null : (
 );
 const S10: React.FC<T> = ({t}) => {
   const f = wd(10, 'fountain') - 0.3, po = wd(10, 'swimming') - 0.2, ot = wd(10, 'other') - 0.25, du = wd(10, 'rubber') - 0.4, ra = wd(10, 'then') - 0.2, why = wd(10, 'Why') - 0.2;
-  const v = fly(t, [[L(10) - 0.4, 960, 560, 1.05], [f, 760, 560, 1.1], [f + 0.5, 340, 560, 1.75], [po, 350, 590, 1.8], [po + 0.5, 1330, 790, 1.6], [ot, 1300, 780, 1.6], [ot + 0.6, 600, 860, 1.7], [du + 0.3, 420, 930, 2.3], [ra, 430, 900, 2.2], [ra + 0.7, 900, 560, 1.05], [why, 940, 580, 1.08], [why + 0.5, 1260, 640, 1.55], [LE(10) + 0.6, 1270, 640, 1.6]], 0.7);
-  const wet = pr(t, ra + 0.2, ra + 0.7);
+  const v = fly(t, [[L(10) - 0.4, 960, 560, 1.05], [f, 760, 560, 1.1], [f + 0.5, 340, 560, 1.75], [po, 350, 590, 1.8], [po + 0.5, 1330, 790, 1.6], [ot, 1300, 780, 1.6], [ot + 0.6, 600, 860, 1.7], [du + 0.3, 420, 930, 2.3], [ra, 430, 900, 2.2], [ra + 0.7, 900, 560, 1.05], [why, 940, 580, 1.08], [why + 0.5, 880, 590, 1.6], [LE(10) + 0.6, 880, 590, 1.66]], 0.7);
+  const wet = pr(t, ra + 0.2, ra + 0.7), det = popIn(t, L(10) + 0.12, 0.4) * (1 - pr(t, f - 0.1, f + 0.2, ei)), eyeX = Math.sin((t - L(10)) * 3.4) > 0 ? -1 : 1;
   return (
     <g><Paint />
       <Set id="pool" v={v} blur={0}>
         <Shimmer t={t} y0={760} y1={1000} x0={900} x1={1850} n={46} c="#ffffff" o={0.65} />
         <Jets t={t} o={pr(t, f, f + 0.35)} />
         {t > po + 0.3 && t < ra && <g><Duck t={t} x={1500 + sn(t, 6) * 60} y={900} s={0.7} shades look={1} a={sn(t, 2) * 5} /><path d={`M${1420 + sn(t, 6) * 60} 902q80 14 160 0`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" /></g>}
+        {t > ra + 0.1 && <Kid t={t} id="puzzled" x={860} y={905} gh={760} mood="worry" lx={0} ly={-0.2} lean={2 * sn(t, 2.4)} />}
         {t > po + 0.45 && <DuckPool t={t} rain={wet} />}
         <g opacity={wet}>
           <rect x={-100} y={-60} width={2120} height={1200} fill="#9db7e6" opacity={0.28} />
-          {[[200, 60, 1.6], [760, 20, 1.9], [1300, 60, 1.7], [1800, 20, 1.6]].map(([x, y, s], i) => <Cloud key={i} x={x + (1 - wet) * (i < 2 ? -900 : 900)} y={y} s={s} c={i % 2 ? '#c5d2ea' : '#dbe4f5'} />)}
+          {[[330, 150, 1.05], [800, 118, 1.2], [1290, 150, 1.05], [1730, 125, 1.15]].map(([x, y, s], i) => <Cloud key={i} x={x + (1 - wet) * (i < 2 ? -900 : 900)} y={y} s={s} c={i % 2 ? '#c5d2ea' : '#dbe4f5'} />)}
         </g>
-        {t > why - 0.35 && <Kid t={t} id="puzzled" x={1290} y={1120} gh={980} mood="worry" lx={0} ly={-0.2} lean={2 * sn(t, 2.4)} shade={false} />}
         {wet > 0 && <Fall t={t} n={90} y0={-60} y1={1080} o={wet} w={5} />}
       </Set>
+      {/* Balti the detective looks for the thief */}
+      {det > 0 && <g transform={`translate(1010 ${mix(1420, 880, det)}) rotate(${eyeX * 4})`}><Balti t={t} x={0} y={0} s={1.75} dents={3} mood="flat" lx={eyeX} />
+        <g transform={`translate(${eyeX * 51} -17)`} strokeLinecap="round"><path d="M52 58L118 132" stroke={INK} strokeWidth={34} /><path d="M52 58L118 132" stroke="#b87b3f" strokeWidth={20} /><circle r={82} fill="#eaf8ff" stroke={INK} strokeWidth={26} /><circle r={82} fill="none" stroke="#ffd977" strokeWidth={13} /><ellipse rx={64} ry={66} fill="#fff" stroke={INK} strokeWidth={6} /><circle cx={eyeX * 20} cy={4} r={31} fill="#21304f" /><circle cx={eyeX * 20 - 11} cy={-9} r={11} fill="#fff" /><path d="M-48 -44Q-28 -66 -4 -68" stroke="#fff" strokeWidth={9} fill="none" /></g></g>}
     </g>
   );
 };
@@ -365,7 +376,7 @@ const S11: React.FC<T> = ({t}) => {
   const lands = wd(11, 'lands') - 0.1, can = wd(11, 'cannot') - 0.1, run = wd(11, 'runs') - 0.2, dr = wd(11, 'drain') - 0.6, so = wd(11, 'It', 3) - 0.35;
   const v = fly(t, [[L(11) - 0.4, 960, 620, 1.05], [lands, 700, 420, 1.7], [can, 640, 440, 2.1], [run, 660, 440, 1.9], [run + 0.8, 1100, 440, 1.5], [dr + 0.3, 1540, 470, 1.8], [so, 1500, 470, 1.6], [so + 0.5, 960, 560, 1.06], [LE(11) + 0.6, 1000, 550, 1.06]], 0.6);
   const st = pr(t, run - 0.1, run + 0.5), sx = kf(t, [[so - 0.1, -300], [LE(11) + 0.6, 1500]], lin);
-  const hops = [300, 430, 560, 690, 820];
+  const hops = [290, 410, 530, 650, 768];
   return (
     <g><Paint />
       <Cut v={v}><Above /><rect x={-600} y={-1200} width={3200} height={1560} fill="#9db7e6" opacity={0.22} />{[[300, 0, 1.4], [860, -40, 1.7], [1420, 0, 1.4], [1900, -30, 1.5]].map(([x, y, s], i) => <Cloud key={i} x={x + sn(t, 9, i * 0.2) * 20} y={y} s={s} c={i % 2 ? '#c5d2ea' : '#dbe4f5'} />)}
@@ -379,47 +390,64 @@ const S11: React.FC<T> = ({t}) => {
         <Fall t={t} n={110} splash />
         {/* five drops try to get in: they bounce, they knock, they give up and skate away */}
         <g clipPath="url(#round)">{hops.map((x, i) => { const a = lands + i * 0.12, k = t - a; if (k < -0.3) return null; const y0 = SURF - 38, y = k < 0 ? mix(-60, y0, 1 + k / 0.3) : y0 - Math.abs(Math.sin(cl(k * 2.4, 0, 3.14 * 3) )) * 90 * Math.exp(-k * 1.5), slide = Math.max(0, t - run - i * 0.06), X = Math.min(DRX + 10, x + 520 * slide + 260 * slide * slide), fallen = X >= DRX ? 1 : 0; return fallen ? null : <Drop key={i} t={t} x={X} y={y} s={0.62} ly={t > can && t < run ? 1 : 0} look={t > run ? 1 : 0} mood={t > run ? 'smile' : t > can ? 'sad' : 'o'} a={t > run ? 16 : t > can ? Math.sin(t * 22 + i) * 7 : 0} seed={i} />; })}</g>
-        {t > so - 0.2 && <Sofa t={t} x={sx} y={SURF - 18 + sn(t, 0.9) * 4} s={0.62} a={sn(t, 1.3) * 3} trip />}
+        {t > so - 0.2 && <Sofa t={t} x={sx} y={SURF - 18 + sn(t, 0.9) * 4} s={0.7} a={sn(t, 1.3) * 3} trip />}
       </Cut>
     </g>
   );
 };
 
 /* 12  "My beautiful tiles," says Mrs Rao, very quietly. Crack! Up they come. In go grass, and trees, and a pit full of stones, where rain can soak in. The fountain takes a holiday. */
-const Mud: React.FC<{k: number}> = ({k}) => k <= 0 ? null : <g transform={`translate(${HEADN[0]} ${HEADN[1]}) scale(${k})`}><path d="M-13 1Q-15 -11 -2 -11Q12 -14 14 -1Q15 11 2 11Q-11 13 -13 1Z" fill="#7a4a28" stroke={INK} strokeWidth={3} /><ellipse cx={-3} cy={-4} rx={4} ry={2} fill="#c79468" /></g>;
-let HEADN: P = [168, 186];
+const Mud: React.FC<{k: number; at?: P}> = ({k, at: q = [168, 188]}) => k <= 0 ? null : <g transform={`translate(${q[0]} ${q[1]}) scale(${k})`}><path d="M-13 1Q-15 -11 -2 -11Q12 -14 14 -1Q15 11 2 11Q-11 13 -13 1Z" fill="#7a4a28" stroke={INK} strokeWidth={3} /><ellipse cx={-3} cy={-4} rx={4} ry={2} fill="#c79468" /></g>;
+/** close up: a small hammer, one shiny tile, and what is under it */
+const Smash: React.FC<T & {a: number}> = ({t, a}) => {
+  const d = t - a, hit = d >= 0, k = hit ? Math.exp(-d * 9) * 30 : 0, rot = hit ? 7 * Math.exp(-d * 14) : mix(52, 0, pr(t, a - 0.13, a, hard)) + 8 * pr(t, a - 0.3, a - 0.13);
+  const X = (u: number, j: number) => 960 + u * (330 + j * 130), Y = (j: number) => 250 + j * 150 + j * j * 26;
+  return (
+    <g transform={`translate(${Math.sin(t * 90) * k} ${Math.cos(t * 77) * k}) translate(960 640) scale(${1 + 0.06 * cl(d * 4 + 1)}) translate(-960 -640)`} strokeLinejoin="round" strokeLinecap="round">
+      <rect x={-100} y={-100} width={2120} height={1300} fill="#f3ead2" />
+      {[-2, -1, 0, 1, 2, 3].map((j) => [-4, -3, -2, -1, 0, 1, 2, 3].map((u) => <path key={j + ':' + u} d={`M${X(u - 0.5, j)} ${Y(j)}H${X(u + 0.5, j)}L${X(u + 0.5, j + 1)} ${Y(j + 1)}H${X(u - 0.5, j + 1)}Z`} fill={(j + u + 20) % 2 ? '#fff6e3' : '#86d3cd'} stroke={INK} strokeWidth={6} />))}
+      {[-2, -1, 0, 1, 2].map((u) => <path key={u} d={`M${X(u - 0.36, 1.2)} ${Y(1.16)}H${X(u, 1.2)}`} stroke="#fff" strokeWidth={13} opacity={0.85} />)}
+      {hit && <g><path d="M960 640L820 600L690 632L540 590M960 640L870 730L700 760L610 850M960 640L1070 560L1200 580L1330 520M960 640L1090 720L1240 712L1380 800M960 640L930 520L980 420M960 640L985 790L930 930" fill="none" stroke={INK} strokeWidth={20} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pr(t, a, a + 0.09)} /><path d="M900 634Q880 590 940 592Q990 566 1020 610Q1060 640 1010 672Q960 706 920 676Z" fill="#7a4a28" stroke={INK} strokeWidth={8} /></g>}
+      {hit && [...Array(16)].map((_, i) => { const g = -Math.PI * (0.06 + 0.88 * rnd(i * 5)), v = 900 + 900 * rnd(i), m = i % 3 === 0; return <path key={i} d={m ? 'M-20 0Q-16 -20 4 -18Q24 -12 18 8Q0 24 -20 0Z' : 'M-34 -24L32 -18L10 30Z'} fill={m ? '#7a4a28' : i % 2 ? '#86d3cd' : '#fff6e3'} stroke={INK} strokeWidth={7} transform={`translate(${960 + Math.cos(g) * v * d} ${620 + Math.sin(g) * v * d + 1200 * d * d}) rotate(${d * 900 * (rnd(i) - 0.5)})`} />; })}
+      {/* the hammer turns about a hand that is out of the picture */}
+      <g transform={`rotate(${rot} 1900 330)`}>
+        <path d="M1010 470L2100 250" stroke={INK} strokeWidth={76} /><path d="M1010 470L2100 250" stroke="#c98a4b" strokeWidth={56} /><path d="M1040 452L2100 238" stroke="#eebf83" strokeWidth={12} />
+        <path d="M880 392L1000 366L1050 570L1056 626L916 640L904 586Z" fill="url(#steel)" stroke={INK} strokeWidth={11} /><path d="M880 392Q900 250 1040 236Q980 300 1000 366Z" fill="url(#steel)" stroke={INK} strokeWidth={11} /><path d="M912 410L938 560" stroke="#fff" strokeWidth={14} opacity={0.8} />
+      </g>
+    </g>
+  );
+};
 const Banner: React.FC<T & {a: number}> = ({t, a}) => {
-  const k = popIn(t, a, 0.4), z = fit('CLOSED FOR A HOLIDAY', 60, 640), w = sn(t, 2.4) * 5;
+  const k = popIn(t, a, 0.4), z = fit('CLOSED FOR A HOLIDAY', 56, 590), w = sn(t, 2.4) * 5;
   return k <= 0 ? null : (
-    <g transform={`translate(0 0) scale(1 ${k})`} strokeLinejoin="round"><path d={`M-370 -62Q-180 ${-34 + w} 0 -54T370 -62L362 58Q180 ${86 - w} 0 66T-362 58Z`} fill="#2b1a10" opacity={0.2} transform="translate(6 12)" /><path d={`M-370 -62Q-180 ${-34 + w} 0 -54T370 -62L362 58Q180 ${86 - w} 0 66T-362 58Z`} fill="#fffaf0" stroke={INK} strokeWidth={6} /><path d={`M-350 -44Q-180 ${-16 + w} 0 -36T352 -44M-344 40Q-180 ${68 - w} 0 48T346 40`} fill="none" stroke="#35bfb4" strokeWidth={7} />
-      <Txt x={0} y={24} s={z} c="#d8442f">CLOSED FOR A HOLIDAY</Txt>{[-1, 1].map((d) => <circle key={d} cx={d * 352} cy={-48} r={8} fill="#ffd977" stroke={INK} strokeWidth={4} />)}</g>
+    <g transform={`scale(1 ${k})`} strokeLinejoin="round"><path d={`M-330 -58Q-160 ${-32 + w} 0 -50T330 -58L324 54Q160 ${80 - w} 0 62T-324 54Z`} fill="#2b1a10" opacity={0.2} transform="translate(6 12)" /><path d={`M-330 -58Q-160 ${-32 + w} 0 -50T330 -58L324 54Q160 ${80 - w} 0 62T-324 54Z`} fill="#fffaf0" stroke={INK} strokeWidth={6} /><path d={`M-314 -41Q-160 ${-15 + w} 0 -33T314 -41M-308 37Q-160 ${63 - w} 0 45T308 37`} fill="none" stroke="#35bfb4" strokeWidth={6} />
+      <Txt x={0} y={22} s={z} c="#d8442f">CLOSED FOR A HOLIDAY</Txt>{[-1, 1].map((d) => <circle key={d} cx={d * 320} cy={-48} r={8} fill="#ffd977" stroke={INK} strokeWidth={4} />)}</g>
   );
 };
 const S12: React.FC<T> = ({t}) => {
-  const crack = wd(12, 'Crack'), up = wd(12, 'Up') - 0.1, grass = wd(12, 'grass') - 0.25, tree = wd(12, 'trees') - 0.3, pit = wd(12, 'pit') - 0.45, soak = wd(12, 'rain') - 0.2, ho = wd(12, 'The') - 0.35;
-  const MX = 1120, v = knock(fly(t, [[L(12) - 0.4, 1080, 640, 1.4], [wd(12, 'Rao'), 1090, 610, 2.1], [wd(12, 'quietly') + 0.3, 1085, 615, 2.15], [crack - 0.2, 1050, 735, 1.5], [crack + 0.3, 1055, 730, 1.55], [up + 0.45, 1090, 640, 1.95], [up + 1.05, 1090, 640, 2], [grass + 0.25, 960, 580, 1.06], [tree, 960, 570, 1.05], [pit, 960, 580, 1.08]], 0.4), t, crack, 18);
-  const nose = crack + 0.22, sm = up + 0.65, r = pr(t, up, grass + 0.6, lin) * 2300, p = pr(t, pit, pit + 0.4, ei), q = pr(t, ho, ho + 0.4, ei);
+  const crack = wd(12, 'Crack'), back1 = crack + 0.3, up = wd(12, 'Up') - 0.1, grass = wd(12, 'grass') - 0.25, tree = wd(12, 'trees') - 0.3, pit = wd(12, 'pit') - 0.45, soak = wd(12, 'rain') - 0.2, ho = wd(12, 'The') - 0.35;
+  const MX = 1120, v = knock(fly(t, [[L(12) - 0.4, 1120, 640, 1.4], [wd(12, 'Rao'), 1090, 610, 2.1], [wd(12, 'quietly') + 0.3, 1085, 615, 2.15], [crack - 0.3, 1090, 640, 1.9], [back1 - 0.01, 1090, 640, 1.9], [back1, 1090, 615, 2.1], [up + 1.2, 1090, 620, 2.2], [grass + 0.75, 960, 580, 1.06], [tree, 960, 570, 1.05], [pit, 960, 580, 1.08]], 0.4), t, crack, 18);
+  const nose = crack + 0.42, sm = up + 1.05, r = pr(t, up, grass + 0.6, lin) * 2300, p = pr(t, pit, pit + 0.4, ei), q = pr(t, ho, ho + 0.4, ei);
   const [fx, fy] = spot(v, MX - 170, 985);
   const c = fly(t, [[pit, 1250, 480, 1.25], [soak, 1330, 520, 1.45], [ho + 0.4, 1330, 600, 1.4]], 0.6), w = fly(t, [[ho, 520, 590, 1.35], [LE(12) + 0.7, 490, 580, 1.45]], 0.7);
   const id = t > sm ? 'smiling' : 'hammer';
-  HEADN = id === 'smiling' ? [168, 188] : [232, 198];
+  const nosePt: P = id === 'smiling' ? [168, 188] : [232, 198];
   return (
     <g><Paint />
       {p < 1 && <g>
         <Set id="tiles" v={v} />
         {r > 0 && <g><clipPath id="gr"><circle cx={fx} cy={fy} r={r} /></clipPath><g clipPath="url(#gr)"><Set id="lawn" v={v} /></g></g>}
         <Set2 v={v}>
-          <Well t={t} x={480} y={960} s={1.1} />
-          {t > crack && r < 400 && <path d="M955 905L905 890L850 900L800 884M955 905L930 940L870 954L850 985M955 905L1010 948L1060 944M955 905L972 880L1020 872" stroke={INK} strokeWidth={7} fill="none" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pr(t, crack, crack + 0.12)} />}
-          {t > crack && [...Array(10)].map((_, i) => { const d = t - crack, g = -Math.PI * rnd(i); return d < 0.7 ? <path key={i} d="M-9 -7L10 -5L4 9Z" fill={i % 2 ? '#7fcfcb' : '#fff6e3'} stroke={INK} strokeWidth={3} transform={`translate(${955 + Math.cos(g) * 420 * d} ${900 + Math.sin(g) * 460 * d + 700 * d * d}) rotate(${d * 700})`} /> : null; })}
+          <Well t={t} x={300} y={960} s={1.1} />
           {/* tiles jump out of the ground in a wave */}
-          {[...Array(46)].map((_, i) => { const x = rnd(i * 3) * 1900, y = 880 + rnd(i * 7) * 180, dist = Math.hypot(x - 950, (y - 985) * 2), a = up + (dist * 1.9) / 2300 * (grass + 0.6 - up), d = t - a; if (d < 0 || d > 1.1) return null; return <g key={i} transform={`translate(${x} ${y - 900 * d + 850 * d * d}) rotate(${d * 420 * (rnd(i) - 0.5) * 2}) scale(${0.6 + (y - 880) / 300})`}><rect x={-52} y={-30} width={104} height={60} fill={i % 2 ? '#7fcfcb' : '#fff6e3'} stroke={INK} strokeWidth={6} /></g>; })}
-          <Tree t={t} x={250} y={935} s={0.95} grow={popIn(t, tree, 0.5)} seed={0.1} /><Tree t={t} x={760} y={905} s={0.7} grow={popIn(t, tree + 0.15, 0.5)} seed={0.5} /><Tree t={t} x={1560} y={940} s={0.95} grow={popIn(t, tree + 0.28, 0.5)} seed={0.8} />
-          <Kid t={t} id={id} x={MX} y={1000} gh={GH} mood={t > sm ? 'happy2' : t > nose ? 'shock' : 'worry'} was={t > sm ? 'calm' : 'worry'} since={t > sm ? sm + 0.15 : nose} lx={-0.6} ly={t > nose && t < sm ? 0.9 : 0.4} lean={kf(t, [[crack - 0.45, 0], [crack - 0.14, 9], [crack, -13], [crack + 0.1, -13], [crack + 0.45, 0]])} dip={0.09 * bump(t, crack - 0.12, crack + 0.35)} slow={t > sm ? 0.8 : 0.22}>
-            <Mud k={popIn(t, nose, 0.18)} />
+          {[...Array(46)].map((_, i) => { const x = rnd(i * 3) * 1900, y = 880 + rnd(i * 7) * 180, dist = Math.hypot(x - 950, (y - 985) * 2), a = up + (dist * 1.9) / 2300 * (grass + 0.6 - up), d = t - a; if (d < 0 || d > 1.1) return null; return <g key={i} transform={`translate(${x} ${y - 900 * d + 850 * d * d}) rotate(${d * 420 * (rnd(i) - 0.5) * 2}) scale(${0.6 + (y - 880) / 300})`}><rect x={-52} y={-30} width={104} height={60} fill={i % 2 ? '#7fcfcb' : '#fff6e3'} stroke={INK} strokeWidth={6} />{i === 9 && <Duck t={t} x={0} y={-28} s={0.8} look={1} quack={1} />}</g>; })}
+          <Tree t={t} x={640} y={925} s={0.85} grow={popIn(t, tree, 0.5)} seed={0.1} /><Tree t={t} x={850} y={900} s={0.6} grow={popIn(t, tree + 0.15, 0.5)} seed={0.5} /><Tree t={t} x={1560} y={940} s={0.95} grow={popIn(t, tree + 0.28, 0.5)} seed={0.8} />
+          <Kid t={t} id={id} x={MX} y={1000} gh={GH} mood={t > sm ? 'happy2' : t > nose ? 'shock' : 'worry'} was={t > sm ? 'calm' : 'worry'} since={t > sm ? sm + 0.15 : nose} lx={-0.6} ly={t > nose && t < sm ? 0.9 : 0.4} lean={kf(t, [[crack - 0.75, 0], [crack - 0.32, 7], [back1 - 0.01, 7], [back1, 0], [nose, 0], [nose + 0.07, 6], [nose + 0.45, 0]])} slow={t > sm ? 0.8 : 0.22}>
+            <Mud k={popIn(t, nose, 0.18)} at={nosePt} />
           </Kid>
-          {t > crack && t < nose && (() => { const f = (t - crack) / (nose - crack), [nx, ny] = at('hammer', MX, 1000, GH, [232, 198]); return <ellipse cx={mix(955, nx, f)} cy={mix(900, ny, f) - Math.sin(f * 3.14) * 60} rx={8} ry={8} fill="#7a4a28" stroke={INK} strokeWidth={3} />; })()}
+          {t > back1 && t < nose && (() => { const f = (t - back1) / (nose - back1), [nx, ny] = at('hammer', MX, 1000, GH, [232, 198]); return <ellipse cx={mix(930, nx, f)} cy={mix(900, ny, f) - Math.sin(f * 3.14) * 60} rx={11} ry={11} fill="#7a4a28" stroke={INK} strokeWidth={3} />; })()}
         </Set2>
+        {t > crack - 0.3 && t < back1 && <Smash t={t} a={crack} />}
       </g>}
       <Iris id="i12" x={1200} y={760} p={p} c="#a6dd58">
         {q < 1 && <Cut v={c}><Above /><Cloud x={1150} y={90} s={1.1} c="#e4ecf8" /><Cloud x={1560} y={60} s={1.3} c="#d3dff2" /><Ground t={t} lev={DRY} cover="grass" pit={pr(t, pit + 0.1, soak - 0.1, lin)} /><Tree t={t} x={1700} y={SURF - 10} s={0.62} seed={0.3} />
@@ -431,7 +459,7 @@ const S12: React.FC<T> = ({t}) => {
             {/* the fountain on holiday: hat, dark glasses, and a banner */}
             <g transform={`translate(${FX - 2} 330) rotate(${-8 + sn(t, 2.6) * 2})`} strokeLinejoin="round"><path d="M-104 6Q0 40 104 6Q70 -14 48 -16Q46 -74 0 -76Q-46 -74 -48 -16Q-70 -14 -104 6Z" fill="#ffd977" stroke={INK} strokeWidth={6} /><path d="M-49 -20Q0 0 49 -20L48 -36Q0 -18 -48 -36Z" fill="#e4583f" stroke={INK} strokeWidth={4} /></g>
             <g transform={`translate(${FX} 650) rotate(${sn(t, 2.6) * 2})`} strokeLinejoin="round"><path d="M-84 -16H84" stroke="#1c2440" strokeWidth={13} />{[-1, 1].map((d) => <g key={d}><path d={`M${d * 44 - 40} -20H${d * 44 + 40}Q${d * 44 + 38} 32 ${d * 44} 34Q${d * 44 - 38} 32 ${d * 44 - 40} -20Z`} fill="#27305c" stroke="#1c2440" strokeWidth={5} /><path d={`M${d * 44 - 20} 8L${d * 44 + 6} -14`} stroke="#9fd4ff" strokeWidth={9} strokeLinecap="round" /></g>)}</g>
-            <g transform={`translate(690 800)`}><path d="M-400 -86L-352 -48M400 -92L352 -48" stroke={INK} strokeWidth={8} /><Banner t={t} a={ho + 0.15} /></g>
+            <g transform="translate(740 790)">{([[-338, 176], [338, 108]] as P[]).map(([a, b]) => <g key={a} strokeLinecap="round"><ellipse cx={a} cy={b + 2} rx={34} ry={9} fill="#28406a" opacity={0.28} /><path d={`M${a} ${b}V-96`} stroke={INK} strokeWidth={20} /><path d={`M${a} ${b}V-96`} stroke="#d9a566" strokeWidth={11} /><circle cx={a} cy={-100} r={13} fill="#ffd977" stroke={INK} strokeWidth={5} /></g>)}<Banner t={t} a={ho + 0.15} /></g>
           </Set>
         </Iris>
       </Iris>
@@ -440,8 +468,8 @@ const S12: React.FC<T> = ({t}) => {
 };
 
 /* 13  Your turn. Rain falls on a concrete car park, and on a field of grass. Which one helps the well?   14  The grass! There, the rain can soak in. */
-const Car: React.FC<{x: number; y: number; s?: number; c: string; flip?: boolean}> = ({x, y, s = 1, c, flip}) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d="M-130 -24V-62Q-128 -84 -92 -88L-58 -128Q-50 -138 -34 -138H44Q58 -138 68 -126L98 -88Q132 -82 134 -56V-24Z" fill={c} /><path d="M-72 -88L-42 -122H2V-88ZM16 -122H44L72 -88H16Z" fill="#d6f1ff" /><path d="M-116 -66H-60" stroke="#fff" strokeWidth={7} strokeLinecap="round" opacity={0.7} />{[-78, 80].map((q) => <g key={q}><circle cx={q} cy={-22} r={26} fill="#2f3656" /><circle cx={q} cy={-22} r={11} fill="#dfe6f2" /></g>)}</g>
+const Car: React.FC<{x: number; y: number; s?: number; c: string; flip?: boolean; duck?: any}> = ({x, y, s = 1, c, flip, duck}) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} stroke={INK} strokeWidth={6} strokeLinejoin="round"><path d="M-130 -24V-62Q-128 -84 -92 -88L-58 -128Q-50 -138 -34 -138H44Q58 -138 68 -126L98 -88Q132 -82 134 -56V-24Z" fill={c} /><path d="M-72 -88L-42 -122H2V-88ZM16 -122H44L72 -88H16Z" fill="#d6f1ff" />{duck}<path d="M-116 -66H-60" stroke="#fff" strokeWidth={7} strokeLinecap="round" opacity={0.7} />{[-78, 80].map((q) => <g key={q}><circle cx={q} cy={-22} r={26} fill="#2f3656" /><circle cx={q} cy={-22} r={11} fill="#dfe6f2" /></g>)}</g>
 );
 const Split: React.FC<T & {shown: number}> = ({t, shown}) => {
   const rain = wd(13, 'Rain') - 0.1, con = wd(13, 'concrete') - 0.35, fie = wd(13, 'on', 2) - 0.1, lev = mix(DRY, 690, pr(t, L(14) + 0.2, LE(14) + 0.5, eio));
@@ -454,7 +482,8 @@ const Split: React.FC<T & {shown: number}> = ({t, shown}) => {
         <g clipPath={`url(#sp${id})`}><g transform={`translate(${X + 480} 540) scale(${z * (1 + 0.05 * lit)}) translate(-960 -490)`}>
           <Above /><Cloud x={760} y={150} s={0.95} c="#dbe4f5" /><Cloud x={1160} y={130} s={1.05} c="#c5d2ea" />
           <Ground t={t} lev={id === 'c' ? DRY : lev} cover={id === 'c' ? 'concrete' : 'grass'} />
-          {id === 'c' ? <g><Car x={660} y={SURF - 14} s={0.92} c="#ff7b6b" /><Car x={1290} y={SURF - 14} s={0.92} c="#4fb8e8" flip /></g> : <g><Tree t={t} x={640} y={SURF - 10} s={0.62} seed={0.2} /><Tree t={t} x={1310} y={SURF - 10} s={0.55} seed={0.6} /></g>}
+          {id === 'c' ? <g><Car x={660} y={SURF - 14 - 26 * Math.abs(Math.sin((t - con) * 9)) * cl((con + 0.9 - t) * 3) * (t > con ? 1 : 0)} s={0.92} c="#ff7b6b" duck={<Duck t={t} x={22} y={-86} s={0.42} shades look={1} />} /><Car x={1290} y={SURF - 14} s={0.92} c="#4fb8e8" flip /></g> : <g><Tree t={t} x={640} y={SURF - 10} s={0.62} seed={0.2} /><Tree t={t} x={1310} y={SURF - 10} s={0.55} seed={0.6} />
+            {t > fie && (() => { const k = popIn(t, fie, 0.35), j = shown > 0 ? Math.abs(Math.sin((t - L(14)) * 6)) * 40 : 0; return <g transform={`translate(1180 ${SURF - 16 - j}) scale(${k})`}><path d="M-34 -50V-150" stroke={INK} strokeWidth={8} /><path d="M-112 -138Q-34 -236 44 -138Q18 -150 -8 -138Q-34 -150 -60 -138Q-86 -150 -112 -138Z" fill="#ff8f7d" stroke={INK} strokeWidth={5} /><Duck t={t} x={0} y={0} s={0.7} flip seed={0.3} look={1} quack={j > 20 ? 1 : 0} /></g>; })()}</g>}
           {shown > 0 && id === 'g' && <Sinking t={t} lev={lev} n={70} x0={480} x1={1440} speed={0.5} r={7} />}
           {shown > 0 && id === 'c' && <path d={`M440 ${SURF - 22}H${WX - 134}M${WX + 134} ${SURF - 22}H1500`} stroke="#43aeea" strokeWidth={14} strokeDasharray="90 30" strokeDashoffset={t * 420} strokeLinecap="round" />}
           <Fall t={t} n={80} x0={440} x1={1480} splash={id === 'c'} o={cl((t - rain) * 3)} />
@@ -483,15 +512,14 @@ const S15: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       {p < 1 && <Set id="lawn" v={v} blur={0}>
-        <rect x={-100} y={-60} width={2120} height={1200} fill="#6f86e0" opacity={0.3} /><g transform="translate(330 150)"><Glow x={0} y={0} r={190} c="#fffbe0" /><circle r={58} fill="#fffbe6" stroke="#f3e2a8" strokeWidth={6} /></g>
-        {[[620, 70, 1.4], [1120, 40, 1.8], [1700, 80, 1.5]].map(([x, y0, s], i) => <Cloud key={i} x={x} y={y0} s={s} c={i % 2 ? '#b3c1ec' : '#c8d3f4'} />)}
-        <Well t={t} x={480} y={960} s={1.1} />
+        <rect x={-100} y={-60} width={2120} height={1200} fill="#6f86e0" opacity={0.3} /><g transform="translate(690 128)"><Glow x={0} y={0} r={190} c="#fffbe0" /><circle r={58} fill="#fffbe6" stroke="#f3e2a8" strokeWidth={6} /></g>
+        {[[430, 135, 0.9], [1180, 105, 0.95], [1520, 140, 0.85]].map(([x, y0, s], i) => <Cloud key={i} x={x} y={y0} s={s} c={i % 2 ? '#b3c1ec' : '#c8d3f4'} />)}
+        <Fall t={t} n={100} y0={-60} y1={1070} w={5} /><Well t={t} x={480} y={960} s={1.1} />
         <Tree t={t} x={1660} y={960} s={1.15} seed={0.4} />
         <Sofa t={t} x={1290} y={1000} s={0.9} captain />
         {/* tied to the tree with a ribbon */}
         <path d={`M1480 900Q1570 ${948 + sn(t, 1.8) * 5} 1652 880`} stroke={INK} strokeWidth={17} fill="none" /><path d={`M1480 900Q1570 ${948 + sn(t, 1.8) * 5} 1652 880`} stroke="#e4583f" strokeWidth={10} fill="none" />
         <g transform="translate(1656 878)" stroke={INK} strokeWidth={5} fill="#e4583f" strokeLinejoin="round"><path d="M0 0Q-46 -40 -52 -4Q-44 26 0 0ZM0 0Q46 -40 52 -4Q44 26 0 0Z" /><path d="M-4 6L-24 52L-6 44L4 10L24 54L10 2Z" /><circle r={11} /></g>
-        <Fall t={t} n={100} y0={-60} y1={1070} w={5} />
       </Set>}
       <Iris id="i15" x={600} y={640} p={p} c="#fff6e2">
         <Cut v={c}><Above /><rect x={-600} y={-1200} width={3200} height={1560} fill="#6f86e0" opacity={0.22} /><Cloud x={640} y={60} s={1.2} c="#c8d3f4" /><Cloud x={1330} y={40} s={1.4} c="#b3c1ec" />
@@ -520,13 +548,13 @@ const S16: React.FC<T> = ({t}) => {
         <Ground t={t} lev={lev} cover="grass" pit={1} /><Tree t={t} x={420} y={SURF - 10} s={0.5 + 0.12 * day} seed={0.2} /><Tree t={t} x={1720} y={SURF - 10} s={0.46 + 0.12 * day} seed={0.6} />
         {/* Balti waits on the grass with a duck; an umbrella for the rain */}
         <Balti t={t} x={636} y={SURF - 68} s={0.72} dents={4} mood={rainy > 0.3 ? 'flat' : 'calm'} ly={-0.6} seed={0.3} /><Duck t={t} x={752} y={SURF - 14} s={0.62} flip look={1} />
-        <g transform={`translate(636 ${SURF - 120}) scale(${popIn(rainy, 0.1, 0.3)})`}><path d="M0 60V-70" stroke={INK} strokeWidth={8} /><path d="M-110 -50Q0 -170 110 -50Q82 -66 55 -50Q28 -66 0 -50Q-28 -66 -55 -50Q-82 -66 -110 -50Z" fill="#ff8f7d" stroke={INK} strokeWidth={6} /></g>
+        <g transform={`translate(636 ${SURF - 120}) scale(${popIn(rainy, 0.1, 0.3)})`}><path d="M0 -24V-110" stroke={INK} strokeWidth={8} /><path d="M-110 -90Q0 -210 110 -90Q82 -106 55 -90Q28 -106 0 -90Q-28 -106 -55 -90Q-82 -106 -110 -90Z" fill="#ff8f7d" stroke={INK} strokeWidth={6} /></g>
         <Fall t={t} n={100} o={rainy} /><Sinking t={t} lev={lev} n={90} speed={0.35} r={7} />
       </Cut>}
       <Iris id="i16" x={960} y={400} p={p} c="#fff3b0">
         {q < 1 && <Set id="lawn" v={w} blur={0}><Glow x={1560} y={150} r={330} c="#fff3b0" /><Motes t={t} n={24} c="#fff3bf" o={0.7} />
           <Hang t={t} x={920} y={980} s={1.12} by={-330 + 200 * pr(t, down, dark + 0.3, ei)} turn={t > down ? (t - down) * 260 : 0} b={{dents: 4, mood: 'worry', ly: t > down - 0.6 ? 1 : 0, shake: 0.5}} />
-          <Kid t={t} id="lean" x={600} y={995} gh={GH} mood="calm" lx={0.8} ly={0.4} /><Kid t={t} id="smiling" x={1300} y={990} gh={GH} mood="calm" lx={-0.8} ly={0.3} seed={0.2}><g>{(HEADN = [168, 188]) && <Mud k={1} />}</g></Kid>
+          <Kid t={t} id="lean" x={600} y={995} gh={GH} mood="calm" lx={0.8} ly={0.4} /><Kid t={t} id="smiling" x={1300} y={990} gh={GH} mood="calm" lx={-0.8} ly={0.3} seed={0.2}><Mud k={1} /></Kid>
         </Set>}
         <Iris id="i16b" x={960} y={540} p={q} c="#8f97cf">
           {/* dark and still: we listen */}
@@ -543,7 +571,7 @@ const S16: React.FC<T> = ({t}) => {
 const S17: React.FC<T> = ({t}) => {
   const sp = wd(17, 'Splash') - 0.05, has = wd(17, 'well') - 0.2, and = wd(17, 'And') - 0.1, eye = wd(17, 'opened') - 0.05, met = wd(17, 'met') - 0.35, now = wd(17, 'Now') - 0.15, wont = wd(17, 'won\'t'), end = LE(17) + 0.35;
   const W = 660, k = t < sp ? 0 : Math.exp(-(t - sp) * 5) * 24, float = t > now + 0.1, tug = bump(t, wont - 0.1, wont + 0.35) + bump(t, wont + 0.4, wont + 0.85);
-  const by = kf(t, [[L(17) - 0.4, 250], [sp, W], [sp + 0.35, W + 330], [has, W - 60], [has + 0.35, W + 20]]) + (t > has ? sn(t, 1.9) * 9 : 0), z = kf(t, [[sp, 1], [and - 0.2, 1.05], [and + 0.4, 1.5], [met, 1.5], [met + 0.5, 1.02], [now, 1.02], [end, 1.1]]);
+  const by = kf(t, [[L(17) - 0.4, 250], [sp, W], [sp + 0.35, W + 330], [has, W - 90], [has + 0.35, W - 22]]) + (t > has ? sn(t, 1.9) * 9 : 0), z = kf(t, [[sp, 1], [and - 0.2, 1.05], [and + 0.4, 1.5], [met, 1.5], [met + 0.5, 1.02], [now, 1.02], [end, 1.1]]);
   const BA = mix(sn(t, 2.1) * 5, -56 + sn(t, 2.4) * 5 + Math.sin(t * 24) * 7 * tug, pr(t, now + 0.05, now + 0.5, back)), BX = 960 + (float ? sn(t, 4) * 40 : 0), BY = by - tug * 60 - (float ? 34 : 0);
   const p = pr(t, end, end + 0.5, ei), v = fly(t, [[end, 960, 560, 1.1], [end + 3, 960, 540, 1.03]], 0.6);
   const ducks: [number, number, number, number][] = [[300, 706, 1.7, 0], [585, 690, 1.25, 0], [1400, 692, 1.3, 1], [1640, 706, 1.75, 1], [1216, 668, 0.95, 1]];
@@ -564,7 +592,7 @@ const S17: React.FC<T> = ({t}) => {
       </g>}
       <Iris id="i17" x={960} y={120} p={p} c="#bfeaff">
         <Set id="lawn" v={v} blur={0}>
-          <Well t={t} x={960} y={985} s={1.1} face={1} /><Kid t={t} id="cheer" x={420} y={1010} gh={GH} mood="happy" /><Kid t={t} id="smiling" x={1500} y={1000} gh={GH} mood="happy2" lx={-0.5}><g>{(HEADN = [168, 188]) && <Mud k={1} />}</g></Kid>
+          <Well t={t} x={960} y={985} s={1.1} face={1} /><Kid t={t} id="cheer" x={420} y={1010} gh={GH} mood="happy" /><Kid t={t} id="smiling" x={1500} y={1000} gh={GH} mood="happy2" lx={-0.5}><Mud k={1} /></Kid>
         </Set>
         <Recap t={t} a={end + 1.75} rows={[
           {q: 'Rain soaks into open ground', pic: <g transform="scale(.95)"><path d="M-54 6H54V50H-54Z" fill="#b87a48" stroke={INK} strokeWidth={5} /><path d="M-54 8L-44 -10L-34 6L-24 -12L-14 6L-2 -12L8 6L18 -12L30 6L40 -10L54 8V18H-54Z" fill="#7cc443" stroke="#3f7d2b" strokeWidth={4} /><Drop t={t} x={0} y={-36} s={0.5} /></g>},
