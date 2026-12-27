@@ -1,0 +1,40 @@
+{
+ "palette": "clear sky blue, sunny yellow, fresh leaf green, coral, crisp white, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Two original characters. Figures 1 to 5 are the same Indian girl of about nine in all five drawings, identical in size, face shape, hair and clothes, with the proportions of a small child, big round head on a small body: warm medium-brown skin, glossy black hair with a centre parting in TWO neat plaits that hang down in front of her shoulders, tied with small sky-blue ribbons, a smart royal-blue station master's coat to the knee with two rows of small gold buttons and gold piping, a crisp white kurta collar showing at the neck, cream trousers, polished brown shoes, and a royal-blue station master's cap with a stiff short navy brim and a wide, completely FLAT, level, EMPTY top, worn straight and level, the whole cap always visible with nothing on it. Figures 6 to 8 are the same elegant Indian grandmother of about sixty-five in all three drawings: warm medium-brown skin, silver hair in a low bun, a teal silk sari with a slim gold border, over it a short tailored cream train driver's jacket with gold buttons, a cream flat-topped driver's cap with a short brim worn straight and level with nothing on it, small pearl earrings. Four figures in the top row, four figures in the bottom row. Every figure is upright and shows the whole body from the top of the cap to the shoes. Every pose is lively, like a key pose from an animated feature film.",
+   "items": [
+    {"name": "calm", "draw": "the girl standing, facing the viewer, holding a wooden clipboard with blank white paper upright in front of her tummy with one hand, a pencil in the other hand, the white paper facing the viewer, face and cap uncovered"},
+    {"name": "count", "draw": "the girl standing, body and head turned three-quarters to the right, one arm stretched out to the right at chest height, a little downwards, pointing with one finger, the other hand holding the wooden clipboard against her side"},
+    {"name": "oh", "draw": "the girl standing, facing the viewer, dismayed, both open hands held flat against the outer edges of her cheeks, elbows out, the middle of the face uncovered, hands EMPTY, no clipboard"},
+    {"name": "joy", "draw": "the girl standing, facing the viewer, delighted, one arm stretched out wide to the right side of the picture at shoulder height with an open palm turned up, proudly presenting something, the other hand holding the wooden clipboard down at her side"},
+    {"name": "up", "draw": "the girl standing, facing the viewer, surprised and happy, both arms bent with open hands lifted beside her shoulders, palms up, hands well below the cap and not touching it, hands EMPTY, no clipboard"},
+    {"name": "watch", "draw": "the grandmother standing, body and head turned three-quarters to the left, one forearm raised in front of her chest with a small gold wristwatch on the wrist, the other hand resting at her waist"},
+    {"name": "cord", "draw": "the same grandmother standing, body and head turned three-quarters to the left, one arm raised straight up above her head with the fist closed as if pulling down on a cord, hand EMPTY, the other hand resting low in front of her"},
+    {"name": "tea", "draw": "the same grandmother sitting upright and relaxed on a simple white cane chair, facing the viewer, both feet on the ground, holding a small white teacup on a saucer in front of her chest"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one pretty Indian hill station with tea gardens on a brilliant sunny day. Big, simple, friendly shapes for very young children. No trains and no vehicles anywhere.",
+   "items": [
+    {"name": "platform", "inset": 0.03, "blur": 9, "draw": "the view across a small, elegant hill station platform, seen exactly straight on from the platform: the smooth pale cream stone platform floor fills the bottom third from the left edge to the right edge, perfectly flat, its far edge perfectly straight and horizontal; beyond it a wide open view of soft green tea hills low on the horizon and a huge clear blue sky with a few small white clouds in the upper half; slim white arches with hanging flower baskets stand at the far left and far right edges only; the whole middle is completely EMPTY, no track, no benches, no signs, no clock"},
+    {"name": "tearoom", "inset": 0.03, "blur": 9, "draw": "an elegant bright station tea room seen exactly straight on: white panelled walls, two tall arched windows with green hills and blue sky at the left and right, neat shelves with blue-and-white cups, a glass jar of biscuits and small potted plants, a yellow pendant lamp at the top; in front, a long white marble counter top runs perfectly straight and horizontal from the left edge to the right edge and fills the bottom quarter; the counter is completely clear and EMPTY; no teapots; the wall in the middle is plain and light"},
+    {"name": "bridge", "inset": 0.03, "blur": 9, "draw": "a sweeping sunny valley of bright green tea gardens seen from the side at a distance: a long pale stone railway bridge on tall round arches crosses the whole picture from the left edge to the right edge, its top perfectly straight, level and horizontal at a little below the middle of the picture, with a flat EMPTY top and no railing; a small sparkling river and flowering trees below, soft blue hills behind, a huge clear blue sky with small white clouds above"},
+    {"name": "lake", "inset": 0.03, "blur": 9, "draw": "a picnic meadow beside a wide clear blue lake, seen exactly straight on: huge blue sky with small white clouds in the upper part, soft green hills on the horizon, the sparkling lake as a band across the middle; a smooth, flat, light green lawn fills the bottom half from the left edge to the right edge; clusters of yellow and white and coral flowers and one leafy tree at the far left and far right edges only; the middle is completely EMPTY, no blanket, no furniture, no boats, no birds"}
+   ]
+  }
+ ]
+}

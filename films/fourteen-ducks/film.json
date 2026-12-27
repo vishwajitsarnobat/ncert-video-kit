@@ -1,0 +1,18 @@
+{
+ "title": "How Do You Count Ducks That Won't Stand Still?",
+ "chapter": "1-aejm1-04",
+ "topic": "Making 10, and counting up to 20 as ten and some more",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.0,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5,
+ "concepts": ["A number from 11 to 20 is one full ten and some more"],
+ "mustSay": ["ten", "seven and three make ten", "ten and three is thirteen", "ten and four is fourteen"],
+ "pauses": {"default": 0.5, "1": 0.6, "4": 0.7, "7": 1.6},
+ "music": {
+  "prompt": "Instrumental underscore for a funny, sunny animated story for six-year-olds, no vocals, 112 BPM, G major. Pizzicato strings, marimba, clarinet, light hand percussion, a soft chugging train rhythm. 0-14s cheerful muddle, waddling clarinet; 14-22s a clever idea, bright bells; 22-42s neat, bouncing, one step at a time; 42-52s tiptoe mystery, sparse; 52-74s joyful train ride, full and warm, clean happy ending.",
+  "dips": [{"from": "7:missing", "to": "7:end", "level": 0.4}]
+ }
+}
