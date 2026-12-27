@@ -1,1 +1,102 @@
-{}
+{
+ "reach": [
+  667,
+  1262,
+  "webp"
+ ],
+ "front": [
+  416,
+  1322,
+  "webp"
+ ],
+ "side": [
+  459,
+  1290,
+  "webp"
+ ],
+ "back": [
+  396,
+  1305,
+  "webp"
+ ],
+ "zoyastick": [
+  419,
+  1323,
+  "webp"
+ ],
+ "zoyajoy": [
+  770,
+  1247,
+  "webp"
+ ],
+ "ask": [
+  643,
+  1250,
+  "webp"
+ ],
+ "tape": [
+  651,
+  1274,
+  "webp"
+ ],
+ "wet": [
+  732,
+  1280,
+  "webp"
+ ],
+ "squeeze": [
+  501,
+  1279,
+  "webp"
+ ],
+ "devstick": [
+  436,
+  1273,
+  "webp"
+ ],
+ "aunt": [
+  951,
+  1231,
+  "webp"
+ ],
+ "hall": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "hall_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "icekitchen": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "icekitchen_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "house": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "house_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "hillside": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "hillside_blur": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}
