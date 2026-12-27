@@ -146,11 +146,11 @@ export const PlantLabel: React.FC<{t: number; a: number; x: number; y: number; h
   );
 };
 /** all the labels that already stand in the bed at moment t; when = the moments they were pushed in */
-export const Labels: React.FC<{t: number; when: number[]; y?: number}> = ({t, when, y = 868}) => <g>{LABELS.map((l, i) => when[i] !== undefined && <PlantLabel key={l.w} t={t} a={when[i]} x={l.x} y={y} h={l.h} w={l.w} />)}</g>;
+export const Labels: React.FC<{t: number; when: number[]; from?: number; y?: number}> = ({t, when, from = 0, y = 868}) => <g>{LABELS.map((l, i) => i >= from && when[i] !== undefined && <PlantLabel key={l.w} t={t} a={when[i]} x={l.x} y={y} h={l.h} w={l.w} />)}</g>;
 
 /* ==== the wet sign ==== */
 /** letters of wet paint; n = how many are painted */
-export const Wet: React.FC<{s: number; n?: number; c?: string; o?: number; shine?: boolean; drips?: boolean}> = ({s, n = 7, c = PAINT, o = 1, shine = true, drips = true}) => {
+export const Wet: React.FC<{s: number; n?: number; first?: number; c?: string; o?: number; shine?: boolean; drips?: boolean}> = ({s, n = 7, first = 1, c = PAINT, o = 1, shine = true, drips = true}) => {
   const q = 'CARROTS', all = widthOf(q, s, 0.03);
   let X = -all / 2;
   return (
@@ -158,7 +158,7 @@ export const Wet: React.FC<{s: number; n?: number; c?: string; o?: number; shine
       {[...q].map((ch, i) => {
         const w = widthOf(ch, s), x = X + w / 2;
         X += w + 0.03 * s;
-        const k = cl(n - i);
+        const k = i ? cl(n - i) : first;
         return k <= 0 ? null : (
           <g key={i} opacity={k}>
             {drips && (i === 1 || i === 4 || i === 6) && <path d={`M${x + s * 0.12} ${s * 0.3}V${s * (0.5 + (i % 3) * 0.05)}`} stroke={c} strokeWidth={s * 0.07} strokeLinecap="round" />}
@@ -171,14 +171,13 @@ export const Wet: React.FC<{s: number; n?: number; c?: string; o?: number; shine
   );
 };
 /** the painted board; 0,0 = its middle. w x h = 560 x 156 */
-export const SignBoard: React.FC<{n?: number; smudge?: number; stick?: number}> = ({n = 7, smudge = 0, stick = 0}) => (
+export const SignBoard: React.FC<{n?: number; first?: number; stick?: number}> = ({n = 7, first = 1, stick = 0}) => (
   <g {...line}>
     {stick > 0 && <path d={`M-20 60H20V${stick}H-20Z`} fill="url(#woodD)" strokeWidth={6} />}
     <rect x={-280} y={-70} width={560} height={156} rx={24} fill="#8f5a2c" strokeWidth={7} />
     <rect x={-280} y={-80} width={560} height={156} rx={24} fill="url(#wood)" strokeWidth={7} />
     <rect x={-264} y={-65} width={528} height={126} rx={16} fill="#fffaf0" strokeWidth={3.5} />
-    <g transform="translate(0 -4)"><Wet s={104} n={n} drips={smudge < 0.5} /></g>
-    {smudge > 0 && <g opacity={smudge} fill="#fffaf0"><ellipse cx={-52} cy={34} rx={74} ry={13} /><ellipse cx={60} cy={34} rx={74} ry={13} /></g>}
+    <g transform="translate(0 -4)"><Wet s={104} n={n} first={first} /></g>
   </g>
 );
 
@@ -194,7 +193,7 @@ export const Tub: React.FC<{t: number; x: number; y: number; s?: number; a?: num
       <path d="M-170 -46Q-214 -30 -204 0M170 -46Q214 -30 204 0" fill="none" stroke={INK} strokeWidth={24} /><path d="M-170 -46Q-214 -30 -204 0M170 -46Q214 -30 204 0" fill="none" stroke="#eab84a" strokeWidth={13} />
       {foam > 0.05 && [...Array(6)].map((_, i) => blob(i, 0))}
       {inside}
-      {foam > 0.05 && [...Array(foam > 1.1 ? 12 : 6)].map((_, i) => blob(i, 9)).reverse()}
+      {foam > 0.05 && [...Array(6)].map((_, i) => blob(i, 9)).reverse()}
       <path d="M-290 -236Q-300 -262 -262 -262H262Q300 -262 290 -236C284 -110 232 -28 130 -26H-130C-232 -28 -284 -110 -290 -236Z" fill="url(#tub)" strokeWidth={8} />
       <path d="M-298 -240Q-300 -266 -268 -266H268Q300 -266 298 -240Q296 -226 268 -226H-268Q-296 -226 -298 -240Z" fill="#ffffff" strokeWidth={7} />
       <path d="M-246 -190Q-236 -110 -180 -70" stroke="#fff" strokeWidth={16} fill="none" opacity={0.9} />
@@ -252,7 +251,7 @@ export const Calendar: React.FC<{t: number; c: number; fill?: number; now?: numb
         <clipPath id={id + 'h'}><path d={`M${-W / 2 + 6} ${c * 0.98}V${c * 0.16}Q${-W / 2 + 6} 5 ${-W / 2 + c * 0.14} 5H${W / 2 - c * 0.14}Q${W / 2 - 6} 5 ${W / 2 - 6} ${c * 0.16}V${c * 0.98}Z`} /></clipPath>
         <g clipPath={`url(#${id}h)`} stroke="none">
           <rect x={-W / 2} y={0} width={W} height={c} fill={tint} /><path d={`M${-W / 2} ${c * 0.8}Q${-W * 0.28} ${c * 0.3} 0 ${c * 0.72}T${W / 2} ${c * 0.56}V${c}H${-W / 2}Z`} fill="#8fcf72" /><path d={`M${-W / 2} ${c * 0.95}Q${-W * 0.1} ${c * 0.62} ${W * 0.2} ${c * 0.86}T${W / 2} ${c * 0.8}V${c}H${-W / 2}Z`} fill="#5fb357" />
-          <circle cx={W * 0.3} cy={c * 0.36} r={c * 0.18} fill="#ffe27a" />
+          <circle cx={W * 0.445} cy={c * 0.3} r={c * 0.13} fill="#ffe27a" />
         </g>
         <path d={`M${-W / 2 + 4} ${c * 0.98}H${W / 2 - 4}`} strokeWidth={5} />
         {[...Array(DAYS_IN_MONTH)].map((_, i) => {
@@ -275,7 +274,7 @@ export const Calendar: React.FC<{t: number; c: number; fill?: number; now?: numb
 /** a cloth tab on the edge of the calendar, for "1 week". x,y = the edge of the page, at the middle of the row */
 export const Tab: React.FC<{t: number; a: number; x: number; y: number; s?: number; c: string; children: string}> = ({t, a, x, y, s = 50, c, children}) => {
   if (t < a) return null;
-  const w = widthOf(children, s) + s * 1.1, k = pr(t, a, a + 0.3, back), h = s * 1.7;
+  const w = widthOf(children, s) + s * 0.85, k = pr(t, a, a + 0.3, back), h = s * 1.7;
   return (
     <g transform={`translate(${x} ${y}) rotate(${ring(t, a, 3, 4) * 5}) scale(${k} 1)`} {...line}>
       <path d={`M-14 ${-h / 2 + 7}H${w}L${w + 4} 7L${w} ${h / 2 + 7}H-14Z`} fill="#2f2030" opacity={0.18} stroke="none" />

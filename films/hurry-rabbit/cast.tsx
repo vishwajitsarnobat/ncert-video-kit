@@ -188,7 +188,7 @@ const JEye: React.FC<{t: number; f: EyeSet; d: number; lx: number; ly: number; s
         <path transform={`rotate(${t * 620 * d})`} d="M0 0C4 -5 9 0 6 6C0 13 -11 8 -11 -1C-11 -13 5 -17 13 -9C19 -2 18 7 14 13" {...st} strokeWidth={4.5} />
       </g>
     );
-  const h = f.h * (1 - shut * 0.93);
+  const h = f.h * (1 - shut * 0.93), far = Math.max(1, Math.hypot(lx, ly)), gx = (lx / far) * Math.max(0, f.w - f.p * 0.98 - 1), gy = (ly / far) * Math.max(0, f.h - f.p * 1.05 - 1);
   return shut > 0.85 ? (
     <path d="M-19 2Q0 13 19 2" {...st} strokeWidth={6} />
   ) : (
@@ -196,9 +196,9 @@ const JEye: React.FC<{t: number; f: EyeSet; d: number; lx: number; ly: number; s
       <clipPath id={id}><ellipse rx={f.w} ry={h} /></clipPath>
       <ellipse rx={f.w} ry={h} fill="#ffffff" />
       <g clipPath={`url(#${id})`}>
-        <ellipse cx={cl(lx, -1, 1) * (f.w - f.p * 0.72)} cy={cl(ly, -1, 1) * (f.h - f.p * 0.85)} rx={f.p} ry={f.p * 1.12} fill="#33211f" />
-        <circle cx={cl(lx, -1, 1) * (f.w - f.p * 0.72) - f.p * 0.32} cy={cl(ly, -1, 1) * (f.h - f.p * 0.85) - f.p * 0.42} r={f.p * 0.34} fill="#fff" />
-        <circle cx={cl(lx, -1, 1) * (f.w - f.p * 0.72) + f.p * 0.35} cy={cl(ly, -1, 1) * (f.h - f.p * 0.85) + f.p * 0.45} r={f.p * 0.17} fill="#fff" opacity={0.8} />
+        <ellipse cx={gx} cy={gy} rx={f.p} ry={f.p * 1.12} fill="#33211f" />
+        <circle cx={gx - f.p * 0.32} cy={gy - f.p * 0.42} r={f.p * 0.34} fill="#fff" />
+        <circle cx={gx + f.p * 0.35} cy={gy + f.p * 0.45} r={f.p * 0.17} fill="#fff" opacity={0.8} />
       </g>
       <ellipse rx={f.w} ry={h} fill="none" stroke={INK} strokeWidth={5.5} />
     </g>

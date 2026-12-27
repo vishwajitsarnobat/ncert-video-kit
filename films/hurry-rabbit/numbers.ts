@@ -13,7 +13,7 @@ export const weekDays = (t: number) => (t < wd(7, 'Seven') ? (t >= wd(7, 'square
 export const ROWS = () => [
   [wd(8, 'Hop') - 0.25, wd(8, 'One') + 0.12],
   [wd(8, 'Two') - 0.18, wd(8, 'weeks', 2) + 0.32],
-  [wd(8, 'Three') - 0.12, wd(8, 'weeks', 3) + 0.42],
+  [wd(8, 'Three', 2) - 0.12, wd(8, 'weeks', 3) + 0.42],
 ];
 /** how many squares he has landed on: 7, 14, 21 */
 export const hops = (t: number) => ROWS().reduce((n, [a, b]) => n + Math.floor(7 * cl((t - a) / (b - a)) + 1e-6), 0);
@@ -23,5 +23,5 @@ export const monthRows = (t: number) => {
   return Math.floor(4 * cl((t - a) / (b - a)) + 1e-6);
 };
 /** minutes on the clock while he eats: three marks */
-export const eatMinutes = (t: number) => 3 * eio(cl((t - (wd(14, 'Three') - 0.1)) / (wd(14, 'eat') + 0.3 - wd(14, 'Three'))));
+export const eatMinutes = (t: number) => 3 * eio(cl((t - (wd(14, 'Three', 2) - 0.1)) / (wd(14, 'eat') + 0.3 - wd(14, 'Three', 2))));
 export const DAYS_IN_MONTH = 30;
