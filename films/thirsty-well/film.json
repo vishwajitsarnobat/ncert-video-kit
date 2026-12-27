@@ -1,0 +1,62 @@
+{
+ "title": "It Rained All Night. Why Is the Well Dry?",
+ "chapter": "5-eeev1-01",
+ "topic": "Groundwater",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 6.1,
+ "concepts": [
+  "Rain soaks into the soil and is stored in gaps underground as groundwater",
+  "A well is a hole that reaches down into the groundwater, and it goes dry when the water level falls below its bottom",
+  "Rain can refill groundwater only where the ground is open, not where it is covered with tiles or concrete"
+ ],
+ "mustSay": [
+  "groundwater",
+  "well",
+  "soil",
+  "soak",
+  "gaps",
+  "concrete"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.8,
+  "3": 0.6,
+  "4": 0.6,
+  "11": 0.5,
+  "13": 2.2,
+  "16": 1.2,
+  "1": 0.9,
+  "7": 1.3,
+  "9": 0.8,
+  "12": 0.8
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a funny animated mystery at a grand Indian garden hotel after rain, no vocals, 106 BPM, G major. Pizzicato strings, tuba, marimba, bansuri, light tabla. Opening sly and splashy; then pompous little hotel waltz; curious and clear in the middle; one short tender hush; busy and hopeful; a ticking thinking pause; patient, gentle rain; a held breath, then a joyful sunny ending.",
+  "dips": [
+   {
+    "from": "1:down",
+    "to": "1:end",
+    "level": 0.35
+   },
+   {
+    "from": "12:start",
+    "to": "12:quietly",
+    "level": 0.4
+   },
+   {
+    "from": "13:which",
+    "to": "13:end",
+    "level": 0.4
+   },
+   {
+    "from": "16:down",
+    "to": "17:splash",
+    "level": 0.25
+   }
+  ]
+ }
+}
