@@ -1,0 +1,40 @@
+{
+ "palette": "clear sky blue, sunny marigold yellow, coral, turquoise, crisp white, warm honey-coloured wood, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "size": "4K",
+   "rows": 2,
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "TOP ROW: figures 1 to 4. BOTTOM ROW: figures 5 to 8. The rows are well apart and no figure touches another. All eight are the same original character, an Indian boy of nine, a young kite maker, identical in size, face shape, hair and clothes in all eight drawings: a small child with childlike proportions, warm medium-brown skin, big round head, short neat glossy black hair with a side parting, both ears visible, NO glasses, bright orange cotton dungarees with two brass buttons over a crisp white short-sleeved shirt, rolled-up trouser ends, clean white canvas shoes. Nothing on him is green. Every pose is lively, like a key pose from an animated feature film. Every figure shows the whole body from hair to shoes, both feet flat on the ground.",
+   "items": [
+    {"name": "shock", "draw": "the boy facing the viewer, startled, both hands on top of his own head, elbows out wide, knees a little bent, hands EMPTY, nothing in front of his face"},
+    {"name": "explain", "draw": "the boy facing the viewer, one arm raised with the index finger pointing straight up beside his head, the other hand on his hip, hands EMPTY"},
+    {"name": "reach", "draw": "the boy turned three-quarters to the right, leaning a little forward, both arms stretched forward to the right at chest height, hands one above the other, fingers curled as if holding the upright edge of a tall picture frame, hands EMPTY"},
+    {"name": "delight", "draw": "the boy turned three-quarters to the right, bending forward from the waist with delight to look closely at something, both hands resting on his own knees, hands EMPTY"},
+    {"name": "paint", "draw": "the boy standing turned three-quarters to the right, one arm stretched forward to the right at shoulder height holding ONE long wooden paintbrush that points to the right, the other hand on his hip"},
+    {"name": "wonder", "draw": "the boy facing the viewer with a big questioning shrug, both forearms out to the sides at waist height, both open palms up, hands EMPTY"},
+    {"name": "reel", "draw": "the boy standing turned three-quarters to the right, his head tipped back a little to look up to the upper right, both hands in front of his chest holding ONE wooden kite-string reel with white cotton thread wound on it, clearly below his chin, no loose thread"},
+    {"name": "cheer", "draw": "the boy facing the viewer, cheering, both arms thrown straight up in a wide V, fists closed, both feet on the ground, hands EMPTY"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one beautiful kite maker's studio on a rooftop in a sunny old Indian city beside a river. All kites and cloths are in plain colours with no pictures, no faces and no writing.",
+   "items": [
+    {"name": "studio", "inset": 0.03, "blur": 9, "draw": "inside the airy rooftop kite studio, seen exactly straight on: tall glass walls with thin white frames, one big window in the upper right wide OPEN to the blue sky, pale old-city rooftops and a river far away behind the glass; rolls of silk in every colour on shelves and plain diamond kites hanging at the far left and far right edges only, a light coral curtain beside the open window; the smooth pale honey-wood floor fills the bottom quarter from edge to edge; the wide middle of the room is completely EMPTY, no table and no easel"},
+    {"name": "terrace", "inset": 0.03, "blur": 9, "draw": "a very wide rooftop terrace beside the studio, seen exactly straight on: a huge clear blue sky with small white clouds in the upper half, old Indian city rooftops with domes and a wide river in the distance, a high solid white wall with a row of small arches running straight across the middle from edge to edge, flower pots with marigolds and bougainvillea along the wall at the far left and far right only; the pale sandstone terrace floor fills the bottom quarter from edge to edge; the wide middle is completely EMPTY"},
+    {"name": "sky", "inset": 0.03, "blur": 9, "draw": "high up in a huge bright blue sky, big soft white clouds at the sides, the sunny old Indian city with white and honey-coloured rooftops, domes and a shining river small and far below along the bottom fifth of the picture; the middle and the top are open EMPTY sky with nothing flying"},
+    {"name": "corner", "inset": 0.03, "blur": 9, "draw": "a cosy corner of the same kite studio, seen exactly straight on at the eye level of a small child: at the far left a shelf with jars of brushes and rolls of coloured silk, at the far right a window with blue sky and white curtains, a pale turquoise wall between them; the smooth pale honey-wood floor fills the bottom third from edge to edge; the wide middle is completely EMPTY, no table, no pots on the floor"}
+   ]
+  }
+ ]
+}
