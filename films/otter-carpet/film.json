@@ -59,6 +59,21 @@
     "from": "14:She",
     "to": "14:end",
     "level": 0.2
+   },
+   {
+    "from": "2:start",
+    "to": "2:end",
+    "level": 0.65
+   },
+   {
+    "from": "8:start",
+    "to": "8:end",
+    "level": 0.65
+   },
+   {
+    "from": "15:start",
+    "to": "15:end",
+    "level": 0.5
    }
   ]
  }
