@@ -166,7 +166,7 @@ const S2: S = ({t}) => {
 const Sink: React.FC<{t: number; go: number; off: number; hit: number; thing: React.ReactNode; top: number; hatLag: number; low?: number; old?: React.ReactNode}> = ({t, go, off, hit, thing, top, hatLag, low = 0, old}) => {
   const lip = off + 0.17, x = kf(t, [[go, 560], [off - 0.12, 600], [lip, 905], [lip + 0.2, 960]], lin), deck = WL - 78 - low;
   const wet = lip + 0.12, y = t < lip ? deck : t < wet ? mix(deck, WL + 60, ((t - lip) / 0.12) ** 2) : sinkY(t, wet, hit, WL + 60, FLOOR - low), down = t > wet;
-  const v = knock(fly(t, [[go, 740, 790, 1.42], [off, 840, 790, 1.38], [wet, 960, 920, 1.35], [mix(wet, hit, 0.8), 960, 1660, 1.35], [hit, 960, 1790, 1.4], [hit + 1.2, 960, 1790, 1.55]]), t, hit, 22);
+  const v = knock(fly(t, [[go, 740, 790 - (top - 124) * 1.3, 1.42], [off, 840, 790 - (top - 124) * 1.5, 1.38], [lip, 890, 800 - (top - 124) * 1.4, 1.35], [wet, 960, 920, 1.35], [mix(wet, hit, 0.8), 960, 1660, 1.35], [hit, 960, 1790, 1.4], [hit + 1.2, 960, 1790, 1.55]]), t, hit, 22);
   const hatY = hatLag > 0.3 ? kf(t, [[wet, y - top - 250], [wet + 0.15, WL + 20], [hit + hatLag, FLOOR - low - top - 236]], lin) : 0, hatNow = hatLag > 0.3 && t > wet && t < hit + hatLag;
   return (
     <g>
@@ -217,7 +217,7 @@ const S3: S = ({t}) => {
   }
   if (t < stare) {
     const Y = t < rise ? mix(1000, 1716, pr(t, under - 0.15, heavy, (q) => 1 - (1 - q) ** 2)) : t < pop ? mix(1716, WL - PUMP_WL * 0.8 - 50, pr(t, rise, pop, (q) => q ** 1.6)) : WL - PUMP_WL * 0.8 - 50 * Math.cos((t - pop) * 7) * Math.exp(-(t - pop) * 3.2);
-    const v = knock(knock(fly(t, [[under, 960, 1200, 1.1], [heavy - 0.3, 900, 1690, 1.25], [rise, 900, 1690, 1.32], [pop - 0.05, 960, 1000, 1.1], [stare, 960, 860, 1.1]]), t, heavy, 24), t, pop, 20);
+    const v = knock(knock(fly(t, [[under, 960, 1200, 1.1], [heavy - 0.3, 900, 1690, 1.25], [rise, 900, 1690, 1.32], [pop - 0.05, 960, 872, 1.1], [stare, 960, 860, 1.1]]), t, heavy, 24), t, pop, 20);
     return (
       <g>
         <Paint />
@@ -445,9 +445,9 @@ const S8: S = ({t}) => {
     : rows === 1 ? fly(t, [[win, 760, 800, 1.55], [snail - 0.3, 790, 800, 1.6], [then, 760, 800, 1.5]])
     : rows === 2 ? knock(fly(t, [[then, 1210, 760, 1.3], [jump - 0.1, 1200, 760, 1.3], [inn, 860, 790, 1.4], [nob, 840, 800, 1.5]]), t, inn, 24)
     : fly(t, [[nob, 800, 800, 1.65], [inv, 800, 800, 1.7], [f2, 790, 790, 1.8], [83.8, 780, 780, 2]]);
-  const landed = t > inn, depth = landed ? mix(LOAD, 116, pr(t, inn, inn + 0.15)) + boing(t, inn, 0.5, 2.6) * 26 : LOAD + sn(t, 1.6) * 4;
+  const landed = t > inn, depth = landed ? mix(LOAD, 138, pr(t, inn, inn + 0.15)) + boing(t, inn, 0.5, 2.6) * 20 : LOAD + sn(t, 1.6) * 4;
   // the leap, in slow motion at the top
-  const J = cl((t - jump + 0.1) / (inn - jump + 0.1)), [fx, fy] = arc(J, 0, 1, [1500, 940], [x + 110, WL + 116 - 86], 330), hop = landed ? Math.max(0, Math.sin(cl((t - inn) / 0.55) * Math.PI)) * 150 : 0;
+  const J = cl((t - jump + 0.1) / (inn - jump + 0.1)), [fx, fy] = arc(J, 0, 1, [1500, 940], [x + 110, WL + 138 - 86], 330), hop = landed ? Math.max(0, Math.sin(cl((t - inn) / 0.55) * Math.PI)) * 150 : 0;
   const lf = kf(t, [[win + 0.55, -120], [snail - 0.25, 640], [then, 1500]], lin), droop = cl((t - snail - 0.1) / 0.6), crouch = rows === 2 ? pr(t, frog - 0.1, frog + 0.2) * (1 - pr(t, jump - 0.12, jump - 0.08)) : 0;
   const side = pr(t, inv - 0.1, inv + 0.4), cam = pr(t, f2 - 0.1, f2 + 0.3);
   return (
@@ -483,7 +483,7 @@ const S8: S = ({t}) => {
 const S9: S = ({t}) => {
   const inn = wd(9, 'comes'), wat = wd(9, 'water'), full = wd(9, 'full'), not = wd(9, 'not'), more = wd(9, 'more'), go = wd(9, 'Full', 2), glub = wd(9, 'Glub'), X = 860, off = more - 0.02, hit = glub - 0.42;
   const fill = kf(t, [[inn, 0], [wat, 0.16], [wd(9, 'boat'), 0.45], [wd(9, 'is'), 0.82], [not + 0.2, 1]], lin), sunk = t > off;
-  const y = sunk ? sinkY(t, off, hit, WL + 168, FLOOR - 4) : WL + mix(mix(116, 142, pr(t, inn - 0.35, inn)), 168, fill) + sn(t, 1.4) * 2, tilt = sunk ? mix(-3, -15, pr(t, off, hit)) : -2 - 7 * pr(t, inn - 0.35, inn) * (1 - fill) + sn(t, 1.7) * 0.8;
+  const y = sunk ? sinkY(t, off, hit, WL + 168, FLOOR - 4) : WL + mix(mix(138, 148, pr(t, inn - 0.35, inn)), 168, fill) + sn(t, 1.4) * 2, tilt = sunk ? mix(-3, -15, pr(t, off, hit)) : -2 - 7 * pr(t, inn - 0.35, inn) * (1 - fill) + sn(t, 1.7) * 0.8;
   const v = knock(fly(t, [[82.7, X, 900, 1.5], [wat, X - 20, 920, 1.62], [not, X, 920, 1.62], [off, X, 940, 1.5], [mix(off, hit, 0.85), X, 1660, 1.35], [hit, X + 90, 1770, 1.26], [91.4, X + 90, 1770, 1.34]]), t, hit, 22);
   const pour = cl((t - inn + 0.12) * 5) * (1 - pr(t, not, not + 0.3)), bail = t > wd(9, 'And') && t < not + 0.1, bk = bail ? Math.sin((t - 85) * 12) : 0;
   // the captain, the frog and the hat get off at the bottom

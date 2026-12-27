@@ -159,7 +159,7 @@ const Beams: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 /** the back edge of the marble rim in "edge": people behind it are cut off there */
-export const RIM = (x: number) => 814 + ((x - 960) / 960) ** 2 * (x < 960 ? 50 : 26);
+export const RIM = (x: number) => 814 + ((x - 960) / 960) ** 2 * (x < 960 ? 22 : 26);
 export const Behind: React.FC<{children: any}> = ({children}) => {
   const id = uid();
   let d = 'M-100 -200';

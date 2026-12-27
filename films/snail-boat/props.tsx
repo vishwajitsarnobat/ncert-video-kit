@@ -7,7 +7,7 @@ import {CREAM, INK, Txt, widthOf} from './text';
 /** a little wooden jetty over the water, its end at x */
 export const Jetty: React.FC<{x: number; bend?: number}> = ({x, bend = 0}) => (
   <g strokeLinejoin="round">
-    {[x - 90, x - 560].map((q) => <g key={q}><rect x={q} y={WL - 60} width={34} height={420} fill="url(#cWood)" stroke={OUT} strokeWidth={6} /></g>)}
+    {[x - 90, x - 560].map((q) => <g key={q}><rect x={q} y={WL - 60} width={34} height={1090} fill="url(#cWood)" stroke={OUT} strokeWidth={6} /></g>)}
     <path d={`M-200 ${WL - 76}H${x - 160}Q${x - 60} ${WL - 76} ${x} ${WL - 76 + bend}V${WL - 40 + bend}Q${x - 60} ${WL - 40} ${x - 160} ${WL - 40}H-200Z`} fill="url(#cWood)" stroke={OUT} strokeWidth={7} />
     <path d={`M-200 ${WL - 62}H${x - 24}`} stroke="#f4cf98" strokeWidth={6} opacity={0.8} />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${x - 150 - i * 170} ${WL - 74}v32`} stroke={OUT} strokeWidth={4.500} opacity={0.6} />)}
   </g>
