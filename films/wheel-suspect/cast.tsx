@@ -473,21 +473,14 @@ export const Bulb: React.FC<{x: number; y: number; s?: number; on?: number; c?: 
 );
 
 /* ---- the hill ---- */
-/** x,y = the ground at the foot of the tower; the hub is 520 s above it. ang = the blades; plate = the brass plate (0..1) */
-export const Windmill: React.FC<{t: number; x: number; y: number; s?: number; ang?: number; look?: Look; lx?: number; ly?: number; plate?: number; children?: any}> = ({t, x, y, s = 1, ang = millA(t), look = 'smile', lx = 0, ly = 0, plate = 0, children}) => (
+/** x,y = the ground at the foot of the tower; the hub is 520 s above it. ang = the blades */
+export const Windmill: React.FC<{t: number; x: number; y: number; s?: number; ang?: number; look?: Look; lx?: number; ly?: number; children?: any}> = ({t, x, y, s = 1, ang = millA(t), look = 'smile', lx = 0, ly = 0, children}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" stroke={LN} strokeWidth={6}>
     <path d="M-52 0L-24 -520H24L52 0Q0 14 -52 0Z" fill="url(#cWhite)" /><path d="M-32 -20L-14 -490" stroke="#fff" strokeWidth={12} strokeLinecap="round" /><path d="M-44 -140H44M-41 -196H41" stroke="#f27a63" strokeWidth={12} />
     <g transform="translate(0 -520)">
       <g transform={`rotate(${ang})`}>{[0, 120, 240].map((q) => <g key={q} transform={`rotate(${q})`}><path d="M-13 -30Q-44 -120 -26 -250Q-14 -372 4 -384Q18 -300 16 -170Q16 -80 13 -30Z" fill="url(#cWhite)" /><path d="M-24 -262Q-15 -366 4 -384Q11 -330 14 -256Z" fill="#f27a63" /></g>)}</g>
       <circle r={62} fill="#ffe08a" /><g stroke="none"><Mug t={t} r={58} look={look} lx={lx} ly={ly} skin="#ffcf5e" seed={0.2} /></g>
     </g>
-    {plate > 0 && (
-      <g transform={`translate(0 -312) scale(${plate * 1.07})`}>
-        <circle r={134} fill={LN} stroke="none" /><circle r={128} fill="url(#cBrass)" stroke="none" /><circle r={113} fill="none" stroke="#fff3c4" strokeWidth={5} />
-        {[30, 90, 150, 210, 270, 330].map((q) => <circle key={q} cx={Math.cos((q * Math.PI) / 180) * 120.5} cy={Math.sin((q * Math.PI) / 180) * 120.5} r={5} fill="#8a5a1c" stroke="none" />)}
-        <g stroke="none"><Txt x={0} y={-5} s={41} c="#fff6d0">source of</Txt><Txt x={0} y={-8} s={41} c="#5c3315">source of</Txt><Txt x={0} y={45} s={54} c="#fff6d0">energy</Txt><Txt x={0} y={42} s={54} c="#5c3315">energy</Txt></g>
-      </g>
-    )}
     {children}
   </g>
 );
@@ -661,6 +654,30 @@ export const Banner: React.FC<{t: number; a: P; b: P; k: number; word: string; s
       <path d={`M${xs.map((x) => `${x} ${f(x) - h / 2 + 13}`).join('L')}M${xs.map((x) => `${x} ${f(x) + h / 2 - 13}`).join('L')}`} fill="none" stroke="#7fd8ad" strokeWidth={9} />
       <clipPath id={id + 'c'}><rect x={mx - w / 2} y={my - h} width={w} height={h * 2} /></clipPath>
       <g clipPath={`url(#${id}c)`} data-word={word}>{[...word].map((ch, i) => { const cw = widthOf(ch, s), cx = X + cw / 2; X += cw; return <g key={i} transform={`translate(${cx} ${f(cx)}) rotate(${(Math.atan2(f(cx + 10) - f(cx - 10), 20) * 180) / Math.PI})`}><Txt x={0} y={s * 0.32} s={s} c="#22765a">{ch}</Txt></g>; })}</g>
+    </g>
+  );
+};
+/** a long loose cloth that the wind carries; x,y = its middle. t = the wind's own clock, limp 0..1 = no wind is left: it folds up into a small heap and the words go into the folds */
+export const Cloth: React.FC<{t: number; x: number; y: number; word: string; s?: number; k?: number; a?: number; limp?: number}> = ({t, x, y, word, s = 86, k = 1, a = 0, limp = 0}) => {
+  if (k <= 0.01) return null;
+  const tw = widthOf(word, s), W = tw + s * 1.1, h = s * 1.34, L = mix(1, 0.4, limp), n = 48, us = [...Array(n + 1)].map((_, i) => -W / 2 + (W * i) / n);
+  const f = (u: number) => Math.sin(u / 135 - t * 4.2) * 8 * (1 - limp), X = (u: number) => u * L;
+  // limp: a low mound with soft, uneven humps above and a flat side on the ground
+  const hump = (u: number) => { const q = (2 * u) / W; return (1 - q * q * q * q) * (0.62 + 0.2 * Math.sin(u / 71 + 1.2) + 0.13 * Math.sin(u / 31 + 0.5)); }, side = (u: number, d: number, g: number) => d * mix(h / 2 - g, d < 0 ? h * 0.74 * hump(u) - g * 0.8 : h * 0.16 - g * 0.6 + 3 * Math.sin(u / 45), limp);
+  const edge = (d: number, g = 0) => us.map((u) => `${X(u).toFixed(1)} ${(f(u) + side(u, d, g)).toFixed(1)}`);
+  const tail = (d: number) => { // two streamers behind each end
+    const e = (d * W) / 2, y0 = f(e), sw = (q: number) => Math.sin(q * 5 - t * 7) * 11 * (1 - limp);
+    return [-1, 1].map((v) => <path key={v} d={`M${X(e)} ${y0 + v * h * mix(0.3, 0.06, limp)}Q${X(e) + d * 20} ${y0 + v * h * mix(0.3, 0.06, limp) + sw(0.4 + v)} ${X(e) + d * mix(44, 30, limp)} ${y0 + v * h * mix(0.34, 0.1, limp) + sw(1 + v) + 8 * limp}`} fill="none" stroke="#f27a63" strokeWidth={11} strokeLinecap="round" />);
+  };
+  let U = -tw / 2;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${k})`} strokeLinejoin="round">
+      {limp > 0 && <ellipse cy={h * 0.17} rx={W * L * 0.55} ry={15} fill="#2f5a1e" opacity={0.22 * pr(limp, 0.9, 1)} />}
+      {tail(-1)}{tail(1)}
+      <path d={`M${edge(-1).join('L')}L${edge(1).reverse().join('L')}Z`} fill="#fff6d6" stroke={LN} strokeWidth={6} />
+      <path d={`M${edge(-1, 11).join('L')}M${edge(1, 11).join('L')}`} fill="none" stroke="#f27a63" strokeWidth={8} />
+      {limp > 0 && <g opacity={limp} fill="none" stroke="#d9bd86" strokeWidth={6} strokeLinecap="round">{[-0.33, -0.17, 0.04, 0.2, 0.36].map((q, i) => { const u = q * W, y0 = side(u, -1, 0), b = i % 2 ? 1 : -1; return <path key={q} d={`M${X(u)} ${y0 * 0.72}Q${X(u) + b * 30} ${y0 * 0.45} ${X(u) + b * (24 + i * 5)} ${h * 0.03}`} />; })}</g>}
+      <g data-word={word} opacity={1 - pr(limp, 0.25, 0.6)}>{[...word].map((ch, i) => { const cw = widthOf(ch, s), u = U + cw / 2; U += cw; return <g key={i} transform={`translate(${X(u)} ${f(u)}) rotate(${(Math.atan2(f(u + 10) - f(u - 10), 20) * 180) / Math.PI}) scale(${L} 1)`}><Txt x={0} y={s * 0.32} s={s} c="#5c3315">{ch}</Txt></g>; })}</g>
     </g>
   );
 };

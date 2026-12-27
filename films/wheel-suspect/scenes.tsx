@@ -3,7 +3,7 @@ import React from 'react';
 import {Glow, L, LE, Poof, Rays, Shimmer, Sparks, back, cl, ei, eio, eo, fly, kf, knock, mix, pr, rnd, sn, wd, type P, type Scene, type View} from '@kit';
 import {Pop} from './text';
 import {
-  AGAIN, Deck, Falling, Key, Balloon, Banner, Beam, Bench, Bucket, Bulb, CALM, Card, Coal, Corn, Cuffs, Cushion, Cuts, FREEZE, Fan, Flag, Flash, Gull, HAND, Heap, Horn, Iris, Kite, LN, Lamp, Lolly, MILLSTOP, Motor, Nip, Note, POWER, Paint,
+  AGAIN, Deck, Falling, Key, Balloon, Banner, Beam, Bench, Bucket, Bulb, CALM, Card, Cloth, Coal, Corn, Cuffs, Cushion, Cuts, FREEZE, Fan, Flag, Flash, Gull, HAND, Heap, Horn, Iris, Kite, LN, Lamp, Lolly, MILLSTOP, Motor, Nip, Note, POWER, Paint,
   Panels, Person, Ring, Pinwheel, Popcorn, Pot, Ribbon, Rice, Scarf, Set, Shade, Straw, Sun, Switch, Tickets, Water, WHEELSTOP, WR, WX, WY, Wheel, Wind, Windmill, Wire, airT, bump, go, handAt, knob, lin, millA, popIn,
   rim, spot, wheelA, windAt, type Look, type WheelP,
 } from './cast';
@@ -244,13 +244,13 @@ const ground = (x: number) => 960 - 200 * Math.pow(cl((x - 180) / 1250), 0.8);
 const RAIL = 118, rail = (x: number) => ground(x) - RAIL; // the cable's height
 const xsH = [...Array(28)].map((_, i) => HX - 30 - i * 60);
 const HWIRE = `M${HX} ${HY - 150}L` + xsH.map((x) => `${x} ${rail(x).toFixed(1)}`).join('L'); // from the windmill down to the fair
-const Hill: React.FC<{t: number; v: View; mill?: Look; mlx?: number; mly?: number; plate?: number; sun?: P; sl?: Look; slx?: number; sly?: number; from?: number; gold?: number; behind?: any; children?: any; blur?: number; tower?: any}> = ({t, v, mill = 'smile', mlx = -0.4, mly = 0.3, plate, sun = HSUN, sl = 'whistle', slx = 0.8, sly = -0.8, from = 0, gold = 1, behind, children, blur, tower}) => (
+const Hill: React.FC<{t: number; v: View; mill?: Look; mlx?: number; mly?: number; sun?: P; sl?: Look; slx?: number; sly?: number; from?: number; gold?: number; behind?: any; children?: any; blur?: number; tower?: any}> = ({t, v, mill = 'smile', mlx = -0.4, mly = 0.3, sun = HSUN, sl = 'whistle', slx = 0.8, sly = -0.8, from = 0, gold = 1, behind, children, blur, tower}) => (
   <Set id="hill" v={v} blur={blur}>
     <Sun t={t} x={sun[0]} y={sun[1]} r={72} look={sl} lx={slx} ly={sly} />
     {behind}
     <Shade x={HX} y={HY} w={90} />
     {[180, 480, 780, 1080, 1380].map((x) => <g key={x}><path d={`M${x} ${ground(x) + 14}V${rail(x)}`} stroke={LN} strokeWidth={17} strokeLinecap="round" /><path d={`M${x} ${ground(x) + 14}V${rail(x)}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" /></g>)}
-    <Windmill t={t} x={HX} y={HY} s={HS} look={mill} lx={mlx} ly={mly} plate={plate}>{tower}</Windmill>
+    <Windmill t={t} x={HX} y={HY} s={HS} look={mill} lx={mlx} ly={mly}>{tower}</Windmill>
     <Wire t={t} d={HWIRE} w={11} from={from} to={gold > 0 ? 1 : 0} o={gold} />
     {children}
   </Set>
@@ -289,6 +289,11 @@ const S5: React.FC<T> = ({t}) => {
 };
 
 /* 6  "Not me," says the windmill. "The wind pushes me." Aha! So the wind is a source of energy. "Nobody move!" ... the wind stops moving. */
+/* "source of energy" belongs to the wind: a long cloth that it blows in, high above the wind lines and far from the windmill. No wind, no banner: it drops limp with the kite */
+const Words: React.FC<{t: number}> = ({t}) => {
+  const a = airT(t), on = wd(6, 'wind', 2) - 0.27, k = pr(t, on, on + 0.55, eio), fall = t > CALM ? cl((t - CALM - 0.15) / 0.95) : 0, limp = eio(fall);
+  return <Cloth t={a} x={mix(200, 545, k) + 45 * fall} y={mix(230, 118, k) + 5 * sn(a, 2.3) + 862 * fall * fall} k={t < on ? 0 : mix(0.08, 1, k)} a={(1 - k) * -14 + 0.5 * sn(a, 2.9) + 10 * Math.sin(fall * 6) * (1 - fall)} word="source of energy" s={78} limp={limp} />;
+};
 const Air: React.FC<{t: number; still?: boolean}> = ({t}) => { // everything the wind carries
   const a = airT(t), w = windAt(t), fall = t > CALM && t < WHEELSTOP + 20 ? cl(t - CALM - 0.15) : 0;
   const drop = (y: number, g: number) => Math.min(g, y + 760 * fall * fall);
@@ -296,27 +301,27 @@ const Air: React.FC<{t: number; still?: boolean}> = ({t}) => { // everything the
     <g>
       <Flag t={a} x={1080} y={ground(1080) + 10} s={1.15} wind={w} c="#f27a63" h={210} /><Flag t={a + 1} x={1790} y={ground(1500) + 24} s={1.15} wind={w} c="#5cb8e8" h={210} />
       <Straw x={860 + (a - FREEZE) * 230} y={drop(500 + Math.sin(a * 3) * 40, ground(860) - 6)} s={0.95} a={fall > 0.5 ? 0 : a * 170} />
-      <Gull t={t > CALM ? t : a} x={1190 + (a - FREEZE) * 70} y={330 + sn(a, 2.5) * 14 + (t > CALM ? 30 * bump(t, CALM, CALM + 0.6) : 0)} s={0.95} fly={1} look={t > FREEZE ? 'shock' : 'smile'} lx={t > FREEZE ? -0.2 : 0.6} ly={t > FREEZE ? 0.6 : 0} />
+      <Words t={t} />
+      <Gull t={t > CALM ? t : a} x={1190 + (a - FREEZE) * 70} y={365 + sn(a, 2.5) * 14 + (t > CALM ? 30 * bump(t, CALM, CALM + 0.6) : 0)} s={0.95} fly={1} look={t > FREEZE ? 'shock' : 'smile'} lx={t > FREEZE ? -0.2 : 0.6} ly={t > FREEZE ? 0.6 : 0} />
     </g>
   );
 };
 const S6: React.FC<T> = ({t}) => {
-  const wind = wd(6, 'The', 2) - 0.1, aha = wd(6, 'Aha') - 0.1, src = wd(6, 'source') - 0.2, nob = wd(6, 'Nobody') - 0.25, ins = wd(6, 'inspector'), and = wd(6, 'And') - 0.1;
-  const v = fly(t, [[L(6) - 0.4, 1450, 480, 1.5], [wind, 1430, 470, 1.45], [wind + 0.9, 1100, 520, 1.12], [aha, 1220, 560, 1.25], [src - 0.15, 1500, 560, 2.35], [nob, 1500, 560, 2.45]]);
-  const w = fly(t, [[nob, 960, 540, 1.05], [FREEZE, 960, 540, 1.03], [ins - 0.1, 960, 540, 1.04], [ins + 0.5, 1330, 640, 2.0], [and - 0.05, 1330, 645, 2.08], [and + 0.45, 960, 560, 1.06], [LE(6) + 0.7, 960, 570, 1.1]]);
+  const wind = wd(6, 'The', 2) - 0.1, aha = wd(6, 'Aha') - 0.1, so = wd(6, 'So') - 0.05, nob = wd(6, 'Nobody') - 0.25, ins = wd(6, 'inspector'), and = wd(6, 'And') - 0.1;
+  const v = fly(t, [[L(6) - 0.4, 1450, 480, 1.5], [wind, 1430, 470, 1.45], [wind + 0.9, 1100, 520, 1.12], [aha, 1220, 560, 1.25], [so, 1210, 555, 1.25], [so + 0.5, 890, 474, 1.15], [nob, 890, 472, 1.16]]);
+  const w = fly(t, [[nob, 960, 520, 1.05], [FREEZE, 960, 520, 1.03], [ins + 0.15, 960, 520, 1.04], [ins + 0.65, 1330, 640, 2.0], [and + 0.13, 1330, 645, 2.08], [and + 0.6, 960, 535, 1.06], [LE(6) + 0.7, 960, 570, 1.1]]);
   const fall = pr(t, CALM, CALM + 0.75, lin);
   return (
     <g><Paint />
       <Cuts t={t} list={[
         [0, () => (
-          <Hill t={t} v={v} mill={t < aha && t > L(6) && !(t > wd(6, 'me') + 0.4 && t < wind) ? 'talk' : 'smile'} mlx={-0.7} mly={t > wind && t < aha ? 0 : 0.7} plate={popIn(t, src, 0.4)} behind={<Kite t={t} x={760} y={300} s={0.8} a={12} />}>
-            {t > wind - 0.3 && <Wind t={t} y0={200} y1={620} n={5} o={pr(t, wind - 0.3, wind + 0.2) * (1 - pr(t, src - 0.45, src - 0.05))} />}
-            <Nip t={t} x={1300} y={ground(1300) + 12} s={0.58} look={t > aha ? 'grin' : 'sly'} lx={0.8} ly={-0.9} up={hop(t, aha, 0.45, 80)} hat={hop(t, aha + 0.1, 0.6, 50) + 6 * sn(t, 0.4) * windAt(t)} l={t > aha ? [-130, -190] : undefined} />
-            {t > src + 0.1 && <><Sparks t={t} n={3} x={1290} y={430} w={80} h={190} c="#ffffff" r={13} /><Sparks t={t + 0.4} n={3} x={1630} y={430} w={80} h={190} c="#ffffff" r={13} /></>}
+          <Hill t={t} v={v} mill={t < aha && t > L(6) && !(t > wd(6, 'me') + 0.4 && t < wind) ? 'talk' : 'smile'} mlx={-0.7} mly={t > wind && t < aha ? 0 : 0.7} behind={<><Kite t={t} x={760} y={300} s={0.8} a={12} />{t > wind - 0.3 && <Wind t={t} y0={200} y1={620} n={5} o={pr(t, wind - 0.3, wind + 0.2)} />}</>}>
+            <Words t={t} />
+            <Nip t={t} x={1300} y={ground(1300) + 12} s={0.58} look={t > aha ? 'grin' : 'sly'} lx={t > so ? -0.9 : 0.8} ly={-0.9} up={hop(t, aha, 0.45, 80)} hat={hop(t, aha + 0.1, 0.6, 50) + 6 * sn(t, 0.4) * windAt(t)} l={t > aha ? [-130, -190] : undefined} />
           </Hill>
         )],
         [nob, () => (
-          <Hill t={t} v={w} mill={t > CALM ? 'worry' : t > FREEZE ? 'shock' : 'smile'} mlx={-0.6} mly={0.5} plate={1} sl={t > FREEZE && t < CALM + 0.6 ? 'shock' : 'whistle'} behind={<><Kite t={airT(t)} x={760} y={300 + 420 * fall * fall} s={0.8} a={12 + 60 * fall} /><Wind t={airT(t)} y0={230} y1={640} n={6} drop={fall} floor={900} o={1 - pr(t, CALM + 1.1, CALM + 1.7)} /></>}>
+          <Hill t={t} v={w} mill={t > CALM ? 'worry' : t > FREEZE ? 'shock' : 'smile'} mlx={-0.6} mly={0.5} sl={t > FREEZE && t < CALM + 0.6 ? 'shock' : 'whistle'} behind={<><Kite t={airT(t)} x={760} y={300 + 420 * fall * fall} s={0.8} a={12 + 60 * fall} /><Wind t={airT(t)} y0={230} y1={640} n={6} drop={fall} floor={900} o={1 - pr(t, CALM + 1.1, CALM + 1.7)} /></>}>
             <Air t={t} />
             <Nip t={t} x={1290} y={ground(1290) + 12} s={0.58} look={t < FREEZE ? 'flat' : t < ins ? 'sly' : 'worry'} talk={t > nob + 0.2 && t < FREEZE + 0.1} lx={t < ins ? kf(t, [[FREEZE + 0.2, -0.9], [FREEZE + 0.5, 0.9]]) : t > and + 0.3 ? -0.7 : 0} ly={t > and + 0.3 ? -0.4 : 0} l={t > nob + 0.1 && t < ins ? [-150, -175] : undefined} r={t > nob + 0.1 && t < ins ? [150, -175] : undefined} />
           </Hill>
@@ -339,7 +344,7 @@ const S7: React.FC<T> = ({t}) => {
     <g><Paint />
       <Cuts t={t} list={[
         [0, () => (
-          <Hill t={t} v={v} plate={1} mill={t > MILLSTOP - 0.5 ? 'sad' : 'worry'} mlx={0} mly={0.6} from={pr(t, wd(7, 'stops') + 0.05, wh, eio)} sl="whistle" behind={<Kite t={FREEZE} x={760} y={720} s={0.8} a={72} />}>
+          <Hill t={t} v={v} mill={t > MILLSTOP - 0.5 ? 'sad' : 'worry'} mlx={0} mly={0.6} from={pr(t, wd(7, 'stops') + 0.05, wh, eio)} sl="whistle" behind={<Kite t={FREEZE} x={760} y={720} s={0.8} a={72} />}>
             <Air t={t} />
             <Nip t={t} x={1290} y={ground(1290) + 12} s={0.58} look="worry" lx={t > mill ? 0.8 : 0} ly={t > mill ? -0.9 : 0.1} l={[-66, -128]} r={[66, -128]} />
           </Hill>
@@ -419,7 +424,7 @@ const S9: React.FC<T> = ({t}) => {
         <Coal t={t} x={300} y={984} s={0.76} />
         <Banner t={t} a={[672, 585]} b={[1462, 585]} k={pr(t, cle, cle + 0.5, eo)} word="clean energy" s={86} wind={windAt(t)} />
         {t > cle - 0.2 && [672, 1462].map((q, i) => { const y1 = i ? 830 : 925, y0 = mix(y1, 572, pr(t, cle - 0.2, cle + 0.1, eo)); return <g key={q}><path d={`M${q} ${y1}V${y0}`} stroke={LN} strokeWidth={17} strokeLinecap="round" /><path d={`M${q} ${y1}V${y0}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" /></g>; })}
-        <Windmill t={t} x={1715} y={808} s={0.7} look={t > wind ? 'grin' : 'smile'} lx={-0.6} ly={0.4} plate={0} />
+        <Windmill t={t} x={1715} y={808} s={0.7} look={t > wind ? 'grin' : 'smile'} lx={-0.6} ly={0.4} />
         {t > wind - 0.2 && <Wind t={t} y0={200} y1={420} n={3} x0={1310} o={pr(t, wind - 0.2, wind + 0.3) * (1 - pr(t, wat, wat + 0.5))} w={20} />}
         <Panels t={t} x={930} y={912} s={0.62} n={2} up={1} shine={pr(t, sun, sun + 0.4)} />
         <Water t={t} x={1310} y={985} s={0.84} ang={Math.max(0, t - L(9)) * 60} look={t > wat ? 'grin' : 'smile'} />
