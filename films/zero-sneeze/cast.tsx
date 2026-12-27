@@ -58,7 +58,7 @@ export const Kid: React.FC<{t: number; id: Id; x: number; y: number; gh: number;
       {hats?.map((h, i) => {
         if (!h) return null;
         const [cx, top, hw] = SKULL[id][i];
-        return <Hat key={i} t={t} kind={h.kind} x={cx} y={top + hw * mix(0.8, 1.28, h.pull ?? 0) - (h.up ?? 0)} s={(hw / 100) * 1.24} a={h.a ?? 0} sq={bump(h.pull ?? 0, 0, 1) * 0.2} face={h.grin} />;
+        return <Hat key={i} t={t} kind={h.kind} x={cx} y={top + hw * mix(0.8, 1.28, h.pull ?? 0) - (h.up ?? 0)} s={(hw / 100) * (1.36 + 0.2 * (h.pull ?? 0))} a={h.a ?? 0} sq={bump(h.pull ?? 0, 0, 1) * 0.2} face={h.grin} />;
       })}
       {children}
     </g>
@@ -111,7 +111,7 @@ export const Set: React.FC<{id: string; v: View; blur?: number; children?: any; 
     </g>
   );
 };
-const Slab: React.FC = () => (
+export const Slab: React.FC = () => (
   <g>
     <clipPath id="zslab"><rect x={-96} y={1012} width={2112} height={122} /></clipPath>
     <g transform={`translate(0 ${COUNTER}) scale(1 2) translate(0 -1012)`}><g clipPath="url(#zslab)"><Pic id="cafe" x={-96} y={-54} w={2112} /></g></g>
@@ -148,7 +148,7 @@ export type TM = 'proud' | 'grin' | 'glad' | 'shock' | 'sly' | 'worry' | 'warm' 
 //            open lid tilt low  brow browTilt
 const TL: Record<TM, [number, number, number, number, number, number]> = {
   proud: [1, 0.46, 0, 0, 0, 0], grin: [1, 0.24, -6, 0.2, 8, 6], glad: [0, 0, 0, 0, 8, 4], shock: [1.22, 0, 0, 0, 20, 0], sly: [1, 0.5, 9, 0.12, -3, 10], worry: [1.05, 0.1, -12, 0, 8, -16],
-  warm: [1.05, 0.16, -5, 0.14, 7, -5], innocent: [1.05, 0.26, -8, 0, 15, -7], squeeze: [0, 0, 0, 0, -6, 16], serene: [0, 0, 0, 0, 5, -3],
+  warm: [1.05, 0.12, -9, 0.14, 9, -9], innocent: [1.08, 0.1, -14, 0, 17, -14], squeeze: [0, 0, 0, 0, -6, 16], serene: [0, 0, 0, 0, 5, -3],
 };
 const DIG = '3809527416';
 export const Total: React.FC<{
@@ -167,7 +167,7 @@ export const Total: React.FC<{
         <ellipse rx={rx} ry={ry} fill="#fffdf4" />
         <g clipPath={`url(#${id + (d > 0 ? 'r' : 'l')})`}>
           <circle cx={lx * 15 - d * 2} cy={ly * 15 + 3} r={mood === 'shock' ? 14 : 19} fill="#5a3417" /><circle cx={lx * 15 - d * 2} cy={ly * 15 + 3} r={mood === 'shock' ? 9 : 12} fill="#1c1210" /><circle cx={lx * 15 - d * 2 + 6} cy={ly * 15 - 4} r={6} fill="#fff" />
-          <g transform={`rotate(${d * L[2]})`}><rect x={-60} y={-130} width={120} height={90 + 80 * L[1]} fill="#eab54d" stroke={LINE} strokeWidth={6} /></g>
+          <g transform={`rotate(${-d * L[2]})`}><rect x={-60} y={-130} width={120} height={90 + 80 * L[1]} fill="#eab54d" stroke={LINE} strokeWidth={6} /></g>
           {L[3] > 0.02 && <rect x={-60} y={40 - 80 * L[3]} width={120} height={80} fill="#eab54d" stroke={LINE} strokeWidth={5} />}
         </g>
         <ellipse rx={rx} ry={ry} fill="none" stroke={LINE} strokeWidth={6.5} />
@@ -329,7 +329,7 @@ export const Bowl: React.FC<{t: number; x: number; y: number; s?: number; c?: st
 );
 export const Pot: React.FC<{t: number; x: number; y: number; s?: number; steam?: number}> = ({t, x, y, s = 1, steam = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} stroke={LINE} strokeWidth={6} strokeLinejoin="round">
-    {steam > 0 && [-60, 0, 60].map((q, i) => { const k = (t * 0.35 + i / 3) % 1; return <path key={q} d={fluff(26 + 30 * k, 8, t, i)} transform={`translate(${q + sn(t, 3, i) * 14} ${-220 - 200 * k})`} fill="#fff" stroke="none" opacity={steam * 0.6 * Math.sin(k * 3.14)} />; })}
+    {steam > 0 && [-112, 112].map((q, i) => <path key={q} d={`M${q} -226C${q - 26} -262 ${q + 26} -290 ${q + sn(t, 2, i * 0.4) * 10} -334`} fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" opacity={steam * (0.5 + 0.25 * sn(t, 1.7, i * 0.4))} />)}
     {[-1, 1].map((d) => <path key={d} d={`M${d * 146} -150h${d * 40}v44h${d * -40}`} fill="none" strokeWidth={22} />)}{[-1, 1].map((d) => <path key={d} d={`M${d * 146} -150h${d * 40}v44h${d * -40}`} fill="none" stroke="#c98647" strokeWidth={10} />)}
     <path d="M-150 -190V-34Q-148 0 -110 0H110Q148 0 150 -34V-190Z" fill="url(#zCopper)" /><path d="M-124 -160V-46" stroke="#ffd2b4" strokeWidth={14} strokeLinecap="round" opacity={0.7} /><ellipse cy={-190} rx={150} ry={32} fill="#f7b48b" /><ellipse cy={-186} rx={132} ry={24} fill="url(#zSoup)" />
     {[0, 1, 2].map((i) => { const k = (t * 0.9 + i * 0.37) % 1; return <circle key={i} cx={-70 + i * 66} cy={-186} r={12 * k} fill="none" stroke="#ffd0a0" strokeWidth={4} opacity={1 - k} />; })}
@@ -354,7 +354,7 @@ export const Palm: React.FC<{t: number; x: number; y: number; s?: number; a?: nu
     <path d="M-66 -108H66L50 0H-50Z" fill="url(#zPot)" /><rect x={-76} y={-126} width={152} height={28} rx={9} fill="#f2886a" />
   </g>
 );
-export const Chair: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, y, s = 1, flip}) => <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill="none" strokeLinecap="round" strokeLinejoin="round">{[[LINE, 30], ['#ffffff', 19]].map(([c, w]) => <path key={w} d="M88 -10Q110 -180 84 -290Q150 -470 96 -560Q60 -620 20 -560M-70 0L-54 -270M60 0L70 -270M-40 -270Q10 -250 84 -290M-64 -120H72" stroke={c as string} strokeWidth={w as number} />)}<ellipse cx={6} cy={-280} rx={104} ry={26} fill="#fff" stroke={LINE} strokeWidth={6} /></g>;
+export const Chair: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, y, s = 1, flip}) => <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill="none" strokeLinecap="round" strokeLinejoin="round">{[[LINE, 30], ['#ffffff', 19]].map(([c, w]) => <path key={w} d="M88 -10Q110 -180 90 -286C112 -420 104 -566 6 -570C-92 -566 -100 -420 -78 -286M-44 -286C-60 -400 -44 -486 6 -490C56 -486 72 -400 56 -286M-70 0L-54 -270M60 0L70 -270M-64 -120H72" stroke={c as string} strokeWidth={w as number} />)}<ellipse cx={6} cy={-280} rx={104} ry={26} fill="#fff" stroke={LINE} strokeWidth={6} /></g>;
 /** somebody who only ever shows us a newspaper and a hat. The table edge is at y */
 export const Reader: React.FC<{t: number; x: number; y: number; s?: number; kind: number; peek?: number; paper?: string; seed?: number}> = ({t, x, y, s = 1, kind, peek = 0, paper = '#fffaf0', seed = 0}) => (
   <g transform={`translate(${x} ${y + sn(t, 3.2, seed) * 3}) scale(${s})`} stroke={LINE} strokeWidth={6} strokeLinejoin="round">
@@ -463,16 +463,17 @@ export const Stitched: React.FC<{x: number; y: number; s: number; c?: string; ch
 const finger = (d: string, w: number, k: number) => <g key={k} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={LINE} strokeWidth={w + 13} /><path d={d} stroke="#cf8f62" strokeWidth={w} /><path d={d} stroke="#e6ad82" strokeWidth={w * 0.3} opacity={0.7} transform={`translate(${-w * 0.16} ${-w * 0.16})`} /></g>;
 /** thumb rubs against two fingers: "money" */
 export const RubHand: React.FC<{t: number; x: number; y: number; s?: number; rub?: number}> = ({t, x, y, s = 1, rub = 1}) => {
-  const q = sn(t, 0.55) * 15 * rub;
+  const q = sn(t, 0.5) * 30 * rub;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <path d="M-66 210L-60 330H76L78 210Z" fill="#ffd23a" stroke={LINE} strokeWidth={8} strokeLinejoin="round" />
-      {finger('M62 70Q118 26 104 -28Q92 -62 66 -44', 40, 0)}{finger('M40 50Q96 -10 72 -76Q56 -112 30 -92', 42, 1)}
-      {finger(`M10 50Q48 -50 12 -120Q-6 -146 ${-26 + q * 0.3} ${-128 + q * 0.2}`, 44, 2)}{finger(`M-34 60Q-10 -30 -44 -96Q-56 -116 ${-66 + q * 0.2} ${-104 + q * 0.2}`, 44, 3)}
-      <path d="M-66 214C-92 120 -84 60 -40 34C0 14 66 20 82 72C96 130 92 176 78 214Q6 236 -66 214Z" fill="#cf8f62" stroke={LINE} strokeWidth={8} strokeLinejoin="round" /><path d="M-20 60Q30 40 66 76" fill="none" stroke="#a9693f" strokeWidth={6} strokeLinecap="round" />
       
-      {finger(`M-56 110Q-108 60 -104 0Q-102 -34 ${-72 - q * 0.4} ${-66 - q * 0.5}`, 46, 4)}
-      {[0, 1, 2].map((i) => { const k = (t * 0.8 + i / 3) % 1; return <g key={i} opacity={Math.sin(k * 3.14)}><Coin x={-90 + i * 50 + sn(t, 2, i) * 10} y={-160 - k * 90} r={24} turn={Math.cos(t * 5 + i)} /></g>; })}
+      {finger(`M34 60Q70 -40 26 -92Q0 -118 ${-34 + q * 0.3} ${-104 + q * 0.2}`, 46, 2)}{finger(`M-14 60Q20 -28 -22 -70Q-42 -86 ${-64 + q * 0.2} ${-74 + q * 0.2}`, 48, 3)}
+      <path d="M-66 214C-92 120 -84 60 -40 34C0 14 66 20 82 72C96 130 92 176 78 214Q6 236 -66 214Z" fill="#cf8f62" stroke={LINE} strokeWidth={8} strokeLinejoin="round" /><path d="M-20 60Q30 40 66 76" fill="none" stroke="#a9693f" strokeWidth={6} strokeLinecap="round" />
+      {finger('M58 66Q88 30 72 -2Q56 -22 38 6', 40, 1)}{finger('M70 104Q108 74 92 40Q76 18 56 44', 38, 0)}
+      {finger(`M-50 122Q-116 74 -112 14Q-108 -20 ${-78 - q * 0.4} ${-40 - q * 0.5}`, 48, 4)}
+      <path d="M-73 190C-84 160 -80 132 -66 108C-40 100 -10 110 6 150L-10 206Z" fill="#cf8f62" /><path d="M-14 104Q14 134 4 176" fill="none" stroke="#a9693f" strokeWidth={6} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => { const k = (t * 0.8 + i / 3) % 1; return <g key={i} opacity={Math.sin(k * 3.14)}><Coin x={-90 + i * 50 + sn(t, 2, i) * 10} y={-150 - k * 90} r={24} turn={Math.cos(t * 5 + i)} /></g>; })}
     </g>
   );
 };
