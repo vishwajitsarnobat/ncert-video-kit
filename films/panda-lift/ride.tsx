@@ -112,18 +112,18 @@ export const henAt = (j: number, t: number): (HenP & {inn: boolean; out?: boolea
 };
 
 /* ---- one elephant ---- */
-export const sprawl = (t: number) => pr(t, wd(9, 'left') + 0.85, wd(9, 'left') + 1.7, back) * (1 - pr(t, LE(10) + 0.05, LE(10) + 0.3));
+export const sprawl = (t: number) => pr(t, wd(9, 'left') + 0.85, wd(9, 'left') + 1.7, back) * (1 - pr(t, L(11) + 0.6, L(11) + 0.8));
 export const eleAt = (t: number): (EleP & {inn: boolean}) | null => {
   if (t < MORE[0] + 0.35) return null;
   const very = wd(4, 'very'), but = wd(4, 'But'), only = wd(4, 'Only'), gone = t > OUTELE - 0.6;
   if (t < POPIN + 0.45 || gone) {
     const q = gone ? 1 - pr(t, OUTELE - 0.55, OUTELE - 0.1, eio) : pr(t, POPIN - 0.14, POPIN + 0.26, back);
-    let fx = kf(t, [[MORE[0] + 0.35, 1230], [OH, 830], [wd(4, 'elephant'), 610], [very, 470], [wd(4, 'big') + 0.4, 300], [but - 0.2, 262]]);
+    let fx = kf(t, [[MORE[0] + 0.35, 1180], [OH, 790], [wd(4, 'elephant') + 0.1, 640], [very - 0.1, 400], [wd(4, 'big') + 0.4, 290], [but - 0.2, 262]]);
     if (gone) fx = kf(t, [[OUTELE - 0.5, 262], [OUTELE, 450], [OUTELE + 1, 1010]]);
     const push = t > very && t < but + 0.3 ? Math.max(0, sn(t, 0.55)) : t > wd(4, 'Five') && t < POPIN ? Math.max(0, sn(t, 0.42)) : 0, pinch = gone ? bump(t, OUTELE - 0.5, OUTELE + 0.45) : pr(t, very - 0.3, very + 0.5) * (1 - q);
     fx -= push * 12;
     const walk = gone ? bump(t, OUTELE - 0.4, OUTELE + 1.1) : 1 - pr(t, wd(4, 'big'), but);
-    const tip: P = gone ? [kf(t, [[OUTELE - 0.6, 150], [OUTELE + 1, 860]]), -190] : [kf(t, [[MORE[0] + 0.35, 900], [OH, 400], [OH + 0.28, 206], [OH + 0.5, 78], [OH + 0.75, 160], [very, 150], [but, 96], [only, 96], [only + 0.45, 120], [wd(4, 'Five') - 0.35, 120], [wd(4, 'Five'), 170]]), kf(t, [[OH, -240], [OH + 0.28, -262], [OH + 0.5, -252], [OH + 0.75, -262], [very, -215], [but, -190], [only, -190], [only + 0.45, -520], [wd(4, 'Five') - 0.35, -520], [wd(4, 'Five'), -176]])];
+    const tip: P = gone ? [kf(t, [[OUTELE - 0.6, 150], [OUTELE + 1, 860]]), -190] : [kf(t, [[MORE[0] + 0.35, 900], [OH, 430], [OH + 0.26, 322], [OH + 0.52, 212], [OH + 0.8, 300], [very, 170], [but, 96], [only, 96], [only + 0.45, 120], [wd(4, 'Five') - 0.35, 120], [wd(4, 'Five'), 170]]), kf(t, [[OH, -230], [OH + 0.26, -116], [OH + 0.52, -286], [OH + 0.8, -130], [very, -205], [but, -190], [only, -190], [only + 0.45, -520], [wd(4, 'Five') - 0.35, -520], [wd(4, 'Five'), -176]])];
     const proud = bump(t, only, wd(4, 'Five') + 0.1);
     return {hx: mix(fx, 270, gone ? 0 : q), hy: mix(-392 - 16 * push, -424, q), bx: mix(fx + 232, 290, q), rx: mix(262, 216, q), pinch, legs: 1 - cl(q * 1.3), walk, tip, dir: t > only && t < wd(4, 'Five') && !gone ? 180 + 70 * proud : 180, feel: gone ? 'happy' : t > only ? 'laugh' : t > but ? 'worry' : t > very ? 'squint' : 'happy', lx: -0.7, ly: t > but && t < only ? -0.2 : 0.2, ears: pinch * -0.5 + proud * Math.abs(sn(t, 0.5)), tailOut: 1 - cl(q * 1.4), push, puff: 0.5 * push * pinch, open: t > only && !gone ? 0.35 : 0, smile: t > very && t < only ? 0.05 : 0.3, sway: gone ? 0 : 4 * boing(t, POPIN, 2, 4), inn: gone ? t < OUTELE : t >= POPIN, stubs: q > 0.6};
   }
@@ -145,7 +145,7 @@ export const eleAt = (t: number): (EleP & {inn: boolean}) | null => {
   if (t > wd(9, 'How')) { e.feel = 'calm'; e.lx = -0.2; }
   const z = sprawl(t);
   if (z > 0) { e.hx = mix(270, -40, z); e.hy = mix(-424, -322, z); e.bx = mix(290, 118, z); e.by = mix(-232, -196, z); e.rx = mix(216, 330, z); e.ry = mix(218, 104, z); e.tip = [mix(150, -176, z), mix(-182, -200 + sn(t, 2.4) * 5, z)]; e.stubs = z < 0.4; e.lx = -0.9; e.ly = 0.3; e.feel = t > TWO ? 'happy' : 'shut'; e.a = -6 * z; e.ears = 0.3 * z; }
-  if (t > L(11)) { e.lx = 0.2; e.ly = 0; e.feel = 'laugh'; e.open = 0.3; e.tip = [130, mix(-190, -500, pr(t, wd(11, 'Ding'), wd(11, 'top')))]; e.dir = 180 + 62 * pr(t, wd(11, 'Ding'), wd(11, 'top')); e.sway = 4 * sn(t, 0.7); }
+  if (t > L(11) + 0.8) { e.lx = 0.2; e.ly = 0; e.feel = 'laugh'; e.open = 0.3; e.tip = [130, mix(-190, -500, pr(t, wd(11, 'Ding'), wd(11, 'top')))]; e.dir = 180 + 62 * pr(t, wd(11, 'Ding'), wd(11, 'top')); e.sway = 4 * sn(t, 0.7); }
   return {...e, inn: true};
 };
 
@@ -165,8 +165,8 @@ export const antAt = (t: number): (AntP & {inn: boolean}) | null => {
     if (t > AH[0]) { q.feel = 'shock'; q.lx = 1; }
     if (t > CHOO) { const k = 1 - pr(t, CHOO + 0.8, CHOO + 1.2); q.rot = -62 * k + 6 * Math.sin(t * 40) * k; q.feel = k > 0.05 ? 'squint' : 'calm'; q.arms = k; q.x += 6 * k; }
     if (t > wd(8, 'Seven') - 0.2) { q.feel = 'happy'; q.sit = false; q.arms = 0.6; }
-  } else if (t < OUTANT + 1.5 && t >= OUTANT - 0.42) { const k = pr(t, OUTANT - 0.4, OUTANT + 0.45, lin); q.x = mix(-250, 1010, k); q.walk = 2; q.flip = true; q.y = 0; q.feel = 'laugh'; q.arms = 0.7; q.open = 0.5; if (k >= 1) { q.walk = 0; q.flip = false; } }
-  else if (t >= OUTANT + 1.5) { q.x = 1010; q.feel = t > wd(12, 'Who') ? 'shock' : 'happy'; q.lx = 0; q.ly = t > wd(12, 'Who') ? -1 : 0; q.arms = 0; }
+  } else if (t < OUTANT + 1.5 && t >= OUTANT - 0.42) { const k = pr(t, OUTANT - 0.4, OUTANT + 0.45, lin); q.x = mix(-250, 850, k); q.walk = 2; q.flip = true; q.y = 0; q.feel = 'laugh'; q.arms = 0.7; q.open = 0.5; if (k >= 1) { q.walk = 0; q.flip = false; } }
+  else if (t >= OUTANT + 1.5) { q.x = 850; q.feel = t > wd(12, 'Who') ? 'shock' : 'happy'; q.lx = 0; q.ly = t > wd(12, 'Who') ? -1 : 0; q.arms = 0; }
   else {
     const p = pr(t, now, now + 0.7), sit = arc(t, now + 0.72, wd(8, 'seat') - 0.02, [e.tip[0] + 30, e.tip[1] - 21], seatP(3), 58), hop0 = wd(9, 'left') + 0.25;
     q.lx = 0.3; q.ly = 0; q.sit = true; void p;
@@ -181,14 +181,14 @@ export const antAt = (t: number): (AntP & {inn: boolean}) | null => {
 };
 
 /* ---- the sums on little flags ---- */
-const FX = [-352, -240, -128, -16, 96], FY = -318;
-const row = (q: string[], at: number[], b: number, hands: P[], y = FY): FlagP[] => q.map((s, i) => ({q: s, hand: hands[i], at: [FX[i], y], a: at[i], b, c: i % 2 ? '#3f8fdb' : '#e8604c'}));
+const FX = [-368, -270, -172, -74, 24], FY = -352;
+const row = (q: string[], at: number[], b: number, hands: P[], y = FY): FlagP[] => q.map((s, i) => ({q: s, hand: hands[i], at: [FX[i], y], a: at[i], b, w: 92, c: i % 2 ? '#3f8fdb' : '#e8604c'}));
 const SH: P[] = [0, 1, 2, 3, 4].map((i) => [SEAT[i] + (i < 3 ? -44 : -46), TOP - 62] as P);
 export const flagsAt = (t: number): FlagP[] => [
   ...row(['3', '+', '2', '=', '5'], [wd(3, 'Three'), wd(3, 'and'), wd(3, 'two', 2), wd(3, 'make'), wd(3, 'five', 1)], L(4) - 0.12, SH),
-  ...row(['5', '+', '1', '=', '6'], [wd(4, 'Five'), wd(4, 'and'), wd(4, 'one', 3), wd(4, 'make'), wd(4, 'six')], L(5) - 0.15, SH.map((p, i) => [p[0] - [10, 15, 20, 18, 28][i], p[1]] as P)),
-  ...row(['6', '+', '1', '=', '7'], [wd(6, 'Six'), wd(6, 'and'), wd(6, 'one', 3), wd(6, 'make'), wd(6, 'seven')], wd(6, 'ant', 3) + 0.4, SH),
-  ...(t < L(8) ? [] : row(['7', '−', '2', '=', '5'], [wd(8, 'Seven'), wd(8, 'take'), wd(8, 'two', 2), wd(8, 'Five'), wd(8, 'Five') + 0.08], wd(8, 'Now') - 0.05, [SH[0], SH[1], SH[2], [132, -262], [168, -262]])),
+  ...row(['5', '+', '1', '=', '6'], [wd(4, 'Five'), wd(4, 'and'), wd(4, 'one', 3), wd(4, 'make'), wd(4, 'six')], wd(5, 'six') + 0.35, SH.map((p, i) => [p[0] - [10, 15, 20, 18, 28][i], p[1]] as P)),
+  ...row(['6', '+', '1', '=', '7'], [wd(6, 'Six'), wd(6, 'and'), wd(6, 'one', 3), wd(6, 'make'), wd(6, 'seven')], wd(6, 'the', 1) + 0.05, SH),
+  ...(t < L(8) ? [] : row(['7', '−', '2', '=', '5'], [wd(8, 'Seven'), wd(8, 'take'), wd(8, 'two', 2), wd(8, 'Five'), wd(8, 'Five') + 0.08], wd(8, 'Now') + 0.08, [SH[0], SH[1], SH[2], [SEAT[2] + 42, TOP - 58], [128, -262]])),
 ];
 
 /* ---- the panda ---- */
@@ -227,14 +227,14 @@ export const IraAt: React.FC<{t: number}> = ({t}) => {
 /* ---- all together ---- */
 export type Spot = {x: number; y: number; s: number};
 export const at = (q: Spot, x: number, y: number): P => [q.x + x * q.s, q.y + y * q.s];
-export const Ride: React.FC<{t: number; q: Spot; panda?: PandaP | null; hanging?: PandaP | null; seats?: boolean; view?: any; cables?: boolean; shadow?: boolean; rot?: number; extra?: any; flags?: boolean; glow?: number; topFront?: any; noIra?: boolean}> = ({t, q, panda, hanging, seats = true, view, cables, shadow, rot = 0, extra, flags = true, glow, topFront}) => {
+export const Ride: React.FC<{t: number; q: Spot; panda?: PandaP | null; hanging?: PandaP | null; seats?: boolean; view?: any; cables?: boolean; shadow?: boolean; rot?: number; extra?: any; flags?: boolean; glow?: number; topFront?: any; noIra?: boolean; drumBack?: boolean}> = ({t, q, panda, hanging, seats = true, view, cables, shadow, rot = 0, extra, flags = true, glow, topFront, drumBack}) => {
   const hens = [0, 1].map((j) => henAt(j, t)), frogs = [0, 1, 2].map((i) => frogAt(i, t)), e = eleAt(t), a = antAt(t), shy = ahAt(t), w = wheelAt(t);
   const pack = (o: any) => { const {inn, out, ...r} = o; void inn; void out; return r; };
   const early = (f: any) => f && f.x > 430; // still outside: in front of the frame
   const F = (i: number) => frogs[i] && <Frog key={'f' + i} t={t} i={i} {...pack(frogs[i])} tag={frogs[i]!.inn ? 'frog' + i : undefined} />, Hn = (j: number) => hens[j] && !hens[j]!.out && <Hen key={'h' + j} t={t} i={j} {...pack(hens[j])} tag={hens[j]!.inn ? 'hen' + j : undefined} />;
   const El = e && <Elephant t={t} {...pack(e)} tag={e.inn ? 'elephant' : undefined} />, antFront = a && <Ant t={t} {...pack(a)} tag={a.inn ? 'ant' : undefined} />;
   return (
-    <Lift t={t} x={q.x} y={q.y} s={q.s} rot={rot + shy * 1.2 * Math.sin(t * 30) * 0.3} {...bendAt(t)} door={doorAt(t)} wheel={w} hatch={hatchAt(t)} lever={leverAt(t)} seats={seats ? seatsAt(t) : () => ({k: 0})} view={view} cables={cables} shadow={shadow} glow={glow}
+    <Lift t={t} x={q.x} y={q.y} s={q.s} rot={rot + shy * 1.2 * Math.sin(t * 30) * 0.3} {...bendAt(t)} door={doorAt(t)} wheel={w} hatch={hatchAt(t)} lever={leverAt(t)} seats={seats ? seatsAt(t) : () => ({k: 0})} view={view} cables={cables} shadow={shadow} glow={glow} drumBack={drumBack}
       lamp={Math.max(bump(t, wd(9, 'Ding') - 0.05, wd(9, 'Ding') + 1), bump(t, wd(11, 'Ding') - 0.05, wd(11, 'Ding') + 1), bump(t, L(2) - 0.35, L(2) + 0.6))}
       ira={<IraAt t={t} />}
       guests={<>{El}{[0, 1, 2].map((i) => !early(frogs[i]) && F(i))}{[0, 1].map((j) => !early(hens[j]) && Hn(j))}{flags && flagsAt(t).map((f, i) => <Flag key={i} t={t} {...f} />)}{!early(a) && antFront}{extra}</>}

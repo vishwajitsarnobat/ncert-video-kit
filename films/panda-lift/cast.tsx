@@ -53,6 +53,7 @@ export const Paint: React.FC = () => (
     <G2 id="ele" c={['#c9c6e6', '#a09cc9', '#7571a4']} /><G2 id="ele2" c={['#d7d3ef', '#b3afd8', '#8c88bb']} /><G2 id="ear" c={['#ffd0d6', '#f3a3b3', '#d98199']} />
     <G2 id="ant" c={['#e2664c', '#a8322c', '#6d1c22']} /><V2 id="whale" c={['#8fd4f5', '#4f9fe0', '#3577c4']} /><V2 id="wbelly" c={['#ffffff', '#dff2fb', '#b5dcf0']} />
     <V2 id="sky" c={['#5fb4ea', '#a5daf5', '#dff4fb']} /><V2 id="sea" c={['#3f9fd2', '#58c6d3', '#8fe0d8']} /><V2 id="shaft" h c={['#e6dccb', '#fffaf0', '#fffdf7', '#efe5d3']} />
+    <linearGradient id="leg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#a39fce" stopOpacity="0" /><stop offset=".55" stopColor="#a5a1d0" /><stop offset="1" stopColor="#b7b3dc" /></linearGradient>
     <radialGradient id="spot"><stop offset="0" stopColor="#fffbd0" stopOpacity=".95" /><stop offset=".6" stopColor="#fff2a0" stopOpacity=".45" /><stop offset="1" stopColor="#fff2a0" stopOpacity="0" /></radialGradient>
     <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fffbd0" stopOpacity=".85" /><stop offset="1" stopColor="#fffbd0" stopOpacity=".12" /></linearGradient>
   </defs>
@@ -228,7 +229,8 @@ export const Hen: React.FC<HenP & {t: number; i: number; tag?: string}> = ({t, i
 /* ---- the elephant. Everything in the lift's own coordinates: 0,0 is the middle of the lift floor ---- */
 export type EleP = {hx: number; hy: number; bx: number; by?: number; rx: number; ry?: number; pinch?: number; legs?: number; walk?: number; tip: P; dir?: number; feel?: Feel; lx?: number; ly?: number; open?: number; ears?: number; puff?: number; a?: number; tailOut?: number; push?: number; stubs?: boolean; smile?: number; sway?: number};
 /** where the trunk ends, and which way it points (degrees; 180 = to the left) */
-export const Trunk: React.FC<{p0: P; tip: P; dir: number; w0?: number; w1?: number; sag?: number}> = ({p0, tip, dir, w0 = 78, w1 = 40, sag = 1}) => {
+export const Trunk: React.FC<{p0: P; tip: P; dir: number; w0?: number; w1?: number; sag?: number}> = ({p0, tip, dir, w0: wa = 78, w1: wb = 40, sag = 1}) => {
+  const long = cl((Math.hypot(tip[0] - p0[0], tip[1] - p0[1]) - 260) / 300), w0 = wa + 16 * long, w1 = wb + 12 * long;
   const g = (dir * Math.PI) / 180, far = Math.hypot(tip[0] - p0[0], tip[1] - p0[1]), q = tube(p0, [p0[0] - 6, p0[1] + far * 0.5 * sag], [tip[0] - Math.cos(g) * far * 0.42, tip[1] - Math.sin(g) * far * 0.42], tip, w0, w1), N = q.c.length - 1;
   return (
     <g>
@@ -243,11 +245,11 @@ export const Elephant: React.FC<EleP & {t: number; tag?: string}> = ({t, tag, hx
   // the body is squeezed where it goes through the door, at x = 430
   const top: string[] = [], bot: string[] = [], N = 40, br = 1 + sn(t, 3.1) * 0.008 + puff * 0.12;
   for (let i = 0; i <= N; i++) {
-    const g = Math.PI * (1 - i / N), x = bx + Math.cos(g) * rx * br, h = Math.pow(Math.sin(g), 0.86) * ry * br * (1 - pinch * 0.34 * Math.exp(-(((x - 430) / 74) ** 2)) + pinch * 0.1 * Math.exp(-(((x - 570) / 90) ** 2)));
-    top.push(`${x.toFixed(1)} ${(by - h).toFixed(1)}`); bot.push(`${x.toFixed(1)} ${(by + h).toFixed(1)}`);
+    const g = Math.PI * (1 - i / N), x = bx + Math.cos(g) * rx * br, h0 = Math.pow(Math.sin(g), 0.86) * ry * br, h = h0 * (1 - pinch * 0.4 * Math.exp(-(((x - 440) / 62) ** 2)) + pinch * 0.12 * Math.exp(-(((x - 570) / 90) ** 2)));
+    top.push(`${x.toFixed(1)} ${(by - h).toFixed(1)}`); bot.push(`${x.toFixed(1)} ${(by + h + (h0 - h) * 0.65).toFixed(1)}`);
   }
   const body = 'M' + top.join('L') + 'L' + bot.reverse().join('L') + 'Z', fl = sn(t, 2.3) * 5 + ears * 26;
-  const leg = (x: number, k: number, far: number) => { const st = Math.sin(t * 7 + k * Math.PI) * walk, yy = Math.min(0, -Math.max(0, st) * 26); return <g key={x + '_' + k} opacity={cl(legs * 3)} transform={`translate(${x + st * 14} ${yy})`}><path d={`M-44 ${by + ry * 0.35}V-14Q-44 0 0 0Q44 0 44 -14V${by + ry * 0.35}Z`} fill={far ? '#8480b4' : 'url(#ele)'} {...S} />{[-22, 0, 22].map((q) => <path key={q} d={`M${q - 10} -3q10 -17 20 0Z`} fill="#fff3e0" stroke={INK} strokeWidth={3} />)}</g>; };
+  const leg = (x: number, k: number, far: number) => { const st = Math.sin(t * 7 + k * Math.PI) * walk, yy = Math.min(0, -Math.max(0, st) * 26); return <g key={x + '_' + k} opacity={cl(legs * 3)} transform={`translate(${x + st * 14} ${yy})`}><path d={`M-44 ${by + ry * (far ? 0.35 : 0.5)}Q-50 -60 -46 -14Q-44 0 0 0Q44 0 46 -14Q50 -60 44 ${by + ry * (far ? 0.35 : 0.5)}Z`} fill={far ? '#8480b4' : 'url(#leg)'} /><path d={`M-47 ${far ? by + ry * 0.4 : -84}Q-49 -50 -46 -14Q-44 0 0 0Q44 0 46 -14Q49 -50 47 ${far ? by + ry * 0.4 : -84}`} fill="none" {...S} />{[-22, 0, 22].map((q) => <path key={q} d={`M${q - 10} -3q10 -17 20 0Z`} fill="#fff3e0" stroke={INK} strokeWidth={3} />)}</g>; };
   return (
     <g data-in={tag}>
       {tailOut > 0.02 && <g transform={`translate(${bx + rx * br - 12} ${by - 40}) rotate(${sn(t, 0.7) * 22 * (1 + push)})`}><path d="M0 0Q50 6 62 62" fill="none" stroke={INK} strokeWidth={19} strokeLinecap="round" /><path d="M0 0Q50 6 62 62" fill="none" stroke="#a09cc9" strokeWidth={10} strokeLinecap="round" /><path d="M50 58Q66 100 80 60Z" fill="#4c4676" {...S} /></g>}
@@ -256,7 +258,7 @@ export const Elephant: React.FC<EleP & {t: number; tag?: string}> = ({t, tag, hx
       <ellipse cx={bx - rx * 0.05} cy={by + ry * 0.35} rx={rx * 0.6} ry={ry * 0.5} fill="#cfcbea" opacity={0.35} />
       {pinch > 0.05 && [-1, 1].map((d) => <path key={d} d={`M404 ${by + d * ry * 0.4}q26 ${d * 26} 56 0`} fill="none" stroke="#6f6a9c" strokeWidth={5} strokeLinecap="round" opacity={pinch} />)}
       {legs > 0 && leg(bx - rx * 0.62, 1, 0)}{legs > 0 && leg(bx + rx * 0.5, 0, 0)}
-      {stubs && legs < 0.5 && [-1, 1].map((d) => <g key={d} transform={`translate(${bx + d * 84} ${-46 + sn(t, 1.6, d * 0.2) * 4})`}><path d="M-46 -40C-50 10 -46 34 0 36C46 34 50 10 46 -40Z" fill="url(#ele2)" {...S} /><ellipse cy={16} rx={26} ry={14} fill="#f3a3b3" opacity={0.75} />{[-26, 0, 26].map((q) => <path key={q} d={`M${q - 11} 33q11 -18 22 0Z`} fill="#fff3e0" stroke={INK} strokeWidth={3} />)}</g>)}
+      {stubs && legs < 0.5 && [-1, 1].map((d) => <g key={d} transform={`translate(${bx + d * 84} ${-46 + sn(t, 1.6, d * 0.2) * 4})`}><path d="M-46 -48C-52 10 -46 34 0 36C46 34 52 10 46 -48Q0 -66 -46 -48Z" fill="url(#leg)" /><path d="M-45 -52C-52 10 -46 34 0 36C46 34 52 10 45 -52" fill="none" {...S} /><ellipse cy={16} rx={26} ry={14} fill="#f3a3b3" opacity={0.75} />{[-26, 0, 26].map((q) => <path key={q} d={`M${q - 11} 33q11 -18 22 0Z`} fill="#fff3e0" stroke={INK} strokeWidth={3} />)}</g>)}
       <g transform={`translate(${hx} ${hy}) rotate(${a + sway})`}>
         {[-1, 1].map((d) => <g key={d} transform={`translate(${d * 82} -24) scale(${d} 1) rotate(${fl * -1})`}><path d="M0 -52C44 -104 118 -84 124 -14C128 52 80 98 34 82C10 74 -8 40 -8 0Z" fill="url(#ele)" {...S} strokeWidth={6} /><path d="M18 -40C48 -76 98 -62 102 -10C104 38 70 72 38 60C20 52 10 24 10 -4Z" fill="url(#ear)" /></g>)}
         <path d="M0 -118C70 -120 112 -72 108 -12C104 44 64 78 0 78C-64 78 -104 44 -108 -12C-112 -72 -70 -120 0 -118Z" fill="url(#ele2)" {...S} strokeWidth={6} />
@@ -344,10 +346,13 @@ export const Stool: React.FC<{i: number; k?: number; lit?: number; sq?: number}>
     </g>
   </g>
 );
-export type LiftP = Bend & {t: number; x: number; y: number; s?: number; door?: number; wheel: WheelP; hatch?: number; lever?: number; seats?: (i: number) => {k?: number; lit?: number; sq?: number}; ira?: any; panda?: any; onRoof?: any; view?: any; guests?: any; front?: any; glow?: number; lamp?: number; rot?: number; cables?: boolean; shadow?: boolean; bounce?: number};
-export const Lift: React.FC<LiftP> = ({t, x, y, s = 1, b = 0, br = 0, door = 0, wheel, hatch = 0, lever = 0, seats = () => ({}), ira, panda, onRoof, view, guests, front, glow = 0, lamp = 0, rot = 0, cables = true, shadow, bounce = 0}) => {
+export type LiftP = Bend & {t: number; x: number; y: number; s?: number; door?: number; wheel: WheelP; hatch?: number; lever?: number; seats?: (i: number) => {k?: number; lit?: number; sq?: number}; ira?: any; panda?: any; onRoof?: any; view?: any; guests?: any; front?: any; glow?: number; lamp?: number; rot?: number; cables?: boolean; shadow?: boolean; bounce?: number; drumBack?: boolean};
+export const Lift: React.FC<LiftP> = ({t, x, y, s = 1, b = 0, br = 0, door = 0, wheel, hatch = 0, lever = 0, seats = () => ({}), ira, panda, onRoof, view, guests, front, glow = 0, lamp = 0, rot = 0, cables = true, shadow, bounce = 0, drumBack}) => {
   const id = uid(), q = {b, br}, up = (k: number) => -H - b * 34 * Math.cos((k * Math.PI) / 2), roof = [...Array(15)].map((_, i) => { const k = i / 7 - 1; return `${(k * W).toFixed(1)} ${up(k).toFixed(1)}`; });
   const room = `M${wall(-1, 0, -H, q)}L${roof.join('L')}L${wall(1, -H, 0, q)}Z`, R = up(0) + H;
+  const side = (d: number) => [[INK, 32], ['#efc055', 21], ['#fff0b0', 6]].map(([c, w]) => <path key={w + '_' + d} fill="none" stroke={c as string} strokeWidth={w as number} strokeLinejoin="round" d={`M${d < 0 ? wall(-1, 4, -H, q) : wall(1, -DOOR, -H, q, 5)}`} />);
+  const drum = <><g transform={`translate(${wallX(1, -DOOR, q)} ${-DOOR - 6}) rotate(${door * 500})`}><circle r={27} fill="url(#brass)" {...S} /><path d="M-13 0H13M0 -13V13" stroke={INK} strokeWidth={4.5} strokeLinecap="round" /></g>
+    <g transform={`translate(${wallX(1, -DOOR - 60, q)} ${-DOOR - 62})`}><circle r={17} fill={lamp > 0.05 ? '#fff28a' : '#e9d9b0'} {...S} strokeWidth={4.5} />{lamp > 0.05 && <circle r={70} fill="url(#spot)" opacity={lamp} />}</g></>;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
       {shadow && <ellipse cx={-90} cy={48} rx={600} ry={24} fill="#7d6f8f" opacity={0.28} />}
@@ -364,18 +369,20 @@ export const Lift: React.FC<LiftP> = ({t, x, y, s = 1, b = 0, br = 0, door = 0, 
         <path d={`M-600 -14H600V20H-600Z`} fill="#e9b98c" /><path d="M-600 -14H600" stroke={INK} strokeWidth={4} />
         {glow > 0 && <path d={room} fill="#fff6c0" opacity={glow * 0.5} />}
       </g>
+      {/* the edge of the doorway, seen when the shutter is up */}
+      <g fill="none"><path d={`M${wall(1, 0, -H, q)}`} stroke={INK} strokeWidth={20} /><path d={`M${wall(1, 0, -H, q)}`} stroke="#d9a03c" strokeWidth={10} /></g>
       {[0, 1, 2, 3, 4, 5].map((i) => <Stool key={i} i={i} {...seats(i)} />)}
+      {drumBack && <>{side(1)}{drum}</>}
       {guests}
       {/* the glass in front, very light */}
       <g clipPath={`url(#${id})`}><path d="M-420 -200L-250 -600H-190L-420 -60ZM250 0L500 -590V-430L320 0Z" fill="#fff" opacity={0.16} /></g>
       {/* floor slab */}
       <path d={`M${-W - 26} 2H${W + 26}V26Q${W + 26} 44 ${W + 4} 44H${-W - 4}Q${-W - 26} 44 ${-W - 26} 26Z`} fill="url(#coral)" {...S} strokeWidth={6} /><path d={`M${-W - 22} 9H${W + 22}`} stroke="#ffe39a" strokeWidth={6} />{[...Array(9)].map((_, i) => <circle key={i} cx={-400 + i * 100} cy={27} r={6.5} fill="url(#brass)" stroke={INK} strokeWidth={3} />)}
       {/* the frame: left wall, and the right wall above the door */}
-      {[[INK, 32], ['#efc055', 21], ['#fff0b0', 6]].map(([c, w]) => <g key={w} fill="none" stroke={c as string} strokeWidth={w as number} strokeLinejoin="round"><path d={`M${wall(-1, 4, -H, q)}`} /><path d={`M${wall(1, -DOOR, -H, q, 5)}`} /></g>)}
+      {side(-1)}{!drumBack && side(1)}
       {/* the door: a striped shutter that rolls up into a brass drum */}
       {door < 0.99 && <g fill="none"><path d={`M${wall(1, -DOOR, -DOOR * door, q)}`} stroke={INK} strokeWidth={34} /><path d={`M${wall(1, -DOOR, -DOOR * door, q)}`} stroke="#fff3e2" strokeWidth={23} /><path d={`M${wall(1, -DOOR, -DOOR * door, q)}`} stroke="#ec6350" strokeWidth={23} strokeDasharray="22 22" strokeDashoffset={DOOR * door} /></g>}
-      <g transform={`translate(${wallX(1, -DOOR, q)} ${-DOOR - 6}) rotate(${door * 500})`}><circle r={27} fill="url(#brass)" {...S} /><path d="M-13 0H13M0 -13V13" stroke={INK} strokeWidth={4.5} strokeLinecap="round" /></g>
-      <g transform={`translate(${wallX(1, -DOOR - 60, q)} ${-DOOR - 62})`}><circle r={17} fill={lamp > 0.05 ? '#fff28a' : '#e9d9b0'} {...S} strokeWidth={4.5} />{lamp > 0.05 && <circle r={70} fill="url(#spot)" opacity={lamp} />}</g>
+      {!drumBack && drum}
       {front}
       {/* the roof with its scalloped edge */}
       <g transform={`translate(0 ${R})`}>
