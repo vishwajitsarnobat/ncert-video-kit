@@ -340,7 +340,7 @@ export const S7: React.FC<T> = ({t}) => {
     <g><Paint /><Shots t={t} list={[
       {a: 0, C: (t) => (
         <Set id="deck" v={v} gold={0.18}><Gone />
-          <Gull t={t} x={1560} y={632} s={0.7} ring={1} lx={-0.7} ly={0.5} lid={0.35} flip />
+          <Gull t={t} x={945} y={632} s={0.6} ring={1} lx={-0.7} ly={0.5} lid={0.35} flip />
           <Kid t={t} id="hathold" x={700} y={985} gh={640} mood="worry" lx={0.5} ly={0.6} lean={1.5 * sn(t, 3)} /><Kid t={t} id="guests" x={1360} y={985} gh={640} moods={['worry', 'worry', 'sour']} lx={-0.6} ly={0.6} />
           <g transform={`translate(${mix(1980, 60, ball)} ${1010 - Math.abs(Math.sin(t * 5)) * 46}) rotate(${-t * 200}) scale(1.35)`} strokeLinecap="round" fill="none">{[...Array(9)].map((_, i) => <ellipse key={i} rx={38} ry={16 + i * 2.4} transform={`rotate(${i * 40})`} stroke={i % 2 ? '#9a6a34' : '#d2a25c'} strokeWidth={5.5} />)}</g>
           {/* the last teacup, and who takes it */}
@@ -431,7 +431,7 @@ export const S9: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       <Set id="deck" v={v}><Gone /><Glow x={970} y={420} r={620} c="#fffbe0" o={0.6} />
-        <Gull t={t} x={1425} y={632} s={0.55} flip lx={0.5} ly={-0.3} lid={0.2} wide={t > nat ? bump(t, nat, nat + 0.8) : 0} />
+        <Gull t={t} x={945} y={632} s={0.55} flip lx={0.5} ly={-0.3} lid={0.2} wide={t > nat ? bump(t, nat, nat + 0.8) : 0} />
         <Bell x={970} y={62} s={1.5} swing={sw} rope={90} /><Zing t={t} a={nat} x={970} y={210} r={210} n={14} />
         <Kid t={t} id="worry" x={410} y={1005} gh={660} flip mood={t < does ? 'calm' : t < how ? 'worry' : 'happy2'} was={t < how ? 'calm' : 'worry'} since={t < how ? does : how} lx={t < does ? 0 : 0.9} ly={-0.3} lean={3 * bump(t, does, does + 0.6)} />
         <Kid t={t} id="watch" x={1650} y={1005} gh={660} mood={t > again ? 'sour' : 'worry'} lx={t > again ? -0.7 : 0.3} ly={t > again ? 0 : 0.9} />

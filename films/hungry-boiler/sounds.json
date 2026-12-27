@@ -131,7 +131,7 @@
  {"on": "13:sail", "play": "pop", "with": [980, 0.1], "gain": 0.45},
  {"on": "13:big", "play": "creak", "with": [0.4], "gain": 0.25},
  {"on": "13:one", "plus": 0.1, "play": "tick", "gain": 0.35, "times": 3, "every": 0.14},
- {"on": "13:turns", "plus": -0.08, "play": "boom", "with": [0.4, 110], "gain": 0.35},
+ {"on": "13:captain", "plus": -0.06, "play": "boom", "with": [0.4, 110], "gain": 0.35},
  {"on": "13:pink", "play": "fizz", "with": [0.7], "gain": 0.35},
  {"on": "13:up", "play": "whoosh", "with": [0.3], "gain": 0.35},
  {"on": "13:go", "play": "whoosh", "with": [0.3], "gain": 0.4},
