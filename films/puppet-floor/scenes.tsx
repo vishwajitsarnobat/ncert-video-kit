@@ -74,7 +74,7 @@ const S1: S = ({t}) => {
     <g><Paint /><Set id={TOP} v={fly(t, [[edge, 960, 540, 1.02], [LE(1), 960, 540, 1.05]], 0.4)}><Carpet />
       {p > 0.98 && <g opacity={pr(t, make + 0.93, make + 1.15)}><Floor w={8} h={4} /></g>}
       <Rope t={t} p={r} cx={960 + slide} metres={24} run={t > wd(1, 'Use') - 0.1 ? cl((t - wd(1, 'Use') + 0.1) / 1.1) : cl((t - edge) / 2.2)} />
-      <Brass t={t} x={960 + slide + tie[0]} y={540 + tie[1]} dx={1} dy={mix(105, 84, p)} k={popIn(t, wd(1, 'twenty-four'))} hit={wd(1, 'metres')} s={56}>24 m</Brass>
+      <Brass t={t} x={960 + slide + tie[0]} y={540 + tie[1]} dx={mix(105, 1, p)} dy={mix(112, 84, p)} k={popIn(t, wd(1, 'twenty-four'))} hit={wd(1, 'metres')} s={56}>24 m</Brass>
       <King t={t} x={1765} y={KY} s={KS} mood={t > make ? 'sly' : 'proud'} was="proud" since={make} lx={-0.9} ly={0.7} a={sn(t, 2.6) * 4} kick={0.6} />
     </Set></g>
   );
@@ -232,7 +232,7 @@ const S6: S = ({t}) => {
       <g><Paint /><Set id="hall" v={fly(t, [[L(6) - 0.3, 960, 600, 1.12], [guests, 960, 590, 1.05]])}><Mirrors t={t} n={24} />
         <Pulling t={t} tug={tug} post mood={t < no ? 'shock' : 'worry'} was="shock" since={no} />
         <Brass t={t} x={1560} y={826} dx={1} dy={76} hit={no} s={60}>24 m</Brass>
-        <King t={t} x={1210} y={560 + sn(t, 2) * 8} s={2.7} string={700} mood={t < no ? 'proud' : 'hope'} was="proud" since={no} pose={t < no ? 'fold' : 'shrug'} lx={-0.8} ly={t < no ? 0.6 : 0} kick={0.7} a={sn(t, 2.7) * 4 + tug * 3} />
+        <King t={t} x={1210} y={560 + sn(t, 2) * 8 - tug * 30} s={2.7} string={700} mood={t < no ? 'proud' : 'hope'} was="proud" since={no} pose={t < no ? 'fold' : 'shrug'} lx={-0.8} ly={t < no ? 0.6 : 0} kick={0.7} a={sn(t, 2.7) * 4 + tug * 3} />
       </Set></g>
     );
   }
@@ -271,7 +271,7 @@ const S7: S = ({t}) => {
     <g><Paint /><Set id={TOP} v={fly(t, [[top, 960, 540, 1.1], [but, 960, 530, 1.16], [LE(7), 960, 540, 1.24]], 0.5)}><Carpet /><Floor w={11} h={1} glow={0.75 * pr(t, sp, sp + 0.7) + (t > area ? 0.12 * sn(t, 1) : 0)} />
       {t > area && <g transform={`translate(960 540) scale(${popIn(t, area)})`}><Txt x={0} y={31} s={88} c="#8f1d3f">area</Txt></g>}
       <Loop t={t} w={11} h={1} run={t < per + 0.2 ? cl((t - a) / (per - a)) * 1.02 : -1} lit={t > sp ? 1 : 1} /><Tag t={t} />
-      <Lamp t={t} x={960} y={405} q="perimeter" a={per} s={104} />
+      <Lamp t={t} x={960} y={396} q="perimeter" a={per} s={104} />
       {t > but - 0.1 && t < fall + 0.6 && <King t={t} x={1390} y={ky} s={1.75} string={500} mood={t < but + 0.4 ? 'proud' : t < fall ? 'hope' : 'shock'} was="hope" since={t < fall ? but + 0.4 : fall} pose={t < but + 0.4 ? 'fold' : 'shrug'} a={t < fall ? wob : 70 * cl((t - fall) * 4)} lx={0} ly={1} kick={2} />}
     </Set></g>
   );
@@ -335,9 +335,9 @@ const S8: S = ({t}) => {
 };
 const S9: S = ({t}) => {
   const now = wd(9, 'Now') - 0.32, not = wd(9, 'Not') + 0.05;
-  if (t < now) return <Stage t={t} v={fly(t, [[L(9) - 0.3, 960, 546, 1.14], [wd(9, 'Eight'), 960, 546, 1.14], [wd(9, 'four'), 960, 546, 1.12], [wd(9, 'Same') - 0.25, 960, 546, 1.12], [wd(9, 'rope') + 0.1, 960, 555, 1.4], [now, 960, 555, 1.42]], 0.3)} drumK={1 - pr(t, wd(9, 'Same') - 0.3, wd(9, 'Same') - 0.15)} />;
+  if (t < now) return <Stage t={t} v={fly(t, [[L(9) - 0.3, 960, 546, 1.14], [wd(9, 'Eight'), 960, 546, 1.14], [wd(9, 'four'), 960, 546, 1.12], [wd(9, 'Same') - 0.25, 960, 546, 1.12], [wd(9, 'rope') + 0.1, 934, 555, 1.42], [now, 934, 555, 1.42]], 0.3)} drumK={1 - pr(t, wd(9, 'Same') - 0.3, wd(9, 'Same') - 0.15)} />;
   const y = t < not ? mix(-900, -70, pr(t, now, now + 0.42, back)) : mix(-70, -1100, ei(cl((t - not) / 0.32)));
-  return <g><Stage t={t} v={{cx: 960, cy: 555, z: 1.42}} drumK={0} /><rect width={1920} height={1080} fill="#fff3d3" opacity={0.42 * pr(t, now, now + 0.2) * (1 - pr(t, not, not + 0.3))} /><Paint /><King t={t} x={960} y={y} s={7} a={180 + sn(t, 1.9) * 4} string={0} mood={t < not ? 'hope' : 'shock'} was="hope" since={not} pose={t < not ? 'hang' : 'up'} lx={0} ly={0} /></g>;
+  return <g><Stage t={t} v={{cx: 934, cy: 555, z: 1.42}} drumK={0} /><rect width={1920} height={1080} fill="#fff3d3" opacity={0.42 * pr(t, now, now + 0.2) * (1 - pr(t, not, not + 0.3))} /><Paint /><King t={t} x={960} y={y} s={7} a={180 + sn(t, 1.9) * 4} string={0} mood={t < not ? 'hope' : 'shock'} was="hope" since={not} pose={t < not ? 'hang' : 'up'} lx={0} ly={0} /></g>;
 };
 const S10: S = ({t}) => {
   const face = wd(10, 'Do') - 0.12, yes = wd(10, 'Yes') - 0.25;
@@ -400,8 +400,8 @@ const Yours: React.FC<{t: number}> = ({t}) => {
             <Rope t={t} p={r} cx={cx} cy={cy} metres={20} s={0.9} c="#8a4bc0" run={roll ? (t * 0.7 + i * 0.5) % 1 : -1} />
             {p > 0.6 && label > 0 && <g opacity={label} transform={`translate(${q.cx} ${q.cy}) scale(${popIn(t, a + 0.55)})`}><Txt x={0} y={36} s={104} c="#8f1d3f">{`${q.w} × ${q.h}`}</Txt></g>}
             {all.map((d, j) => { const f = cl((t - d.land + 0.3) / 0.3), e = t - d.land; return f <= 0 ? null : <Puppet key={j} t={t} id={j + i * 3} x={q.cx + (d.c + 0.5 - q.w / 2) * V} y={q.cy + (d.r + 1 - q.h / 2) * V - 8 - (1 - f * f) * 900} s={0.76} string={f < 1 ? 120 : 18} shadow={f < 1 ? 0 : 1} squash={f < 1 ? -0.1 : 0.3 * Math.exp(-e * 7) * Math.cos(e * 17)} arms={i && t > win ? 0.75 + 0.2 * sn(t, 0.5, j * 0.1) : 0.3} joy={1} stand={f >= 1} tag={'y' + i} turn={f >= 1 ? jig(t, j) * cl(e - 0.4) : 0} />; })}
-            <Brass t={t} x={cx + tie[0]} y={cy + tie[1]} dx={1} dy={p > 0.5 ? -82 : 92} k={(i ? 1 : popIn(t, wd(14, 'twenty'))) * (p < 0.5 ? cl(1 - p * 9) : cl((p - 0.86) * 8))} s={54}>20 m</Brass>
-            <Drum t={t} x={q.cx} y={i ? 900 : 790} r={i ? 72 : 82} n={on.length || null} hit={last} k={k5} roll={roll} c={i ? '#2f7fc4' : '#d63f5c'} />
+            <Brass t={t} x={cx + tie[0]} y={cy + tie[1]} dx={p > 0.5 ? 1 : 100} dy={p > 0.5 ? -82 : 112} k={(i ? 1 : popIn(t, wd(14, 'twenty'))) * (p < 0.5 ? cl(1 - p * 9) : cl((p - 0.86) * 8))} s={54}>20 m</Brass>
+            <Drum t={t} x={q.cx} y={i ? 904 : 790} r={74} n={on.length || null} hit={last} k={k5} roll={roll} c={i ? '#2f7fc4' : '#d63f5c'} />
           </g>
         );
       })}
@@ -409,7 +409,7 @@ const Yours: React.FC<{t: number}> = ({t}) => {
       {t < can[0] + 0.3 && (() => { const big = wd(14, 'turn') + 0.3, hop = lay + 0.85, land = hop + 0.35, off = ei(cl((t - can[0] + 0.12) / 0.32)); return t < hop
         ? <King t={t} x={960} y={mix(-200, 900, pr(t, L(14) - 0.35, L(14) + 0.05, back)) - 1300 * ei(cl((t - big) / 0.35))} s={5} mood={t < big ? 'happy' : 'shock'} was="proud" since={t < big ? L(14) : big} pose="point" string={600} />
         : <King t={t} x={1260} y={mix(-60, sit - 9, ei(cl((t - hop) / 0.35))) - off * 900} s={1.85} string={400} mood={t < land + 0.4 ? 'proud' : 'hope'} was="proud" since={land + 0.4} pose={t < land ? 'fold' : 'shrug'} a={t > land ? Math.sin((t - land) * 8) * 11 * (1 - off) : 0} ly={0.9} lx={-0.5} squash={t > land ? 0.25 * Math.exp(-(t - land) * 7) : -0.1} />; })()}
-      <Confetti t={t} a={win} x={1330} y={420} n={40} v={700} />
+      <Confetti t={t} a={win} x={1330} y={640} n={40} v={430} />
     </Set></g>
   );
 };

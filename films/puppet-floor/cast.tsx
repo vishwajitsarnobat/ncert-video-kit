@@ -177,7 +177,7 @@ export const Loop: React.FC<{t: number; w: number; h: number; u?: number; cx?: n
 /* ---- writing on things ---- */
 /** a brass tag that hangs from the rope: x,y = where it is tied */
 export const Brass: React.FC<{t: number; x: number; y: number; children: string; s?: number; dx?: number; dy?: number; hit?: number; k?: number}> = ({t, x, y, children, s = 50, dx = -112, dy = 0, hit = -9, k = 1}) => {
-  if (k <= 0.04) return null;
+  if (k <= 0.3) return null;
   const w = (widthOf(children, s) + s * 0.95) , h = s * 1.42, e = Math.max(0, t - hit), j = hit > 0 && t > hit ? Math.sin(e * 16) * 0.13 * Math.exp(-e * 5) : 0, X = x + dx * cl(k), Y = y + dy * cl(k), side = Math.sign(dx);
   return (
     <g strokeLinejoin="round">
@@ -445,7 +445,7 @@ export const Runner: React.FC<{t: number; a: number; x: number; y: number; w: nu
   return t < a ? null : (
     <g strokeLinejoin="round">
       <rect x={L + 7} y={y - h / 2 + 11} width={W} height={h} rx={12} fill="#0d4450" opacity={0.28} />
-      <clipPath id={id}><rect x={L - 30} y={y - h / 2 - 6} width={W + 30} height={h + 12} /></clipPath>
+      <clipPath id={id}><rect x={L - 30} y={y - h / 2 - 6} width={W + (p < 1 ? 30 : 60)} height={h + 12} /></clipPath>
       <g clipPath={`url(#${id})`}>
         {[...Array(11)].map((_, i) => <path key={i} d={`M${L + 4} ${y - h / 2 + 14 + i * (h - 28) / 10}h-22M${L + w - 4} ${y - h / 2 + 14 + i * (h - 28) / 10}h22`} stroke="#ffe08a" strokeWidth={6} strokeLinecap="round" />)}
         <rect x={L} y={y - h / 2} width={w} height={h} rx={10} fill="#a81f45" stroke={INK} strokeWidth={6} />
