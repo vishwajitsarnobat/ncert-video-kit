@@ -266,7 +266,7 @@ export const Tape: React.FC<{x: number; y: number; s: number; p: number; r?: num
   const edge = (X: number, d: number) => [0, 1, 2, 3, 4].map((i) => `L${X + (i % 2 ? d * 9 : 0)} ${-h / 2 + (h * (d > 0 ? i : 4 - i)) / 4}`).join('');
   return (
     <g transform={`translate(${x} ${y}) rotate(${r})`}>
-      <clipPath id={id}><rect x={-w / 2 - 12} y={-h} width={q + 14} height={h * 2} /></clipPath>
+      <clipPath id={id}><rect x={-w / 2 - 12} y={-h} width={q + 26} height={h * 2} /></clipPath>
       <g clipPath={`url(#${id})`}>
         <path d={`M${-w / 2} ${-h / 2}${edge(w / 2, 1)}${edge(-w / 2, -1)}Z`} transform="translate(4 7)" fill="#5a3a63" opacity={0.2} />
         <path d={`M${-w / 2} ${-h / 2}${edge(w / 2, 1)}${edge(-w / 2, -1)}Z`} fill="url(#tape)" stroke="#d9b978" strokeWidth={3} />

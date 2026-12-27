@@ -219,7 +219,7 @@ const S5: React.FC<T> = ({t}) => {
   const m = kf(t, [[eye, 3], [eye + 0.42, -4]], eio), hop = 0.09 * bump(t, where - 0.1, torn) + 0.05 * bump(t, eye - 0.02, eye + 0.42);
   const left = <Piece nk={1 + 0.35 * bump(t, two, two + 0.35)} ek={1 + 0.16 * bump(t, one, one + 0.35)} blink={wink(t, 42)} look={m < 0 ? 0 : 0.8} grin={0} />;
   const cuts = t > eye - 0.05;
-  const v = knock(cuts ? fly(t, [[eye - 0.05, 850, 510, 1.42], [one, 733, 505, 1.8], [no + 0.6, 733, 505, 1.84]]) : fly(t, [[L(5) - 0.4, 980, 530, 1.22], [torn, 950, 530, 1.28], [two, 925, 530, 1.4], [eye, 925, 530, 1.43]]), t, cuts ? eye + 0.42 : torn + 0.05, 10);
+  const v = knock(cuts ? fly(t, [[eye - 0.05, 935, 520, 1.3], [eye + 0.3, 900, 515, 1.36], [one, 733, 505, 1.8], [no + 0.6, 733, 505, 1.84]]) : fly(t, [[L(5) - 0.4, 980, 530, 1.22], [torn, 950, 530, 1.28], [two, 925, 530, 1.4], [eye, 925, 530, 1.43]]), t, cuts ? eye + 0.42 : torn + 0.05, 10);
   if (t < hide)
     return (
       <g><Paint />
@@ -494,10 +494,10 @@ const S14: React.FC<T> = ({t}) => {
   const p = t < o0 ? pr(t, f, f1, eio) : 1 - pr(t, o0, o1, eio), c = Math.cos(p * Math.PI), printed = t > press + 0.2, sq = 0.018 * (bump(t, press, press + 0.22) + bump(t, press + 0.28, press + 0.5));
   // the butterfly: flaps once on the paper, then flies to the nose that made it
   const leave = done + 0.1, land = end + 1.9, trunkEnd: Trunk = {a: 40, c: -100, l: 1.02}, [nx, ny] = tipOf(PX, trunkEnd, PS), g = eio(cl((t - leave) / (land - leave)));
-  const bx = mix(SX, nx + 4, g) + 190 * Math.sin(g * Math.PI * 2) , by = mix(SY, ny - 44, g) - 210 * Math.sin(g * Math.PI), bs = U * mix(1, 0.3, pr(t, leave, leave + 1.2)), flap = t > bf + 0.45 && t < bf + 0.95 ? bump(t, bf + 0.45, bf + 0.95) * 0.75 : t > leave ? (0.42 + 0.42 * Math.sin(t * (t > land ? 4 : 15))) * pr(t, leave, leave + 0.2) : 0;
+  const itch = pr(t, land + 0.3, land + 1.2), aside = end + 3.15, twitch = 0.3 * itch * (t > aside ? 0.25 : Math.abs(Math.sin((t - land) * 6))), [ix, iy] = tipOf(PX, mixT(trunkEnd, TR.curl0, twitch), PS), bx = mix(SX, nx + 4, g) + (ix - nx) + 190 * Math.sin(g * Math.PI * 2), by = mix(SY, ny - 44, g) + (iy - ny) - 210 * Math.sin(g * Math.PI), bs = U * mix(1, 0.3, pr(t, leave, leave + 1.2)), flap = t > bf + 0.45 && t < bf + 0.95 ? bump(t, bf + 0.45, bf + 0.95) * 0.75 : t > leave ? (0.42 + 0.42 * Math.sin(t * (t > land ? 4 : 15))) * pr(t, leave, leave + 0.2) : 0;
   const wing = Math.cos(flap * 1.25), body = popIn(t, bf, 0.35);
   const trunk: Trunk = !gone ? mixT(TR.curl0, TR.curl, 0.8) : q < 0.95 ? mixT(TR.blow, TR.hang, pr(t, hit + 0.45, hit + 0.95)) : t < done ? TR.hang : mixT(mixT(TR.hang, TR.rest, pr(t, done, done + 0.3)), trunkEnd, pr(t, end + 0.9, end + 1.5));
-  const nod = bump(t, bow, bow + 1.25), tip = 84 * pr(t, tipAt, tipAt + 0.3, ei), itch = pr(t, land + 0.35, land + 1.3);
+  const nod = bump(t, bow, bow + 1.25), tip = 84 * pr(t, tipAt, tipAt + 0.3, ei);
   const sheetHalf = (d: number) => <><rect x={d < 0 ? -SW : 0} y={-SH} width={SW + (d < 0 ? 0.12 : 0)} height={2 * SH} fill="#ffffff" /></>, id = React.useId().replace(/\W/g, '');
   const bfly = (
     <g>
@@ -532,8 +532,8 @@ const S14: React.FC<T> = ({t}) => {
         {t > bf && t < leave + 0.4 && <g opacity={0.9}>{[...Array(10)].map((_, i) => <Spark key={i} x={SX + Math.cos(i * 0.63) * 400} y={SY + Math.sin(i * 0.63) * 290} r={26 * bump(t, bf + (i % 5) * 0.12, bf + 0.7 + (i % 5) * 0.12)} c="#fff6b0" />)}</g>}
         <Zubin t={t} x={t > zub && t < bf ? ZX : ZX + 60} id={t < zub ? 'shock' : t < bf ? 'reach' : t < done ? 'cheer' : 'delight'} flip={t >= zub && t < bf} mood={t < zub ? 'shock' : t < bf ? 'sly' : t < done ? 'laugh' : 'happy'} lx={-0.8} ly={t < zub ? 0 : 0.1} lean={t >= zub && t < bf ? mix(-1, -15, p) - 4 * (bump(t, press, press + 0.22) + bump(t, press + 0.28, press + 0.5)) : gone && t < zub ? 6 * ring(t, hit, 11, 3) : 0} />
         <Pot x={POT} s={1.05} tip={tip + 5 * ring(t, tipAt + 0.3, 20, 6)} spill={pr(t, tipAt + 0.25, tipAt + 1.1, eo)} c="#fb8f2b" />
-        <Pintu t={t} x={PX} s={PS} feel={!gone ? 'pre' : q < 0.6 ? 'sneeze' : t < bf ? 'oh' : t < done ? 'happy' : t < tipAt + 0.2 ? 'proud' : itch > 0 ? 'pre' : 'oh'} trunk={itch > 0 ? mixT(trunk, TR.curl0, 0.14 * itch * Math.abs(Math.sin(t * 8))) : trunk}
-          lx={t < done ? 0.9 : t < tipAt ? 0.1 : t < end + 1.4 ? 0.6 : 0.55} ly={t < done ? -0.2 : t > tipAt && t < end + 1.4 ? 0.8 : t > land ? 0.25 : 0.05} nod={nod} beret={t > done ? popIn(t, done, 0.35) : 0} ears={!gone ? -12 : 30 * Math.exp(-q * 3) + (t > done ? 8 * ring(t, done) : 0)} lean={!gone ? -8 : 9 * Math.exp(-q * 4)} sq={!gone ? 0.08 : -0.1 * Math.exp(-q * 6)} />
+        <Pintu t={t} x={PX} s={PS} feel={!gone ? 'pre' : q < 0.6 ? 'sneeze' : t < bf ? 'oh' : t < done ? 'happy' : t < tipAt + 0.2 ? 'proud' : t > aside ? 'oh' : itch > 0 ? 'pre' : 'oh'} trunk={itch > 0 ? mixT(trunk, TR.curl0, twitch) : trunk}
+          lx={t < done ? 0.9 : t < tipAt ? 0.1 : t < end + 1.4 ? 0.6 : t > aside ? 0 : 0.55} ly={t < done ? -0.2 : t > tipAt && t < end + 1.4 ? 0.8 : t > land ? 0.25 : 0.05} nod={nod} beret={t > done ? popIn(t, done, 0.35) : 0} ears={!gone ? -12 : 30 * Math.exp(-q * 3) + (t > done ? 8 * ring(t, done) : 0) - 14 * twitch / 0.3} lean={!gone ? -8 : 9 * Math.exp(-q * 4)} sq={!gone ? 0.08 : -0.1 * Math.exp(-q * 6)} />
         <Achoo t={t} a={hit} x={tipOf(PX, TR.blow, PS)[0]} y={tipOf(PX, TR.blow, PS)[1]} reach={760} />
         {t >= leave && <At x={bx} y={by} u={bs} r={12 * Math.sin(t * 3) * (1 - g)}>{bfly}</At>}
       </Studio><Air t={t} /></g>
