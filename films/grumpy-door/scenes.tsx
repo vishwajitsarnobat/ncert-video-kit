@@ -17,7 +17,7 @@ const Air: React.FC<T & {n?: number}> = ({t, n = 24}) => <Motes t={t} n={n} c="#
 const outAt = (t: number, a: number, b: number) => pr(t, a, a + 0.35, back) * (1 - pr(t, b, b + 0.4, ei));
 const chargeAt = (t: number, s: number) => cl((t - s + 0.42) / 0.38) * (t < s ? 1 : cl(1 - (t - s) / 0.12));
 /** where somebody's face is */
-const faceAt = (id: string, x: number, flip = false): P => at(id, x, FLOOR, ({ask: 340, front: 208, wet: 366, devstick: 219, zoyastick: 211} as Record<string, number>)[id], 270, {flip});
+const faceAt = (id: string, x: number, flip = false, lean = 0): P => at(id, x, FLOOR, ({ask: 340, front: 208, wet: 366, devstick: 219, zoyastick: 211} as Record<string, number>)[id], 270, {flip, lean});
 
 /** the hall. Everything on it is pinned to the painting; the door's hands always follow turns.ts */
 type HallP = T & {v: View; look?: Look; L?: Dial; S?: Dial; wiggleL?: number; wiggleS?: number; wave?: number; string?: number; shake?: number; heart?: number; fl?: number; fr?: number; cl?: number; cr?: number; see?: P; sad?: number; mirror?: React.ReactNode; behind?: React.ReactNode; children?: any; blur?: number; tilt?: number; broomLen?: number; broom?: boolean};
@@ -86,12 +86,12 @@ const S0: React.FC<T> = ({t}) => {
 
 /* the first squirt runs from the end of line 1 into line 2 */
 const Please: React.FC<T & {v: View; more?: Partial<HallP>}> = ({t, v, more}) => {
-  const no = wd(1, 'No'), hit = wd(1, 'Squirt'), ask = wd(1, 'Please') - 0.1, f = faceAt('ask', DEV), wet = t > hit + 0.1;
+  const no = wd(1, 'No'), hit = wd(1, 'Squirt'), ask = wd(1, 'Please') - 0.1, lean = kf(t, [[ask, 0], [ask + 0.3, 5], [no, 4], [hit, 4], [hit + 0.12, -9], [hit + 0.6, 1]]), f = faceAt('ask', DEV, false, lean), wet = t > hit + 0.1;
   const [a, b] = jetL(f);
   return (
     <Hall t={t} v={knock(v, t, no, 9, 0.35)} shake={0.7 * bump(t, no - 0.02, no + 0.4)} fl={outAt(t, hit - 0.75, hit + 1.15)} cl={chargeAt(t, hit)} see={[-0.8, 0.8]}
       look={{lid: kf(t, [[ask, 0.6], [no - 0.3, 0.75], [no + 0.2, 0.55], [hit + 0.3, 0.42]]), brow: t < no - 0.3 ? 0.5 : -0.8, smile: t > hit + 0.5 ? 0.25 : -0.7, lx: kf(t, [[no + 0.3, -0.95], [hit + 0.7, -0.95], [hit + 1, 0.05]]), ly: 0.45}} {...more}>
-      <Kid t={t} id="ask" x={DEV} y={FLOOR} mood={wet ? 'happy2' : 'happy'} was="happy" since={hit} lx={0.7} ly={-0.3} lean={kf(t, [[ask, 0], [ask + 0.3, 5], [no, 4], [hit, 4], [hit + 0.12, -9], [hit + 0.6, 1]])} />
+      <Kid t={t} id="ask" x={DEV} y={FLOOR} mood={wet ? 'happy2' : 'happy'} was="happy" since={hit} lx={0.7} ly={-0.3} lean={lean} />
       {wet && <Drips t={t} x={f[0] - 6} y={f[1] - 40} w={100} h={120} n={9} o={cl((t - hit - 0.4) * 4)} />}
       <Kid t={t} id="front" x={ZOYA} y={FLOOR} flip mood={wet ? 'laugh' : 'calm'} was="calm" since={hit + 0.15} lx={0.9} seed={0.2} />
       <Jet t={t} s={hit} a={a} b={b} />
@@ -154,14 +154,14 @@ const S2: React.FC<T> = ({t}) => {
 /* 3  Easy! Dev turns the long hand, and measures how far its tip went. Then he turns the short hand, until its tip goes just as far. The tape says yes. "No." Squirt! */
 const TAPE = (LONG * 2 * Math.PI) / 8; // the way the long tip went; the same as half a circle of the short one
 const Argue: React.FC<T & {v: View; more?: Partial<HallP>}> = ({t, v, more}) => {
-  const yes = wd(3, 'yes') - 0.15, no = wd(3, 'No'), hit = wd(3, 'Squirt'), id = t > hit + 0.12 ? 'wet' : 'ask', f = faceAt('ask', DEV), [a, b] = jetL(f);
+  const yes = wd(3, 'yes') - 0.15, no = wd(3, 'No'), hit = wd(3, 'Squirt'), id = t > hit + 0.12 ? 'wet' : 'ask', lean = kf(t, [[yes - 0.3, 0], [yes, 5], [hit, 4], [hit + 0.12, -8], [hit + 0.5, 0]]), f = faceAt(id, DEV, false, lean), [a, b] = jetL(f);
   const nod = t > yes - 0.45 && t < no ? 26 * Math.max(0, Math.sin((t - yes + 0.45) * 11)) : 0;
   return (
     <Hall t={t} v={knock(v, t, no, 20, 0.5)} shake={1.5 * bump(t, no - 0.03, no + 0.5)} fl={outAt(t, hit - 0.55, hit + 0.9)} cl={chargeAt(t, hit)} see={[-0.9, 0.9]} L={{trail: 1}} S={{trail: 1}}
       look={{lid: kf(t, [[yes, 0.55], [yes + 0.4, 0.8], [no, 0.95], [no + 0.6, 0.45]]), brow: t < no - 0.2 ? 0.2 : -1.1, smile: -0.9, lx: kf(t, [[yes - 0.3, -0.5], [yes, -1]]), ly: 0.6}} {...more}>
       <Steps x={672} y={992} h={250} />
       <TapeCase t={t} x={672} y={700} s={1.05} nod={nod} happy={t > no ? -0.7 : 1} lx={t > yes + 0.5 ? 0.9 : t > no ? -0.7 : 0} ly={t > no ? -0.3 : 0} />
-      <Kid t={t} id={id} x={DEV} y={FLOOR} mood={t > hit + 0.1 ? 'worry' : 'happy'} was={t > hit + 0.1 ? 'shock' : 'happy'} since={hit + 0.6} lx={0.7} lean={kf(t, [[yes - 0.3, 0], [yes, 5], [hit, 4], [hit + 0.12, -8], [hit + 0.5, 0]])} />
+      <Kid t={t} id={id} x={DEV} y={FLOOR} mood={t > hit + 0.1 ? 'worry' : 'happy'} was={t > hit + 0.1 ? 'shock' : 'happy'} since={hit + 0.6} lx={0.7} lean={lean} />
       {t > hit + 0.3 && <Drips t={t} x={DEV} y={600} w={130} h={330} n={10} />}
       <Kid t={t} id="front" x={ZOYA} y={FLOOR} flip mood={t > hit ? 'worry' : 'happy2'} was="happy2" since={hit} lx={0.9} seed={0.2} />
       <Jet t={t} s={hit} a={a} b={b} />
@@ -205,18 +205,18 @@ const S3: React.FC<T> = ({t}) => {
 
 /* 4  So Zoya ties a broom to the short hand. "Now I have a broom," says the door. "Still no." Squirt! Squirt! */
 const Twice: React.FC<T & {v: View}> = ({t, v}) => {
-  const a = wd(4, 'Squirt'), b = wd(4, 'Squirt', 2), [a0, a1] = jetL(faceAt('wet', DEV)), zf = faceAt('front', ZOYA, true), [b0, b1] = jetR(zf);
+  const a = wd(4, 'Squirt'), b = wd(4, 'Squirt', 2), dl = kf(t, [[a, 2], [a + 0.12, -8], [a + 0.6, 0]]), zl = kf(t, [[b, 0], [b + 0.12, 8], [b + 0.6, 0]]), [a0, a1] = jetL(faceAt('wet', DEV, false, dl)), zf = faceAt('front', ZOYA, true, zl), [b0, b1] = jetR(zf);
   return (
     <Hall t={t} v={knock(knock(v, t, a, 7), t, b, 7)} fl={outAt(t, a - 0.75, b + 0.8)} fr={outAt(t, a - 0.6, b + 1)} cl={chargeAt(t, a)} cr={chargeAt(t, b)} see={[-0.8, 0.8]} L={{trail: 1}} S={{trail: 1}} look={{lid: 0.5, brow: -0.6, smile: t > b + 0.3 ? 0.2 : -0.6, lx: kf(t, [[a - 0.2, 0], [a, -1], [b - 0.15, -1], [b + 0.05, 1], [b + 0.7, 0]]), ly: 0.3}}>
-      <Kid t={t} id="wet" x={DEV} y={FLOOR} mood={t > a ? 'shock' : 'worry'} was={t > a ? 'worry' : undefined} since={a + 0.05} lx={0.6} lean={kf(t, [[a, 2], [a + 0.12, -8], [a + 0.6, 0]])} />
+      <Kid t={t} id="wet" x={DEV} y={FLOOR} mood={t > a ? 'shock' : 'worry'} was={t > a ? 'worry' : undefined} since={a + 0.05} lx={0.6} lean={dl} />
       <Drips t={t} x={DEV} y={600} w={130} h={330} n={10} />
-      <Kid t={t} id="front" x={ZOYA} y={FLOOR} flip mood={t > b + 0.05 ? 'sour' : t > a ? 'laugh' : 'calm'} was={t > b + 0.05 ? 'laugh' : 'calm'} since={t > b + 0.05 ? b + 0.05 : a + 0.05} lx={0.9} seed={0.2} lean={kf(t, [[b, 0], [b + 0.12, 8], [b + 0.6, 0]])} />
+      <Kid t={t} id="front" x={ZOYA} y={FLOOR} flip mood={t > b + 0.05 ? 'sour' : t > a ? 'laugh' : 'calm'} was={t > b + 0.05 ? 'laugh' : 'calm'} since={t > b + 0.05 ? b + 0.05 : a + 0.05} lx={0.9} seed={0.2} lean={zl} />
       {t > b + 0.3 && <Drips t={t} x={ZOYA} y={590} w={110} h={300} n={9} />}
       <Jet t={t} s={a} a={a0} b={a1} /><Jet t={t} s={b} a={b0} b={b1} />
     </Hall>
   );
 };
-const TWICE = (t: number) => fly(t, [[wd(4, 'Squirt') - 1, 960, 540, 1.12], [LE(4), 960, 560, 1.08], [wd(5, 'Look') + 0.1, 960, 560, 1.08], [wd(5, 'down') + 0.35, 930, 960, 2.3], [wd(5, 'Zoya'), 950, 965, 2.4]]);
+const TWICE = (t: number) => fly(t, [[wd(4, 'Squirt') - 1, 960, 540, 1.12], [LE(4), 960, 560, 1.08], [wd(5, 'Look') + 0.1, 960, 560, 1.08], [wd(5, 'down') + 0.35, 962, 960, 2.5], [wd(5, 'Zoya'), 962, 965, 2.56]]);
 const S4: React.FC<T> = ({t}) => {
   const tie = wd(4, 'Zoya') - 0.1, br = wd(4, 'broom') - 0.55, st = wd(4, 'the') - 0.25, now = wd(4, 'Now') - 0.3, sweep = wd(4, 'broom', 2) - 0.25, calm = wd(4, 'door') + 0.1, two = wd(4, 'Squirt') - 0.95;
   const p = pr(t, tie, tie + 0.4, ei), up = pr(t, br, br + 0.45, back), [hx, hy] = [850, 634];
@@ -237,7 +237,7 @@ const S4: React.FC<T> = ({t}) => {
       {t >= now && t < two && (
         <Hall t={t} v={fly(t, [[now, 960, 350, 1.9], [sweep, 960, 390, 2.25], [calm, 960, 395, 2.7], [calm + 0.35, 960, 395, 2.35], [two, 960, 395, 2.3]])} wave={sw} S={{trail: 1}} L={{trail: 1}}
           look={{lid: t > calm + 0.2 ? 0.5 : mix(0.65, 0.12, Math.max(sneeze, 0.4 * tick)), brow: t > calm + 0.2 ? -0.3 : 0.2 + sneeze * 0.9, smile: -0.6, mouth: sneeze * 0.95, nose: tick * Math.sin(t * 34) * 1.2 + sneeze * 0.8, cross: t > calm + 0.2 ? 0 : tick, ly: t > calm + 0.2 ? 0 : 0.3}}>
-          <Puff t={t} a={sweep + 0.25} x={1000} y={430} /><Puff t={t} a={sweep + 0.45} x={920} y={430} d={-1} />
+          <Puff t={t} a={sweep + 0.25} x={985} y={492} s={0.8} /><Puff t={t} a={sweep + 0.45} x={935} y={492} d={-1} s={0.8} />
         </Hall>
       )}
       {t >= two && <Twice t={t} v={TWICE(t)} />}
@@ -272,7 +272,7 @@ const S5: React.FC<T> = ({t}) => {
       <Paint />
       {p < 1 && (t < wd(5, 'down') ? <Twice t={t} v={TWICE(t)} /> : (
         <Hall t={t} v={TWICE(t)} look={bored} L={{trail: 1}} S={{trail: 1}}>
-          <Puddle t={t} x={890} y={938} p={kf(t, [[wd(5, 'Something') - 0.3, 0], [wd(5, 'creeping'), 0.4], [wd(5, 'out') + 0.6, 0.95]])} w={250} />
+          <Puddle t={t} x={890} y={938} p={kf(t, [[wd(5, 'down') + 0.1, 0], [wd(5, 'Something') - 0.2, 0.2], [wd(5, 'creeping'), 0.5], [wd(5, 'out') + 0.6, 0.95]])} w={250} />
           <Cherry t={t} x={kf(t, [[wd(5, 'yellow') - 0.2, 790], [z + 0.4, 1000]], lin)} y={mix(945, 968, pr(t, wd(5, 'yellow') - 0.2, wd(5, 'creeping')))} s={0.85 * popIn(t, wd(5, 'yellow') - 0.2, 0.5)} />
           <Kid t={t} id="wet" x={DEV} y={FLOOR} mood="worry" /><Kid t={t} id="front" x={ZOYA} y={FLOOR} flip mood="sour" seed={0.2} />
         </Hall>
@@ -365,7 +365,7 @@ const S9: React.FC<T> = ({t}) => {
         {pr(t, one + 0.1, one + 0.4) > 0 && t < go + 0.6 && <g transform={`translate(${FX} ${FY + LD[1]})`}><FracIn s={32 * popIn(t, one + 0.1, 0.35)} /></g>}
         {t > half && t < br + 0.3 && <g transform={`translate(${FX} ${FY + SD[1]})`}><path d={arc(SHORT + 3, 0, 0.5 * pr(t, half, half + 0.45))} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" /><path d={arc(SHORT + 3, 0, 0.5 * pr(t, half, half + 0.45))} fill="none" stroke="#ffb52e" strokeWidth={2.6} strokeLinecap="round" /></g>}
       </Hall>
-      {slide > 0.01 && <g transform={`translate(${mix(960, 960, slide)} ${mix(560, 520, slide)})`} opacity={cl(slide * 1.6)}><Paper r={mix(330, 330, slide)} lit={1} /></g>}
+      {slide > 0.01 && <g transform={`translate(${mix(960, 960, slide)} ${mix(560, 520, slide)})`} opacity={cl(slide * 1.6)}><Paper r={330} lit={1} frac={1} /></g>}
       <Air t={t} />
     </g>
   );
@@ -567,7 +567,7 @@ const S15: React.FC<T> = ({t}) => {
 const S16: React.FC<T> = ({t}) => {
   const au = wd(16, 'Their') - 0.3, dr = wd(16, 'drinking') - 0.1, bk = wd(16, 'by') - 0.3, ha = wd(16, 'It', 1), han = wd(16, 'has') - 0.25;
   void ha;
-  const v = fly(t, [[L(16) - 0.4, 230, 880, 2.95], [au, 230, 880, 3.05], [au + 0.7, 720, 690, 1.42], [bk, 740, 690, 1.46], [bk + 0.7, 1060, 540, 1.45], [han, 1070, 550, 1.5], [han + 0.7, 1270, 570, 3], [LE(16) + 0.7, 1270, 570, 3.2]]);
+  const v = fly(t, [[L(16) - 0.4, 230, 880, 2.95], [au, 230, 880, 3.05], [au + 0.7, 662, 700, 1.52], [bk, 662, 700, 1.56], [bk + 0.7, 1060, 540, 1.45], [han, 1070, 550, 1.5], [han + 0.7, 1270, 570, 3], [LE(16) + 0.7, 1270, 570, 3.2]]);
   const sip = t > dr && t < dr + 1.3 ? Math.sin((t - dr) * 26) * 0.6 : 0, fly1 = (t - bk) / 2.4;
   return (
     <g>
@@ -594,15 +594,15 @@ const Empty: React.FC<T & {x: number; y: number}> = ({t, x, y}) => { const d = (
 /* 17  "You can shut now," says Dev. "Please?" Wait for it. "No." Squirt! */
 const S17: React.FC<T> = ({t}) => {
   const pl = wd(17, 'Please') - 0.1, wait = wd(17, 'Wait') - 0.1, it = wd(17, 'it') + 0.05, no = wd(17, 'No'), hit = wd(17, 'Squirt'), end = hit + 2.2, last = hit + 3.55, D0 = 1090, Y = 1030;
-  const v = knock(fly(t, [[L(17) - 0.4, 840, 560, 1.12], [pl + 0.3, 860, 560, 1.18], [wait + 0.2, 560, 480, 1.6], [no + 0.2, 500, 440, 1.9], [hit - 0.35, 520, 450, 1.85], [hit, 960, 540, 1.04], [end - 0.3, 960, 545, 1.08], [end + 0.4, 420, 420, 1.75], [last + 1.5, 415, 410, 1.95]]), t, hit, 14);
-  const face = at('ask', D0, Y, 340, 270, {flip: true}), wet = t > hit + 0.14, smile = kf(t, [[wait + 0.2, -0.5], [no - 0.1, 1]]), wink = pr(t, end + 0.7, end + 0.85) * (1 - pr(t, end + 1.15, end + 1.3));
+  const v = knock(fly(t, [[L(17) - 0.4, 840, 560, 1.12], [pl + 0.3, 860, 560, 1.18], [wait + 0.2, 640, 505, 1.42], [it + 0.1, 640, 500, 1.45], [no, 460, 425, 2.05], [hit - 0.35, 460, 425, 2.1], [hit, 960, 540, 1.04], [end - 0.3, 960, 545, 1.08], [end + 0.4, 440, 395, 1.75], [last + 1.5, 440, 385, 1.9]]), t, hit, 14);
+  const lean = kf(t, [[pl - 0.1, 0], [pl + 0.2, -6], [hit, -4], [hit + 0.12, 9], [hit + 0.7, 0]]), wet = t > hit + 0.14, face = at(wet ? 'wet' : 'ask', D0, Y, wet ? 366 : 340, 270, {flip: true, lean}), smile = kf(t, [[wait + 0.2, -0.5], [no - 0.1, 1]]), wink = pr(t, end + 0.7, end + 0.85) * (1 - pr(t, end + 1.15, end + 1.3));
   const zu = at('zoyastick', 1440, Y, ...UMB.zoya, {flip: true}), uo = popIn(t, hit - 0.12, 0.22) * (1 - pr(t, hit + 1.4, hit + 2.2)), outs = (i: number) => outAt(t, it + 0.1 + i * 0.13, i === 4 ? 1e4 : hit + 1.5 + i * 0.1), lens = t - last;
   return (
     <g>
       <Paint />
       <Kitchen t={t} v={v} heart={0.8 * pr(t, no, no + 0.4)} out={outs} charge={(i) => Math.max(chargeAt(t, hit), i === 4 ? chargeAt(t, last) : 0)} see={t > end ? [0, 0] : [0.9, 0.8]} lean={-3 * pr(t, end, end + 0.5, back)}
         look={{lid: wink > 0.5 ? 0.04 : kf(t, [[pl, 0.65], [wait, 0.5], [no, 0.85], [hit + 0.4, 0.6]]), brow: kf(t, [[pl, 0], [pl + 0.3, 0.6], [wait + 0.2, 0.2], [no, 0.9]]), smile: t > hit ? 0.9 : smile, lx: kf(t, [[L(17), 0.9], [wait, 0.9], [wait + 0.5, 0.1], [hit - 0.1, 0.1], [hit, 1], [end, 1], [end + 0.4, 0.1]]), ly: 0.1, mouth: 0.35 * bump(t, hit + 0.2, hit + 1.6) * Math.abs(Math.sin(t * 14))}}>
-        <Kid t={t} id={wet ? 'wet' : 'ask'} x={D0} y={Y} flip mood={t > hit + 0.9 ? 'laugh' : wet ? 'shock' : 'happy2'} was={wet ? 'shock' : 'happy2'} since={hit + 0.9} lx={-0.8} ly={-0.2} lean={kf(t, [[pl - 0.1, 0], [pl + 0.2, -6], [hit, -4], [hit + 0.12, 9], [hit + 0.7, 0]])} />
+        <Kid t={t} id={wet ? 'wet' : 'ask'} x={D0} y={Y} flip mood={t > hit + 0.9 ? 'laugh' : wet ? 'shock' : 'happy2'} was={wet ? 'shock' : 'happy2'} since={hit + 0.9} lx={-0.8} ly={-0.2} lean={lean} />
         {t > hit + 0.4 && <Drips t={t} x={D0} y={620} w={140} h={340} n={12} />}
         <Kid t={t} id="zoyastick" x={1440} y={Y} flip mood={t > hit + 0.2 ? 'laugh' : 'sly'} was="sly" since={hit + 0.2} lx={0.9} seed={0.2} dip={0.02 * Math.abs(Math.sin(t * 11)) * pr(t, hit + 0.2, hit + 0.5)} />
         <Umbrella t={t} x={zu[0]} y={zu[1]} open={uo} a={mix(26, -24, cl(uo))} s={1.2} c={['#ff7d5c', '#ffe9f0']} />
@@ -618,6 +618,6 @@ const S17: React.FC<T> = ({t}) => {
 
 export const SCENES: Scene[] = [
   {C: S0}, {C: S1, from: ['#9adcf5', 960, 560]}, {C: S2, k: 'cut'}, {C: S3, from: ['#ffd98a', 700, 460]}, {C: S4, k: 'cut'}, {C: S5, k: 'cut'}, {C: S6, k: 'cut'}, {C: S7, from: ['#fff1cf', 960, 600]}, {C: S8, from: ['#ffe28a', 960, 520]},
-  {C: S9, k: 'dis'}, {C: S10, k: 'cut'}, {C: S11, k: 'cut'}, {C: S12, from: ['#fbefd8', 860, 540]}, {C: S13, from: ['#bfe9d8', 1560, 300]}, {C: S14, from: ['#9adcf5', 500, 520]}, {C: S15, k: 'cut'}, {C: S16, from: ['#ffd98a', 960, 560]}, {C: S17, from: ['#bfe9d8', 960, 560]},
+  {C: S9, k: 'cut'}, {C: S10, k: 'cut'}, {C: S11, k: 'cut'}, {C: S12, from: ['#fbefd8', 860, 540]}, {C: S13, from: ['#bfe9d8', 1560, 300]}, {C: S14, from: ['#9adcf5', 500, 520]}, {C: S15, k: 'cut'}, {C: S16, from: ['#ffd98a', 960, 560]}, {C: S17, from: ['#bfe9d8', 960, 560]},
 ] as Scene[];
 
