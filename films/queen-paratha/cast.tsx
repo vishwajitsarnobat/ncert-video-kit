@@ -4,7 +4,7 @@ import React, {useId} from 'react';
 import {PaintedFace, type Head} from './faces';
 import {Pic, back, cl, ei, eio, eo, hOf, kf, mix, mixc, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
 import {Txt, widthOf} from './text';
-import {DISC, QUARTERS, TOP, path, type Pt} from './geo';
+import {DISC, QUARTERS, TOP, path, share, type Pt} from './geo';
 
 export const INK = '#4a2a18', NAVY = '#17324d', BURN = '#5a2408';
 export const uid = () => useId().replace(/\W/g, '');
@@ -104,7 +104,7 @@ const SWIRL = [...Array(5)].map((_, i) => { const r = 22 + i * 16, a = i * 1.9; 
 export const Roti: React.FC<{x?: number; y?: number; r: number; piece?: Pt[]; a?: number; other?: boolean; thick?: number; o?: number; glow?: number; children?: any}> = ({x = 0, y = 0, r, piece = DISC, a = 0, other, thick = 4, o = 1, glow = 0, children}) => {
   const id = uid(), d = path(piece);
   return (
-    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${r / 100})`} opacity={o} strokeLinejoin="round">
+    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${r / 100})`} opacity={o} strokeLinejoin="round" data-piece={share(piece).toFixed(1)}>
       {glow > 0 && <path d={d} fill="none" stroke="#fffbd0" strokeWidth={14} opacity={glow} />}
       <g transform={`rotate(${-a})`}><g transform={`translate(0 ${thick}) rotate(${a})`}><path d={d} fill="#a8621f" stroke="#7a4317" strokeWidth={3} /></g></g>
       <clipPath id={id}><path d={d} /></clipPath>
@@ -147,7 +147,7 @@ export const Flag: React.FC<{t: number; a: number; x: number; y: number; s?: num
 };
 /** a golden thali seen from above; c = the sari colour of its owner on the rim */
 export const Thali: React.FC<{x: number; y: number; r: number; c: string}> = ({x, y, r, c}) => (
-  <g transform={`translate(${x} ${y})`}>
+  <g data-plate="" transform={`translate(${x} ${y})`}>
     <ellipse cx={r * 0.05} cy={r * 0.09} rx={r * 1.02} ry={r * 1.02} fill="#5a4a6a" opacity={0.25} />
     <circle r={r} fill="url(#gold)" stroke={INK} strokeWidth={5} /><circle r={r * 0.9} fill="none" stroke={c} strokeWidth={r * 0.1} />
     {[...Array(24)].map((_, i) => <circle key={i} cx={Math.cos(i * 0.2618) * r * 0.9} cy={Math.sin(i * 0.2618) * r * 0.9} r={r * 0.022} fill="#fff3c4" />)}
@@ -156,7 +156,7 @@ export const Thali: React.FC<{x: number; y: number; r: number; c: string}> = ({x
 );
 /** the same plate from the side, on the table */
 export const Plate: React.FC<{x: number; y: number; r?: number; c: string}> = ({x, y, r = 84, c}) => (
-  <g transform={`translate(${x} ${y})`}><ellipse cy={9} rx={r * 0.95} ry={r * 0.27} fill="#5a4a6a" opacity={0.3} /><ellipse cy={4} rx={r * 0.8} ry={r * 0.22} fill="#a56f1c" stroke={INK} strokeWidth={4} /><ellipse rx={r} ry={r * 0.26} fill="url(#gold)" stroke={INK} strokeWidth={4} /><ellipse rx={r * 0.84} ry={r * 0.2} fill="none" stroke={c} strokeWidth={6} /><ellipse cy={2} rx={r * 0.68} ry={r * 0.15} fill="url(#goldV)" /></g>
+  <g data-plate="" transform={`translate(${x} ${y})`}><ellipse cy={9} rx={r * 0.95} ry={r * 0.27} fill="#5a4a6a" opacity={0.3} /><ellipse cy={4} rx={r * 0.8} ry={r * 0.22} fill="#a56f1c" stroke={INK} strokeWidth={4} /><ellipse rx={r} ry={r * 0.26} fill="url(#gold)" stroke={INK} strokeWidth={4} /><ellipse rx={r * 0.84} ry={r * 0.2} fill="none" stroke={c} strokeWidth={6} /><ellipse cy={2} rx={r * 0.68} ry={r * 0.15} fill="url(#goldV)" /></g>
 );
 /** the round marble table, from the side: its top is centred on 960, TY */
 export const TY = 726, TRX = 430, TRY = 82;
@@ -334,7 +334,7 @@ export const Hand: React.FC<{x: number; y: number; a?: number; s?: number; flip?
   );
 };
 export const Fork: React.FC<{x: number; y: number; s?: number; a?: number}> = ({x, y, s = 1, a = 0}) => (
-  <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} strokeLinecap="round" fill="none"><path d="M0 0V-96M-20 -150V-112Q-20 -94 0 -94T20 -112V-150M0 -150V-96" stroke={INK} strokeWidth={17} /><path d="M0 0V-96M-20 -150V-112Q-20 -94 0 -94T20 -112V-150M0 -150V-96" stroke="#f3c552" strokeWidth={8} /></g>
+  <g data-fork="" transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} strokeLinecap="round" fill="none"><path d="M0 0V-96M-20 -150V-112Q-20 -94 0 -94T20 -112V-150M0 -150V-96" stroke={INK} strokeWidth={17} /><path d="M0 0V-96M-20 -150V-112Q-20 -94 0 -94T20 -112V-150M0 -150V-96" stroke="#f3c552" strokeWidth={8} /></g>
 );
 export const Marigold: React.FC<{x: number; y: number; r: number; a?: number}> = ({x, y, r, a = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${a}) scale(${r / 40})`}><path d={'M' + [...Array(24)].map((_, i) => { const g = (i / 24) * 6.283, q = i % 2 ? 41 : 33; return `${(Math.cos(g) * q).toFixed(1)} ${(Math.sin(g) * q).toFixed(1)}`; }).join('L') + 'Z'} fill="url(#petal)" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><circle r={20} fill="#ff9a1c" stroke="#d96d0a" strokeWidth={4} /><circle r={8} fill="#d96d0a" /></g>

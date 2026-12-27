@@ -31,7 +31,7 @@ export const BIGGER = keep(DISC, 0, 10), SMALLER = rest(DISC, 0, 10);
 /* true halves: straight through the middle */
 export const LEFT = keep(DISC, 0, 0), RIGHT = rest(DISC, 0, 0), TOP = keep(DISC, 90, 0), BOTTOM = rest(DISC, 90, 0);
 /* line 9: three hurried cuts, four pieces, no two alike */
-export const CUTS: [number, number][] = [[10, -50], [-14, 18], [24, 66]];
+export const CUTS: [number, number][] = [[10, -50], [-14, 18], [17, 68]];
 const [c1, c2, c3] = CUTS;
 export const WILD = [keep(DISC, ...c1), keep(rest(DISC, ...c1), ...c2), keep(rest(DISC, ...c2), ...c3), rest(DISC, ...c3)];
 /* true quarters: two cuts through the middle, at right angles. Order: top left, top right, bottom right, bottom left */
