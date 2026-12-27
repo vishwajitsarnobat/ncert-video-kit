@@ -1,0 +1,132 @@
+[
+ {
+  "what": "voice: line 1",
+  "cost": 0.01493,
+  "at": "2026-12-27T16:53:20.841Z"
+ },
+ {
+  "what": "voice: line 5",
+  "cost": 0.01198,
+  "at": "2026-12-27T16:53:32.576Z"
+ },
+ {
+  "what": "voice: line 3",
+  "cost": 0.01715,
+  "at": "2026-12-27T16:53:34.200Z"
+ },
+ {
+  "what": "voice: line 4",
+  "cost": 0.01573,
+  "at": "2026-12-27T16:53:34.917Z"
+ },
+ {
+  "what": "voice: line 0",
+  "cost": 0.01728,
+  "at": "2026-12-27T16:53:36.317Z"
+ },
+ {
+  "what": "voice: line 6",
+  "cost": 0.01717,
+  "at": "2026-12-27T16:53:37.040Z"
+ },
+ {
+  "what": "voice: line 2",
+  "cost": 0.01363,
+  "at": "2026-12-27T16:53:44.426Z"
+ },
+ {
+  "what": "voice: line 11",
+  "cost": 0.01943,
+  "at": "2026-12-27T16:54:13.860Z"
+ },
+ {
+  "what": "voice: line 7",
+  "cost": 0.02103,
+  "at": "2026-12-27T16:54:16.666Z"
+ },
+ {
+  "what": "voice: line 12",
+  "cost": 0.01265,
+  "at": "2026-12-27T16:54:17.091Z"
+ },
+ {
+  "what": "voice: line 7",
+  "cost": 0.01878,
+  "at": "2026-12-27T16:54:21.703Z"
+ },
+ {
+  "what": "voice: line 9",
+  "cost": 0.02173,
+  "at": "2026-12-27T16:54:21.871Z"
+ },
+ {
+  "what": "voice: line 13",
+  "cost": 0.01388,
+  "at": "2026-12-27T16:54:22.581Z"
+ },
+ {
+  "what": "voice: line 14",
+  "cost": 0.01165,
+  "at": "2026-12-27T16:54:29.939Z"
+ },
+ {
+  "what": "voice: line 15",
+  "cost": 0.00676,
+  "at": "2026-12-27T16:54:31.167Z"
+ },
+ {
+  "what": "voice: line 17",
+  "cost": 0.01156,
+  "at": "2026-12-27T16:54:36.474Z"
+ },
+ {
+  "what": "voice: line 8",
+  "cost": 0.02003,
+  "at": "2026-12-27T16:54:36.516Z"
+ },
+ {
+  "what": "voice: line 10",
+  "cost": 0.01876,
+  "at": "2026-12-27T16:54:37.861Z"
+ },
+ {
+  "what": "voice: line 16",
+  "cost": 0.01426,
+  "at": "2026-12-27T16:54:45.244Z"
+ },
+ {
+  "what": "pictures: people, timed out while downloading (assumed charged, not confirmed)",
+  "cost": 0.15,
+  "at": "2026-12-27T17:00:00.000Z"
+ },
+ {
+  "what": "pictures: places, timed out while downloading (assumed charged, not confirmed)",
+  "cost": 0.15,
+  "at": "2026-12-27T17:00:00.000Z"
+ },
+ {
+  "what": "pictures: people",
+  "cost": 0.08163,
+  "at": "2026-12-27T17:02:22.752Z"
+ },
+ {
+  "what": "voice: line 10",
+  "cost": 0.02147,
+  "at": "2026-12-27T17:05:07.044Z"
+ },
+ {
+  "what": "voice: \"Hired!\" for line 10",
+  "cost": 0.00983,
+  "at": "2026-12-27T17:06:49.148Z"
+ },
+ {
+  "what": "pictures: places",
+  "cost": 0.14167,
+  "at": "2026-12-27T17:07:17.043Z"
+ },
+ {
+  "what": "music",
+  "cost": 0.1,
+  "at": "2026-12-27T17:33:54.525Z"
+ }
+]
