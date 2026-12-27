@@ -166,11 +166,11 @@ export const Recap: React.FC<{t: number; a: number; rows: (string | {q: string; 
         <rect x={204} y={138} width={1512} height={822} rx={14} fill="#fffaec" stroke={INK} strokeWidth={5} />
         <Ribbon t={t} a={a + 0.2} x={960} y={150} s={82} r={0}>{title}</Ribbon>
         {rows.map((r, i) => {
-          const b = a + 0.5 + i * 0.4, p = t < b ? 0 : pr(t, b, b + 0.4, back), y = top + i * step;
+          const b = a + 0.3 + i * 0.12, p = t < b ? 0 : pr(t, b, b + 0.25, back), y = top + i * step;
           return (
             <g key={i} transform={`translate(0 ${y - 25})`}>
               <g transform={`translate(320 0) scale(${p})`}>{typeof r === 'string' ? <><circle r={s * 0.7} fill={['#f2a81d', '#e4583f', '#2f8f6b', '#3a7fc4', '#b0569b'][i % 5]} stroke={INK} strokeWidth={5} /><Txt x={0} y={s * 0.29} s={s * 0.82} c={CREAM}>{i + 1}</Txt></> : r.pic}</g>
-              <g opacity={pr(t, b + 0.05, b + 0.35, eo)}><Txt x={410 + (1 - cl(p)) * 40} y={s * 0.35} s={s} c={INK} anchor="start">{T[i]}</Txt></g>
+              <g opacity={pr(t, b + 0.02, b + 0.25, eo)}><Txt x={410 + (1 - cl(p)) * 40} y={s * 0.35} s={s} c={INK} anchor="start">{T[i]}</Txt></g>
             </g>
           );
         })}

@@ -595,7 +595,7 @@ const four = (c: string) => <g>{[0, 1, 2, 3].map((i) => <g key={i} transform={`t
 
 /* 11  Knock, knock. Who wants socks now? Two spiders. With eight legs each. Oh, Norbu. Start the machine! */
 const S11: React.FC<T> = ({t}) => {
-  const k1 = wd(11, 'Knock'), k2 = wd(11, 'knock', 2), open = wd(11, 'now') - 0.2, a1 = wd(11, 'Two') - 0.08, a2 = wd(11, 'spiders') - 0.1, eight = wd(11, 'eight') - 0.08, oh = wd(11, 'Oh') - 0.12, faint = wd(11, 'Norbu') + 0.02, start = wd(11, 'Start') - 0.05, mach = wd(11, 'machine') - 0.1, rec = LE(11) + 1.0;
+  const k1 = wd(11, 'Knock'), k2 = wd(11, 'knock', 2), open = wd(11, 'now') - 0.2, a1 = wd(11, 'Two') - 0.08, a2 = wd(11, 'spiders') - 0.1, eight = wd(11, 'eight') - 0.08, oh = wd(11, 'Oh') - 0.12, faint = wd(11, 'Norbu') + 0.02, start = wd(11, 'Start') - 0.05, mach = wd(11, 'machine') - 0.1, rec = LE(11) + 0.28;
   const turn = pr(t, oh, oh + 0.01, lin) > 0;
   const v = knock(knock(fly(t, turn
     ? [[oh, 600, 590, 2.06], [faint - 0.06, 604, 590, 2.12], [faint + 0.1, 1150, 620, 1.18], [start + 0.2, 1150, 615, 1.17], [rec, 1105, 590, 1.13]]
@@ -629,7 +629,7 @@ const S11: React.FC<T> = ({t}) => {
         {q: '3 groups of 4 make 12', pic: <g>{ROW.map((c, i) => <Sock key={c} c={c} kind="card" x={-46 + i * 42} y={24} s={0.5} />)}</g>},
         {q: '3 × 4 = 12', pic: <HoofPic s={1.3} />},
       ]} />
-      {t > rec + 0.5 && [1, 0].map((i) => { const k = popIn(t, rec + 0.6 + i * 0.3, 0.45); return <Spider key={i} t={t} x={[1490, 1385][i]} y={mix(-300, [570, 890][i], k)} s={0.86} c={i} lights={8} seed={i * 0.4} thread={i ? 1300 : 900} />; })}
+      {t > rec + 0.5 && [1, 0].map((i) => { const k = popIn(t, rec + 0.75 + i * 0.3, 0.45); return <Spider key={i} t={t} x={1528} y={mix(-300, [560, 870][i], k)} s={0.72} c={i} lights={8} seed={i * 0.4} thread={i ? 1300 : 900} />; })}
     </g>
   );
 };
