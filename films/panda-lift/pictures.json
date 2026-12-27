@@ -1,0 +1,78 @@
+{
+ "palette": "clear sky blue, sparkling turquoise, crisp white and gold, sunny yellow, coral red, fresh leaf green",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 1,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Six figures in one row. All six are the same Indian girl of six, identical in size, face shape, hair and clothes every time: medium-brown skin, round cheeks, bouncy curly black hair to just below the ears, a small round coral-red bell-hop cap with a gold band and a chin strap that does not cross her face, a short coral-red bell-hop jacket with two rows of gold buttons and gold cuffs, navy trousers with a thin gold stripe, polished black shoes. She has a small child's proportions: a big head, narrow shoulders, short legs. Nothing on her is green. Hands have exactly five fingers. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, and no figure touches another.",
+   "items": [
+    {
+     "name": "iracount",
+     "draw": "the girl, facing the viewer, one hand open in front of her chest with spread fingers, one finger of the other hand touching its fingertips, counting, the whole face visible"
+    },
+    {
+     "name": "irafive",
+     "draw": "the girl, proud, facing the viewer, one arm raised beside her head with the open palm to the viewer, showing five clearly spread fingers, the other hand on her hip"
+    },
+    {
+     "name": "iraup",
+     "draw": "the girl, amazed, body facing the viewer, head tipped back and turned three-quarters to the viewer's right, looking up, both arms a little away from her sides with spread fingers"
+    },
+    {
+     "name": "iraears",
+     "draw": "the girl, facing the viewer, shoulders raised, both hands pressed flat over her ears, elbows wide out, the whole face visible between her hands"
+    },
+    {
+     "name": "irathink",
+     "draw": "the girl, looking straight at the viewer, one finger on her chin, the other arm across her waist supporting the elbow, head tipped a little"
+    },
+    {
+     "name": "iracheer",
+     "draw": "the girl, delighted in body only (the face stays completely blank, NO mouth), facing the viewer, both arms thrown up and apart with open hands, hands EMPTY"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one tall, elegant, bright white and gold hotel beside the sea in India on a brilliant sunny day. No lift, no lift doors, no animals, no writing, no numbers, no signs.",
+   "items": [
+    {
+     "name": "hotel",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the outside of the hotel seen exactly straight on, high above the ground: in the exact centre one wide, smooth, completely EMPTY plain white vertical wall from the bottom edge to the top edge, on both sides of it rows of rounded balconies with plants, striped awnings and big windows, and at the far left and far right the sparkling turquoise sea, far palm beaches and a blue sky with small clouds"
+    },
+    {
+     "name": "landing",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a bright hotel hallway seen exactly straight on: a very wide, plain, EMPTY cream wall in the middle, tall plants in white and gold pots, a coral sofa and big windows with a sea view only at the far left and far right, a shiny pale marble floor, perfectly level and EMPTY, along the bottom quarter from edge to edge"
+    },
+    {
+     "name": "pool",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the hotel's open-air swimming pool floor seen exactly straight on: clear sparkling turquoise pool water, perfectly level, fills the whole bottom third from edge to edge, behind it a pale stone edge, white sunshades, yellow loungers and palm trees at the far left and far right, white columns, sea and blue sky beyond, the wide middle EMPTY"
+    },
+    {
+     "name": "roof",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the hotel's roof garden ready for a party, seen exactly straight on: flower beds, small lemon trees in white pots, tables with fruit and cakes at the far left and far right, strings of plain coloured triangle bunting and round lanterns high above, a pale stone floor, perfectly level and EMPTY, along the bottom quarter, the sea and a huge blue sky behind, the wide middle EMPTY"
+    }
+   ]
+  }
+ ]
+}
