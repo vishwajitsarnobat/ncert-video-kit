@@ -7,7 +7,7 @@
  "speed": 1.05,
  "look": "bright",
  "budget": 1.0,
- "ending": 3.5,
+ "ending": 7.5,
  "concepts": [
   "From four digits, not all the same, make the biggest and the smallest number, subtract, and repeat with the answer: you always reach 6174",
   "It stops at 6174 because 7641 - 1467 = 6174: the number makes itself"
