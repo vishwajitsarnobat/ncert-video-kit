@@ -286,6 +286,8 @@ const S8: React.FC<T> = ({t}) => {
         </Ground>
         {t > hole && t < wet + 0.1 && [...Array(14)].map((_, i) => { const q = (t * 2 + rnd(i)) % 1, d = i % 2 ? 1 : -1; return <circle key={i} cx={WX + d * (70 + 200 * q * rnd(i * 3))} cy={SURF - 130 - Math.sin(q * 3.14) * 170 + q * 100} r={8 + rnd(i * 5) * 9} fill={['#b87a48', '#f0cf9a', '#a5683a'][i % 3]} stroke={INK} strokeWidth={3} />; })}
         {t > wet && [...Array(10)].map((_, i) => { const d = i % 2 ? 1 : -1, q = (t * 0.9 + i * 0.1) % 1, y = lev + 20 + Math.floor(i / 2) * 32, x = WX + d * mix(WR + LINW + 70, WR - 26, q); return <path key={i} d={`M${x} ${y}q${-d * 13} -9 ${-d * 24} 0q${d * 11} 9 ${d * 24} 0Z`} fill="#eaf9ff" stroke="#12598f" strokeWidth={2.5} opacity={Math.sin(q * 3.14)} />; })}
+        {/* an honest little sign in the ground: this drawing is not to scale */}
+        {t > sp && t < wet && <g transform={`translate(500 556) rotate(-2) scale(${popIn(t, sp) * (1 - pr(t, wet - 0.25, wet, ei))})`}><path d="M0 40V92" stroke={INK} strokeWidth={11} strokeLinecap="round" /><rect x={-168} y={-44} width={336} height={88} rx={20} fill="#fffdf6" stroke={INK} strokeWidth={6} /><rect x={-157} y={-33} width={314} height={66} rx={13} fill="none" stroke="#a5683a" strokeWidth={5} /><Txt x={0} y={16} s={46} c="#6b3f1c">not to scale</Txt></g>}
       </Cut>
       {/* the wrong idea: a dark lake with a rowing boat. The sponge wipes it away */}
       {wx < 1500 && (
