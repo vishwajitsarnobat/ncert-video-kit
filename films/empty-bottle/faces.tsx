@@ -18,6 +18,8 @@ export type Head = {x: number; y: number; r: number; nose: number; lips: number;
 const BUILDS = {
   child: {a: 27.5, up: 17, down: 11, iris: 18, lash: 4.6, flick: 1.5, gap: 36, brow: 6.4, bw: 30, jaw: 1, set: 28, wing: 11, lip: 15, full: 1, hair: '#191a2e', age: 0, blush: 0.2},
   grandmother: {a: 24, up: 11.5, down: 7.5, iris: 12.8, lash: 3.2, flick: 1, gap: 30, brow: 6, bw: 29, jaw: 0.85, set: 27, wing: 15, lip: 17, full: 0.8, hair: '#a9a9ae', age: 1, blush: 0.15},
+  woman: {a: 26, up: 14, down: 9, iris: 15.2, lash: 4.6, flick: 2, gap: 33, brow: 5.6, bw: 30, jaw: 0.85, set: 27.5, wing: 12, lip: 16, full: 1.1, hair: '#1d1a24', age: 0, blush: 0.16},
+  grandfather: {a: 24, up: 11, down: 7.5, iris: 12.6, lash: 3.2, flick: 0.5, gap: 29, brow: 9, bw: 33, jaw: 0.75, set: 28, wing: 17, lip: 16, full: 0.7, hair: '#b4b6bc', age: 1, blush: 0.1},
   man: {a: 25, up: 11.5, down: 7.5, iris: 12.8, lash: 3.6, flick: 0.5, gap: 29, brow: 10, bw: 34, jaw: 0.62, set: 29, wing: 17, lip: 15, full: 0.7, hair: '#191a2e', age: 0.3, blush: 0},
 };
 /** open = the lids, arc = closed eyes curve up (laughing), cheek = the lower lid rises, bi/bo = inner and outer end of the brow go up,
