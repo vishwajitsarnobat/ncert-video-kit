@@ -123,7 +123,7 @@ const S3: React.FC<T> = ({t}) => {
 const S4: React.FC<T> = ({t}) => {
   const a = START(4), short = wd(4, 'short') - 0.1, teeth = wd(4, 'teeth') - 0.25, so = wd(4, 'So') - 0.2, card = wd(4, 'postcard') - 0.1;
   const play = t > teeth + 0.15, beat = play ? Math.sin(t * 17) : 0, drums = t > teeth && t < so;
-  const v = t < teeth ? t < short - 0.05 ? fly(t, [[a, 960, 540, 1.02], [short, 970, 550, 1.06]]) : fly(t, [[short - 0.05, 545, 540, 1.8], [teeth, 545, 530, 1.92]]) : t < so ? fly(t, [[teeth, 1090, 625, 1.32], [so, 1100, 640, 1.42]]) : fly(t, [[so, 900, 550, 1.06], [LE(4), 900, 550, 1.09]]);
+  const v = t < teeth ? t < short - 0.05 ? fly(t, [[a, 960, 540, 1.02], [short, 970, 550, 1.06]]) : fly(t, [[short - 0.05, 625, 335, 1.72], [teeth, 625, 335, 1.8]]) : t < so ? fly(t, [[teeth, 1090, 625, 1.32], [so, 1100, 640, 1.42]]) : fly(t, [[so, 900, 550, 1.06], [LE(4), 900, 550, 1.09]]);
   const sn1 = 0.25 + 0.75 * pr(t, a, LE(4), lin), hd = headAt({kind: 'toofan', x: 640, y: 985, s: 1.08}, 90, 30);
   return (
     <g><Paint />
@@ -304,7 +304,7 @@ const S10: React.FC<T> = ({t}) => {
     const w = walk(t, sh - 0.9, hair + 0.8, 60, 1250, 1.25);
     return (
       <g><Paint />
-        <Set id="ladakh" v={fly(t, [[sh, 620, 700, 1.32], [hair, 930, 690, 1.42]])} blur={0.25}>
+        <Set id="ladakh" v={fly(t, [[sh, 640, 700, 1.32], [hair, 1030, 690, 1.36]])} blur={0.25}>
           <path d="M-100 1000C300 975 700 1000 1100 978S1700 985 2050 965V1300H-100Z" fill="url(#cSnow)" stroke="#9fc0dc" strokeWidth={6} />
           {[...Array(17)].map((_, i) => { const x = -60 + i * 128, k = rnd(i * 3) * 16; return <path key={i} d={`M${x - 74} ${1022 + k}C${x - 82} ${994} ${x - 60} 984 ${x - 34} 983L${x + 40} 981C${x + 72} 984 ${x + 82} ${1000} ${x + 72} ${1024 + k}C${x + 30} ${1040 + k} ${x - 40} ${1040 + k} ${x - 74} ${1022 + k}Z`} fill={['#c4a68c', '#b3937a', '#d0b69c'][i % 3]} stroke={INK} strokeWidth={6} />; })}
           <Camel t={t} kind="momo" x={w.x} y={992} s={1.25} go={w.go} look={{smile: 1.2, lx: 0.5}} glow={{legs: 0.85 + 0.15 * sn(t, 1)}} humps={[0.92, 0.92]} />
