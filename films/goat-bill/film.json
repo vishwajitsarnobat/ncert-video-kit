@@ -1,0 +1,65 @@
+{
+ "title": "The Goat Ate the Bill! How Much Butter Is There?",
+ "chapter": "5-eemm1-06",
+ "topic": "Many Ways to Multiply",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4,
+ "concepts": [
+  "Use the nearest easy number, then take away the extra: 18 x 5 = 20 x 5 - 2 x 5",
+  "To split a multiplication, every row in each part must keep all its packets: 18 x 5 is 10 x 5 and 8 x 5",
+  "Halving one number and doubling the other keeps the product the same: 18 x 5 = 9 x 10"
+ ],
+ "mustSay": [
+  "eighteen times five",
+  "rows",
+  "half",
+  "double",
+  "nearly twenty",
+  "take away",
+  "ninety"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.7,
+  "4": 0.5,
+  "5": 0.6,
+  "6": 0.5,
+  "9": 0.5,
+  "13": 2.2,
+  "15": 0.8
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, fast, funny animated story about butter, a hungry goat and a hot-air balloon at a mountain dairy, no vocals, 116 BPM, C major. Accordion, ukulele, tuba for the goat, wooden flute, hand claps, light dholak. 0-11s cheeky tiptoe with a chewing tuba; 11-41s busy morning bounce; 41-49s a proud rise that sags and flops down; 49-66s a runaway gallop up into the sky and a dizzy landing; 66-120s three playful variations of one small tune, each neater; 120-126s the balloon rises, wide and smooth; 126-141s a ticking thinking pause and a bright answer; 141-164s merry, a sudden comic stop, then a warm resolved ending with one hiccup.",
+  "dips": [
+   {
+    "from": "0:So",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "4:Flump",
+    "to": "4:end",
+    "level": 0.35
+   },
+   {
+    "from": "5:But",
+    "to": "5:end",
+    "level": 0.3
+   },
+   {
+    "from": "13:start",
+    "to": "13:end",
+    "level": 0.5
+   },
+   {
+    "from": "15:Oh",
+    "to": "15:end",
+    "level": 0.3
+   }
+  ]
+ }
+}
