@@ -238,8 +238,8 @@ const Wig: React.FC<{t: number; d: number}> = ({t, d}) => (
     </g>
   </g>
 );
-export const ZeroTag: React.FC<{q?: string; cord?: number}> = ({q = '0', cord}) => (
-  <g strokeLinejoin="round">{cord ? <g fill="none"><path d={`M34 -16Q${40} ${-16 - cord * 0.6} 4 ${-16 - cord}`} stroke={LINE} strokeWidth={9} /><path d={`M34 -16Q${40} ${-16 - cord * 0.6} 4 ${-16 - cord}`} stroke="#ffe9bd" strokeWidth={4} /></g> : null}<path d="M-46 -34H34L52 -16V34H-46Z" transform="translate(3 7)" fill="#2b1a10" opacity={0.2} /><path d="M-46 -34H34L52 -16V34H-46Z" fill="url(#zPaper)" stroke={LINE} strokeWidth={5} /><circle cx={34} cy={-16} r={6} fill="#fff" stroke={LINE} strokeWidth={4} /><Txt x={-6} y={21} s={58} c="#c23a28">{q}</Txt></g>
+export const ZeroTag: React.FC<{q?: string; cord?: P}> = ({q = '0', cord}) => (
+  <g strokeLinejoin="round">{cord ? <g fill="none"><path d={`M34 -16Q${40} ${cord[1] - 6} ${cord[0]} ${cord[1]}`} stroke={LINE} strokeWidth={9} /><path d={`M34 -16Q${40} ${cord[1] - 6} ${cord[0]} ${cord[1]}`} stroke="#ffe9bd" strokeWidth={4} /></g> : null}<path d="M-46 -34H34L52 -16V34H-46Z" transform="translate(3 7)" fill="#2b1a10" opacity={0.2} /><path d="M-46 -34H34L52 -16V34H-46Z" fill="url(#zPaper)" stroke={LINE} strokeWidth={5} /><circle cx={34} cy={-16} r={6} fill="#fff" stroke={LINE} strokeWidth={4} /><Txt x={-6} y={21} s={58} c="#c23a28">{q}</Txt></g>
 );
 
 /* ---- small actors ---- */

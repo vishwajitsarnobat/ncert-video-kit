@@ -25,7 +25,7 @@ const dingHop = (t: number, a: number) => ({up: 46 * bump(t, a, a + 0.32), sq: 0
 /** a shout: the drawer flies open and snaps shut */
 const shout = (t: number, a: number, d = 0.5) => (t < a - 0.12 || t > a + d ? 0 : t < a ? 0.12 * bump(t, a - 0.24, a) : kf(t, [[a, 0.1], [a + 0.09, 1], [a + d * 0.6, 0.85], [a + d, 0]]));
 /** a paper tag from his drawer to a thing, spinning; then it sticks */
-const FlyTag: React.FC<{t: number; a: number; d?: number; from: P; to: P; s?: number; end?: number; h?: number; cord?: number}> = ({t, a, d = 0.3, from, to, s = 1, end = -8, h = 90, cord}) => {
+const FlyTag: React.FC<{t: number; a: number; d?: number; from: P; to: P; s?: number; end?: number; h?: number; cord?: P}> = ({t, a, d = 0.3, from, to, s = 1, end = -8, h = 90, cord}) => {
   if (t < a) return null;
   const p = pr(t, a, a + d, lin), [x, y] = toss(p, from, to, h), z = p < 1 ? mix(0.35, 1.15, p) : 1 + 0.28 * boing(t, a + d, 26, 9);
   return <g transform={`translate(${x} ${y}) rotate(${p < 1 ? mix(-500, end, p) : end + 10 * boing(t, a + d, 18, 5)}) scale(${s * z})`}><ZeroTag cord={cord} /></g>;
@@ -234,7 +234,7 @@ const S3: React.FC<T> = ({t}) => {
           <Tying t={t} bow={popIn(t, ties + 0.55, 0.4)} mood={t > z1 + 0.25 ? 'shock' : 'happy2'} mm={t > z1 + 0.25 ? 'shock' : 'happy2'} was="happy2" since={z1 + 0.25} look={t > z1 + 0.25 ? 0.01 : 0} kick={6 * bump(t, ties + 1, ties + 1.3)} />
           {bump(t, ties + 0.6, ties + 1.1) > 0 && <Spark x={FOOT[0] - 20} y={FOOT[1] - 50} r={34 * bump(t, ties + 0.6, ties + 1.1)} c="#ffffff" />}
           <Total t={t} x={mix(2040, A3[0], come)} y={A3[1] - (come < 1 ? 80 * Math.abs(Math.sin(come * Math.PI * 3)) : 0)} s={0.8} mood={t > z1 - 0.1 ? 'grin' : 'sly'} was="sly" since={z1 - 0.1} lx={-0.9} mouth={M} sq={0.1 * bump(t, z1 - 0.2, z1) - 0.08 * bump(t, z1, z1 + 0.2)} flip={false} />
-          <FlyTag t={t} a={z1 + 0.03} d={0.26} from={[A3[0], A3[1] - 140]} to={[FOOT[0] + 4, FOOT[1] + 78]} s={1} cord={44} />
+          <FlyTag t={t} a={z1 + 0.03} d={0.26} from={[A3[0], A3[1] - 140]} to={[FOOT[0] + 4, FOOT[1] + 78]} s={1} cord={[4, -60]} />
         </Set>
       ) : t < C ? (
         <Set id="corner" v={u}>
@@ -242,7 +242,7 @@ const S3: React.FC<T> = ({t}) => {
           <Shade x={800} y={1000} rx={260} ry={24} /><Kid t={t} id="grandpa" x={800} y={1000} gh={860} mood={t > z2 + 0.3 ? 'shock' : t > tell ? 'laugh' : 'happy'} was={t > z2 + 0.3 ? 'laugh' : 'happy'} since={t > z2 + 0.3 ? z2 + 0.3 : tell} lx={0.4} ly={t > z2 + 0.3 ? 1 : 0} a={sn(t, 0.7) * 0.6} />
           <Shade x={1340} y={1030} rx={130} ry={18} /><Kid t={t} id="monusit" x={1340} y={1030} gh={860} flip mood={t > tell + 0.3 ? 'laugh' : 'happy'} was="happy" since={tell + 0.3} lx={-0.7} ly={-0.5} />
           <Total t={t} x={320} y={mix(1640, 1050, up2)} s={0.82} mood={t > z2 - 0.1 ? 'grin' : 'sly'} was="sly" since={z2 - 0.1} lx={0.9} mouth={M2} sq={0.1 * bump(t, z2 - 0.2, z2) - 0.08 * bump(t, z2, z2 + 0.2)} />
-          <FlyTag t={t} a={z2 + 0.03} d={0.28} from={[320, 910]} to={[slip[0] + 74, slip[1] + 26]} s={1.1} end={6} cord={34} />
+          <FlyTag t={t} a={z2 + 0.03} d={0.28} from={[320, 910]} to={[slip[0] + 74, slip[1] + 26]} s={1.1} end={6} cord={[-62, -38]} />
         </Set>
       ) : (
         <Set id="pond" v={w}>
@@ -278,7 +278,7 @@ const S4: React.FC<T> = ({t}) => {
         {t < still + 0.42 && <S3 t={t} />}<Iris id="z4" x={960} y={620} p={pr(t, still, still + 0.42, ei)} c="#ff9a86"><Set id="corner" v={v}>
           <Shade x={430} y={968} rx={250} ry={22} /><Kid t={t} id="grandpa" x={430} y={966} gh={820} mood={t > love ? 'laugh' : 'happy2'} was="happy2" since={love} lx={0.8} ly={0.2} />
           <Tying t={t} bow={1} mood={t > love ? 'happy' : 'happy2'} was="happy2" since={love} mm={t > love ? 'laugh' : 'happy2'} kick={sn(t, 0.42) * 10 * pr(t, love, love + 0.3)} />
-          <g transform={`translate(${FOOT[0] + 4} ${FOOT[1] + 78}) rotate(-8)`}><ZeroTag cord={44} /></g>
+          <g transform={`translate(${FOOT[0] + 4} ${FOOT[1] + 78}) rotate(-8)`}><ZeroTag cord={[4, -60]} /></g>
           {t > love && [...Array(9)].map((_, i) => { const e = ((t - love) * 0.42 + i * 0.13) % 1, on = t - love > i * 0.11; return on && <Heart key={i} x={[120, 690, 1350, 1330, 730, 1380, 90, 720, 1340][i] + sn(t, 2, i * 0.2) * 16} y={[640, 620, 620, 520, 520, 540, 560, 460, 560][i] - 330 * e} s={(0.5 + rnd(i) * 0.5) * Math.min(1, e * 6)} a={sn(t, 1.6, i * 0.3) * 14} o={1 - e * e} />; })}
           {/* a coin looks in, understands, and rolls out again */}
           {t > not && <g><Shade x={cx} y={1054} rx={50} /><Coin x={cx} y={1000 - 22 * bump(t, not + 0.5, not + 0.75)} r={54} face t={t} lx={t > not + 0.72 ? 1 : -1} a={(cx - 1430) * 1.05} /></g>}
@@ -312,7 +312,7 @@ const S5: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="cafe" v={v} blur={bump(t, quick, mr) > 0 ? pr(t, quick, quick + 0.25) * (1 - pr(t, mr - 0.25, mr)) : 0} behind={<g><Reader t={t} x={1790} y={COUNT} s={0.86} kind={2} peek={t > quick ? 1 : 0} /></g>}>
         <Plank x={640} y={128 - 460 * pr(t, go[2] + 0.12, quick + 0.1, ei)} w={880} name="non-economic" pegs={[-290, 0, 290]} ropes={90} />
-        {(['shoe', 'story', 'garden'] as Job[]).map((j, i) => { const p = pr(t, go[i], land[i], lin), [x, y] = toss(p, [350 + i * 290, 190], B, 40); return p >= 1 ? null : <Card key={j} t={t} job={j} x={x} y={y} s={mix(0.78, 0.4, p)} a={p * 540 + sn(t, 2, i * 0.3) * 2} />; })}
+        {(['shoe', 'story', 'garden'] as Job[]).map((j, i) => { const p = pr(t, go[i], land[i], lin), [x, y] = toss(p, [350 + i * 290, 190], B, 0); return p >= 1 ? null : <Card key={j} t={t} job={j} x={x} y={y} s={mix(0.78, 0.4, p)} a={p * p * 540 + sn(t, 2, i * 0.3) * 2} />; })}
         <Shade x={1400} y={990} rx={140} />
         <Bin t={t} x={1400} y={988} s={1.02} lid={lid} sq={land.reduce((q, a) => q + 0.1 * bump(t, a, a + 0.2), 0) + 0.16 * bump(t, shut, shut + 0.3)} lx={t > shut ? -0.8 : 0} front={false} />
         {last > 0 && last < 1 && <Card t={t} job="dust" x={lx} y={ly} s={0.4} a={last * 200} />}
@@ -545,7 +545,7 @@ const S11: React.FC<T> = ({t}) => {
         <Set id="pond" v={o}>
           <Rings t={t} x={1385} y={962} r={260} />
           <clipPath id="zpop"><rect x={-100} y={-900} width={2200} height={pop < 0.3 ? 1868 : 2400} /></clipPath><g clipPath="url(#zpop)">{pop > 0 && <Total t={t} x={ox} y={oy} s={0.78} a={pop < 1 ? mix(-200, 0, pop) : 6 * boing(t, out + 0.42, 14, 4)} mood={t > c2 ? 'shock' : 'worry'} was="worry" since={c2} lx={0} ly={t > c1 ? 0.9 : 0} num="" mouth={mouth} frog={mouth > 0.3 ? cl(mouth * 1.5) : 0} lily wet shadow={pop >= 1} spring={1 + boing(t, out + 0.42, 17, 2)} sq={0.2 * bump(t, out + 0.4, out + 0.6) + 0.07 * bump(t, c2, c2 + 0.2)} ring={t > out + 0.42 ? Math.exp(-(t - out - 0.42) * 4) * 0.6 : 0} />}</g>
-          <Splash t={t} a={out - 0.06} x={1385} y={962} s={1} n={28} />
+          <Splash t={t} a={out - 0.06} x={1500} y={962} s={0.76} n={28} />
         </Set>
       ) : (
         <Set id="pond" v={w} blur={1} tint="#ffd9a0" to={0.16}>
