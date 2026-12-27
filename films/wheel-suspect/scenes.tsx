@@ -180,10 +180,10 @@ const S3: React.FC<T> = ({t}) => {
         [E2, () => (
           <Set id="fair" v={u} blur={1}>
             <Sun t={t} x={1120} y={140} r={62} look="whistle" lx={-0.8} ly={-0.8} />
-            <Ribbon t={t} y={905} left w={130} amp={18} />
-            <Pinwheel x={290} y={850} s={1.5} ang={-80 * Math.max(0, t - mv) - 640 * Math.max(0, t - mv)} />
             <Bulb x={680} y={440} s={5} on={pr(t, li, li + 0.12)} />
             <path d="M680 -60V410" stroke={LN} strokeWidth={9} />
+            <Ribbon t={t} y={918} left w={142} amp={16} word="energy" s={104} wordX={1130} />
+            <Pinwheel x={290} y={850} s={1.5} ang={-80 * Math.max(0, t - mv) - 640 * Math.max(0, t - mv)} />
             <Horn t={t} x={1030} y={850} s={1.35} pole={250} loud={pr(t, so, so + 0.15)} />
             <Pot t={t} x={1370} y={850} s={1.2} hot={pr(t, hot, hot + 0.2)} />
             <Lolly t={t} x={1650} y={850} s={1.35} k={popIn(t, cold)} />
@@ -316,8 +316,7 @@ const S6: React.FC<T> = ({t}) => {
           </Hill>
         )],
         [nob, () => (
-          <Hill t={t} v={w} mill={t > CALM ? 'worry' : t > FREEZE ? 'shock' : 'smile'} mlx={-0.6} mly={0.5} plate={1} sl={t > FREEZE && t < CALM + 0.6 ? 'shock' : 'whistle'} behind={<Kite t={airT(t)} x={760} y={300 + 420 * fall * fall} s={0.8} a={12 + 60 * fall} />}>
-            <Wind t={airT(t)} y0={230} y1={640} n={6} drop={fall} floor={900} o={1 - pr(t, CALM + 1.1, CALM + 1.7)} />
+          <Hill t={t} v={w} mill={t > CALM ? 'worry' : t > FREEZE ? 'shock' : 'smile'} mlx={-0.6} mly={0.5} plate={1} sl={t > FREEZE && t < CALM + 0.6 ? 'shock' : 'whistle'} behind={<><Kite t={airT(t)} x={760} y={300 + 420 * fall * fall} s={0.8} a={12 + 60 * fall} /><Wind t={airT(t)} y0={230} y1={640} n={6} drop={fall} floor={900} o={1 - pr(t, CALM + 1.1, CALM + 1.7)} /></>}>
             <Air t={t} />
             <Nip t={t} x={1290} y={ground(1290) + 12} s={0.58} look={t < FREEZE ? 'flat' : t < ins ? 'sly' : 'worry'} talk={t > nob + 0.2 && t < FREEZE + 0.1} lx={t < ins ? kf(t, [[FREEZE + 0.2, -0.9], [FREEZE + 0.5, 0.9]]) : t > and + 0.3 ? -0.7 : 0} ly={t > and + 0.3 ? -0.4 : 0} l={t > nob + 0.1 && t < ins ? [-150, -175] : undefined} r={t > nob + 0.1 && t < ins ? [150, -175] : undefined} />
           </Hill>
