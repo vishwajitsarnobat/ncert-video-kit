@@ -1,0 +1,29 @@
+{
+ "title": "Forty People, Four Ice Creams. What Went Wrong?",
+ "chapter": "6-fegp1-04",
+ "topic": "Pictographs",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4,
+ "concepts": [
+  "In a pictograph one picture can stand for several people or things, and the key says how many",
+  "Half a picture stands for half of the number in the key",
+  "The same pictures with a different key show a different number, so read the key first"
+ ],
+ "mustSay": ["pictograph", "key", "one picture stands for ten people", "half a picture", "key first", "twenty-five", "seventy"],
+ "pauses": {"default": 0.25, "0": 0.5, "5": 0.7, "7": 0.6, "12": 0.6, "13": 0.4, "15": 0.4, "16": 2.0, "18": 0.5},
+ "music": {
+  "prompt": "Instrumental underscore for a bright, fast, funny animated story about a proud pelican who delivers ice cream on a sunny island pier, no vocals, 114 BPM, F major. Ukulele, marimba, clarinet and a comic bassoon for the pelican, hand percussion, light steel pan. 0-8s a proud little bassoon march that ends on a question; 8-36s breezy morning bounce that gets busier and busier; 36-54s sly tiptoe, then an awkward near-silence; 54-77s a bright discovery, building in ten quick happy steps; 77-91s cocky, over-confident strut; 91-99s a slippery downhill gallop and a soft crash; 99-112s neat and calm, then one tender solo clarinet phrase; 112-122s ticking thinking pause; 122-138s a bright answer and a warm sunset sway; 138-150s one last cheeky bassoon march joined by nine more, with a clean comic ending.",
+  "dips": [
+   {"from": "0:start", "to": "19:end", "level": 0.72},
+   {"from": "0:So", "to": "0:end", "level": 0.3},
+   {"from": "7:Nobody", "to": "7:end", "level": 0.2},
+   {"from": "12:But", "to": "12:end", "level": 0.3},
+   {"from": "15:The", "to": "15:end", "level": 0.45},
+   {"from": "16:start", "to": "16:end", "level": 0.45}
+  ]
+ }
+}
