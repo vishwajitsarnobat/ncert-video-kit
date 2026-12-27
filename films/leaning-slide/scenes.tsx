@@ -460,7 +460,7 @@ const Drawing: React.FC<{t: number; len: number; draw?: number; glow?: number; f
 /* 10  So Sana draws the little slide. Thirty degrees. Then she makes both lines longer. Right off the paper, and over the otter. */
 const S10: React.FC<T> = ({t}) => {
   const dr = wd(10, 'draws'), lit = wd(10, 'little'), sl = wd(10, 'slide'), th = wd(10, 'Thirty'), lo = wd(10, 'lines') - 0.1, off = wd(10, 'Right'), ov = wd(10, 'over'), ot = wd(10, 'otter');
-  const v = fly(t, [[L(10) - 0.4, 800, 615, 1.18], [dr - 0.1, 800, 615, 1.22], [dr - 0.08, 850, 740, 2.1], [th - 0.22, 850, 740, 2.2], [th - 0.2, 790, 625, 1.2], [wd(10, 'she'), 790, 625, 1.22], [wd(10, 'longer'), 860, 620, 1.2], [off + 0.3, 920, 585, 1.07], [ov, 940, 585, 1.07], [LE(10) + 0.7, 945, 590, 1.08]], 0.5);
+  const v = fly(t, [[L(10) - 0.4, 800, 615, 1.18], [dr - 0.1, 800, 615, 1.22], [dr - 0.08, 850, 740, 2.1], [th - 0.22, 850, 740, 2.2], [th - 0.2, 790, 625, 1.2], [wd(10, 'she'), 790, 625, 1.22], [wd(10, 'longer'), 805, 620, 1.18], [off + 0.3, 895, 585, 1.07], [ov, 900, 585, 1.07], [LE(10) + 0.7, 900, 590, 1.07]], 0.5);
   const draw = kf(t, [[dr - 0.05, 0], [lit + 0.12, 0.5], [sl + 0.25, 1]], lin), len = len10(t), b = cl(draw * 2 - 1);
   const pg = road(len).pop()!, tipU: P = draw < 0.5 ? [draw * 2 * SH, 0] : tip(SH * b, 30), run = t > lo;
   const hum = road(len).slice(-1)[0][1], over = len > OTX - O[0] - 78;
@@ -468,7 +468,7 @@ const S10: React.FC<T> = ({t}) => {
     <g>
       <Paint />
       <Table v={v}>
-        <Behind>{t > th - 0.2 && <Kid t={t} id="sanashow" x={226} y={1290} gh={1010} shadow={false} flip mood={t > off ? 'happy' : 'happy2'} was="happy2" since={off} lx={0.8} ly={0.2} seed={0.3} />}</Behind>
+        <Behind>{t > th - 0.2 && <Kid t={t} id="sanashow" x={246} y={1290} gh={1010} shadow={false} flip mood={t > off ? 'happy' : 'happy2'} was="happy2" since={off} lx={0.8} ly={0.2} seed={0.3} />}</Behind>
         {t > th - 0.2 && <Tray />}
         <Paper t={t} />
         <Drawing t={t} len={len} draw={draw} num={pop(t, th)} fanGlow={bump(t, th - 0.05, th + 0.7)} />
@@ -493,13 +493,13 @@ const Glass: React.FC<{x: number; y: number}> = ({x, y}) => <g transform={`trans
 /* 11  Still thirty! These lines are the arms of the angle. Longer arms do not open the corner any wider. */
 const S11: React.FC<T> = ({t}) => {
   const still = wd(11, 'Still'), th = wd(11, 'thirty'), ar = wd(11, 'arms'), an = wd(11, 'angle'), lo = wd(11, 'Longer'), op = wd(11, 'open'), wi = wd(11, 'wider');
-  const v = fly(t, [[L(11) - 0.4, 945, 590, 1.08], [still + 0.1, 790, 625, 1.2], [th + 0.55, 790, 625, 1.22], [ar - 0.1, 945, 585, 1.07], [an + 0.4, 945, 585, 1.08], [op, 790, 625, 1.2], [LE(11) + 0.7, 790, 625, 1.22]], 0.4);
+  const v = fly(t, [[L(11) - 0.4, 900, 590, 1.07], [still + 0.1, 790, 625, 1.2], [th + 0.55, 790, 625, 1.22], [ar - 0.1, 900, 585, 1.07], [an + 0.4, 900, 585, 1.07], [op, 790, 625, 1.2], [LE(11) + 0.7, 790, 625, 1.22]], 0.4);
   const drop = pr(t, still - 0.35, th - 0.05, (x) => x * x), pushing = t > lo;
   return (
     <g>
       <Paint />
       <Table v={v}>
-        <Behind><Kid t={t} id="sanashow" x={226} y={1290} gh={1010} flip shadow={false} mood={t > th ? 'happy' : 'happy2'} was="happy2" since={th} lx={0.8} ly={0.2} seed={0.3} /></Behind>
+        <Behind><Kid t={t} id="sanashow" x={246} y={1290} gh={1010} flip shadow={false} mood={t > th ? 'happy' : 'happy2'} was="happy2" since={th} lx={0.8} ly={0.2} seed={0.3} /></Behind>
         <Tray />
         <Paper t={t} />
         <Drawing t={t} len={SH * 4} glow={bump(t, ar - 0.15, an + 0.9)} fanGlow={Math.max(bump(t, th, th + 0.6), bump(t, wi - 0.3, wi + 0.8))} num={t > th - 0.02 ? 1 + 0.25 * bump(t, th, th + 0.4) : 1} numX={mix(196, 336, pr(t, L(11) - 0.2, still + 0.02, back))} />
