@@ -29,7 +29,7 @@ const dinner = (t: number, plate: number, fork: number, gleam = 0, low = 0): Par
 /* 0  This rabbit planted a carrot one minute ago. Now he has a plate, a fork and a napkin. Is it ready? */
 const S0: React.FC<T> = ({t}) => {
   const pat = wd(0, 'planted'), car = wd(0, 'carrot'), one = wd(0, 'one'), now = wd(0, 'Now') - 0.15, pl = wd(0, 'plate') - 0.12, fk = wd(0, 'fork') - 0.1, nk = wd(0, 'napkin') - 0.05, is = wd(0, 'Is'), rd = wd(0, 'ready');
-  const v = knock(fly(t, [[0, 905, 760, 1.95], [one, 905, 740, 1.9], [now, 880, 700, 1.7], [nk + 0.3, 880, 690, 1.75], [is, 930, 720, 1.75], [rd + 0.55, 960, 560, 1.06]], 0.6), t, nk, 10);
+  const v = knock(fly(t, [[0, 905, 720, 1.66], [one, 905, 715, 1.7], [now, 880, 700, 1.7], [nk + 0.3, 880, 690, 1.75], [is, 930, 720, 1.75], [rd + 0.55, 960, 560, 1.06]], 0.6), t, nk, 10);
   const pats = bump(t, 0.1, 0.45) + bump(t, 0.5, 0.85) + bump(t, pat - 0.1, pat + 0.25) + bump(t, car - 0.08, car + 0.25), look = pr(t, one - 0.1, one + 0.15) * (1 - pr(t, now - 0.3, now));
   const p = popIn(t, pl), f = popIn(t, fk), lean = pr(t, is - 0.15, is + 0.15, back) * (1 - pr(t, rd + 0.35, rd + 0.6));
   const working = t < one - 0.1, d = dinner(t, p, f, bump(t, fk + 0.2, fk + 0.8), lean);
@@ -72,7 +72,7 @@ const S1: React.FC<T> = ({t}) => {
           );
         }],
         [all, () => {
-          const v = fly(t, [[all, 960, 560, 1.03], [he, 960, 640, 1.22]]), u = (t - all) / (he - all), lap = u * 3.5, g = lap % 1, front = g < 0.62, q = g / 0.62, x = mix(300, 1640, q), y = 905 + Math.sin(q * Math.PI) * 60;
+          const v = fly(t, [[all, 960, 560, 1.03], [he, 960, 562, 1.1]]), u = (t - all) / (he - all), lap = u * 3.5, g = lap % 1, front = g < 0.62, q = g / 0.62, x = mix(300, 1640, q), y = 905 + Math.sin(q * Math.PI) * 60;
           return (
             <Set id="hill" v={v}>
               <Sun t={t} x={mix(180, 1760, u)} y={420 - Math.sin(u * Math.PI) * 215} r={74} feel={'happy'} lx={mix(1, -1, u)} ly={0.8} />
@@ -91,7 +91,7 @@ const S1: React.FC<T> = ({t}) => {
                 return (
                   <g key={x}>
                     {k > 0 && <Jaldi t={t} x={x} y={S + mix(200, -18, k)} s={0.95} feel={feels[i]} a={[-8, 0, 9][i]} seed={i} talk={bump(t, ups[i] + 0.1, ups[i] + 0.4)} hat={i === 1 ? <g transform="translate(0 -74)"><RadishTop t={t} g={0.55} s={0.9} /></g> : null} L={[-80, -150]} R={[80, -150]} shade={0} />}
-                    <Pot x={x} y={S + 14} s={1.35}>{i === 0 ? <Sprout t={t} g={1} s={1} /> : i === 2 ? <CarrotTop t={t} g={0.25} /> : null}</Pot>
+                    <Pot x={x} y={S + 14} s={1.35}>{i === 0 ? <g transform="translate(-52 0)"><Sprout t={t} g={1} s={0.8} /></g> : i === 2 ? <g transform="translate(56 0)"><CarrotTop t={t} g={0.2} s={0.72} /></g> : null}</Pot>
                     {k > 0.5 && [-1, 1].map((d) => <ellipse key={d} cx={x + d * 62} cy={S - 172} rx={24} ry={18} fill="#fff" stroke={INK} strokeWidth={6} />)}
                   </g>
                 );
@@ -239,13 +239,13 @@ const S3: React.FC<T> = ({t}) => {
           );
         }],
         [wa, () => {
-          const X = 800, Y = 790, v = knock(fly(t, [[wa, 980, 700, 1.36], [then, 960, 690, 1.4], [sit, 850, 660, 1.5], [it, 830, 610, 1.85], [now, 820, 590, 2]]), t, sit + 0.05, 16);
+          const X = 800, Y = 790, v = knock(fly(t, [[wa, 980, 700, 1.36], [then, 960, 620, 1.28], [sit - 0.05, 900, 600, 1.3], [sit + 0.2, 850, 640, 1.5], [it, 830, 610, 1.85], [now, 820, 590, 2]]), t, sit + 0.05, 16);
           const up = pr(t, then, sit, lin), on = t >= sit, tap = Math.max(0, Math.sin(t * 22)), min = pr(t, one, wd(3, 'minute') + 0.2, lin);
           return (
             <Set id="bed" v={v}>
               {lying(X, Y, ring(t, sit, 4, 5))}
               <Clock x={1420} y={B - 72} r={84} min={min} hour={5} arc={[0, min]} a={-6} />
-              <Jaldi t={t} x={on ? X : mix(1225, X, up)} y={on ? Y + 6 : mix(B, Y + 6, up) - Math.sin(up * Math.PI) * 210} s={0.98} shade={on ? 0 : 0.24 * (1 - up)} sq={on ? 0.06 + ring(t, sit, 3.5, 5) * 0.2 : up > 0 ? -0.07 : 0} feel={t > it ? 'guilty' : on ? 'bliss' : t > one ? 'sly' : 'flat'} lx={t > it ? 0 : on ? 0 : 0.9} ly={t > it ? 0.1 : 0.4} turn={on ? 0 : t > one ? -0.7 : 0.8} feet={[0, on || up > 0 ? 0 : tap * 16]} L={on ? [-88, -34] : [-30, -112]} R={on ? [88, -34] : [30, -108]} ears={[14, 14]} bend={[t > it ? 70 : 12, t > it ? 50 : 14]} />
+              <Jaldi t={t} x={on ? X : mix(1225, X, up)} y={on ? Y + 6 : mix(B, Y + 6, up) - Math.sin(up * Math.PI) * 150} s={0.98} shade={on ? 0 : 0.24 * (1 - up)} sq={on ? 0.06 + ring(t, sit, 3.5, 5) * 0.2 : up > 0 ? -0.07 : 0} feel={t > it ? 'guilty' : on ? 'bliss' : t > one ? 'sly' : 'flat'} lx={t > it ? 0 : on ? 0 : 0.9} ly={t > it ? 0.1 : 0.4} turn={on ? 0 : t > one ? -0.7 : 0.8} feet={[0, on || up > 0 ? 0 : tap * 16]} L={on ? [-88, -34] : [-30, -112]} R={on ? [88, -34] : [30, -108]} ears={[14, 14]} bend={[t > it ? 70 : 12, t > it ? 50 : 14]} />
               {on && t < sit + 0.7 && [-1, 1].flatMap((d) => [0, 1, 2, 3].map((i) => { const q = (t - sit) / 0.7, g = 0.35 + i * 0.28; return <ellipse key={d + '' + i} cx={X + d * (100 + Math.cos(g) * 230 * q)} cy={Y + 8 - Math.sin(g) * 190 * q + 320 * q * q} rx={9 - i} ry={12 - i} fill={PAINT} stroke="#b84f12" strokeWidth={2.5} />; }))}
               <Snail t={t} x={1590} y={B + 4} s={0.8} flip lx={-0.9} feel={on ? 'shock' : 'calm'} />
             </Set>
@@ -361,6 +361,7 @@ const S5: React.FC<T> = ({t}) => {
           return (
             <Set id="bed" v={v}>
               <Rays x={985} y={700} n={14} r={1300} c="#fff6cf" o={0.3} a={t * 14} />
+              <BedFront id="bed" />
               <g transform={`translate(985 ${B - 14}) rotate(${sn(t, 0.87) * 10})`}><Sprout t={t} g={1} s={1.5} /></g>
               <Mound x={985} y={B} s={0.72} />
               <Jaldi t={t} x={x} y={B + 14 - h * 170} s={0.98} a={sn(t, 0.87) * 10} feel={t > hap ? 'bliss' : 'happy'} sq={0.12 - h * 0.2} L={[-124, -262 + h * 30]} R={[124, -262 + h * 30]} ears={[20 + h * 20, 20 + h * 20]} bend={[50 - h * 60, 50 - h * 60]} shade={0.24 - h * 0.14} />
@@ -414,7 +415,7 @@ const S6: React.FC<T> = ({t}) => {
         [0, () => {
           const turns = t < sp ? 0 : 7.2 * cl((t - sp) / (bo - sp)) ** 1.7, min = 8 + turns * 60, hr = 9 + min / 60, out = t >= bo, v = knock(fly(t, [[L(6) - 0.4, 1080, 540, 1.22], [sp, 1090, 520, 1.34], [rd - 0.2, 1100, 500, 1.45], [bo, 1090, 520, 1.36], [bo + 0.25, 1060, 540, 1.12], [you, 1060, 560, 1.14]]), t, bo, 26, 0.6);
           const a = min * 6, k = R / 200, hx = CKX + Math.sin((a * Math.PI) / 180) * 120 * k, hy = CKY - Math.cos((a * Math.PI) / 180) * 120 * k, sl = t < bo ? 0 : 270 * pr(t, bo, bo + 0.12, eo) * (1 + ring(t, bo + 0.12, 3.4, 3) * 0.35), speed = cl((t - sp) / 1.2);
-          const fl = cl((t - bo) / 0.75), jx = mix(CKX - 40, 860, fl), jy = mix(CKY - 200, S + 6, fl * fl) - Math.sin(fl * Math.PI) * 150;
+          const fl = cl((t - bo) / 0.75), jx = mix(CKX - 40, 860, fl), jy = mix(CKY - 70, S + 6, fl * fl) - Math.sin(fl * Math.PI) * 30;
           return (
             <Set id="inside" v={v}>
               {/* the real Sun outside: it does not move at all */}
@@ -576,8 +577,8 @@ const S8: React.FC<T> = ({t}) => {
                 // he stands on the rim of the pot and heaves
                 <Jaldi t={t} x={px} y={B - 118 - st * 14} s={0.98} feel="strain" shade={0} sq={-st * 0.1 + sn(t, 0.09) * 0.012} L={[-26, -46]} R={[26, -46]} head={[0, 18, sn(t, 0.1) * 2]} ears={[22 + st * 14, 22 + st * 14]} bend={[-20, -20]} />
               ) : (
-                <Jaldi t={t} x={1270} y={B + 8 - bump(t, out, out + 0.4) * 150} s={0.98} feel={bite ? 'happy' : eat ? 'huge' : 'happy'} chew={bite > 0} full={bite * 0.9} fat={bite * 0.15} sq={ring(t, out + 0.4, 4, 5) * 0.12 + ring(t, cr, 5, 6) * 0.06} lx={eat ? -0.6 : 0} ly={eat ? 0.3 : -0.9} turn={eat ? -0.35 : 0} L={eat ? [-150, -96] : [-104, -432]} R={eat ? [-20, -84] : [104, -432]} ears={eat ? [14, 14] : [62, 62]} bend={eat ? [10, 10] : [30, 30]}
-                  over={<g transform={eat ? `translate(${mix(-104, -84, bump(t, cr - 0.3, cr + 0.28))} ${mix(-150, -186, bump(t, cr - 0.3, cr + 0.28))}) rotate(-24) scale(.92)` : `translate(0 ${mix(-300, -520, up)}) scale(1)`}><Radish t={t} bite={bite} /></g>} />
+                <Jaldi t={t} x={1270} y={B + 8 - bump(t, out, out + 0.4) * 150} s={0.98} feel={bite ? 'happy' : eat ? 'huge' : 'happy'} chew={bite > 0} full={bite * 0.9} fat={bite * 0.15} sq={ring(t, out + 0.4, 4, 5) * 0.12 + ring(t, cr, 5, 6) * 0.06} lx={eat ? -0.6 : 0} ly={eat ? 0.3 : -0.9} turn={eat ? -0.35 : 0} L={eat ? [-150, -96] : [-104, -432]} R={eat ? [-20, -84] : [104, -432]} armsBack={!eat} ears={eat ? [14, 14] : [62, 62]} bend={eat ? [10, 10] : [30, 30]}
+                  over={<g transform={eat ? `translate(${mix(-104, -84, bump(t, cr - 0.3, cr + 0.28))} ${mix(-150, -186, bump(t, cr - 0.3, cr + 0.28))}) rotate(-38) scale(.88)` : `translate(0 ${mix(-300, -520, up)}) scale(1)`}><Radish t={t} bite={bite} /></g>} />
               )}
               <Dirt t={t} a={out} x={px} y={B - 110} n={18} v={560} />
               {bite > 0 && [...Array(9)].map((_, i) => { const d = t - cr, g = rnd(i) * 6.283; return d < 0.6 ? <circle key={i} cx={1200 + Math.cos(g) * 260 * d} cy={B - 190 + Math.sin(g) * 200 * d + 600 * d * d} r={8 - i * 0.4} fill={i % 2 ? '#ee4f86' : '#fff'} stroke={INK} strokeWidth={2.5} /> : null; })}
@@ -621,7 +622,7 @@ const S9: React.FC<T> = ({t}) => {
           );
         }],
         [one, () => {
-          const rows = monthRows(t), big = t < pages, v = fly(t, [[one, 900, 560, 1.08], [pages, 890, 555, 1.1], [pages + 0.3, 965, 500, 1.04], [ja, 965, 500, 1.06]], 0.4), y4 = (sq(0)[1] + sq(27)[1]) / 2, k = pr(t, ab, ab + 0.35, back);
+          const rows = monthRows(t), big = t < pages, v = fly(t, [[one, 900, 560, 1.08], [pages, 890, 555, 1.1], [pages + 0.3, 965, 548, 1.02], [ja, 965, 550, 1.03]], 0.4), y4 = (sq(0)[1] + sq(27)[1]) / 2, k = pr(t, ab, ab + 0.35, back);
           return (
             <Set id="wall" v={v}>
               {big ? (
@@ -641,7 +642,7 @@ const S9: React.FC<T> = ({t}) => {
               ) : (
                 [0, 1, 2].map((i) => { const a = pages + i * 0.15, q = pr(t, a, a + 0.22, eo); return t > a && <g key={i} transform={`translate(${465 + i * 505} ${150}) rotate(${ring(t, a, 3, 5) * 5}) scale(1 ${q})`}><Calendar t={t} c={67} fill={28} tint={['#4f9fd0', '#f2a75a', '#9a86d6'][i]} /></g>; })
               )}
-              {!big && <Jaldi t={t} x={960} y={FLOOR + 10} s={1.02} feel="shock" ly={-1} lx={sn(t, 0.7)} head={[0, 0, sn(t, 0.7) * 8]} L={[-92, -190]} R={[92, -190]} ears={[14, 14]} bend={[-10, -10]} sq={-0.05} />}
+              {!big && <Jaldi t={t} x={960} y={FLOOR + 6} s={0.92} feel="shock" ly={-1} lx={sn(t, 0.7)} head={[0, 0, sn(t, 0.7) * 8]} L={[-92, -190]} R={[92, -190]} ears={[14, 14]} bend={[-10, -10]} sq={-0.05} />}
               {big && <Snail t={t} x={330} y={FLOOR + 8} s={0.9} lx={0.8} ly={-0.8} />}
             </Set>
           );
@@ -678,8 +679,8 @@ const S10: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="bed" v={v} tint="#8f86d8" to={tint}>
         {/* days and nights go by behind the glass */}
-        {[0, 1, 2].map((i) => { const q = u * 3 - i, x = mix(380, 1540, q), y = 640 - Math.sin(cl(q) * Math.PI) * 430; return q > 0 && q < 1 ? (i === 1 ? <Sun key={i} t={t} x={x} y={y} r={60} lx={-0.6} ly={0.8} /> : <Moon key={i} t={t} x={x} y={y} r={58} />) : null; })}
-        {u > 0.99 && <Moon t={t} x={1500} y={300} />}
+        {[0, 1, 2].map((i) => { const q = u * 3 - i, x = mix(380, 1540, q), y = 640 - Math.sin(cl(q) * Math.PI) * 235; return q > 0 && q < 1 ? (i === 1 ? <Sun key={i} t={t} x={x} y={y} r={60} lx={-0.6} ly={0.8} /> : <Moon key={i} t={t} x={x} y={y} r={58} />) : null; })}
+        {u > 0.99 && <Moon t={t} x={1240} y={430} />}
         <GlassRain t={t} o={rain} />
         <Bars id="bed" />
         <Glow x={900} y={760} r={380} c="#fff0b8" o={0.65} />
@@ -876,7 +877,7 @@ const S13: React.FC<T> = ({t}) => {
           // three heaves; the snail pulls too
           const out = pop - 0.04, h1 = bump(t, p1 - 0.05, p1 + 0.42), h2 = bump(t, p2 - 0.05, p2 + 0.42), last = pr(t, out - 0.24, out, ei), st = Math.max(h1 * 0.55, h2 * 0.8, last), f = cl((t - out) / 0.62), done = t >= out;
           const X = 1010, rise = done ? (f < 1 ? Math.sin(f * Math.PI * 0.62) / Math.sin(Math.PI * 0.62) : 1) : 0, over = done ? 150 * Math.sin(cl(f) * Math.PI) : 0;
-          const v = knock(knock(fly(t, [[p1 - 0.22, 960, 660, 1.35], [p2, 960, 650, 1.45], [out, 960, 640, 1.5], [out + 0.3, 960, 540, 1.03], [L(14), 960, 540, 1.05]]), t, out, 20), t, out + 0.62, 16);
+          const v = knock(knock(fly(t, [[p1 - 0.22, 960, 660, 1.35], [p2, 960, 650, 1.45], [out - 0.01, 960, 640, 1.5], [out, 960, 540, 1.03], [L(14), 960, 540, 1.05]]), t, out, 20), t, out + 0.62, 16);
           const ty = done ? B + 40 - rise * (BIG.l + 10) - over + 0 : B - 20 - st * 40, swg = done ? sn(t, 1.5) * 7 * cl((t - out) * 2) : 0;
           return (
             <Set id="bed" v={v}>
@@ -890,7 +891,7 @@ const S13: React.FC<T> = ({t}) => {
                 <Jaldi t={t} x={X - 165} y={B + 4} s={0.98} a={-st * 17} feel="strain" sq={st * 0.06} turn={0.6} L={[112, -96 - st * 26]} R={[146, -128 - st * 34]} ears={[16, 16]} bend={[10 - 40 * st, 10 - 40 * st]} />
               ) : (
                 // he hangs from the leaves
-                <g transform={`translate(${X + 104} ${ty - 190}) rotate(${swg})`}><Jaldi t={t} x={0} y={330} s={0.98} shade={0} feel={t > big - 0.1 ? 'happy' : 'shock'} lx={-0.8} ly={0.7} turn={-0.6} L={[-92, -318]} R={[92, -322]} head={[0, 14, 0]} ears={[60, 60]} bend={[40, 40]} feet={[Math.max(0, sn(t, 0.36)) * 18, Math.max(0, -sn(t, 0.36)) * 18]} /></g>
+                <g transform={`translate(${X + 104} ${ty - 190}) rotate(${swg})`}><Jaldi t={t} x={0} y={330} s={0.98} shade={0} feel={t > big - 0.1 ? 'happy' : 'shock'} lx={-0.8} ly={0.7} turn={-0.6} L={[-92, -318]} R={[92, -322]} armsBack head={[0, 14, 0]} ears={[60, 60]} bend={[40, 40]} feet={[Math.max(0, sn(t, 0.36)) * 18, Math.max(0, -sn(t, 0.36)) * 18]} /></g>
               )}
               <Dirt t={t} a={out} x={X} y={B} n={26} v={760} s={1.2} />
               {/* the snail helps */}
