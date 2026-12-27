@@ -346,9 +346,9 @@ export const Dial: React.FC<{t: number; x: number; y: number; r: number; n: numb
       <circle cx={3} cy={7} r={r * 1.06} fill="#4a2a14" opacity={0.3} /><circle r={r * 1.05} fill="url(#brass)" stroke={LINE} strokeWidth={r * 0.06} /><circle r={r * 0.86} fill="#fffaf0" stroke="#a86c1c" strokeWidth={r * 0.04} />
       <path d={`M${Math.sin(-2.06) * r * 0.7} ${-Math.cos(-2.06) * r * 0.7}A${r * 0.7} ${r * 0.7} 0 0 1 0 ${-r * 0.7}`} fill="none" stroke="#7cc4e6" strokeWidth={r * 0.13} /><path d={`M0 ${-r * 0.7}A${r * 0.7} ${r * 0.7} 0 0 1 ${Math.sin(2.06) * r * 0.7} ${-Math.cos(2.06) * r * 0.7}`} fill="none" stroke="#ffb35a" strokeWidth={r * 0.13} />
       {[-118, -79, -39, 0, 39, 79, 118].map((q) => <path key={q} d={`M0 ${-r * 0.82}V${-r * 0.66}`} stroke={LINE} strokeWidth={r * 0.035} transform={`rotate(${q})`} />)}
-      <g transform={`rotate(${a})`}><path d={`M${-r * 0.05} ${-r * 0.42}L0 ${-r * 0.8}L${r * 0.05} ${-r * 0.42}Z`} fill="#d8402f" stroke={LINE} strokeWidth={r * 0.025} /></g>
-      <circle r={r * 0.46} fill="#fffaf0" />
-      <g transform={`scale(${pop})`}><Txt x={0} y={r * 0.25} s={r * (n !== null && n > 99 ? 0.56 : 0.75)} c={INK}>{n === null ? '?' : n < 0 ? '' : n}</Txt></g>
+      <g transform={`rotate(${a})`}><path d={`M${-r * 0.15} ${-r * 0.6}L0 ${-r * 0.92}L${r * 0.15} ${-r * 0.6}Z`} fill="#d8402f" stroke={LINE} strokeWidth={r * 0.035} strokeLinejoin="round" /></g>
+      <circle r={r * 0.5} fill="#fffaf0" />
+      <g transform={`scale(${pop})`}><Txt x={0} y={r * 0.25} s={r * (n !== null && n > 99 ? 0.56 : 0.8)} c={INK}>{n === null ? '?' : n < 0 ? '' : n}</Txt></g>
     </g>
   );
 };
