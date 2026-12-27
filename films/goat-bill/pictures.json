@@ -1,0 +1,98 @@
+{
+ "palette": "clear sky blue, crisp white, butter yellow, warm orange, fresh meadow green, small accents of red and navy",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Top row: figures 1 to 6. Bottom row: figures 7 to 11. All original characters. Figures 1 to 3 are the same Indian woman of about thirty, a balloon pilot, identical every time: warm brown skin, dark hair in a low ponytail, a soft brown leather flying cap with the goggles pushed up on top, a bright red scarf, a cream shirt with rolled sleeves, a tan leather waistcoat, navy trousers, brown boots. Figures 4 to 6 are the same Indian boy of ten, identical every time: medium-brown skin, short tousled black hair, a bright orange zipped jacket, a white T-shirt, dark blue trousers, white sneakers. Figures 7 to 9 are the same Indian girl of eleven, identical every time: warm light-brown skin, black hair in a neat shoulder-length bob with a small yellow hair clip, a teal knee-length kurta with thin white trim, white trousers, tan sandals. Figures 10 and 11 are the same Himalayan Indian boy of twelve, identical every time: light warm skin, straight black hair with a fringe, a thick cream knitted jumper, dark blue trousers, brown ankle boots. The three children have children's proportions, a big head, narrow shoulders and short legs, and are clearly shorter than the woman: the top of a child's head reaches only her shoulder. Nothing on anybody is magenta, pink or purple. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, and no figure touches another.",
+   "items": [
+    {
+     "name": "farahflame",
+     "draw": "the woman, facing the viewer, one arm raised up beside her head with the hand closed as if round a handle above her, the hand EMPTY, the other arm relaxed a little away from her side, the raised arm does not cover her face"
+    },
+    {
+     "name": "farahwave",
+     "draw": "the woman, facing the viewer, one arm raised high and out to the side in a big goodbye wave with an open hand, the other hand resting at waist height in front of her as if on the edge of a basket, hands EMPTY"
+    },
+    {
+     "name": "farahhips",
+     "draw": "the woman, facing the viewer, both hands on her hips, elbows out, waiting"
+    },
+    {
+     "name": "jaisure",
+     "draw": "the boy in the orange jacket, very sure of himself, facing the viewer, chest out, one hand raised beside his head with one finger pointing up, the other hand on his hip"
+    },
+    {
+     "name": "jaishock",
+     "draw": "the same boy in the orange jacket, surprised, facing the viewer, leaning back a little, both hands lifted at chest height and out to the sides with spread fingers"
+    },
+    {
+     "name": "jailaugh",
+     "draw": "the same boy in the orange jacket, laughing, facing the viewer, both hands on his stomach, shoulders raised"
+    },
+    {
+     "name": "noorpoint",
+     "draw": "the girl in teal, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right and down at waist height, one finger pointing at something in front of her, the other arm relaxed, nothing in her hands"
+    },
+    {
+     "name": "noorwrite",
+     "draw": "the girl in teal, body turned three-quarters to the viewer's right, head bent a little down, one hand forward at waist height holding a pencil pointing down as if writing on a table in front of her, the other hand flat and palm down beside it at the same height, there is NO table and NO paper"
+    },
+    {
+     "name": "noorlaugh",
+     "draw": "the girl in teal, laughing, facing the viewer, head tipped a little to one side, one hand on her chest, the other arm relaxed away from her side"
+    },
+    {
+     "name": "tenzinslide",
+     "draw": "the boy in the cream jumper, body and head turned three-quarters to the viewer's left, leaning forward, both arms stretched forward to the left at waist height with flat upright palms as if pushing a tray along a table, hands EMPTY, there is NO table"
+    },
+    {
+     "name": "tenzinarms",
+     "draw": "the boy in the cream jumper, facing the viewer, relaxed, arms folded on his chest"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant, spotless mountain dairy in the high green hills of India on a brilliant sunny day. No animals, no writing, no signs, no flags with symbols, no religious buildings.",
+   "items": [
+    {
+     "name": "dairy",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "inside the bright dairy hall, seen exactly straight on: walls of glossy blue and white tiles, tall arched windows at the far left and far right with snow peaks beyond, shelves with polished steel milk cans and white jugs only at the far sides; along the bottom quarter one very long, completely EMPTY pale wooden table top from edge to edge, perfectly level; the wide wall above the middle of the table is plain, calm and EMPTY"
+    },
+    {
+     "name": "meadow",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the take-off meadow seen exactly straight on: a wide, level, EMPTY green meadow with tiny flowers filling the bottom quarter from edge to edge, the small white and blue tiled dairy building with a blue roof at the far left, snow peaks far away, a few striped hot-air balloons very small and far away at the far right, a huge clear blue sky that is EMPTY in the wide middle"
+    },
+    {
+     "name": "roofs",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "high in the air above a pretty hill town: only along the bottom quarter colourful tiled rooftops, chimneys and roof terraces with flower pots seen from slightly above, soft white clouds and far snow peaks behind, and above them a very big, bright, EMPTY blue sky filling the rest, no balloons, no ropes, no washing"
+    },
+    {
+     "name": "lake",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a calm view from very high in the air: far below a sparkling turquoise mountain lake between green hills with tiny trees and tiny houses along the shore, a ring of snow peaks on the horizon, soft golden morning sunlight, and a big EMPTY pale-blue sky filling the upper two thirds, no balloons, no boats"
+    }
+   ]
+  }
+ ]
+}
