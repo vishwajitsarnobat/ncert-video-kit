@@ -1,0 +1,68 @@
+{
+ "title": "The Pelican Who Knew Only One Number",
+ "chapter": "6-fegp1-03",
+ "topic": "The Magic Number of Kaprekar",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 3.5,
+ "concepts": [
+  "From four digits, not all the same, make the biggest and the smallest number, subtract, and repeat with the answer: you always reach 6174",
+  "It stops at 6174 because 7641 - 1467 = 6174: the number makes itself"
+ ],
+ "mustSay": [
+  "four digits",
+  "biggest",
+  "smallest",
+  "take away",
+  "six thousand, one hundred and seventy-four",
+  "must not all be the same",
+  "Kaprekar"
+ ],
+ "pauses": {
+  "default": 0.15,
+  "0": 0.4,
+  "6": 0.7,
+  "8": 0.4,
+  "10": 0.6,
+  "15": 2.6,
+  "17": 0.8
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, bouncy, funny animated story about a solemn pelican and a giant number machine on a sunny seaside pier, no vocals, 116 BPM, F major. Ukulele, bassoon for the pelican, marimba, clarinet, hand claps, light dholak, soft brass. A four-note motif, always the same four notes, returns every time the pelican speaks. 0-18s cheeky seaside stroll, one sagging note as a ball loses its air; 18-34s fairground build-up; 34-55s clockwork marimba steps, each round shorter, ending stuck on the four-note motif; 55-59s tiptoe, a sudden stop, a wet splash; 59-73s the same again, faster, a bigger splash; 73-80s slow, suspicious turn; 80-90s a neat little loop that circles back to itself; 90-99s a boast that empties into one hiccup; 99-108s opening out, light and clear; 108-116s warm and quiet, solo clarinet; 116-127s ticking thinking pause; 127-131s joyful fanfare on the four notes; 131-138s comic held breath; 138-150s bouncing avalanche, then one proud chord that loses its air.",
+  "dips": [
+   {
+    "from": "0:start",
+    "to": "18:end",
+    "level": 0.72
+   },
+   {
+    "from": "6:But",
+    "to": "7:end",
+    "level": 0.35
+   },
+   {
+    "from": "10:Slowly",
+    "to": "10:end",
+    "level": 0.4
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.55
+   },
+   {
+    "from": "15:start",
+    "to": "15:end",
+    "level": 0.45
+   },
+   {
+    "from": "17:But",
+    "to": "17:end",
+    "level": 0.3
+   }
+  ]
+ }
+}

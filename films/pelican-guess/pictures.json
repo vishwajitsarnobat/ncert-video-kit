@@ -1,0 +1,44 @@
+{
+ "palette": "clear sky blue, crisp white, warm coral, sunny mango yellow, turquoise sea, polished brass, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: figures 1 to 6. Bottom row: figures 7 to 12. All original characters. Figures 1 to 5 are the same Indian boy of eleven, identical every time: warm medium-brown skin, short curly black hair, a navy-blue and white striped T-shirt with short sleeves, plain coral-orange shorts to the knee, white sneakers with short white socks. Figures 6 to 10 are the same Indian girl of eleven, identical every time and exactly as tall as the boy: warm light-brown skin, glossy black hair in one high ponytail with a coral-orange hair band, a sunny-yellow T-shirt with short sleeves under sky-blue dungarees with long legs and two small brass buttons, white sneakers. Figures 11 and 12 are the same Indian woman of about forty, identical every time: warm brown skin, dark-brown wavy hair cut to the chin, a flat round straw hat with a plain navy ribbon pushed back so that it does not shade the face, a red-and-white striped blazer over a white top, cream trousers, navy flat shoes. The two children have children's proportions, a big head, narrow shoulders and short legs, and are clearly shorter than the woman: the top of a child's head reaches only her shoulder. Nothing on anybody is green or turquoise. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, drops, splashes or marks around anybody. All clothes are clean and dry. All hands are EMPTY. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, and no figure touches another.",
+   "items": [
+    {"name": "sahilsad", "draw": "the boy, facing the viewer, head tipped a little down, shoulders drooping, both forearms held out in front of him at waist height, a little apart, with open upturned palms side by side, as if something flat and limp were lying across them, hands EMPTY, the whole face visible"},
+    {"name": "sahilsure", "draw": "the boy, very sure of himself, facing the viewer, chest out, one hand raised beside his head with one finger pointing up, the other hand on his hip, the raised arm does not cover his face"},
+    {"name": "sahildrip", "draw": "the boy standing stiff like a penguin, facing the viewer, legs a little apart, both arms held straight and well away from his sides at a low angle, fingers spread wide, as if he had just been soaked, shoulders raised"},
+    {"name": "sahilturn", "draw": "the boy with his body facing the viewer's left and his head turned back over his shoulder towards the viewer's right, seen three-quarters, head tipped slightly up as if looking at something above and behind him, arms a little away from his sides, the whole face visible"},
+    {"name": "sahilcheer", "draw": "the boy delighted, facing the viewer, both arms thrown up high and apart with open hands, knees a little bent"},
+    {"name": "pihuhips", "draw": "the girl, facing the viewer, leaning forward a little, both hands on her hips, elbows out, telling somebody off in a friendly way"},
+    {"name": "pihupick", "draw": "the girl, body and head turned three-quarters to the viewer's right, one arm stretched up and forward to the right to just above the height of her head, open hand with one finger out as if choosing something from a high shelf, the other hand relaxed at her side, the raised arm does not cover her face"},
+    {"name": "pihudrip", "draw": "the girl standing stiff like a penguin, facing the viewer, legs a little apart, both arms held straight and well away from her sides at a low angle, fingers spread wide, as if she had just been soaked, shoulders raised"},
+    {"name": "pihuturn", "draw": "the girl with her body facing the viewer's right and her head turned back over her shoulder towards the viewer's left, seen three-quarters, head tipped slightly up as if looking at something above and behind her, arms a little away from her sides, the whole face visible"},
+    {"name": "pihucheer", "draw": "the girl delighted, facing the viewer, one fist thrown straight up, the other arm flung out to the side with an open hand, one heel lifted"},
+    {"name": "keepershow", "draw": "the woman standing proudly, body turned slightly to the viewer's right, face to the viewer, one arm stretched out wide to the viewer's right at shoulder height with an open upturned palm, presenting something enormous beside her, the other hand on her hip"},
+    {"name": "keeperask", "draw": "the woman, body and head turned three-quarters to the viewer's left, leaning forward from the waist in a friendly way as if to ask a small person a question, one open upturned palm held out in front of her to the left at waist height, the other hand behind her back, the hat does not cover her face"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant, spotless seaside pier on a tropical Indian coast: white timber with coral-orange and sky-blue woodwork, small brass lamps, palm trees on the shore. No signs, no numbers, no flags with symbols, no machines, no balls, no religious buildings.",
+   "items": [
+    {"name": "pier", "inset": 0.03, "blur": 9, "draw": "on the pier, seen exactly straight on from the side in brilliant morning sun: a pale wooden deck, perfectly level and EMPTY, fills the bottom quarter from edge to edge; behind it a low white railing, and behind the railing a sparkling turquoise sea and a huge blue sky with a few small white clouds; a striped coral-and-white awning with potted palms only at the far left edge, a curved golden beach with coconut palms far away at the right edge, the wide middle EMPTY"},
+    {"name": "pavilion", "inset": 0.03, "blur": 9, "draw": "inside the round, airy white pavilion at the end of the pier, seen exactly straight on: a very wide, smooth, plain cream-white wall panel fills the middle and is completely EMPTY, framed by slim sky-blue and white columns; tall open arches with blue sea and sunlight only at the far left and far right; a delicate coral-and-white striped canopy along the very top; a polished pale wooden floor, perfectly level and EMPTY, fills the bottom quarter from edge to edge"},
+    {"name": "roof", "inset": 0.03, "blur": 9, "draw": "high up at the top of the same pavilion in warm, soft, golden late-afternoon light, still bright: only along the bottom quarter the gently curved, smooth coral-and-white roof seen straight on, with a wide EMPTY flat ledge in the middle and one small brass lamp at the far left; behind it a calm, glittering golden-turquoise sea, a far shore with tiny palms, and a very big EMPTY sky of pale peach and light blue with thin clouds"},
+    {"name": "beach", "inset": 0.03, "blur": 9, "draw": "a wide view from high in the air of the whole long white pier in bright midday sun: the pier runs across the lower third from the left edge to the round white pavilion with its coral-and-white striped roof at the right, its wide pale deck EMPTY; turquoise shallow water below and around it, a curved golden beach with coconut palms and a few elegant white houses at the far left, a big clear blue sky that is EMPTY in the upper half"}
+   ]
+  }
+ ]
+}
