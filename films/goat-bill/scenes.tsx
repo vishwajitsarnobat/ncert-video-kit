@@ -257,13 +257,13 @@ const S4b: React.FC<T> = ({t}) => {
   const a = wd(4, 'So') - 0.15, eat = wd(4, 'eats'), sum = wd(4, 'sum') - 0.1, h = wd(4, 'Hic'), k = hic(t, h);
   const v = fly(t, [[a - 0.3, 900, 560, 1.1], [eat, 1000, 540, 1.16], [sum + 0.2, 1040, 540, 1.2], [h + 0.6, 1120, 520, 1.24]]);
   const gx = kf(t, [[a - 0.2, 2080], [eat - 0.05, 1480], [eat + 0.55, 1500], [sum + 0.3, 1590]]), pull = pr(t, eat + 0.05, sum + 0.15, ei), mouth: P = [gx - 130, 1150 - 375 + 105];
-  const Sl: P = [900, 470], open = bump(t, eat - 0.35, eat + 0.1);
+  const Sl: P = [930, 470], open = bump(t, eat - 0.35, eat + 0.1);
   return (
     <g>
       <Set id="meadow" v={v0(900, 560, 1.25)} blur={0.85} />
       <Cam v={v}>
         <Slate x={Sl[0]} y={Sl[1]} w={560} h={270} stand />
-        <Kid t={t} id={t > sum - 0.15 ? 'jaishock' : 'jaisure'} x={t > sum - 0.15 ? 392 : 400} y={1420} gh={1300} mood={t > sum - 0.15 ? 'shock' : 'happy2'} was="happy2" since={sum - 0.15} lx={0.8} ly={0} lean={t > sum - 0.15 ? -5 * Math.exp(-(t - sum + 0.15) * 3) : 0} />
+        <Kid t={t} id={t > sum - 0.15 ? 'jaishock' : 'jaisure'} x={t > sum - 0.15 ? 452 : 440} y={1420} gh={1300} mood={t > sum - 0.15 ? 'shock' : 'happy2'} was="happy2" since={sum - 0.15} lx={0.8} ly={0} lean={t > sum - 0.15 ? -5 * Math.exp(-(t - sum + 0.15) * 3) : 0} />
         <Goat t={t} x={gx} y={1150} s={1.5} {...(t > h - 0.4 ? k : {})} hx={-120 * bump(t, eat - 0.4, sum + 0.2)} hy={-40 * bump(t, eat - 0.4, sum + 0.2)} ha={-8 * bump(t, eat - 0.4, sum + 0.2)} open={t > h - 0.4 ? k.open : open} chew={t > h - 0.4 ? 0 : t > eat ? 1.5 : 0.6} lx={t > sum + 0.35 ? 0 : -0.9} ly={t > sum + 0.35 ? 0 : -0.5} one={t > sum + 0.35 ? 1 : 0} />
         {pull < 1 && <g transform={`translate(${mix(Sl[0], mouth[0], pull)} ${mix(Sl[1], mouth[1], pull) - bump(t, eat, sum + 0.2) * 30}) rotate(${pull * 40 + sn(t, 0.2) * pull * 8}) scale(${mix(1, 0.1, pull ** 1.4)} ${mix(1, 0.24, pull)})`}><SumPaper t={t} /></g>}
         {t > h && [0, 1, 2].map((i) => { const d = t - h; return <path key={i} d="M-26 -14L18 -22L28 10L-14 20Z" fill="#fffef8" stroke={LINE} strokeWidth={4} transform={`translate(${mouth[0] - d * (260 + i * 130)} ${mouth[1] - d * (620 - i * 90) + d * d * 820}) rotate(${d * 300 + i * 80}) scale(${1 - i * 0.18})`} />; })}
@@ -438,7 +438,7 @@ const S7a: React.FC<T> = ({t}) => {
       {/* her pointer */}
       <path d={`M${fx - 40} ${fy - 52}L${tip[0]} ${tip[1]}`} stroke={LINE} strokeWidth={15} strokeLinecap="round" /><path d={`M${fx - 40} ${fy - 52}L${tip[0]} ${tip[1]}`} stroke="#e8b36a" strokeWidth={8} strokeLinecap="round" /><circle cx={tip[0]} cy={tip[1]} r={12} fill="#e4583f" stroke={LINE} strokeWidth={4} />
       <Point t={t} a={ten} b={away + 0.35} x={TX + 510} y={GY + 24} dx={150} dy={-190} s={72}>10</Point>
-      <Slate x={1568} y={330} w={520} h={190} k={popIn(t, wd(7, 'So') - 0.35)}><Sum t={t} bits={[['100', wd(7, 'So') - 0.1], ['−10', wd(7, 'ten', 2) - 0.05], ['= 90', nin, '#ffe07a']]} /></Slate>
+      <Slate x={1568} y={330} w={520} h={190} k={popIn(t, wd(7, 'So') - 0.35)}><Sum t={t} bits={[['100', wd(7, 'So') - 0.1], ['− 10', wd(7, 'ten', 2) - 0.05], ['= 90', nin, '#ffe07a']]} /></Slate>
       <Goat t={t} x={1800} y={1135} s={1.05} shirt hat={1} socks={ALL} lx={t < away ? -0.9 : 0.3} ly={0.5} lid={t > away ? 0.95 : 0.5} jump={bump(t, away + 0.2, away + 0.5) * 30} />
     </Stage>
   );
@@ -511,7 +511,7 @@ const S8b: React.FC<T> = ({t}) => {
       <Flag t={t} a={forty} b={lost - 0.1} x={TX + 50} y={mid(TX, y2, 16, 1, 11)[1]} q="40" s={72} h={60} c="#3a7fc4" flip />
       <Slate x={1600} y={262} w={560} h={190} k={popIn(t, wd(9, 'Fifty') - 0.25)}><Sum t={t} room={500} bits={[['50', wd(9, 'Fifty') - 0.05], ['+ 40', wd(9, 'forty', 2) - 0.05], ['= 90', nin, '#ffe07a']]} /></Slate>
       <Point t={t} a={tt} x={TX + 460} y={mid(TX, y2, 14, 5, 11)[1]} dx={230} dy={-60} s={84}>32</Point>
-      <Goat t={t} x={1880} y={1150} s={1.05} shirt hat={1} socks={ALL} lx={-0.9} ly={0} ha={no * 3} lid={t > tt ? 0.95 : 0.5} chew={1} />
+      <Goat t={t} x={1905} y={1150} s={1.05} shirt hat={1} socks={ALL} lx={-0.9} ly={0} ha={no * 3} lid={t > tt ? 0.95 : 0.5} chew={1} />
       <Dust t={t} a={click} x={960} y={Y2} r={36} w={300} d={0.6} />
     </Stage>
   );
@@ -698,7 +698,7 @@ const S13: React.FC<T> = ({t}) => {
       </g>
       <Point t={t} a={wd(13, 'nineteen') + 0.5} b={can + 0.1} x={QX + 1850 * QS} y={QY + 10} dx={-190} dy={-120} s={62}>19 in a row</Point>
       <Point t={t} a={tw} b={one} x={QX + 1972 * QS} y={QY + 12} dx={-200} dy={-120} s={62}>20 in a row</Point>
-      <Slate x={760} y={940} w={620} h={150} k={popIn(t, eighty - 0.25)}><Sum t={t} s={100} room={560} bits={[['80', eighty], ['−4', wd(14, 'one') - 0.05], ['= 76', s76, '#ffe07a']]} /></Slate>
+      <Slate x={760} y={940} w={620} h={150} k={popIn(t, eighty - 0.25)}><Sum t={t} s={100} room={560} bits={[['80', eighty], ['− 4', wd(14, 'one') - 0.05], ['= 76', s76, '#ffe07a']]} /></Slate>
       {/* the goat is the clock */}
       <g transform={`translate(${kf(t, [[LE(13) + 1.9, 960], [near, 1420]])} ${mix(1260, 958, popIn(t, a + 0.7, 0.4))}) rotate(${sw * 17}) scale(0.92)`}><GoatHead t={t} hat={1} chew={ask ? 0 : 1} lid={win ? 0.9 : ask ? 0.7 : 0.55} lx={ask ? 0 : t > one && t < s76 ? 0.9 : -0.2} ly={ask ? 0 : -0.8} one={ask ? 1 : 0} open={t > one && t < s76 - 0.1 ? Math.max(0, sn(t - one, 0.24)) * 0.7 : 0} smile={win ? 1 : 0} /></g>
       <g transform="translate(1690 1010)"><Drum x={70} y={30} s={0.85} k={beat ? Math.max(0, Math.cos(((t - tick) / 0.25) * Math.PI)) : 0} /><Hen t={t} x={0} y={30} s={1.05} peck={beat ? Math.max(0, Math.cos(((t - tick) / 0.25) * Math.PI)) * 0.8 : 0} flap={win ? Math.abs(sn(t, 0.4)) : 0} jump={win ? Math.abs(sn(t, 0.6)) * 26 : 0} /></g>
@@ -807,7 +807,7 @@ const S16b: React.FC<T> = ({t}) => {
             <Recap t={t} a={rec} title="18 × 5 = 90" veil="#fff1cf" rows={[
               {q: 'Split it: 50 + 40 = 90', pic: mini(<Mini x={0} y={-58} s={0.14}><Part k="r1" x={-250} y={0} r1={10} bot={16} /><Part k="r1" x={-250} y={10 * PH + 90} r0={11} top={16} /></Mini>)},
               {q: 'Move it: 9 × 10 = 90', pic: mini(<Mini x={0} y={-28} s={0.145}><Part k="r2" x={-500} y={0} r1={9} /><Part k="r2" x={2} y={0} r0={10} /></Mini>)},
-              {q: 'Add some, take it away: 100 −10 = 90', pic: mini(<Mini x={0} y={-62} s={0.14}><Part k="r3" x={-250} y={0} /><Ghosts x={-250} y={18 * PH + 46} /></Mini>)},
+              {q: 'Add some, take it away: 100 − 10 = 90', pic: mini(<Mini x={0} y={-62} s={0.14}><Part k="r3" x={-250} y={0} /><Ghosts x={-250} y={18 * PH + 46} /></Mini>)},
             ]} />
           </g>
           {/* and it is hungry again */}
