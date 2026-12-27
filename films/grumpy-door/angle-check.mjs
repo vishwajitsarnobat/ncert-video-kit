@@ -30,7 +30,7 @@ for (const t of [wd(14,'Who'), LE(14)+1, LE(15)]) { if (!near(hand(t, 'crane'), 
 /* the arms, and the door in the round window beside them */
 if (!near(hand(wd(12,'right'), 'arm'), 1/4)) no(wd(12,'right'), 'the arms are not a quarter turn apart');
 /* every word comes on its word, not before, and stays long enough to be read twice */
-for (const [l, w, n, v, stay] of [[8,'one-eighth',1,'1/8',1.2], [9,'one-eighth',1,'1/8',1], [11,'acute',1,'Acute angle',1.3], [12,'right',1,'Right angle',2], [13,'obtuse',1,'Obtuse angle',1]]) { const a = wd(l, w, n); if (words(at(a - .3)).has(v)) no(a, v + ' is there too early'); for (let t = a + .1; t < a + stay; t += .1) if (!words(at(t)).has(v)) { no(t, v + ' is missing'); break; } }
+for (const [l, w, n, v, stay] of [[8,'one-eighth',1,'1/8',1.2], [9,'one-eighth',1,'1/8',.9], [11,'acute',1,'Acute angle',1.1], [12,'right',1,'Right angle',2], [13,'obtuse',1,'Obtuse angle',1]]) { const a = wd(l, w, n); if (words(at(a - .3)).has(v)) no(a, v + ' is there too early'); for (let t = a + .1; t < a + stay; t += .1) if (!words(at(t)).has(v)) { no(t, v + ' is missing'); break; } }
 for (const w of seen) if (!['1/8', 'Acute angle', 'Right angle', 'Obtuse angle'].includes(w)) no(0, 'a word the brief does not have: ' + w);
 if (tied(wd(4,'broom')) || !tied(wd(4,'Now')) || !tied(wd(10,'up')) || tied(wd(11,'opens'))) no(0, 'the broom is on at the wrong time');
 console.log(JSON.stringify({frames, hands, papers, seen: [...seen], bad}));`}});

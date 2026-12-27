@@ -239,18 +239,19 @@ export const leafAt = (q: number, x: number, y: number, back = false): P => {
 export const Leaf: React.FC<DoorProps & {open?: number; back?: boolean}> = ({open = 0, back = false, ...p}) => {
   const id = uid();
   if (open < 0.001 && !back) return <g data-open={0}><LeafArt {...p} /></g>;
-  const N = 26, xs = [...Array(N + 1)].map((_, i) => -DW / 2 + (DW * i) / N);
+  // small tiles, each leaning with the leaf, so nothing painted on it gets steps
+  const N = 24, M = 5, cw = DW / N, xs = [...Array(N)].map((_, i) => -DW / 2 + cw * i), top = -DH - 4, ch = (DH + 8) / M;
   const A = leafAt(open, -DW / 2, -DH, back), B = leafAt(open, DW / 2, -DH, back), C = leafAt(open, DW / 2, 0, back), E = leafAt(open, -DW / 2, 0, back);
   // the thick edge of the leaf
   return (
     <g data-open={open.toFixed(4)}>
-      <defs><g id={id}><LeafArt {...p} /></g>{xs.slice(0, N).map((x, i) => <clipPath key={i} id={id + i}><rect x={x - 0.8} y={-DH - 160} width={DW / N + 1.6} height={DH + 200} /></clipPath>)}</defs>
+      <defs><g id={id}><LeafArt {...p} /></g>{xs.map((x, i) => [...Array(M)].map((_, m) => <clipPath key={i * M + m} id={`${id}${i}_${m}`}><rect x={x - 1.4} y={top + ch * m - 1.4} width={cw + 2.8} height={ch + 2.8} /></clipPath>))}</defs>
       <path d={`M${E[0]} ${E[1]}L${C[0]} ${C[1]}L${C[0] + 60} ${C[1] + 26}L${E[0] + 70} ${E[1] + 30}Z`} fill={INK} opacity={0.12} />
-      {xs.slice(0, N).map((x, i) => {
-        const [x0, a0] = leafAt(open, x, -DH, back), [x1, a1] = leafAt(open, xs[i + 1], -DH, back), [, b0] = leafAt(open, x, 0, back), [, b1] = leafAt(open, xs[i + 1], 0, back);
-        const sx = (x1 - x0) / (DW / N), top = (a0 + a1) / 2, bot = (b0 + b1) / 2, sy = (bot - top) / DH;
-        return <g key={i} transform={`matrix(${sx} 0 0 ${sy} ${x0 - x * sx} ${bot})`}><g clipPath={`url(#${id}${i})`}><use href={'#' + id} /></g></g>;
-      })}
+      {xs.map((x, i) => [...Array(M)].map((_, m) => {
+        const y = top + ch * m, [x0, a0] = leafAt(open, x, y, back), [x1, a1] = leafAt(open, x + cw, y, back), [, b0] = leafAt(open, x, y + ch, back), [, b1] = leafAt(open, x + cw, y + ch, back);
+        const sx = (x1 - x0) / cw, ky = (a1 - a0 + b1 - b0) / 2 / cw, sy = (b0 + b1 - a0 - a1) / 2 / ch, mid = (a0 + a1 + b0 + b1) / 4;
+        return <g key={i * M + m} transform={`matrix(${sx} ${ky} 0 ${sy} ${x0 - x * sx} ${mid - ky * (x + cw / 2) - sy * (y + ch / 2)})`}><g clipPath={`url(#${id}${i}_${m})`}><g opacity={0.999}><use href={'#' + id} /></g></g></g>;
+      }))}
       <path d={`M${A[0]} ${A[1]}L${B[0]} ${B[1]}L${C[0]} ${C[1]}L${E[0]} ${E[1]}Z`} fill="none" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
       <path d={`M${A[0]} ${A[1]}L${E[0]} ${E[1]}l${back ? -14 : -11} -3L${A[0] + (back ? -14 : -11)} ${A[1] + 3}Z`} fill="#1a7f7e" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
     </g>
@@ -394,10 +395,10 @@ export const Tape: React.FC<{len: number; r: number; w?: number; wrap?: number}>
   );
 };
 export const Umbrella: React.FC<{t: number; x: number; y: number; open: number; c?: [string, string]; a?: number; s?: number}> = ({t, x, y, open, c = ['#ff7d5c', '#ffe9c2'], a = 0, s = 1}) => {
-  const w = mix(26, 165, open), h = mix(150, 88, open);
+  const w = mix(26, 165, open), h = mix(150, 88, open), b = (-a * Math.PI) / 180, stick = `M0 0C${n1(Math.sin(b) * 24)} ${n1(-Math.cos(b) * 24)} 0 -34 0 -150`; // it leaves the hands straight up, then bends over
   return (
     <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
-      <path d={`M0 0V${-150}`} stroke={INK} strokeWidth={13} /><path d="M0 0V-150" stroke="#b98a57" strokeWidth={7} />
+      <g fill="none"><path d={stick} stroke={INK} strokeWidth={13} /><path d={stick} stroke="#b98a57" strokeWidth={7} /></g>
       <g transform="translate(0 -130)">
         {[0, 1, 2, 3, 4, 5].map((i) => { const x0 = -w + (i * w) / 3, x1 = x0 + w / 3, m = (x0 + x1) / 2, q = open * 13; return <path key={i} d={`M0 ${-h * 0.62}C${x0 * 0.6} ${-h * 0.62} ${x0} ${-h * 0.15} ${x0} ${h * 0.4}Q${m} ${h * 0.4 - q} ${x1} ${h * 0.4}C${x1} ${-h * 0.15} ${x1 * 0.6} ${-h * 0.62} 0 ${-h * 0.62}Z`} fill={c[i % 2]} stroke={INK} strokeWidth={5} />; })}
         <path d={`M0 ${-h * 0.62}v-18`} stroke={INK} strokeWidth={8} /><path d={`M${-w * 0.62} ${-h * 0.14}Q${-w * 0.45} ${-h * 0.42} ${-w * 0.2} ${-h * 0.5}`} fill="none" stroke="#fff" strokeWidth={6} opacity={0.6} />
@@ -448,7 +449,7 @@ export const Rug: React.FC<{t: number; x: number; y: number; q: number; ring?: n
       <ellipse rx={rx} ry={rx * e} cy={8} fill={INK} opacity={0.2} /><ellipse rx={rx} ry={rx * e} fill="#7b5bd0" stroke={INK} strokeWidth={5} />
       {[...Array(16)].map((_, i) => { const a = P1(q + i / 16, rx * 0.98), b = P1(q + (i + 1) / 16, rx * 0.98); return i % 2 ? null : <path key={i} d={`M0 0L${a[0]} ${a[1]}A${rx} ${rx * e} 0 0 1 ${b[0]} ${b[1]}Z`} fill="#a98cf0" />; })}
       <ellipse rx={rx * 0.6} ry={rx * 0.6 * e} fill="#ffd76a" stroke={INK} strokeWidth={4} /><ellipse rx={rx * 0.34} ry={rx * 0.34 * e} fill="#ff8d6b" stroke={INK} strokeWidth={3} />
-      {ring > 0.003 && <g fill="none"><path d={'M' + lit} stroke="#fff7bd" strokeWidth={26 + glow * 14} opacity={0.6} /><path d={'M' + lit} stroke="#ffb52e" strokeWidth={12 + glow * 4} /><path d={'M' + lit} stroke="#fff" strokeWidth={4} /><circle cx={head[0]} cy={head[1]} r={13} fill="#fff" stroke="#ffb52e" strokeWidth={6} /></g>}
+      {ring > 0.003 && <g fill="none"><path d={'M' + lit} stroke="#fff7bd" strokeWidth={26 + glow * 14} opacity={0.6} /><path d={'M' + lit} stroke={INK} strokeWidth={21 + glow * 5} opacity={0.75} /><path d={'M' + lit} stroke="#ffb01f" strokeWidth={14 + glow * 5} /><path d={'M' + lit} stroke="#fff3b0" strokeWidth={4} /><circle cx={head[0]} cy={head[1]} r={15} fill="#fff" stroke={INK} strokeWidth={4} /></g>}
     </g>
   );
 };
