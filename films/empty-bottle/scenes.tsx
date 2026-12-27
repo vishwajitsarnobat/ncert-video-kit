@@ -187,7 +187,7 @@ const stamping = (t: number, hits: number[]) => Math.max(0.1, ...hits.map((h) =>
 
 /* 3  Squasher works in the factory. In go tomatoes. Splat! Out comes ketchup. Work that turns raw materials into new products is the secondary sector. "I am the clever one," says Squasher. */
 const S3: React.FC<T> = ({t}) => {
-  const go = wd(3, 'In') - 0.1, hit = wd(3, 'Splat'), outk = wd(3, 'Out') - 0.05, sec = wd(3, 'secondary') - 0.32, clever = wd(3, 'clever') - 0.35;
+  const go = wd(3, 'In', 2) - 0.1, hit = wd(3, 'Splat'), outk = wd(3, 'Out') - 0.05, sec = wd(3, 'secondary') - 0.32, clever = wd(3, 'clever') - 0.35;
   const HITS = [hit, wd(3, 'ketchup') + 0.1, wd(3, 'turns') - 0.05, wd(3, 'materials'), wd(3, 'new'), wd(3, 'products') + 0.38], V = 250;
   const v = knock(fly(t, [[L(3) - 0.4, 1040, 600, 1.35], [go, 1000, 640, 1.22], [go + 0.5, 930, 680, 1.24], [hit - 0.35, 900, 650, 1.2], [hit + 0.3, 880, 680, 1.22], [outk + 0.3, 1000, 680, 1.16], [sec - 0.4, 1040, 640, 1.2], [sec, 960, 540, 1.08], [clever - 0.1, 960, 540, 1.08], [clever + 0.4, 890, 510, 1.28], [LE(3) + 0.6, 890, 510, 1.33]]), t, hit, 26);
   const j = t < hit + 0.6 ? jump(t, hit, 150) : {up: 0, sq: 0}, foot = t < hit - 0.5 ? 0.1 + 0.25 * Math.max(0, sn(t, 0.7)) : t < hit + 0.25 ? 1.26 : stamping(t, HITS.slice(1));
@@ -439,7 +439,7 @@ const S7: React.FC<T> = ({t}) => {
 
 /* 8  Back comes Squasher. Now Tractor takes a holiday. No tomatoes! But Squasher never gives up. He squashes air. And Truck delivers it, very fast. A thousand beautiful bottles of pffft. */
 const S8: React.FC<T> = ({t}) => {
-  const bk = wd(8, 'Squasher') - 0.05, now = wd(8, 'Now') - 0.2, no = wd(8, 'No') - 0.25, but = wd(8, 'But') - 0.1, he = wd(8, 'He') - 0.05, air = wd(8, 'air') + 0.1, dl = wd(8, 'And') - 0.1, th = wd(8, 'A') - 0.25, pf = wd(8, 'pffft') - 0.03;
+  const bk = wd(8, 'Squasher') - 0.05, now = wd(8, 'Now') - 0.2, no = wd(8, 'No') - 0.25, but = wd(8, 'But') - 0.1, he = wd(8, 'He') - 0.05, air = wd(8, 'air') + 0.1, dl = wd(8, 'And') - 0.1, th = wd(8, 'A', 2) - 0.25, pf = wd(8, 'pffft') - 0.03;
   const HITS = [but + 0.55, but + 0.95, but + 1.3, he + 0.12, he + 0.4, he + 0.66], FX = 1040;
   const j = jump(t, bk, 110), p = pr(t, now, now + 0.35, ei), q = pr(t, no, no + 0.35, ei), r = pr(t, dl, dl + 0.35, ei), s = pr(t, th, th + 0.35, ei);
   const v = knock(fly(t, [[L(8) - 0.4, 1040, 570, 1.24], [now + 0.3, 1040, 610, 1.34]]), t, bk, 18);
@@ -546,12 +546,12 @@ const S9: React.FC<T> = ({t}) => {
 
 /* 10  "I will go first," says Tractor. Clunk. His wheel falls off. But a factory makes a new one. A truck brings it. And Farida, the mechanic, puts it on. "Oh," says Tractor. */
 const S10: React.FC<T> = ({t}) => {
-  const i = L(10) - 0.05, go = wd(10, 'says') + 0.02, cl0 = wd(10, 'Clunk') - 0.02, fac = wd(10, 'But') - 0.15, stamp = wd(10, 'makes') + 0.12, tk = wd(10, 'A', 2) - 0.2, far = wd(10, 'And') - 0.15, on = wd(10, 'on') - 0.02, oh = wd(10, 'Oh') - 0.55, hoo = wd(10, 'Oh') - 0.03;
+  const i = L(10) - 0.05, go = wd(10, 'says') + 0.02, cl0 = wd(10, 'Clunk') - 0.02, fac = wd(10, 'But') - 0.15, stamp = wd(10, 'makes') + 0.12, tk = wd(10, 'A', 3) - 0.2, far = wd(10, 'And') - 0.15, on = wd(10, 'on') - 0.02, oh = wd(10, 'Oh') - 0.55, hoo = wd(10, 'Oh') - 0.03;
   const tx = kf(t, [[go, 760], [cl0, 900]], ei), rev = t > i && t < cl0, drop = t < cl0 ? 0 : 11.5 * Math.min(1, back(cl((t - cl0) / 0.28))), TR = {x: tx, y: 1040 + 120 * Math.sin((drop * Math.PI) / 180), a: drop || (t > go ? -3 : rev ? Math.sin(t * 50) * 0.8 : 0)};
   const v = knock(fly(t, [[L(10) - 0.4, 960, 760, 1.1], [go, 960, 770, 1.17], [cl0, 1060, 840, 1.55], [cl0 + 0.8, 1140, 840, 1.42], [fac + 0.3, 1150, 840, 1.4]]), t, cl0, 24);
   const wl = Math.max(0, t - cl0 - 0.12), wx = 1040 + wl * 330, wy = 1040 - 61 - Math.abs(Math.sin(wl * 7)) * 50 * Math.exp(-wl * 1.6);
   const p = pr(t, fac, fac + 0.35, ei), q = pr(t, tk, tk + 0.3, ei), r = pr(t, far, far + 0.35, ei), s = pr(t, oh, oh + 0.3, ei), road = (t - tk) * 1500;
-  const w = knock(fly(t, [[fac, 1000, 640, 1.35], [stamp, 1040, 700, 1.55], [tk + 0.3, 1100, 740, 1.7]]), t, stamp, 20);
+  const w = knock(fly(t, [[fac, 1000, 630, 1.28], [stamp, 1050, 640, 1.38], [tk + 0.3, 1070, 640, 1.4]]), t, stamp, 20);
   // the workshop: Farida kneels close to us and holds the wheel at the height of the axle
   const K = 0.72, S = 1.5, hub: P = [870, 830], lean = kf(t, [[far, -7], [on - 0.35, -8], [on, 0]]), FX = hub[0] - (GRIP.x - 424) * K, FY = hub[1] + (1109 - GRIP.y) * K, held = at('fix', FX, FY, K, GRIP.x, GRIP.y, lean), JK = {x: hub[0] + 140 * S, y: hub[1] + 61 * S};
   const u = fly(t, [[far, 860, 700, 1.22], [on, 900, 720, 1.32], [oh + 0.3, 900, 720, 1.36]]);

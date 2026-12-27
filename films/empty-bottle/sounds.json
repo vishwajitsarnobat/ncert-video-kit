@@ -64,6 +64,7 @@
  {"on":"10:Clunk","plus":-0.02,"play":"crack","gain":0.6},
  {"on":"10:Clunk","plus":0.5,"play":"bell","with":[1400,0.25],"times":5,"every":0.26,"gain":0.22,"pan":0.5},
  {"on":"10:makes","plus":0.12,"play":"boom","with":[0.5,60],"gain":0.5},
+ {"on":"10:truck","plus":-0.1,"play":"growl","with":[0.9,105],"gain":0.3},
  {"on":"10:on","plus":0.0,"play":"tick","times":5,"every":0.06,"gain":0.5},
  {"on":"10:on","plus":0.3,"play":"ding","gain":0.3},
  {"on":"10:Oh","plus":-0.03,"play":"pop","with":[240,0.25],"gain":0.3},
