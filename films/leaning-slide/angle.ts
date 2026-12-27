@@ -4,7 +4,7 @@ import {L, back, cl, eio, kf, pr, wd, type P} from '@kit';
 
 export const M = 100; // one metre
 export const PIECE = 3 * M; // one piece of the slide
-export const FAN = 128; // the golden fan is always this big
+export const FAN = 162; // the golden fan is always this big
 const lin = (x: number) => x;
 export const cutOf = (line: number) => L(line) - 0.32; // the moment a scene starts
 

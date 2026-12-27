@@ -85,7 +85,7 @@ const HOR = {pool: 770, evening: 783};
 /** the painting far behind: its horizon follows the ground of the world, and high up it melts into the painting of the open sky */
 export const Backdrop: React.FC<{v: View; id: Spot; blur?: number}> = ({v, id, blur = 0}) => {
   const zb = cl(1.04 + (v.z - 0.6) * 0.2, 1.04, 1.45), ground = 540 - v.cy * v.z;
-  const hs = Math.min(540 + (ground - 540) * 0.7, ground - 36, (HOR[id] + 50) * zb), y = Math.max(hs, 1080 - 364 * zb > ground ? ground - 364 * zb : -1e9) - HOR[id] * zb;
+  const hs = Math.min(id === 'evening' ? ground - 20 * zb : 540 + (ground - 540) * 0.7, ground - 20, (HOR[id] + 50) * zb), y = Math.max(hs, 1080 - 364 * zb > ground ? ground - 364 * zb : -1e9) - HOR[id] * zb;
   const room = (2112 * zb - 1920) / 2, X = 960 - cl(v.cx * v.z * 0.12, -room, room), high = id === 'pool' ? cl((-v.cy - 640) / 260) : 0;
   const up = cl((-v.cy - 640) * 0.05 * v.z, 0, 50);
   return (
@@ -99,7 +99,7 @@ export const Cam: React.FC<{v: View; children: any}> = ({v, children}) => <g tra
 /** where a point of the world is on the screen */
 export const spot = (v: View, x: number, y: number): P => [960 + (x - v.cx) * v.z, 540 + (y - v.cy) * v.z];
 
-export const PL = -1250, PR = -260, WY = 52, FLOOR = 372; // the pool: left, right, the waterline of whoever floats, the floor
+export const PL = -1250, PR = -330, WY = 52, FLOOR = 372; // the pool: left, right, the waterline of whoever floats, the floor
 const wave = (t: number, amp: number, y: number) => {
   let d = `M${PL} ${y}`;
   for (let x = PL; x <= PR; x += 30) d += `L${x} ${(y + Math.sin(x * 0.021 + t * 2.3) * amp + Math.sin(x * 0.047 - t * 3.1) * amp * 0.5).toFixed(1)}`;
@@ -107,7 +107,7 @@ const wave = (t: number, amp: number, y: number) => {
 };
 /** the deck on the right, the sandy bank on the left, and the pool between them, cut open like an aquarium. level: 1 full, 0 empty */
 export const Ground: React.FC<{t: number; level?: number; warm?: number; amp?: number}> = ({t, level = 1, amp = 3}) => {
-  const tiles: number[] = []; for (let x = -260; x < 3300; x += 118) tiles.push(x);
+  const tiles: number[] = []; for (let x = -330; x < 3300; x += 118) tiles.push(x);
   const sy = mix(FLOOR, 6, level);
   return (
     <g strokeLinejoin="round">
@@ -119,7 +119,7 @@ export const Ground: React.FC<{t: number; level?: number; warm?: number; amp?: n
       </g>
       <path d={`M${PL} ${FLOOR + 40}L${PL + 60} ${FLOOR - 40}H${PR - 60}L${PR} ${FLOOR + 40}Z`} fill="#b8eaec" stroke="#7cc7d2" strokeWidth={3} />
       {level > 0.02 && <><path d={`${wave(t, amp * 0.6, sy)}L${PR} ${FLOOR + 40}H${PL}Z`} fill="url(#cTop)" />
-        <g fill="#ffffff" opacity={0.6}>{[...Array(13)].map((_, i) => <rect key={i} x={PL + 40 + rnd(i) * 880 + sn(t, 4, rnd(i * 3)) * 22} y={sy + 10 + rnd(i * 5) * 30} width={(30 + rnd(i * 7) * 60) * (0.5 + 0.5 * Math.abs(sn(t, 3, rnd(i * 9))))} height={4} rx={2} />)}</g></>}
+        <g fill="#ffffff" opacity={0.6}>{[...Array(13)].map((_, i) => <rect key={i} x={PL + 40 + rnd(i) * 810 + sn(t, 4, rnd(i * 3)) * 22} y={sy + 10 + rnd(i * 5) * 30} width={(30 + rnd(i * 7) * 60) * (0.5 + 0.5 * Math.abs(sn(t, 3, rnd(i * 9))))} height={4} rx={2} />)}</g></>}
       {/* the bank */}
       <path d={`M-3400 -16Q-2600 -34 -1900 -18T${PL - 6} -10L${PL + 14} 96H-3400Z`} fill="url(#cBank)" />
       <g fill="#d9a75e" opacity={0.55}>{[...Array(46)].map((_, i) => <ellipse key={i} cx={-1290 - rnd(i) * 900} cy={2 + rnd(i * 3) * 84} rx={5 + rnd(i * 5) * 5} ry={2.4} />)}</g>
@@ -134,7 +134,7 @@ export const Ground: React.FC<{t: number; level?: number; warm?: number; amp?: n
 /** the water in front of whoever swims, and the cut stone in front of everything */
 export const Front: React.FC<{t: number; level?: number; amp?: number}> = ({t, level = 1, amp = 4}) => {
   const sy = mix(FLOOR + 6, WY, level), bricks: [number, number][] = [];
-  for (let r = 0; r < 7; r++) for (let x = -300 + (r % 2) * 90; x < 3300; x += 180) bricks.push([x, 146 + r * 74]);
+  for (let r = 0; r < 7; r++) for (let x = -330 + (r % 2) * 90; x < 3300; x += 180) bricks.push([x, 146 + r * 74]);
   return (
     <g strokeLinejoin="round">
       {level > 0.02 && (
@@ -142,9 +142,9 @@ export const Front: React.FC<{t: number; level?: number; amp?: number}> = ({t, l
           <path d={`${wave(t, amp, sy)}L${PR} ${FLOOR + 40}H${PL}Z`} fill="url(#cDeep)" opacity={0.8} />
           <path d={wave(t, amp, sy)} fill="none" stroke="#f4ffff" strokeWidth={6} opacity={0.9} />
           <g fill="none" stroke="#d8fbff" strokeWidth={5} strokeLinecap="round" opacity={0.42}>
-            {[...Array(10)].map((_, i) => { const x = PL + 60 + rnd(i * 3) * 850 + sn(t, 6, rnd(i)) * 26, y = sy + 50 + rnd(i * 7) * (FLOOR - sy - 70); return y > sy + 20 && <path key={i} d={`M${x} ${y}q18 -10 36 0t36 0`} />; })}
+            {[...Array(10)].map((_, i) => { const x = PL + 60 + rnd(i * 3) * 780 + sn(t, 6, rnd(i)) * 26, y = sy + 50 + rnd(i * 7) * (FLOOR - sy - 70); return y > sy + 20 && <path key={i} d={`M${x} ${y}q18 -10 36 0t36 0`} />; })}
           </g>
-          {[...Array(9)].map((_, i) => { const p = (t * 0.22 + rnd(i * 5)) % 1; return <circle key={i} cx={PL + 70 + rnd(i * 11) * 840 + sn(t, 2, rnd(i)) * 8} cy={mix(FLOOR, sy + 12, p)} r={3 + rnd(i) * 5} fill="none" stroke="#e8feff" strokeWidth={2.5} opacity={0.8 * (1 - p * 0.4)} />; })}
+          {[...Array(9)].map((_, i) => { const p = (t * 0.22 + rnd(i * 5)) % 1; return <circle key={i} cx={PL + 70 + rnd(i * 11) * 780 + sn(t, 2, rnd(i)) * 8} cy={mix(FLOOR, sy + 12, p)} r={3 + rnd(i) * 5} fill="none" stroke="#e8feff" strokeWidth={2.5} opacity={0.8 * (1 - p * 0.4)} />; })}
         </g>
       )}
       {/* the frame of the cut: floor, bank, wall */}
@@ -197,7 +197,7 @@ export const Fan: React.FC<{th: number; r?: number; ticks?: number; o?: number; 
   );
 };
 /** the slide: pieces of equal length on one hinge. Its middle line goes exactly through the hinge at the angle th. */
-export const Slide: React.FC<{t: number; th: number; p: number[]; water?: boolean; seat?: boolean; arm?: number}> = ({t, th, p, water = true, seat = true, arm = 0}) => {
+export const Slide: React.FC<{t: number; th: number; p: number[]; water?: boolean; seat?: boolean; over?: React.ReactNode}> = ({t, th, p, water = true, seat = true, over}) => {
   const n = p.filter((q) => q >= 1).length, len = n * PIECE, [ex, ey] = tip(len, th);
   return (
     <g strokeLinejoin="round" data-slide={th.toFixed(3)} data-len={len}>
@@ -206,18 +206,20 @@ export const Slide: React.FC<{t: number; th: number; p: number[]; water?: boolea
           <g key={i} transform={`translate(${i * PIECE + (1 - q) * 520} ${(1 - q) * -60}) rotate(${(1 - q) * 14})`} opacity={cl(q * 6)}>
             <path d={`M2 -17H${PIECE - 2}V9Q${PIECE - 2} 18 ${PIECE - 12} 18H12Q2 18 2 9Z`} fill={`url(#cP${i})`} stroke={INK} strokeWidth={4.5} />
             <path d={`M4 -21H${PIECE - 4}`} stroke={INK} strokeWidth={13} strokeLinecap="round" /><path d={`M4 -21H${PIECE - 4}`} stroke="#fffaf0" strokeWidth={6.5} strokeLinecap="round" />
-            <path d={`M22 -8H${PIECE - 22}`} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.55} />
-            {[70, 150, 230].map((x) => <path key={x} d={`M${x - 14} 8q7 -10 14 0t14 0`} stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.65} />)}
+            <path d={`M22 -11H${PIECE - 22}`} stroke="#fff" strokeWidth={3.5} strokeLinecap="round" opacity={0.5} />
+            {[...Array(13)].map((_, k) => <circle key={k} cx={26 + k * 21} cy={10.5} r={2.6} fill="#fff" opacity={0.7} />)}
             {i > 0 && <g><rect x={-11} y={-27} width={22} height={48} rx={7} fill="url(#cSteel)" stroke={INK} strokeWidth={4} /><circle cy={-14} r={3.6} fill={INK} /><circle cy={9} r={3.6} fill={INK} /></g>}
           </g>
         ))}
         {water && [...Array(n * 5)].map((_, i) => { const q = 1 - ((t * 0.5 + i / (n * 5)) % 1); return <rect key={i} x={q * len} y={-30} width={26} height={6} rx={3} fill="#e6fcff" stroke="#7fd3ea" strokeWidth={1.5} opacity={cl(q * 10) * cl((1 - q) * 10) * 0.95} />; })}
-        {arm > 0 && <path d={`M0 0H${len}`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={arm} />}
+        {/* the middle line: this is what we measure */}
+        <path d={`M0 0H${len - 6}`} stroke="#fffdf0" strokeWidth={5.5} strokeLinecap="round" />
       </g>
       {seat && len > 0 && <Seat x={ex} y={ey} />}
+      {over}
       {/* the hinge */}
-      <path d="M-58 14Q-46 -20 -24 -24H24Q46 -20 58 14Z" fill="url(#cSteel)" stroke={INK} strokeWidth={5} />
-      <g transform={`rotate(${-th * 2})`}>{[...Array(8)].map((_, i) => <rect key={i} x={-6} y={-31} width={12} height={12} rx={3} fill="#ffcf4a" stroke={INK} strokeWidth={3.5} transform={`rotate(${i * 45})`} />)}<circle r={23} fill="#ffcf4a" stroke={INK} strokeWidth={4.5} /><circle r={8} fill="#fff" stroke={INK} strokeWidth={4} /></g>
+      <path d="M-50 24Q-42 4 -24 2H24Q42 4 50 24Z" fill="url(#cSteel)" stroke={INK} strokeWidth={4.5} />
+      <g transform={`rotate(${-th * 2})`}>{[...Array(8)].map((_, i) => <rect key={i} x={-6} y={-25} width={10} height={11} rx={3} fill="#ffcf4a" stroke={INK} strokeWidth={3} transform={`rotate(${i * 45})`} />)}<circle r={18} fill="#ffcf4a" stroke={INK} strokeWidth={4} /><circle r={6.5} fill="#fff" stroke={INK} strokeWidth={4} /></g>
     </g>
   );
 };
@@ -231,9 +233,9 @@ const Seat: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 export const SEAT = -34; // whoever sits on the seat sits this far above the end of the middle line
 /** a round wooden board that hangs at the hinge and turns like a scoreboard. flips = the moments it turns */
-export const Dial: React.FC<{t: number; q: string | null; flips?: number[]; x?: number; y?: number}> = ({t, q, flips = [], x = 0, y = 246}) => {
+export const Dial: React.FC<{t: number; q: string | null; flips?: number[]; x?: number; y?: number}> = ({t, q, flips = [], x = 0, y = 200}) => {
   const f = flips.find((a) => t > a - 0.16 && t < a + 0.2), k = f === undefined ? 1 : Math.max(0.04, Math.abs(Math.cos(((t - f + 0.16) / 0.36) * Math.PI)));
-  const last = flips.filter((a) => a <= t).pop() ?? -9, sw = Math.sin((t - last) * 9) * 4 * Math.exp(-(t - last) * 2.4) + sn(t, 4.2) * 0.8, r = 118;
+  const last = flips.filter((a) => a <= t).pop() ?? -9, sw = Math.sin((t - last) * 9) * 4 * Math.exp(-(t - last) * 2.4) + sn(t, 4.2) * 0.8, r = 110;
   return (
     <g transform={`translate(${x} 20) rotate(${sw}) translate(0 ${y - 20})`}>
       <path d={`M-44 ${-r + 14}L-20 ${-y + 26}M44 ${-r + 14}L20 ${-y + 26}`} stroke={INK} strokeWidth={10} /><path d={`M-44 ${-r + 14}L-20 ${-y + 26}M44 ${-r + 14}L20 ${-y + 26}`} stroke="#e6c48d" strokeWidth={5} strokeDasharray="10 3" />
@@ -241,7 +243,7 @@ export const Dial: React.FC<{t: number; q: string | null; flips?: number[]; x?: 
       <g transform={`scale(1 ${k})`}>
         <circle r={r} fill="url(#cWood)" stroke={INK} strokeWidth={6} /><circle r={r - 14} fill="#fff6df" stroke="#8a5424" strokeWidth={5} />
         <path d={`M${-r * 0.6} ${-r * 0.42}Q0 ${-r * 0.62} ${r * 0.6} ${-r * 0.42}M${-r * 0.55} ${r * 0.5}Q0 ${r * 0.62} ${r * 0.55} ${r * 0.5}`} stroke="#ecd8ae" strokeWidth={4} fill="none" />
-        {q && <g data-dial={q}><Txt x={8} y={28} s={78} c="#8a3f12">{q}</Txt></g>}
+        {q && <g data-dial={q}><Txt x={8} y={28} s={74} c="#8a3f12">{q}</Txt></g>}
       </g>
       {[-44, 44].map((a) => <circle key={a} cx={a} cy={-r + 16} r={6} fill="#ffcf4a" stroke={INK} strokeWidth={3} />)}
     </g>
@@ -251,7 +253,7 @@ export const Dial: React.FC<{t: number; q: string | null; flips?: number[]; x?: 
 export const VX = 760, WX = VX + 62, WYY = -9, MAST = 960;
 export const Wheel: React.FC<{t: number; a: number; drum?: boolean; chain?: boolean}> = ({a, drum, chain = true}) => (
   <g strokeLinejoin="round">
-    {chain && <g><path d={`M46 26H${WX}`} stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d={`M46 26H${WX}`} stroke="#c9d6df" strokeWidth={4.5} strokeDasharray="9 6" strokeDashoffset={a * 1.4} strokeLinecap="round" /></g>}
+    {chain && <g><path d={`M46 44H${WX}`} stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d={`M46 44H${WX}`} stroke="#c9d6df" strokeWidth={4.5} strokeDasharray="9 6" strokeDashoffset={a * 1.4} strokeLinecap="round" /></g>}
     <path d={`M${WX - 9} -10L${WX - 20} 88H${WX + 20}L${WX + 9} -10Z`} fill="url(#cWood)" stroke={INK} strokeWidth={4.5} />
     <g transform={`translate(${WX} ${WYY}) rotate(${a})`}>
       <circle r={51} fill="none" stroke={INK} strokeWidth={17} /><circle r={51} fill="none" stroke="#f2654e" strokeWidth={9} /><circle r={53} fill="none" stroke="#ffb09f" strokeWidth={2.5} />
@@ -268,7 +270,7 @@ export const Mast: React.FC<{h?: number}> = ({h = 400}) => (
 /** a cloth pennant that runs up the mast, with its word waving on it; x,y = where it is tied (the left end) */
 export const Pennant: React.FC<{t: number; a: number; b: number; x?: number; y?: number; s?: number; c: string; children: string}> = ({t, a, b, x = MAST + 8, y = -300, s = 80, c, children}) => {
   if (t < a || t > b) return null;
-  const up = pr(t, a, a + 0.42, back), down = pr(t, b - 0.22, b, ei), Y = mix(y + 330, y, up) + down * 330, w = widthOf(children, s) + s * 1.7, h = s * 1.7, N = 26;
+  const up = pr(t, a, a + 0.42, back), down = pr(t, b - 0.22, b, ei), Y = mix(y + 330, y, up) + down * 330, w = widthOf(children, s) + s * 1.35, h = s * 1.7, N = 26;
   const wv = (u: number) => Math.sin(u * 5.4 - t * 5.2) * 9 * u + Math.sin(u * 9 - t * 7) * 3 * u;
   const edge = (d: number) => [...Array(N + 1)].map((_, i) => { const u = i / N; return `${(u * w).toFixed(1)} ${((d * h) / 2 * (1 - 0.06 * u) + wv(u)).toFixed(1)}`; });
   const E = edge(-1), F = edge(1).reverse(), o = cl(up * 2) * (1 - down);
@@ -287,7 +289,7 @@ export const Protractor: React.FC<{x?: number; y?: number; r?: number; a?: numbe
   const k = r / 200;
   return (
     <g transform={`translate(${x} ${y}) rotate(${a}) scale(${k})`} opacity={o} strokeLinejoin="round" data-protractor={r}>
-      <path fillRule="evenodd" d="M200 0A200 200 0 0 0 -200 0V20Q-200 26 -194 26H194Q200 26 200 20ZM92 0A92 92 0 0 1 -92 0Z" fill="#d9f6ff" opacity={0.42} />
+      <path fillRule="evenodd" d="M200 0A200 200 0 0 0 -200 0V20Q-200 26 -194 26H194Q200 26 200 20ZM92 0A92 92 0 0 0 -92 0Z" fill="#d9f6ff" opacity={0.42} />
       <path d="M200 0A200 200 0 0 0 -200 0V20Q-200 26 -194 26H194Q200 26 200 20Z" fill="none" stroke="#2f7fa8" strokeWidth={5} />
       <path d="M-92 0A92 92 0 0 1 92 0Z" fill="none" stroke="#2f7fa8" strokeWidth={3} opacity={0.8} />
       <path d="M-186 -40A190 190 0 0 1 -60 -178" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.75} />
@@ -464,7 +466,7 @@ export const Splash: React.FC<{t: number; a: number; x: number; y: number; big?:
   if (p < 0 || p > 1) return null;
   return (
     <g>
-      {[-1, -0.55, 0, 0.55, 1].map((q, i) => { const h = big * (1 - Math.abs(q) * 0.4) * Math.sin(Math.min(1, p * 1.25) * Math.PI) * 0.8, w = big * 0.2; return h > 1 && <path key={i} d={`M${x + q * big * 0.4 - w / 2} ${y}Q${x + q * big * (0.4 + p * 0.3)} ${y - h * 1.3} ${x + q * big * (0.5 + p * 0.5) + w * 0.2} ${y - h}Q${x + q * big * 0.5 + w * 0.3} ${y - h * 0.5} ${x + q * big * 0.4 + w / 2} ${y}Z`} fill="#bff2fa" stroke="#4db9d8" strokeWidth={3.5} />; })}
+      {[-1, -0.55, 0, 0.55, 1].map((q, i) => { const h = big * (1 - Math.abs(q) * 0.4) * Math.sin(Math.min(1, p * 1.25) * Math.PI) * 0.8, w = big * 0.36; return h > 1 && <path key={i} d={`M${x + q * big * 0.4 - w / 2} ${y}Q${x + q * big * (0.4 + p * 0.3)} ${y - h * 1.3} ${x + q * big * (0.5 + p * 0.5) + w * 0.2} ${y - h}Q${x + q * big * 0.5 + w * 0.3} ${y - h * 0.5} ${x + q * big * 0.4 + w / 2} ${y}Z`} fill="#bff2fa" stroke="#4db9d8" strokeWidth={3.5} />; })}
       {[...Array(n)].map((_, i) => { const g = (rnd(i * 3 + a) - 0.5) * 2, vx = g * big * 1.5, vy = big * (2 + rnd(i * 7 + a) * 2.4), q = p * d; return <circle key={i} cx={x + vx * q} cy={y - vy * q + big * 3.4 * q * q} r={(4 + rnd(i) * 7) * (1 - p * 0.5) * cl(big / 160, 0.5, 1.6)} fill="#dcf9ff" stroke="#4db9d8" strokeWidth={2.4} />; })}
     </g>
   );
