@@ -1,0 +1,36 @@
+{
+ "palette": "golden sand, clear sky blue, warm coral, crisp snow white, soft violet, marigold yellow, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "size": "2K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "The same woman in all five drawings: Captain Meher, a graceful, confident Indian mail pilot of about thirty, identical in size, face shape, hair and clothes: warm medium-brown skin, glossy black hair in one neat plait over her shoulder, no hat or helmet, round brass flying goggles resting high on her forehead at the hairline, a well-cut olive-brown (not bright green) flying jacket with a cream wool collar, a long cream silk scarf, navy trousers, polished tan boots. Her face is fully visible in every drawing: nothing covers the eyes area. Every pose is lively, like a key pose from an animated feature film. Every figure shows the whole body from hair to boots.",
+   "items": [
+    {"name": "fly", "draw": "the captain SEATED on a simple brown leather pilot's seat, body and face turned three-quarters to the right, both arms stretched forward to the right at chest height with closed hands as if holding a steering wheel, hands EMPTY"},
+    {"name": "cards", "draw": "the captain SEATED on the same brown leather seat, facing the viewer, both arms bent, one hand raised on each side of her at shoulder height, each hand with thumb and fingers pinched as if holding up a small card, hands EMPTY, both hands well away from her face"},
+    {"name": "down", "draw": "the captain SEATED on the same brown leather seat, body turned three-quarters to the right, leaning forward with her head tilted down to look at something below, both hands resting on her knees, hands EMPTY"},
+    {"name": "explain", "draw": "the captain STANDING, face turned three-quarters to the right, one arm stretched out to the right at waist height with an open palm as if presenting something, the other hand on her hip, hands EMPTY, both boots flat on the ground"},
+    {"name": "giggle", "draw": "the captain STANDING facing the viewer, shoulders raised with laughter, one hand pressed on her stomach, the other hand raised beside her cheek without touching or covering the face, hands EMPTY, both boots flat on the ground"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four are real-looking landscapes or interiors from India in bright clear daylight. No buildings close up, no signs, no writing of any kind.",
+   "items": [
+    {"name": "dunes", "inset": 0.03, "blur": 9, "draw": "the hot sandy desert of Rajasthan seen exactly straight on: smooth golden sand dunes with fine wind ripples, a honey-coloured sandstone fort with round towers tiny on the far horizon at the left, a few small khejri trees and dry bushes far away, a huge clear blue sky; a broad, almost level stretch of smooth golden sand fills the bottom third from edge to edge and is completely EMPTY; the wide middle is EMPTY"},
+    {"name": "ladakh", "inset": 0.03, "blur": 9, "draw": "the high cold desert of Ladakh in March seen exactly straight on: bare, steep brown, ochre and violet mountains with snow on their peaks, no trees at all, a frozen pale turquoise stream winding through the stony valley far below, a tiny white monastery very far away on a hill, a deep clear blue sky; a broad, almost level shelf of white snow with a few flat stones fills the bottom third from edge to edge and is completely EMPTY; the wide middle is EMPTY"},
+    {"name": "cabin", "inset": 0.03, "blur": 9, "draw": "the inside of a small, cosy, old-fashioned mail plane seen exactly from the side: cream-painted curved wall with polished wooden trim and brass rivets, three big round windows showing bright blue sky and white clouds, a brass instrument panel at the far right edge, neat canvas mail sacks and brown paper parcels at the far left edge, a pale wooden floor fills the bottom quarter from edge to edge; the wide middle is EMPTY, no seats"},
+    {"name": "slope", "inset": 0.03, "blur": 9, "draw": "a sunny Himalayan mountainside in winter seen exactly straight on: distant snowy peaks and soft blue-green forested ridges far away, bright pale blue sky; a wide gentle shelf of clean white snow fills the bottom third from edge to edge; NO trees in the foreground or middle ground; the wide middle is completely EMPTY"}
+   ]
+  }
+ ]
+}
