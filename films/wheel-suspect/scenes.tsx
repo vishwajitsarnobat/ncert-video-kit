@@ -420,7 +420,7 @@ const S9: React.FC<T> = ({t}) => {
         <Banner t={t} a={[672, 585]} b={[1462, 585]} k={pr(t, cle, cle + 0.5, eo)} word="clean energy" s={86} wind={windAt(t)} />
         {t > cle - 0.2 && [672, 1462].map((q, i) => { const y1 = i ? 830 : 925, y0 = mix(y1, 572, pr(t, cle - 0.2, cle + 0.1, eo)); return <g key={q}><path d={`M${q} ${y1}V${y0}`} stroke={LN} strokeWidth={17} strokeLinecap="round" /><path d={`M${q} ${y1}V${y0}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" /></g>; })}
         <Windmill t={t} x={1715} y={808} s={0.7} look={t > wind ? 'grin' : 'smile'} lx={-0.6} ly={0.4} plate={0} />
-        {t > wind - 0.2 && <Wind t={t} y0={200} y1={420} n={3} x0={1000} o={pr(t, wind - 0.2, wind + 0.3) * (1 - pr(t, wat, wat + 0.5))} w={20} />}
+        {t > wind - 0.2 && <Wind t={t} y0={200} y1={420} n={3} x0={1310} o={pr(t, wind - 0.2, wind + 0.3) * (1 - pr(t, wat, wat + 0.5))} w={20} />}
         <Panels t={t} x={930} y={912} s={0.62} n={2} up={1} shine={pr(t, sun, sun + 0.4)} />
         <Water t={t} x={1310} y={985} s={0.84} ang={Math.max(0, t - L(9)) * 60} look={t > wat ? 'grin' : 'smile'} />
         <Nip t={t} x={t < sun ? 640 : go(t, sun, wat + 0.6, 640, 1060)} y={1022} s={0.5} up={t > cle ? Math.abs(Math.sin((t - cle) * 7)) * 34 : 0} look={t < sun ? 'worry' : 'grin'} lx={t < sun ? -0.9 : 0.8} ly={-0.6} l={t < sun && t > smoke ? [-44, -92] : undefined} r={t < sun && t > smoke ? [44, -92] : undefined} />
