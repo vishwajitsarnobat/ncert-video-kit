@@ -27,9 +27,11 @@ export const INK = '#4a2a14', CREAM = '#fff8e4';
 const tint = (c: string, k: number, to = 'white') => `color-mix(in srgb, ${c} ${100 - k}%, ${to})`;
 const uid = () => useId().replace(/[^a-zA-Z0-9]/g, '');
 
+/* some letters are drawn in two pieces, and a pale hairline shows where they meet: a very thin line of the same colour closes it */
+const seam = (c: string, s: number) => (c.startsWith('rgba') ? {stroke: 'none'} : {stroke: c, strokeWidth: s * 0.014, strokeLinejoin: 'round' as const});
 /** plain writing on a card, sign or board. The same use as the kit's Txt. */
 export const Txt: React.FC<{x: number; y: number; s: number; c?: string; children: any; o?: number; anchor?: any}> = ({x, y, s, c = '#fff', children, o = 1, anchor = 'middle'}) => (
-  <text x={x} y={y} textAnchor={anchor} fontFamily={fontFamily} fontWeight={800} fontSize={s * K} fill={c} opacity={o}>{children}</text>
+  <text x={x} y={y} textAnchor={anchor} fontFamily={fontFamily} fontWeight={800} fontSize={s * K} fill={c} opacity={o} {...seam(c, s)}>{children}</text>
 );
 
 /* one word whose letters hop in one after another; its middle is at 0,0 */
@@ -50,7 +52,7 @@ const Hop: React.FC<{t: number; a: number; q: string; s: number; c: string; edge
       {put({fill: '#2b1a10', stroke: '#2b1a10', strokeWidth: s * 0.17, opacity: 0.2}, s * 0.075)}
       {put({fill: edge, stroke: edge, strokeWidth: s * (halo ? 0.24 : 0.17)})}
       {halo && put({fill: '#fffdf5', stroke: '#fffdf5', strokeWidth: s * 0.13})}
-      {put({fill: `url(#${id})`})}
+      {put({fill: `url(#${id})`, stroke: `url(#${id})`, strokeWidth: s * 0.014})}
     </g>
   );
 };

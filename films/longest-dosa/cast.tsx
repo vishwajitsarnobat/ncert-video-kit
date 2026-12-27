@@ -6,7 +6,7 @@ import {PaintedFace, type Head} from './faces';
 import {Pic, back, cl, ei, eio, eo, hOf, mix, pr, rnd, sc, sn, type Mood, type P} from '@kit';
 import {CREAM, INK, Txt, fit, widthOf} from './text';
 
-export const CORAL = '#e4583f', TEAL = '#1f8f86', GOLD = '#f2a81d', NAVY = '#1f3658';
+export const CORAL = '#e4583f', TEAL = '#1f8f86', GOLD = '#f2a81d', NAVY = '#1f3658', PLUM = '#a94a96'; // each number keeps its colour: 5 teal, 9 coral, 100 plum
 export const DX = 210, LEN = 1500, CM = LEN / 200, TY = 752; // the dosa starts at DX and rests on y = TY
 export const popIn = (t: number, a: number, d = 0.36) => (t < a ? 0 : pr(t, a, a + d, back));
 export const bump = (t: number, a: number, b: number) => (t <= a || t >= b ? 0 : Math.sin(((t - a) / (b - a)) * Math.PI));
@@ -219,7 +219,7 @@ export const Plate: React.FC<{r: number; f?: number; k?: number}> = ({r, f = 0.2
 export const Guest: React.FC<{t: number; k: number; x: number; y: number; s?: number; up?: number; look?: number; mood?: 'happy' | 'gasp' | 'wow'; hat?: boolean; plate?: boolean; food?: number; still?: boolean; legs?: boolean}> = ({t, k, x, y, s = 1, up = 1, look = 0, mood = 'happy', hat = true, plate = true, food = 0, still, legs = true}) => {
   const [c, belly] = SKIN[k % 7], b = still ? 0 : sn(t, 0.9 + rnd(k) * 0.5, rnd(k * 3)), kind = k % 7, e = still ? 0 : bl(t, rnd(k * 9) * 3.6), px = 34 + b * 2, py = mix(-52, -146, up) - b * 3;
   return (
-    <g transform={`translate(${x} ${y + (still ? 0 : -Math.abs(b) * 4 * up)}) scale(${s})`} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round">
+    <g data-guest={k} transform={`translate(${x} ${y + (still ? 0 : -Math.abs(b) * 4 * up)}) scale(${s})`} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round">
       {legs && <path d="M-13 -8V0M13 -8V0" strokeWidth={10} />}
       {kind === 0 && <><circle cx={-27} cy={-100} r={17} fill={c} /><circle cx={27} cy={-100} r={17} fill={c} /></>}
       {kind === 1 && <><path d="M-20 -96C-38 -146 -16 -154 -8 -100Z" fill={c} /><path d="M20 -96C38 -146 16 -154 8 -100Z" fill={c} /></>}
@@ -272,13 +272,13 @@ export type Bit = {dx?: number; dy?: number; r?: number; o?: number; hot?: numbe
 export const Dosa: React.FC<{x?: number; y?: number; w?: number; h?: number; n?: number; bit?: (i: number) => Bit | null; end?: boolean}> = ({x = DX, y = TY, w = LEN, h = 64, n = 1, bit, end = true}) => {
   const p = w / n, thin = p < 40, sw = thin ? 2 : 6;
   return (
-    <g strokeLinejoin="round">
+    <g strokeLinejoin="round" data-dosa={n} data-long={w}>
       {[...Array(n)].map((_, i) => {
         const b = bit ? bit(i) : {};
         if (!b || (b.o ?? 1) <= 0) return null;
         const X = x + i * p, spots = thin ? [] : [...Array(Math.ceil(w / 52))].map((_, k) => ({cx: (k + 0.5) * 52 + (rnd(k * 3) - 0.5) * 24, k})).filter((q) => q.cx > i * p + 20 && q.cx < (i + 1) * p - 20), rx = thin ? 1.5 : 13;
         return (
-          <g key={i} transform={`translate(${X + p / 2 + (b.dx || 0)} ${y - h / 2 + (b.dy || 0)}) rotate(${b.r || 0}) scale(${b.s ?? 1})`} opacity={b.o ?? 1}>
+          <g key={i} data-part={(b.hot || 0) > 0.3 ? 'hot' : 'plain'} transform={`translate(${X + p / 2 + (b.dx || 0)} ${y - h / 2 + (b.dy || 0)}) rotate(${b.r || 0}) scale(${b.s ?? 1})`} opacity={b.o ?? 1}>
             <rect x={-p / 2} y={-h / 2} width={p} height={h} rx={rx} fill="url(#gDosa)" stroke={INK} strokeWidth={sw} />
             {spots.map(({cx, k}) => <ellipse key={k} cx={cx - i * p - p / 2} cy={(rnd(k * 7) - 0.45) * h * 0.55} rx={9 + rnd(k) * 9} ry={4 + rnd(k * 5) * 5} fill="#b8691f" opacity={0.42} />)}
             {!thin && <><path d={`M${-p / 2 + 16} ${-h * 0.31}H${p / 2 - 16}`} stroke="#fff0bd" strokeWidth={h * 0.075} strokeLinecap="round" opacity={0.85} /><path d={`M${-p / 2 + 12} ${h * 0.16}Q0 ${h * 0.25} ${p / 2 - 12} ${h * 0.14}`} stroke="#a7631f" strokeWidth={3.5} fill="none" opacity={0.6} /></>}
@@ -327,7 +327,7 @@ export const Measure: React.FC<{t: number; a: number; b?: number; w: number; x?:
   if (t < a || t > b) return null;
   const p = pr(t, a, a + 0.4, eo), k = popIn(t, a + 0.25), W = widthOf(children, s) + s * 1.1, H = s * 1.5, cx = x + w / 2 + dx, sw = Math.sin((t - a) * 6) * 9 * Math.exp(-(t - a) * 1.7);
   return (
-    <g strokeLinejoin="round">
+    <g strokeLinejoin="round" data-measure={(w * p) / CM}>
       <rect x={x} y={RY + 30} width={Math.max(3, w * p)} height={RH - 34} fill={CORAL} stroke={INK} strokeWidth={4} /><path d={`M${x} ${RY - 8}V${RY + RH + 6}M${x + w * p} ${RY - 8}V${RY + RH + 6}`} stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d={`M${x} ${RY - 8}V${RY + RH + 6}M${x + w * p} ${RY - 8}V${RY + RH + 6}`} stroke="#fff6cf" strokeWidth={3.5} strokeLinecap="round" />
       {k > 0 && <g transform={`translate(${cx} ${RY + RH}) rotate(${sw + sn(t, 4) * 0.8}) scale(${k})`}>
         <path d={`M${-W * 0.3} 0V34M${W * 0.3} 0V34`} stroke={INK} strokeWidth={8} /><path d={`M${-W * 0.3} 0V34M${W * 0.3} 0V34`} stroke="#eebb45" strokeWidth={3.5} />
@@ -340,7 +340,7 @@ export const Measure: React.FC<{t: number; a: number; b?: number; w: number; x?:
 
 /* ---------------- order cards ---------------- */
 /** a cream order card on a brass clip; its middle is at x,y. 270 x 372 at s = 1. top, bot: the two numbers; a missing bot is an empty box */
-export const Card: React.FC<{x: number; y: number; s?: number; r?: number; top?: string; bot?: string; topK?: number; botK?: number; bar?: number; box?: number; boxFace?: number; t?: number; c?: string; stand?: boolean; k?: number; children?: any}> = ({x, y, k: grow = 1, s = 1, r = 0, top = '1', bot, topK = 1, botK = 1, bar = 1, box = 1, boxFace = 0, t = 0, c = CORAL, stand, children}) => {
+export const Card: React.FC<{x: number; y: number; s?: number; r?: number; top?: string; bot?: string; topK?: number; botK?: number; bar?: number; box?: number; boxFace?: number; t?: number; c?: string; stand?: boolean; k?: number; children?: any}> = ({x, y, k: grow = 1, s = 1, r = 0, top = '1', bot, topK = 1, botK = 1, bar = 1, box = 1, boxFace = 0, t = 0, c = bot === '100' ? PLUM : CORAL, stand, children}) => {
   const pop = (k: number, X: number, Y: number) => `translate(${X} ${Y}) scale(${k})`, z = bot ? fit(bot, 142, 196) : 0, b = bl(t * 1.6, 0.4);
   return grow <= 0 ? null : (
     <g transform={`translate(${x} ${y + 206 * s * (1 - grow)}) rotate(${r}) scale(${s * grow})`} strokeLinejoin="round">
