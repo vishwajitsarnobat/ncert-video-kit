@@ -515,17 +515,21 @@ const S15: React.FC<T> = ({t}) => {
   return (
     <g><Paint />
       {p < 1 && <Set id="lawn" v={v} blur={0}>
-        <rect x={-100} y={-60} width={2120} height={1200} fill="#6f86e0" opacity={0.3} /><g transform="translate(690 128)"><Glow x={0} y={0} r={190} c="#fffbe0" /><circle r={58} fill="#fffbe6" stroke="#f3e2a8" strokeWidth={6} /></g>
-        {[[430, 135, 0.9], [1180, 105, 0.95], [1520, 140, 0.85]].map(([x, y0, s], i) => <Cloud key={i} x={x} y={y0} s={s} c={i % 2 ? '#b3c1ec' : '#c8d3f4'} />)}
+        <rect x={-100} y={-60} width={2120} height={1200} fill="#1f2a6b" opacity={0.62} />
+        {/* night: a crescent moon and a few stars */}
+        {[[120, 60, 7], [560, 95, 6], [840, 60, 8], [1330, 50, 7], [1740, 80, 8], [1840, 190, 6]].map(([x, y0, r], i) => <circle key={i} cx={x} cy={y0} r={r * 1.3 * (1 + 0.2 * sn(t, 2 + i * 0.3))} fill="#fff6c9" />)}
+        <g transform="translate(690 128) rotate(-22)"><Glow x={0} y={0} r={170} c="#fffbe0" o={0.5} /><path d="M20 -58A62 62 0 1 0 20 58A66 66 0 0 1 20 -58Z" fill="#fff3b8" stroke="#e9cf7c" strokeWidth={6} strokeLinejoin="round" /></g>
+        {[[400, 145, 0.85], [1180, 105, 0.95], [1520, 140, 0.85]].map(([x, y0, s], i) => <Cloud key={i} x={x} y={y0} s={s} c={i % 2 ? '#7f8fcb' : '#93a3da'} />)}
         <Fall t={t} n={100} y0={-60} y1={1070} w={5} /><Well t={t} x={480} y={960} s={1.1} />
         <Tree t={t} x={1660} y={960} s={1.15} seed={0.4} />
         <Sofa t={t} x={1290} y={1000} s={0.9} captain />
         {/* tied to the tree with a ribbon */}
         <path d={`M1480 900Q1570 ${948 + sn(t, 1.8) * 5} 1652 880`} stroke={INK} strokeWidth={17} fill="none" /><path d={`M1480 900Q1570 ${948 + sn(t, 1.8) * 5} 1652 880`} stroke="#e4583f" strokeWidth={10} fill="none" />
         <g transform="translate(1656 878)" stroke={INK} strokeWidth={5} fill="#e4583f" strokeLinejoin="round"><path d="M0 0Q-46 -40 -52 -4Q-44 26 0 0ZM0 0Q46 -40 52 -4Q44 26 0 0Z" /><path d="M-4 6L-24 52L-6 44L4 10L24 54L10 2Z" /><circle r={11} /></g>
+        <rect x={-100} y={-60} width={2120} height={1200} fill="#1f2a6b" opacity={0.16} />
       </Set>}
       <Iris id="i15" x={600} y={640} p={p} c="#fff6e2">
-        <Cut v={c}><Above /><rect x={-600} y={-1200} width={3200} height={1560} fill="#6f86e0" opacity={0.22} /><Cloud x={640} y={60} s={1.2} c="#c8d3f4" /><Cloud x={1330} y={40} s={1.4} c="#b3c1ec" />
+        <Cut v={c}><Above /><rect x={-600} y={-1200} width={3200} height={1560} fill="#1f2a6b" opacity={0.6} /><Cloud x={640} y={60} s={1.2} c="#93a3da" /><Cloud x={1330} y={40} s={1.4} c="#7f8fcb" />
           <Ground t={t} lev={lev} cover="grass" pit={1} ropeTo={y - 100} turn={-y * 2}>
             <Balti t={t} x={WX} y={y} s={0.8} dents={d >= 0 ? 4 : 3} rope={90} cover={d < 0 ? pr(t, cant, cant + 0.2, back) : 1 - pr(t, hit + 0.15, hit + 0.35, back)} mood={d >= 0 ? (d < 0.5 ? 'dizzy' : 'flat') : 'worry'} ly={t > wat ? 1 : 0} shake={t > cut + 0.4 && d < 0 ? 0.7 : 0} sq={d > 0 ? 0.32 * Math.exp(-d * 9) * Math.cos(d * 26) : 0} a={d > 0 ? -5 : sn(t, 1) * 3} />
             <Hit t={t} a={hit} x={WX} y={BOT - 10} s={0.62} />
