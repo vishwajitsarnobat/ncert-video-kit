@@ -1,0 +1,48 @@
+{
+ "title": "Is It Really Half?",
+ "chapter": "3-cemm1-08",
+ "topic": "Equal parts: half and quarter",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5,
+ "concepts": [
+  "Two pieces are halves only if they are equal; folding edge to edge makes and checks equal parts",
+  "A whole shared equally among four gives quarters, and two quarters make a half"
+ ],
+ "mustSay": [
+  "equal",
+  "half",
+  "halves",
+  "whole",
+  "quarter",
+  "two quarters"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.7,
+  "2": 0.6,
+  "3": 0.8,
+  "6": 1.0,
+  "9": 0.8,
+  "12": 2.2,
+  "13": 0.8
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a grand, silly animated comedy in a white palace on a blue Indian lake, no vocals, 108 BPM, D major. Sitar plucks, pizzicato strings, small royal trumpets, light tabla, a cheeky piccolo for a parrot. 0-17s pompous royal march; 17-42s proud parrot, with a sudden sad trombone slide at 23s; 42-60s curious and careful, then a bright splash of trumpets; 60-75s hurried and messy, collapsing; 75-91s calm, neat, satisfied; 91-103s a ticking thinking pause; 103-125s surprised royal fanfare and a cheeky clean ending.",
+  "dips": [
+   {
+    "from": "3:start",
+    "to": "3:end",
+    "level": 0.2
+   },
+   {
+    "from": "12:what",
+    "to": "12:end",
+    "level": 0.4
+   }
+  ]
+ }
+}

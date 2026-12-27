@@ -1,0 +1,41 @@
+{
+ "palette": "crisp white marble, clear lake blue and sky blue, sunny marigold yellow, turquoise, soft rose, polished gold, fresh leaf green for plants",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "TOP ROW: figures 1 to 5. BOTTOM ROW: figures 6 to 9. The rows are well apart and no figure touches another. Figures 1 to 5 are the same Indian boy of ten in all five drawings, identical in size, face shape, hair and clothes: childlike proportions with a big round head, narrow shoulders and short legs, warm medium-brown skin, neat short wavy black hair, a spotless white double-breasted cook's coat with gold buttons, a turquoise-blue scarf knotted at the neck, navy trousers, clean white shoes, no hat. Figures 6 and 7 are the same elegant Indian queen in her forties, identical in size, face shape, hair, clothes and seat: warm medium-brown skin, black hair in a smooth low bun, a small gold crown, gold jhumka earrings, a gold necklace, a silk sari in ONE plain rose-pink colour with a broad gold border and a matching plain rose-pink blouse. Figures 8 and 9 are another Indian queen in her forties, clearly a different woman, identical in both drawings: rounder face, deeper brown skin, black hair in a long thick plait over one shoulder, a small gold tiara of a different shape, pearl earrings, a pearl necklace, a silk sari in ONE plain violet colour with a broad gold border and a matching plain violet blouse. Each queen is SEATED upright on the same kind of slim gold chair with a white cushion, facing the viewer. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes.",
+   "items": [
+    {"name": "worried", "draw": "the boy STANDING, facing the viewer, worried, shoulders raised, both hands clasped tightly together in front of his chest"},
+    {"name": "wait", "draw": "the boy STANDING, body and head turned three-quarters to the viewer's right, one arm stretched straight forward to the right at shoulder height, the palm flat and upright to say stop, the other hand relaxed at his side"},
+    {"name": "fold", "draw": "the boy STANDING, facing the viewer, head bent slightly down, leaning a little forward, both arms reaching forward and down to waist height, the two hands side by side a little apart, palms down, as if folding something flat on a table, hands EMPTY"},
+    {"name": "delighted", "draw": "the boy STANDING, facing the viewer, delighted, both arms thrown up and apart with open hands"},
+    {"name": "wonder", "draw": "the boy STANDING, facing the viewer, asking the viewer a question: one hand held out to the side at waist height with the open palm up, the other hand with one finger touching his own chin without covering the face, head tipped a little to one side"},
+    {"name": "queen", "draw": "the first queen in rose, seated, content and gracious, both hands resting in her lap"},
+    {"name": "queensulk", "draw": "the first queen in rose, seated, sulking like a child: both arms folded tightly across her chest, shoulders raised, chin down, her blank cheeks puffed out round and full of air"},
+    {"name": "cousin", "draw": "the second queen in violet, seated, content and gracious, both hands resting in her lap"},
+    {"name": "cousinsulk", "draw": "the second queen in violet, seated, sulking like a child: both arms folded tightly across her chest, shoulders raised, chin down, her blank cheeks puffed out round and full of air"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one dreamlike white marble Rajasthani palace standing in the middle of a big blue lake on a brilliant sunny day. There are NO fountains, NO boats, no food, no chairs and no writing anywhere.",
+   "items": [
+    {"name": "palace", "inset": 0.03, "blur": 9, "draw": "the white marble palace with domes, arches and small towers in the centre of a wide calm blue lake, seen from the air at a gentle angle, the whole palace visible in the middle third of the picture with plenty of clear EMPTY blue water in front of it and on both sides, green hills and a pale blue sky far behind"},
+    {"name": "terrace", "inset": 0.03, "blur": 9, "draw": "the palace's sunny dining terrace seen exactly straight on: at the far left and far right white carved marble arches with marigold garlands and flower pots; in the middle distance a low white marble railing with a wide view of the blue lake, hills and a big pale blue sky; a pale marble floor fills the bottom third from edge to edge; the whole middle of the terrace is completely EMPTY, with no furniture"},
+    {"name": "table", "inset": 0.03, "blur": 9, "draw": "looking straight down from above at the top of one big round white marble table with a thin inlaid border of tiny blue and gold flowers, the round table top filling almost the whole height of the picture in the exact centre and completely EMPTY, sunny pale marble floor tiles and a few marigold petals around it at the far left and far right"},
+    {"name": "steps", "inset": 0.03, "blur": 9, "draw": "the edge of the lake close to the palace, seen exactly straight on from just above the water: broad white marble steps come down into the lake at the far left and far right with marigold pots on them; calm level clear blue water fills the whole bottom half from edge to edge and is completely EMPTY; soft palace arches, far hills and a big pale golden-blue sky behind"}
+   ]
+  }
+ ]
+}
