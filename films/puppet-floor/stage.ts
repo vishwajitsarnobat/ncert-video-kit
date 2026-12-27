@@ -1,4 +1,4 @@
-// The stage, in numbers only. Everything on screen that shows a stage is drawn from here, and work/tools/count.mjs checks it.
+// The stage, in numbers only. Everything on screen that shows a stage is drawn from here, and count-check.mjs proves it.
 // A stage is w by h metres. Its rope is a closed loop of fixed length: when one side grows, the other shrinks.
 import {cl, eio, eo, mix, pr, wd, L} from '@kit';
 
@@ -37,6 +37,13 @@ export const curl = (len: number, w: number, h: number, p: number, u: number, wa
 };
 /** the corners of a w by h loop, centred on 0,0 */
 export const loop = (w: number, h: number, u: number): Pt[] => [[-w, -h], [w, -h], [w, h], [-w, h], [-w, -h]].map(([a, b]) => [(a * u) / 2, (b * u) / 2] as Pt);
+/** the same rope pressed flat and drawn out straight, without a tangle: p = 0 closed round w by h .. 0.45 folded in two .. 1 one straight line */
+export const unroll = (w: number, h: number, p: number, u: number): Pt[] => {
+  const all = 2 * (w + h), flat = cl(p / 0.45), out = cl((p - 0.45) / 0.55);
+  if (!out) return loop(mix(w, all / 2, flat), mix(h, 0, flat), u);
+  const a = -(all / 4) * (1 + out), f = a + (all / 2) * (1 + out);
+  return [[a, 0], [f, 0], [2 * f - a - all, 0]].map(([x, y]) => [x * u, y * u] as Pt);
+};
 export const lengthOf = (p: Pt[]) => p.slice(1).reduce((n, [x, y], i) => n + Math.hypot(x - p[i][0], y - p[i][1]), 0);
 /** the point s (0..1) of the way along */
 export const along = (p: Pt[], s: number): Pt => {

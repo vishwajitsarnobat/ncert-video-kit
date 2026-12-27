@@ -131,5 +131,11 @@
  {"on":"17:end","plus":0.2,"play":"bell","with":[659,1.4],"gain":0.3},
  {"on":"17:end","plus":0.65,"play":"bell","with":[784,1.4],"gain":0.3},
  {"on":"17:end","plus":1.8,"play":"whoosh","with":[0.6],"gain":0.25,"pan":0.5},
- {"on":"17:end","plus":2.75,"play":"bell","with":[1046,1.6],"gain":0.4,"pan":0.4}
+ {"on":"17:end","plus":2.75,"play":"bell","with":[1046,1.6],"gain":0.4,"pan":0.4},
+ {"on":"3:longest","plus":0.2,"play":"creak","with":[0.7],"gain":0.35},
+ {"on":"4:Eleven","plus":0.1,"play":"creak","with":[0.8],"gain":0.3},
+ {"on":"8:rope","plus":-0.1,"play":"pop","with":[980],"gain":0.2,"times":4,"every":0.13},
+ {"on":"8:still","plus":0.02,"play":"tick","gain":0.35},
+ {"on":"8:twenty-four","plus":0.4,"play":"pop","with":[980],"gain":0.2,"times":6,"every":0.1},
+ {"on":"13:same","plus":0.45,"play":"creak","with":[0.5],"gain":0.2}
 ]

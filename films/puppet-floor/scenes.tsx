@@ -4,7 +4,7 @@ import {Confetti, L, LE, Place, back, cl, ei, eio, eo, fly, kf, knock, mix, pr, 
 import * as C from './cast';
 import {Paint, Set, Carpet, Floor, Loop, Rope, Brass, Silk, Drum, Puppet, King, Kid, Mirrors, popIn} from './cast';
 import {INK, Txt} from './text';
-import {KING, KINGS, MOVES, SIX, U, V, YOURS, along, curl, lands, loop, stageAt, type Pt} from './stage';
+import {KING, KINGS, MOVES, SIX, U, V, YOURS, along, curl, lands, loop, unroll, stageAt, type Pt} from './stage';
 
 type S = React.FC<{t: number}>;
 const still: View = {cx: 960, cy: 540, z: 1.02};
@@ -14,10 +14,13 @@ const jig = (t: number, i: number) => { const beat = 2.6 + rnd(i) * 1.6, k = (t 
 const inside = (a: number, t: number, b: number) => t >= a && t < b;
 
 /** the brass tag that hangs under the left end of the stage; x,y = its bottom left corner */
-const Tag: React.FC<{t: number; x?: number; y?: number; hit?: number; k?: number}> = ({t, x = 960 - 5.5 * U, y = 540 + U / 2, hit, k = 1}) => <Brass t={t} k={k} x={x + 0.8 * U} y={y} dx={1} dy={Math.min(84, 974 - y)} hit={hit} s={54}>24 m</Brass>;
+const Tag: React.FC<{t: number; x?: number; y?: number; hit?: number; k?: number}> = ({t, x = 960 - 5.5 * U, y = 540 + U / 2, hit, k = 1}) => <Brass t={t} k={k} x={x + 0.8 * U} y={y} dx={1} dy={Math.min(78, 974 - y)} hit={hit} s={54}>24 m</Brass>;
 
 /* where the king waits, beside the stage */
-const KX = 1765, KY = 470, KS = 2.3;
+const KX = 1702, KY = 470, KS = 2.3;
+
+/** as close as the stage allows: king on the right, drum on the left, and everything written stays in the picture */
+const frame = (t: number): View => ({cx: 960, cy: kf(t, [[MOVES[5].t0, 546], [MOVES[5].t1, 540], [MOVES[6].t0, 540], [MOVES[6].t1, 546]]), z: kf(t, [[MOVES[0].t0, 1.14], [MOVES[2].t0, 1.14], [MOVES[2].t1, 1.12], [MOVES[3].t0, 1.12], [MOVES[3].t1, 1.1], [MOVES[5].t0, 1.1], [MOVES[5].t1, 1.02], [MOVES[6].t0, 1.02], [MOVES[6].t1, 1.1]])});
 
 /** thirty-six puppets squeezed on to eleven squares */
 const SQUASH = [...Array(36)].map((_, i) => { const row = Math.floor(i / 12), c = i % 12, king = row === 2 && c === 6; return {i, row, x: 960 + (c - 5.5) * 97 + (row - 1) * 30, y: 540 + U / 2 - 40 + row * 15, king}; });
@@ -72,7 +75,7 @@ const S1: S = ({t}) => {
       {p > 0.98 && <g opacity={pr(t, make + 0.93, make + 1.15)}><Floor w={8} h={4} /></g>}
       <Rope t={t} p={r} cx={960 + slide} metres={24} run={t > wd(1, 'Use') - 0.1 ? cl((t - wd(1, 'Use') + 0.1) / 1.1) : cl((t - edge) / 2.2)} />
       <Brass t={t} x={960 + slide + tie[0]} y={540 + tie[1]} dx={1} dy={mix(105, 84, p)} k={popIn(t, wd(1, 'twenty-four'))} hit={wd(1, 'metres')} s={56}>24 m</Brass>
-      <King t={t} x={KX} y={KY} s={KS} mood={t > make ? 'sly' : 'proud'} was="proud" since={make} lx={-0.9} ly={0.7} a={sn(t, 2.6) * 4} kick={0.6} />
+      <King t={t} x={1765} y={KY} s={KS} mood={t > make ? 'sly' : 'proud'} was="proud" since={make} lx={-0.9} ly={0.7} a={sn(t, 2.6) * 4} kick={0.6} />
     </Set></g>
   );
 };
@@ -112,6 +115,7 @@ const S2: S = ({t}) => {
 
 /* ---------------------------------------------------------------- 3 */
 const side = (t: number, a: number) => (t < a ? 0 : (1 - pr(t, a + 0.35, a + 0.75)) * popIn(t, a, 0.2));
+const tight = (t: number) => pr(t, wd(3, 'longest') + 0.2, wd(3, 'longest') + 0.4);
 const S3: S = ({t}) => {
   const mira = wd(2, 'two') + 1.32, so = wd(3, 'So') - 0.15;
   if (t < mira) return <TwoSquares t={t} />;
@@ -121,9 +125,9 @@ const S3: S = ({t}) => {
       <g><Paint /><Set id="hall" v={fly(t, [[mira, 960, 580, 1.03], [so, 960, 610, 1.13]])}><Mirrors t={t} n={30} />
         {(() => {
           // one rope, always equally long: it hangs slack, then the two of them pull it tight
-          const len = 1190, far = mix(400, 672, big), y = 742, half = far - 80, sag = Math.sqrt(Math.max(0, 0.375 * 2 * half * (len - 2 * half))), tight = pr(t, wd(3, 'longest') + 0.2, wd(3, 'longest') + 0.4), q = Math.sin(t * 44) * 3 * tight;
-          return <g><Rope t={t} p={[...Array(41)].map((_, i) => { const u = i / 20 - 1; return [960 + u * half, y - 153 + (1 - u * u) * sag + q * Math.cos(u * 9)] as Pt; })} cx={0} cy={0} metres={11} s={1.25} run={tight ? (t * 0.9) % 1 : -1} />
-            {[-1, 1].map((d) => <Puppet key={d} t={t} id={d < 0 ? 2 : 5} x={960 + d * far + q} y={y} s={2.3} string={700} shadow={0} arms={0.62} lx={-d} oh={big > 0.5} a={d * 15 * tight} />)}</g>;
+          const len = 1282, far = mix(400, 672, big), y = 742, lean = (15 * tight(t) * Math.PI) / 180, half = far - 78 * Math.cos(lean) + 153 * Math.sin(lean), hy = y - 153 * Math.cos(lean) - 78 * Math.sin(lean), sag = Math.sqrt(Math.max(0, 0.375 * 2 * half * (len - 2 * half))), taut = tight(t), q = Math.sin(t * 44) * 3 * taut;
+          return <g><Rope t={t} p={[...Array(41)].map((_, i) => { const u = i / 20 - 1; return [960 + u * half, hy + (1 - u * u) * sag + q * Math.cos(u * 9)] as Pt; })} cx={0} cy={0} metres={11} s={1.25} run={taut ? (t * 0.9) % 1 : -1} />
+            {[-1, 1].map((d) => <Puppet key={d} t={t} id={d < 0 ? 2 : 5} x={960 + d * far + q} y={y} s={2.3} string={700} shadow={0} arms={0.62} lx={-d} oh={big > 0.5} a={d * 15 * taut} />)}</g>;
         })()}
         <Kid t={t} id="proud" x={960} y={1010} gh={690} mood="happy" was="happy2" since={wd(3, 'longest')} lean={sn(t, 1.9) * 2} dip={0.02 * Math.sin(big * Math.PI)} />
       </Set></g>
@@ -138,7 +142,7 @@ const S3: S = ({t}) => {
       {lines.map(([a, b], i) => on[i] > 0.02 && <path key={i} d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} stroke="#ff4f6d" strokeWidth={20 * on[i]} strokeLinecap="round" opacity={0.85} />)}
       <Silk t={t} x={960} y={y0 - 66} k={popIn(t, wd(3, 'eleven') - 0.05)} hot={on[0] + on[2]} s={56}>11 m</Silk><Silk t={t} x={x0 + W * U + 88} y={540} c="#2f7fc4" k={popIn(t, wd(3, 'one') - 0.05)} hot={on[1] + on[3]} s={56}>1 m</Silk>
       <Tag t={t} x={x0} y={y0 + h * U} hit={end} />
-      <King t={t} x={KX - 15} y={KY - 60} s={2.1} mood={t > so + 0.5 ? 'happy' : 'proud'} was="proud" since={so + 0.5} pose={t > so + 0.5 ? 'point' : 'fold'} lx={-1} ly={0.6} a={sn(t, 2.2) * 5} kick={1} />
+      <King t={t} x={1750} y={KY - 60} s={2.1} mood={t > so + 0.5 ? 'happy' : 'proud'} was="proud" since={so + 0.5} pose={t > so + 0.5 ? 'point' : 'fold'} lx={-1} ly={0.6} a={sn(t, 2.2) * 5} kick={1} />
     </Set></g>
   );
 };
@@ -187,7 +191,7 @@ const S5: S = ({t}) => {
     return (
       <g><Paint /><Set id="hall" v={knock(fly(t, [[boing, 960, 560, 1.12], [boing + 0.7, 960, 560, 1.03], [chase, 960, 560, 1.1]]), t, boing, 26, 0.6)} blur={0.6}>
         <ellipse cx={960} cy={1000} rx={300 - hop} ry={26} fill="#7a5a3a" opacity={0.3} />
-        <C.Ball t={t} x={960} y={700 - hop} r={mix(130, 246, pr(t, boing, boing + 0.4, back))} a={sn(e, 2.7) * 11 * (1 + 0.5 * cl(e - 1))} sq={sq} king={t < wd(5, 'one') ? 'shock' : t < arms ? 'sulk' : 'hope'} />
+        <C.Ball t={t} x={960} y={724 - hop * 0.75} r={mix(130, 246, pr(t, boing, boing + 0.4, back))} a={sn(e, 2.7) * 11 * (1 + 0.5 * cl(e - 1))} sq={sq} king={t < wd(5, 'one') ? 'shock' : t < arms ? 'sulk' : 'hope'} />
       </Set></g>
     );
   }
@@ -275,9 +279,9 @@ const S7: S = ({t}) => {
 
 /* ---------------------------------------------------------------- 8 to 12: one stage, one rope */
 const kingLand = MOVES[4].king!, kingBack = MOVES[6].king!, liftAt = wd(12, 'Up') - 0.02;
-const Stage: React.FC<{t: number; v?: View; look?: number; flags?: boolean; at?: Pt; drumK?: number}> = ({t, v = still, look = 0, flags = true, at, drumK = 1}) => {
-  const s = stageAt(t), {w, h} = s, x0 = 960 - (w * U) / 2, y0 = 540 - (h * U) / 2, m = MOVES[Math.max(0, s.k)], moving = t > m.t0 && t < m.t1 ? 1 : 0, done = MOVES.filter((q) => t >= q.t1 - 0.12).pop(), was = done || {w: 11, h: 1};
-  const pop = (a: number) => 1 + 0.3 * Math.exp(-Math.max(0, t - a) * 7) * (t > a ? 1 : 0), hit = Math.min(...s.dolls.filter((d) => d.on).map((d) => d.hit), 9), drum = wd(8, 'But') - 0.3;
+const Stage: React.FC<{t: number; v?: View; look?: number; flags?: boolean; at?: Pt; drumK?: number}> = ({t, v = frame(t), look = 0, flags = true, at, drumK = 1}) => {
+  const s = stageAt(t), {w, h} = s, x0 = 960 - (w * U) / 2, y0 = 540 - (h * U) / 2, m = MOVES[Math.max(0, s.k)], moving = t > m.t0 && t < m.t1 ? 1 : 0, was = t < m.t0 + 0.14 || s.k < 0 ? MOVES[s.k - 1] || {w: 11, h: 1} : m, fold = s.k < 0 ? 1 : t < m.t0 + 0.14 ? 1 - cl((t - m.t0) / 0.13) : popIn(t, m.t1 - 0.2, 0.25);
+  const hit = Math.min(...s.dolls.filter((d) => d.on).map((d) => d.hit), 9), drum = wd(8, 'But') - 0.3;
   // the king, whenever he is not on a square
   let king: React.ReactNode = null;
   const onStage = s.dolls.some((d) => d.id === KING), hang = (extra: Partial<React.ComponentProps<typeof King>>, y = KY) => <King t={t} x={KX} y={y} s={KS} lx={-0.8} ly={0.6} a={sn(t, 2.6) * 4} kick={0.6} {...extra} />;
@@ -303,11 +307,11 @@ const Stage: React.FC<{t: number; v?: View; look?: number; flags?: boolean; at?:
         })}
         {flags && <g>
         <Tag t={t} x={x0} y={y0 + h * U} hit={s.k === 0 ? wd(8, 'twenty-four') : m.t1 + 0.1} />
-        <g transform={`translate(960 ${y0 - 58}) scale(${pop(m.t1 - 0.12)})`}><Silk t={t} x={0} y={0} hot={moving}>{`${was.w} m`}</Silk></g>
-        <g transform={`translate(${x0 + w * U + 82} 540) scale(${pop(m.t1 - 0.12)})`}><Silk t={t} x={0} y={0} c="#2f7fc4" hot={moving}>{`${was.h} m`}</Silk></g>
+        {fold > 0.03 && <><g transform={`translate(960 ${y0 - 58}) scale(${fold})`}><Silk t={t} x={0} y={0}>{`${was.w} m`}</Silk></g>
+        <g transform={`translate(${x0 + w * U + 82} 540) scale(${fold})`}><Silk t={t} x={0} y={0} c="#2f7fc4">{`${was.h} m`}</Silk></g></>}
         </g>}
       </g>
-      <Drum t={t} x={172} y={800} n={s.count || null} hit={hit} k={popIn(t, drum) * drumK} />
+      <Drum t={t} x={262} y={790} n={s.count || null} hit={hit} k={popIn(t, drum) * drumK} />
       {t > wd(8, 'The', 2) - 0.1 && t < wd(8, 'But') + 0.4 && (() => {
         // one samosa got away. It tiptoes past, freezes on "still", and runs
         const a = wd(8, 'The', 2) - 0.1, stop = wd(8, 'still') - 0.05, off = wd(8, 'twenty-four') + 0.35, x = kf(t, [[a, 1530], [stop, 1240], [off, 1240], [wd(8, 'But') + 0.4, 560]], (q) => q), go = t < stop || t > off ? 1 : 0;
@@ -331,7 +335,7 @@ const S8: S = ({t}) => {
 };
 const S9: S = ({t}) => {
   const now = wd(9, 'Now') - 0.32, not = wd(9, 'Not') + 0.05;
-  if (t < now) return <Stage t={t} v={fly(t, [[L(9) - 0.3, 960, 540, 1.02], [wd(9, 'Same') - 0.25, 960, 540, 1.02], [wd(9, 'rope') + 0.1, 960, 555, 1.4], [now, 960, 555, 1.42]], 0.3)} drumK={1 - pr(t, wd(9, 'Same') - 0.3, wd(9, 'Same') - 0.15)} />;
+  if (t < now) return <Stage t={t} v={fly(t, [[L(9) - 0.3, 960, 546, 1.14], [wd(9, 'Eight'), 960, 546, 1.14], [wd(9, 'four'), 960, 546, 1.12], [wd(9, 'Same') - 0.25, 960, 546, 1.12], [wd(9, 'rope') + 0.1, 960, 555, 1.4], [now, 960, 555, 1.42]], 0.3)} drumK={1 - pr(t, wd(9, 'Same') - 0.3, wd(9, 'Same') - 0.15)} />;
   const y = t < not ? mix(-900, -70, pr(t, now, now + 0.42, back)) : mix(-70, -1100, ei(cl((t - not) / 0.32)));
   return <g><Stage t={t} v={{cx: 960, cy: 555, z: 1.42}} drumK={0} /><rect width={1920} height={1080} fill="#fff3d3" opacity={0.42 * pr(t, now, now + 0.2) * (1 - pr(t, not, not + 0.3))} /><Paint /><King t={t} x={960} y={y} s={7} a={180 + sn(t, 1.9) * 4} string={0} mood={t < not ? 'hope' : 'shock'} was="hope" since={not} pose={t < not ? 'hang' : 'up'} lx={0} ly={0} /></g>;
 };
@@ -360,7 +364,7 @@ const S12: S = ({t}) => <Stage t={t} />;
 /* ---------------------------------------------------------------- 13 */
 const Q = 44, ROWS: [number, number][] = [[432, 250], [1004, 250], [1532 - 24, 250], [500, 512], [960, 512], [1400, 512]], TINT = ['#e4583f', '#e08a1d', '#2f8f6b', '#3a7fc4', '#8a5cc9', '#c43f73'];
 const S13: S = ({t}) => {
-  const same = wd(13, 'same') - 0.1, p = 1 - pr(t, same, same + 0.75, eio), least = wd(13, 'Our'), most = wd(13, 'The', 3), line = pr(t, same + 0.6, same + 0.9) * 1, hop = wd(13, 'most') - 0.35, rows = (i: number): Pt => ROWS[i];
+  const same = wd(13, 'same') - 0.1, p = 1 - pr(t, same, same + 1, eio), least = wd(13, 'Our'), most = wd(13, 'The', 3), line = pr(t, same + 0.95, same + 1.2) * 1, hop = wd(13, 'most') - 0.35, rows = (i: number): Pt => ROWS[i];
   return (
     <g><Paint /><Set id={TOP} v={fly(t, [[L(13) - 0.3, 960, 540, 1.02], [LE(13) + 0.3, 960, 540, 1.04]], 0.3)} blur={1}><Carpet w={1740} h={1000} />
       {SIX.map((q, i) => {
@@ -372,7 +376,7 @@ const S13: S = ({t}) => {
           </g>
         );
       })}
-      {SIX.map((q, i) => { const [x, y] = rows(i), k = t < L(13) - 0.1 + i * 0.09 + 0.3 ? 0 : 1, u = 1 - p; return k ? <g key={i} data-sixrope={i}><Rope t={t} p={curl(24, q.w, q.h, p, Q, 0)} cx={mix(x, 960, u)} cy={mix(y, 712 + i * 49, u)} metres={24} s={0.75} c={TINT[i]} /></g> : null; })}
+      {SIX.map((q, i) => { const [x, y] = rows(i), k = t < L(13) - 0.1 + i * 0.09 + 0.3 ? 0 : 1, u = 1 - p; return k ? <g key={i} data-sixrope={i}><Rope t={t} p={unroll(q.w, q.h, u, Q)} cx={mix(x, 960, u)} cy={mix(y, 712 + i * 49, u)} metres={24} s={0.75} c={TINT[i]} /></g> : null; })}
       {SIX.map((q, i) => { const a = wd(13, 'areas') - 0.1 + i * 0.1, n = popIn(t, a), [x, y] = rows(i), s = i === 0 ? 66 : 80, big = i === 0 ? cl((t - least) * 5) * cl((most - t) * 5) : i === 5 ? cl((t - most) * 5) : 0; return n > 0 && <g key={i} transform={`translate(${x} ${y}) scale(${n * (1 + big * 0.18)})`}><rect x={-s * 0.8} y={-s * 0.56} width={s * 1.6} height={s * 1.12} rx={14} fill="#fffaf0" stroke={TINT[i]} strokeWidth={6} /><Txt x={0} y={s * 0.355} s={s} c={TINT[i]}>{String(q.w * q.h)}</Txt></g>; })}
       {line > 0 && [-1, 1].map((d) => <path key={d} d={`M${960 + d * 12 * Q} 684V985`} stroke="#fff8e4" strokeWidth={7} strokeDasharray="4 16" strokeLinecap="round" opacity={line} />)}
       {t > hop - 0.4 && <King t={t} x={1662} y={mix(-60, 640, pr(t, hop - 0.3, hop + 0.2, back))} s={2.2} string={700} mood="happy" pose="wave" lx={-0.7} />}
@@ -440,12 +444,12 @@ const S17: S = ({t}) => {
   const top = wd(17, 'back') - 0.3;
   if (t < top) return <g><Paint /><Set id="evening" v={fly(t, [[L(17) - 0.3, 900, 640, 1.15], [top, 880, 640, 1.26]])}><Mirrors t={t} n={26} /><Pulling t={t} tug={0.2 + 0.8 * pr(t, wd(17, 'pulls') - 0.1, top, eio)} mood="happy" run={(t * 0.8) % 1} /><King t={t} x={1330} y={600 + sn(t, 2) * 8} s={2.6} mood={t < wd(17, 'pulls') ? 'proud' : 'hope'} was="proud" since={wd(17, 'pulls')} string={700} lx={-0.8} ly={0.5} kick={0.6} a={sn(t, 2.7) * 4} /></Set></g>;
   const p = pr(t, top + 0.15, wd(17, 'one') + 0.1, eio), w = mix(6, 11, p), h = 12 - w, x0 = 960 - (w * U) / 2, y0 = 540 - (h * U) / 2, bad = wd(17, 'terrible') - 0.05, but = wd(17, 'But') - 0.05, queue = wd(17, 'queue') - 0.35, ice = wd(17, 'ice'), eleven = wd(17, 'eleven', 2), king = wd(17, 'The', 3) - 0.15, twelve = wd(17, 'twelve') - 0.1, card = LE(17) + 0.1, gift = card + 1.7;
-  const flags = popIn(t, wd(17, 'eleven') - 0.1) * (1 - pr(t, but, but + 0.25)), one = popIn(t, wd(17, 'one') - 0.1) * (1 - pr(t, but, but + 0.25)), roll = pr(t, but + 0.05, but + 1.15, eo), kx = 1712;
+  const flags = popIn(t, wd(17, 'eleven') - 0.1) * (1 - pr(t, but, but + 0.25)), one = popIn(t, wd(17, 'one') - 0.1) * (1 - pr(t, but, but + 0.25)), roll = pr(t, but + 0.05, but + 1.15, eo), kx = 1694;
   // the king: he looks at the thin stage and is not pleased; then he is number twelve
   const kv = t < but + 0.3 ? {x: 1260, y: mix(-60, 440, pr(t, wd(17, 'one') + 0.15, bad + 0.15, back)) - 900 * ei(cl((t - but) / 0.3)), s: 2.2} : {x: kx, y: mix(-80, 560, pr(t, king, king + 0.7, eo)), s: 2.45};
   const coney = mix(-120, 338, pr(t, gift, gift + 0.8, back)), got = gift + 0.95;
   return (
-    <g><Paint /><Set id={TOP} v={fly(t, [[top, 960, 540, 1.02], [LE(17), 960, 540, 1.02], [LE(17) + 4.5, 960, 545, 1.05]], 0.4)}><Carpet />
+    <g><Paint /><Set id={TOP} v={fly(t, [[top, 960, 540, 1.02], [wd(17, 'But'), 960, 540, 1.02], [wd(17, 'queue') + 1, 960, 545, 1.06], [LE(17) + 5.5, 960, 545, 1.065]], 0.4)}><Carpet />
       <g data-stage17={`${w},${h}`}><Floor w={w} h={h} /><Loop t={t} w={w} h={h} run={p < 1 ? (t * 1.4) % 1 : -1} /><Tag t={t} x={x0} y={y0 + h * U} /></g>
       <Silk t={t} x={960} y={y0 - 72} k={t < bad ? flags : flags} s={54}>11 m</Silk><Silk t={t} x={x0 + w * U + 86} y={540} c="#2f7fc4" k={one} s={54}>1 m</Silk>
       {t > but && <C.Cart t={t} x={mix(-260, 200, roll)} y={622} s={0.92} roll={roll * 900} />}
@@ -456,7 +460,7 @@ const S17: S = ({t}) => {
       {t > gift && t < got && <g><path d={`M${kx + 113} ${coney}V-60`} stroke="#fff3c8" strokeWidth={3} /><C.Cone x={kx + 113} y={coney + 60} s={1.03} c={0} /></g>}
       <C.Runner t={t} a={card} x={960} y={856} w={1130} h={226} s={88} rows={[
         {q: 'Same perimeter,', pic: <g><rect x={-70} y={-27} width={140} height={54} rx={4} fill="none" stroke="#2b7fb0" strokeWidth={9} />{[...Array(14)].map((_, k) => { const [px, py] = along(loop(140, 54, 1), (k + 0.5) / 14); return <circle key={k} cx={px} cy={py} r={7} fill="#fff6c2" stroke="#a8641a" strokeWidth={2.5} />; })}</g>},
-        {q: 'different areas.', pic: <g stroke="#a8641a" strokeWidth={2.5}>{[...Array(11)].map((_, k) => <rect key={k} x={-110 + k * 13} y={-7} width={13} height={13} fill={k % 2 ? '#fbd488' : '#fffaf0'} />)}{[...Array(36)].map((_, k) => <rect key={'q' + k} x={50 + (k % 6) * 13} y={-39 + Math.floor(k / 6) * 13} width={13} height={13} fill={(k + Math.floor(k / 6)) % 2 ? '#fbd488' : '#fffaf0'} />)}</g>},
+        {q: 'different areas.', pic: <g stroke="#a8641a" strokeWidth={2.5}>{[...Array(11)].map((_, k) => <rect key={k} x={-126 + k * 11} y={-6} width={11} height={11} fill={k % 2 ? '#fbd488' : '#fffaf0'} />)}{[...Array(36)].map((_, k) => <rect key={'q' + k} x={20 + (k % 6) * 11} y={-33 + Math.floor(k / 6) * 11} width={11} height={11} fill={(k + Math.floor(k / 6)) % 2 ? '#fbd488' : '#fffaf0'} />)}</g>},
       ]} />
     </Set></g>
   );

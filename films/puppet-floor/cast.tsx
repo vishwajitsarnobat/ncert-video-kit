@@ -177,11 +177,11 @@ export const Loop: React.FC<{t: number; w: number; h: number; u?: number; cx?: n
 /* ---- writing on things ---- */
 /** a brass tag that hangs from the rope: x,y = where it is tied */
 export const Brass: React.FC<{t: number; x: number; y: number; children: string; s?: number; dx?: number; dy?: number; hit?: number; k?: number}> = ({t, x, y, children, s = 50, dx = -112, dy = 0, hit = -9, k = 1}) => {
-  if (k <= 0.01) return null;
-  const w = widthOf(children, s) + s * 0.95, h = s * 1.42, e = Math.max(0, t - hit), j = hit > 0 && t > hit ? Math.sin(e * 16) * 0.13 * Math.exp(-e * 5) : 0, X = x + dx, Y = y + dy, side = Math.sign(dx);
+  if (k <= 0.04) return null;
+  const w = (widthOf(children, s) + s * 0.95) , h = s * 1.42, e = Math.max(0, t - hit), j = hit > 0 && t > hit ? Math.sin(e * 16) * 0.13 * Math.exp(-e * 5) : 0, X = x + dx * cl(k), Y = y + dy * cl(k), side = Math.sign(dx);
   return (
     <g strokeLinejoin="round">
-      <path d={`M${x} ${y}L${X - side * (w / 2 - 8)} ${Y - (dy ? h * 0.2 : 0)}`} stroke={INK} strokeWidth={8} /><path d={`M${x} ${y}L${X - side * (w / 2 - 8)} ${Y - (dy ? h * 0.2 : 0)}`} stroke="#f0d08a" strokeWidth={3.5} />
+      <path d={`M${x} ${y}L${X - side * (w / 2 - 8) * cl(k)} ${Y - (dy ? h * 0.2 : 0)}`} stroke={INK} strokeWidth={8} /><path d={`M${x} ${y}L${X - side * (w / 2 - 8) * cl(k)} ${Y - (dy ? h * 0.2 : 0)}`} stroke="#f0d08a" strokeWidth={3.5} />
       <g transform={`translate(${X} ${Y}) rotate(${sn(t, 3.4) * 1.5}) scale(${k * (1 + j)})`}>
         <rect x={-w / 2 + 3} y={-h / 2 + 8} width={w} height={h} rx={h * 0.28} fill="#2b1a10" opacity={0.22} />
         <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h * 0.28} fill="url(#goldf)" stroke={INK} strokeWidth={5} />
@@ -317,7 +317,7 @@ export const King: React.FC<Eyes & {t: number; x: number; y: number; s?: number;
             {[-12, 12].map((d) => <circle key={d} cx={d} cy={5} r={4.4} fill="#f0705c" opacity={0.55} />)}
             {[-7.6, 7.6].map((d, i) => {
               const r = 6.2 * F.wide, cut = -r - 1 + lid * (r * 2 + 1.4);
-              if (lid > 0.88) return <g key={d}><path d={`M${d - 6.4} -3Q${d} 3.6 ${d + 6.4} -3`} stroke="#241a28" strokeWidth={3} fill="none" /><path d={`M${d - 5} -1L${d - 7.4} 1.6M${d + 5} -1L${d + 7.4} 1.6`} stroke="#241a28" strokeWidth={1.9} /><path d={`M${d - 6} -12Q${d} -15.5 ${d + 6} -12`} stroke="#241a28" strokeWidth={3.6} fill="none" /></g>;
+              if (lid > 0.7) return <g key={d}><path d={`M${d - 6.4} -3Q${d} 3.6 ${d + 6.4} -3`} stroke="#241a28" strokeWidth={3} fill="none" /><path d={`M${d - 5} -1L${d - 7.4} 1.6M${d + 5} -1L${d + 7.4} 1.6`} stroke="#241a28" strokeWidth={1.9} /><path d={`M${d - 6} -12Q${d} -15.5 ${d + 6} -12`} stroke="#241a28" strokeWidth={3.6} fill="none" /></g>;
               return (
                 <g key={d}>
                   <clipPath id={`k${id}${i}`}><ellipse cx={d} cy={-3} rx={r * 0.92} ry={r} /></clipPath>
