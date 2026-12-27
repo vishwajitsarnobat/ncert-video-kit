@@ -130,9 +130,9 @@ export const Sock: React.FC<{c?: string; x?: number; y?: number; s?: number; a?:
 /** the outline of a sock that is only wished for */
 const Wish: React.FC<{x: number; y: number; s: number; a: number; flip?: boolean; o: number; t: number}> = ({x, y, s, a, flip, o, t}) =>
   o <= 0 ? null : (
-    <g opacity={cl(o)} transform={`translate(${x} ${y}) rotate(${a}) scale(${flip ? -s : s} ${s})`}>
-      <ellipse cx={4} cy={-42} rx={86} ry={78} fill="url(#glowY)" opacity={0.75 + 0.2 * sn(t, 0.8)} />
-      <path d="M-28 -90V-34C-28 -24 -30 -18 -30 -10Q-30 2 -16 2H40Q60 0 58 -16Q56 -30 40 -32Q28 -34 28 -46V-90Z" fill="#fffbe0" fillOpacity={0.75} stroke="#e08a12" strokeWidth={7} strokeDasharray="13 9" strokeDashoffset={-t * 24} strokeLinejoin="round" />
+    <g data-wish="" opacity={cl(o)} transform={`translate(${x} ${y}) rotate(${a}) scale(${flip ? -s : s} ${s})`}>
+      <ellipse cx={4} cy={-42} rx={74} ry={68} fill="url(#glowY)" opacity={0.42 + 0.14 * sn(t, 0.8)} />
+      <path d="M-28 -90V-34C-28 -24 -30 -18 -30 -10Q-30 2 -16 2H40Q60 0 58 -16Q56 -30 40 -32Q28 -34 28 -46V-90Z" fill="#ffffff" fillOpacity={0.9} stroke="#c8501a" strokeWidth={6.5} strokeDasharray="13 8" strokeDashoffset={-t * 24} strokeLinejoin="round" />
     </g>
   );
 /** a sock in the air from A to B, from moment a to moment b */
@@ -325,7 +325,7 @@ export const Rump: React.FC<{t: number; who: Who; x: number; y: number; s?: numb
 };
 
 /* ---- the sock machine ---- */
-export type MLook = 'idle' | 'work' | 'burp' | 'ask' | 'faint' | 'happy' | 'oh';
+export type MLook = 'sleep' | 'idle' | 'work' | 'burp' | 'ask' | 'faint' | 'happy' | 'oh';
 /** the number on the dial, on a drum that rolls when it changes; spin = it runs and nobody can read it */
 const Dial: React.FC<{t: number; n: string; na: number; spin: number}> = ({t, n, na, spin}) => {
   const id = uid(), p = t < na ? 1 : cl((t - na) / 0.3), roll = back(p);
@@ -336,7 +336,7 @@ const Dial: React.FC<{t: number; n: string; na: number; spin: number}> = ({t, n,
       {[...Array(12)].map((_, i) => <circle key={i} cx={Math.cos((i * Math.PI) / 6 + spin * t * 3) * 75} cy={Math.sin((i * Math.PI) / 6 + spin * t * 3) * 75} r={4} fill={INK} opacity={0.7} />)}
       <clipPath id={id}><circle r={63} /></clipPath>
       <g clipPath={`url(#${id})`}>
-        {spin ? [0, 1, 2, 3, 4, 5].map((i) => { const y = ((i * 40 + t * 900) % 240) - 120; return <rect key={i} x={-40 + (i % 3) * 8} y={y} width={80 - (i % 3) * 16} height={13} rx={6} fill="#c22f2a" opacity={0.28 + 0.1 * (i % 3)} />; })
+        {spin ? [0, 1, 2, 3, 4, 5].map((i) => { const y = ((i * 40 + t * 900) % 240) - 120; return <rect key={i} x={-40 + (i % 3) * 8} y={y} width={80 - (i % 3) * 16} height={13} rx={6} fill="#c22f2a" opacity={0.5 + 0.12 * (i % 3)} />; })
           : n ? <Txt x={0} y={30 + (1 - roll) * 120} s={86} c="#c22f2a">{n}</Txt>
           : <g><path d="M-20 0H20" stroke="#d9c7a4" strokeWidth={9} strokeLinecap="round" transform={`rotate(${sn(t, 1.1) * 26})`} /></g>}
       </g>
@@ -385,7 +385,7 @@ export const Machine: React.FC<{t: number; x: number; y: number; s?: number; n?:
         <Txt x={0} y={-378} s={56} c="#c22f2a">SOCKS</Txt>
         {/* eyes like portholes */}
         {[-1, 1].map((d) => {
-          const cid = `m${id}${d > 0 ? 'r' : 'l'}`, lid = look === 'faint' ? 1 : look === 'idle' ? Math.max(0.16, blink) : look === 'work' ? 0.3 : blink, R = 40;
+          const cid = `m${id}${d > 0 ? 'r' : 'l'}`, lid = look === 'faint' || look === 'sleep' ? 1 : look === 'idle' ? Math.max(0.16, blink) : look === 'work' ? 0.3 : blink, R = 40;
           return (
             <g key={d} transform={`translate(${d * 112} -296)`}>
               <circle r={R + 11} fill="url(#brass)" stroke={INK} strokeWidth={5.500} />
@@ -419,9 +419,9 @@ export const trumpet = (x: number, y: number, s: number, aim = 1): P => [x + aim
 /** letters sewn on cloth */
 export const Stitched: React.FC<{x: number; y: number; s: number; c?: string; children: string; o?: number}> = ({x, y, s, c = '#c22f2a', children, o = 1}) => (
   <g opacity={o} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={s * K} strokeLinejoin="round">
-    <text x={x + 2} y={y + s * 0.35 + 5} fill="#7a4a20" opacity={0.28}>{children}</text>
-    <text x={x} y={y + s * 0.35} fill={c} stroke={c} strokeWidth={s * 0.05}>{children}</text>
-    <text x={x} y={y + s * 0.35} fill="none" stroke="#fff3d3" strokeWidth={s * 0.03} strokeDasharray={`${s * 0.075} ${s * 0.055}`} opacity={0.85}>{children}</text>
+    <text x={x + 2} y={y + s * 0.35 + 5} fill="#7a4a20" stroke="#7a4a20" strokeWidth={s * 0.09} opacity={0.22}>{children}</text>
+    <text x={x} y={y + s * 0.35} fill={c} stroke={c} strokeWidth={s * 0.11}>{children}</text>
+    <text x={x} y={y + s * 0.35} fill="none" stroke="#fff3cf" strokeWidth={s * 0.022} strokeDasharray={`${s * 0.05} ${s * 0.04}`}>{children}</text>
   </g>
 );
 /** a balloon tied to something at tx,ty, with the count so far */
@@ -458,7 +458,7 @@ export const Burst: React.FC<{t: number; a: number; x: number; y: number; n?: nu
     <g>
       {[...Array(n)].map((_, i) => {
         const g = -Math.PI * (0.06 + 0.88 * rnd(i + seed)), q = v * (0.35 + 0.65 * rnd(i * 3 + seed)), k = 1 - d / 1.3;
-        return <circle key={i} cx={x + Math.cos(g) * q * d * 0.85 + (rnd(i * 7) - 0.5) * 120} cy={y + Math.sin(g) * q * d + 1100 * d * d} r={r * (0.35 + rnd(i * 5 + seed)) * Math.min(1, k * 2)} fill={i % 3 ? '#ffffff' : '#dfeafa'} stroke="#a9c2e2" strokeWidth={2.5} />;
+        return <circle key={i} cx={x + Math.cos(g) * q * d * 0.85 + (rnd(i * 7) - 0.5) * 120} cy={y + Math.sin(g) * q * d + 1100 * d * d} r={r * (0.35 + rnd(i * 5 + seed)) * Math.min(1, k * 2)} fill={i % 3 ? '#ffffff' : '#e3ecfa'} />;
       })}
       {d < 0.55 && [...Array(9)].map((_, i) => <circle key={'c' + i} cx={x + (i - 4) * 62 * eo(d / 0.55)} cy={y - 20 - rnd(i + seed) * 70 * eo(d / 0.55)} r={70 * (1 - d / 0.55) * (0.7 + rnd(i))} fill="#ffffff" opacity={0.95} />)}
     </g>
@@ -475,8 +475,8 @@ export const Skid: React.FC<{t: number; x: number; y: number; w?: number; dir?: 
 export const Heap: React.FC<{x: number; y: number; w: number; h: number}> = ({x, y, w, h}) => (
   <g transform={`translate(${x} ${y})`}>
     <path d={`M${-w / 2 - 40} 6C${-w / 2} ${-h * 0.2} ${-w * 0.42} ${-h * 0.8} ${-w * 0.26} ${-h * 0.82}C${-w * 0.16} ${-h * 0.84} ${-w * 0.12} ${-h * 1.05} 0 ${-h}C${w * 0.12} ${-h * 0.95} ${w * 0.16} ${-h * 0.78} ${w * 0.27} ${-h * 0.8}C${w * 0.42} ${-h * 0.8} ${w / 2} ${-h * 0.2} ${w / 2 + 40} 6Q0 34 ${-w / 2 - 40} 6Z`} fill="url(#snowy)" stroke="#9db6d8" strokeWidth={5} strokeLinejoin="round" />
-    <path d={`M${-w * 0.36} ${-h * 0.42}Q${-w * 0.26} ${-h * 0.68} ${-w * 0.14} ${-h * 0.62}M${w * 0.1} ${-h * 0.5}Q${w * 0.24} ${-h * 0.62} ${w * 0.36} ${-h * 0.34}`} stroke="#ecd9ea" strokeWidth={h * 0.12} fill="none" strokeLinecap="round" opacity={0.75} />
-    <path d={`M${-w * 0.3} ${-h * 0.18}Q0 ${-h * 0.02} ${w * 0.32} ${-h * 0.2}`} stroke="#c9d9f0" strokeWidth={h * 0.13} fill="none" strokeLinecap="round" opacity={0.7} />
+    <path d={`M${-w * 0.36} ${-h * 0.42}Q${-w * 0.26} ${-h * 0.68} ${-w * 0.14} ${-h * 0.62}M${w * 0.1} ${-h * 0.5}Q${w * 0.24} ${-h * 0.62} ${w * 0.36} ${-h * 0.34}`} stroke="#efdfee" strokeWidth={h * 0.2} fill="none" strokeLinecap="round" opacity={0.45} />
+    <path d={`M${-w * 0.3} ${-h * 0.18}Q0 ${-h * 0.02} ${w * 0.32} ${-h * 0.2}`} stroke="#cfdcf2" strokeWidth={h * 0.22} fill="none" strokeLinecap="round" opacity={0.4} />
   </g>
 );
 export const Hat: React.FC<{x: number; y: number; s?: number; a?: number}> = ({x, y, s = 1, a = 0}) => (
