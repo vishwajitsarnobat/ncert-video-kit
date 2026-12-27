@@ -1,1 +1,132 @@
-{}
+{
+ "worried": [
+  487,
+  1337,
+  "webp"
+ ],
+ "wait": [
+  784,
+  1340,
+  "webp"
+ ],
+ "fold": [
+  551,
+  1314,
+  "webp"
+ ],
+ "delighted": [
+  938,
+  1345,
+  "webp"
+ ],
+ "wonder": [
+  720,
+  1340,
+  "webp"
+ ],
+ "queen": [
+  742,
+  1440,
+  "webp"
+ ],
+ "queensulk": [
+  743,
+  1389,
+  "webp"
+ ],
+ "cousin": [
+  749,
+  1422,
+  "webp"
+ ],
+ "cousinsulk": [
+  746,
+  1370,
+  "webp"
+ ],
+ "palace": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "palace_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "terrace": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "terrace_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "table": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "table_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "steps": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "steps_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "twin": [
+  742,
+  1440,
+  "webp"
+ ],
+ "twinsulk": [
+  743,
+  1389,
+  "webp"
+ ],
+ "jade": [
+  749,
+  1422,
+  "webp"
+ ],
+ "jadesulk": [
+  746,
+  1370,
+  "webp"
+ ],
+ "crown": [
+  218,
+  149,
+  "webp"
+ ],
+ "queenbare": [
+  742,
+  1440,
+  "webp"
+ ],
+ "twinbare": [
+  742,
+  1440,
+  "webp"
+ ],
+ "terrace_dry": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "steps_dry": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}

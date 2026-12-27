@@ -10,14 +10,16 @@ import {cl, eio, mix, mixc, rnd, type Mood} from '@kit';
  *  y = the eye line: the top half of the ear, or the dent in the outline of a turned face
  *  r = half the width of the face at the eyes;  nose, lips = how far below the eye line they sit
  *  turn = degrees the head looks to the right of the screen (minus = left), about 30 for a three-quarter view
+ *  pout = the picture has its own painted mouth
  *  tilt = degrees the head leans (clockwise);  skin = the colour of the painted cheek */
-export type Head = {x: number; y: number; r: number; nose: number; lips: number; turn?: number; tilt?: number; skin: string; build: keyof typeof BUILDS};
+export type Head = {x: number; y: number; r: number; nose: number; lips: number; turn?: number; tilt?: number; pout?: boolean; skin: string; build: keyof typeof BUILDS};
 
 /** Proportions, for a face with r = 100. a = half the eye, up/down = how far it opens, iris, lash = weight of the lid line, jaw = how wide the mouth opens,
  *  gap = eye to brow, brow = its weight, set = degrees from the nose to an eye, wing = half the nose, lip = degrees to a mouth corner */
 const BUILDS = {
   child: {a: 27.5, up: 17, down: 11, iris: 18, lash: 4.6, flick: 1.5, gap: 36, brow: 6.4, bw: 30, jaw: 1, set: 28, wing: 11, lip: 15, full: 1, hair: '#191a2e', age: 0, blush: 0.2},
   grandmother: {a: 24, up: 11.5, down: 7.5, iris: 12.8, lash: 3.2, flick: 1, gap: 30, brow: 6, bw: 29, jaw: 0.85, set: 27, wing: 15, lip: 17, full: 0.8, hair: '#a9a9ae', age: 1, blush: 0.15},
+  woman: {a: 26.5, up: 13.5, down: 8.5, iris: 14.6, lash: 5, flick: 4, gap: 32, brow: 6, bw: 31, jaw: 0.85, set: 28, wing: 12, lip: 17, full: 1.25, hair: '#231a1e', age: 0, blush: 0.12},
   man: {a: 25, up: 11.5, down: 7.5, iris: 12.8, lash: 3.6, flick: 0.5, gap: 29, brow: 10, bw: 34, jaw: 0.62, set: 29, wing: 17, lip: 15, full: 0.7, hair: '#191a2e', age: 0.3, blush: 0},
 };
 /** open = the lids, arc = closed eyes curve up (laughing), cheek = the lower lid rises, bi/bo = inner and outer end of the brow go up,
@@ -57,13 +59,14 @@ const wander = (t: number, seed: number): Pt => {
 };
 
 /** was + p: the face it is changing from, and how far the change has come (0..1). lx, ly = where the eyes look, -1..1, on the screen */
-export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mood; p?: number; lx?: number; ly?: number; seed?: number}> = ({t, head, mood = 'calm', was = mood, p = 1, lx = 0, ly = 0, seed = 0.5}) => {
+export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mood; p?: number; lx?: number; ly?: number; seed?: number; chew?: number}> = ({t, head, mood = 'calm', was = mood, p = 1, lx = 0, ly = 0, seed = 0.5, chew = 0}) => {
   const id = React.useId().replace(/\W/g, ''),
     b = BUILDS[head.build],
     from = LOOKS[was],
     to = LOOKS[mood],
     m = Object.fromEntries(Object.keys(to).map((k) => [k, mix(from[k as keyof Look], to[k as keyof Look], p)])) as Look;
   m.gape *= b.jaw;
+  if (chew > 0) { m.w = mix(m.w, 0.72, chew); m.gape = 0; m.smile = mix(m.smile, 1, chew); }
   const turn = (head.turn || 0) * DEG,
     s = Math.sign(turn), // which way the nose points
     side = Math.abs(Math.sin(turn)),
@@ -72,7 +75,7 @@ export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mo
   const on = (deg: number, y: number, out = 1): Pt => [u * out * Math.sin(turn + deg * DEG), y];
   const k = head.r / 100,
     ny = head.nose / k,
-    my = head.lips / k,
+    my = head.lips / k + chew * 7,
     [wx, wy] = wander(t, seed),
     shut = blinks(t, seed);
   const line = mixc(head.skin, '#4a1f14', 0.62),
@@ -211,7 +214,7 @@ export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mo
           return c < 0.45 ? null : <ellipse key={d} cx={on(d * 36, 0)[0]} cy={ny * 0.86} rx={30 * c} ry={20} fill={`url(#blush-${id})`} opacity={b.blush * (1 + 0.5 * m.cheek)} />;
         })}
       {nose}
-      {mouth}
+      {!head.pout && mouth}
       {/* the far eye first */}
       {(s < 0 ? [-1, 1] : [1, -1]).map(eye)}
     </g>
