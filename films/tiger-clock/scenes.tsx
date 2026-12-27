@@ -40,10 +40,10 @@ const CX = 1170, TY = 800;
 const S0: React.FC<T> = ({t}) => {
   const three = wd(0, 'Three'), two = wd(0, 'Two'), one = wd(0, 'One'), hit = CRASH[0], but = wd(0, 'But') - 0.15, sum = wd(0, 'did'), so = wd(0, 'So');
   if (t >= but) {
-    const p = (t - sum) / (so + 0.1 - sum), fall = t < LE(0) - 0.15 ? 0 : (t - LE(0) + 0.15) ** 2 * 2600, look = cl(p, 0, 1), sx = mix(1130, -160, p);
+    const p = (t - sum) / (so + 0.1 - sum), fall = t < LE(0) - 0.15 ? 0 : (t - LE(0) + 0.15) ** 2 * 2600, look = cl(p, 0, 1), sx = kf(t, [[sum - 0.1, 1400], [sum + 0.5, 780], [so - 0.35, 330], [so + 0.25, -420]], eio);
     return (
       <Sky t={t}><Goat t={t} x={560} y={44 + sn(t, 3) * 7 + fall} s={0.94} rot={172 + sn(t, 4) * 5} mood="shock" cart armL={70} armR={-70} lx={t > so ? 0 : mix(-0.9, 0.9, look)} ly={t > so ? 0 : 0.5} />
-        {p > 0 && p < 1.1 && <Slate x={sx} y={496 + sn(t, 2.2) * 6} r={sn(t, 3) * 3} s={0.94} />}<Pigeon t={t} x={mix(60, 130, cl((t - but) / 4))} y={150} s={0.85} fly={1} hat={0} ly={0.8} /></Sky>
+        {sx > -400 && sx < 1390 && <Slate x={sx} y={496 + sn(t, 2.2) * 6} r={sn(t, 3) * 3} s={0.94} />}<Pigeon t={t} x={mix(60, 130, cl((t - but) / 4))} y={150} s={0.85} fly={1} hat={0} ly={0.8} /></Sky>
     );
   }
   const creep = kf(t, [[two, 0], [two + 0.5, 0.18], [one, 0.4], [hit - 0.22, 0.62], [hit, 0.8]], eio), d = t - hit;
@@ -76,7 +76,7 @@ const S1: React.FC<T> = ({t}) => {
 /* 2 ---- the roar and the meh */
 const S2: React.FC<T> = ({t}) => {
   const r = wd(2, 'roars'), out2 = wd(2, 'Every', 2), me = wd(2, 'Meh') + 0.02, left = wd(2, 'left'), right = wd(2, 'right'), pig = wd(2, 'pigeon'), wv = wd(2, 'waves');
-  const v = shake(path(t, [[s0(2), 955, 530, 1.13], [wd(2, 'comes'), 955, 530, 1.13], [r - 0.15, 960, 500, 1.27], [r + 0.8, 960, 500, 1.3], [out2 + 0.5, 1040, 505, 1.3], [wd(2, 'comes', 2) + 0.3, 1030, 505, 1.3], [me - 0.3, 1030, 505, 1.33], [me - 0.29, 960, 560, 0.95], [wv - 0.12, 960, 560, 0.95], [wv - 0.11, 1000, 590, 1.8], [wv + 0.5, 1010, 606, 1.95], [pig - 0.6, 1050, 606, 2.05]]), t, r, 16, 0.8);
+  const v = shake(path(t, [[s0(2), 955, 530, 1.13], [wd(2, 'comes'), 955, 530, 1.13], [r - 0.15, 960, 520, 1.2], [r + 0.8, 960, 520, 1.22], [out2 + 0.5, 995, 545, 1.14], [wd(2, 'comes', 2) + 0.3, 990, 545, 1.14], [me - 0.3, 985, 545, 1.16], [me - 0.29, 960, 560, 0.95], [wv - 0.12, 960, 560, 0.95], [wv - 0.11, 1005, 612, 1.97], [wv + 0.5, 1010, 612, 2], [pig - 0.6, 1050, 612, 2.08]]), t, r, 16, 0.8);
   const face = t < left - 0.3 ? 0 : t < right - 0.35 ? -1 : 1, ro = roar(t, r, 0.85), go = pr(t, pig + 0.12, LE(2) + 0.2, ei);
   return (
     <Wall v={v}><Now i={2} t={t} blow={ro} strip={{upto: minute(2, t)}} tiger={{roar: ro, sq: -0.06 * ro, lx: 0.3, ...(ro > 0.01 ? {s: 1.08 + 0.14 * ro} : {})}} goat={{meh: meh(t, me), lx: face, turn: face, ly: 0, wave: t > wv ? sn(t, t > pig - 0.5 ? 0.3 : 0.5) : undefined, mood: 'smug'}}
@@ -89,7 +89,7 @@ const S3: React.FC<T> = ({t}) => {
   const tog = wd(3, 'together'), ros = wd(3, 'Roshni') - 0.15, cake = wd(3, 'And') - 0.1;
   if (t < ros) {
     const p = pr(t, wd(3, 'both') - 0.1, tog + 0.1, eio) * (1 + 0.02 * sn(t, 0.3));
-    return <Wall v={path(t, [[s0(3), 960, 500, 1.1], [tog, 960, 648, 1.75]])}><Now i={3} t={t} strip={{}} mid={p > 0 && <g opacity={0.62} data-ghost={1}><Glow x={960} y={560} r={330} c="#ffffff" o={p} /><Tiger t={t} x={mix(DX.tiger, 868, p)} y={FLOOR - 6} s={0.98} lx={1} mood="oops" /><Goat t={t} x={mix(DX.goat, 1062, p)} y={FLOOR - 6} s={0.98} lx={-1} mood="shock" /></g>} /></Wall>;
+    return <Wall v={path(t, [[s0(3), 960, 500, 1.08], [wd(3, 'both') - 0.15, 960, 510, 1.1], [wd(3, 'come') + 0.15, 960, 648, 1.75], [ros, 960, 648, 1.8]])}><Now i={3} t={t} strip={{}} mid={p > 0 && <g opacity={0.62} data-ghost={1}><Glow x={960} y={560} r={330} c="#ffffff" o={p} /><Tiger t={t} x={mix(DX.tiger, 868, p)} y={FLOOR - 6} s={0.98} lx={1} mood="oops" /><Goat t={t} x={mix(DX.goat, 1062, p)} y={FLOOR - 6} s={0.98} lx={-1} mood="shock" /></g>} /></Wall>;
   }
   if (t < cake) {
     const six = wd(3, 'Six') - 0.05, eight = wd(3, 'eight'), n = wd(3, 'forty-eight');
@@ -103,7 +103,7 @@ const S4: React.FC<T> = ({t}) => {
   const R = [1, 2, 3].map((n) => wd(4, 'Roar', n)), M = [1, 2].map((n) => wd(4, 'Meh', n)), hop = [...R, ...M].reduce((q, a) => q + bump(t, a, a + 0.3), 0), love = wd(4, 'Lovely');
   const ro = Math.max(...R.map((a) => roar(t, a, 0.45))), me = Math.max(...M.map((a) => meh(t, a)));
   return (
-    <Wall v={path(t, [[s0(4), 960, 540, 1.12], [wd(4, 'Six'), 960, 560, 1.0], ...[...R, ...M].sort((a, b) => a - b).flatMap((a, k) => [[a - 0.27, 960, 560, 1.0], [a - 0.03, 960, 505, 1.26 + 0.05 * k], [a + 0.32, 960, 505, 1.3 + 0.05 * k], [a + 0.56, 960, 560, 1.0]] as [number, number, number, number][]), [love - 0.1, 960, 560, 1.03], [LE(4) + 0.4, 960, 560, 1.08]])}><g transform={`translate(960 600) scale(${1 + 0.035 * hop}) translate(-960 -600)`}><Now i={4} t={t} blow={ro * 0.7} tiger={{roar: ro, sq: 0.08 * bump(t, R[0], R[0] + 0.3)}} goat={{meh: me, armR: -30}} /></g>
+    <Wall v={path(t, [[s0(4), 960, 540, 1.12], [wd(4, 'Six'), 960, 560, 1.0], ...[...R, ...M].sort((a, b) => a - b).flatMap((a, k) => [[a - 0.27, 960, 560, 1.0], [a - 0.03, 960, 548, 1.13], [a + 0.32, 960, 548, 1.14], [a + 0.56, 960, 560, 1.0]] as [number, number, number, number][]), [love - 0.1, 960, 560, 1.03], [LE(4) + 0.4, 960, 560, 1.08]])}><g transform={`translate(960 600) scale(${1 + 0.035 * hop}) translate(-960 -600)`}><Now i={4} t={t} blow={ro * 0.7} tiger={{roar: ro, sq: 0.08 * bump(t, R[0], R[0] + 0.3)}} goat={{meh: me, armR: -30}} /></g>
       <Pigeon t={t} x={1590} y={SY - 40 - 34 * hop - 30 * bump(t, love - 0.05, love + 0.35)} s={0.9} face={-1} hat={0} fly={t > love && t < love + 0.35 ? 1 : 0} /></Wall>
   );
 };
@@ -182,7 +182,7 @@ const S8: React.FC<T> = ({t}) => {
       {k > 0 && <>{k > 0.9 && <path d="M815 720V632M1560 720V632" stroke={LINE} strokeWidth={7} fill="none" />}<Cloth t={t} x={1190} y={800} rows={['common multiple']} s={104} k={k} /><Pigeon t={t} x={1190 + (widthOf('common multiple', 104) / 2 + 68) * k + 62} y={786} s={1.0} fly={1} hat={0} face={-1} /></>}</Wall>;
   }
   const f = wd(8, 'first'), n = wd(8, 'not');
-  return <Wall v={path(t, [[far, 1150, 745, 1.46], [wd(8, 'too') + 0.2, 1150, 745, 1.46], [f, 875, 745, 1.46]])}><Facade t={t} g={8} m={24} strip={<Strip t={t} g={8} upto={48} star={t < n ? 48 : 24} flags={[[48, popIn(t, far + 0.25)], [24, popIn(t, wd(8, 'just'))]]} />} mid={<Pigeon t={t} x={1118} y={FLOOR - 40} s={0.9} face={t < n ? 1 : -1} hat={0} ly={1} />} /></Wall>;
+  return <Wall v={path(t, [[far, 1150, 745, 1.46], [wd(8, 'too') + 0.2, 1150, 745, 1.46], [f, 855, 745, 1.46]])}><Facade t={t} g={8} m={24} strip={<Strip t={t} g={8} upto={48} star={t < n ? 48 : 24} flags={[[48, popIn(t, far + 0.25)], [24, popIn(t, wd(8, 'just'))]]} />} mid={<Pigeon t={t} x={1118} y={FLOOR - 40} s={0.9} face={t < n ? 1 : -1} hat={0} ly={1} />} /></Wall>;
 };
 
 /* ---- wheels ---- */
@@ -214,7 +214,7 @@ const S9: React.FC<T> = ({t}) => {
 /* 10 ---- nine */
 const S10: React.FC<T> = ({t}) => {
   const ch = wd(10, 'changes'), nine = wd(10, 'nine'), wh = wd(10, 'But') - 0.1, sh = wd(10, 'three'), min = wd(10, 'Minute') - 0.4, hit = CRASH[10], sq = wd(10, 'There') - 0.12, splat = wd(10, 'left') + 0.5;
-  if (t < wh) return <Wall v={path(t, [[s0(10), 1232, 510, 1.3], [nine, 1236, 510, 1.32]])}><Facade t={t} g={t < nine - 0.25 ? 8 : 9} m={0} plate={{hide: t > ch + 0.2 && t < nine - 0.12, k: t > nine - 0.12 ? popIn(t, nine - 0.12) : 1}} strip={<Strip t={t} g={9} />}><Old t={t} a={ch + 0.2} n={8} /><Cradle t={t} at0={s0(10) + 0.35} mood={t > nine ? 'happy' : 'calm'} /></Facade></Wall>;
+  if (t < wh) return <Wall v={path(t, [[s0(10), 1232, 520, 1.23], [nine, 1236, 520, 1.25]])}><Facade t={t} g={t < nine - 0.25 ? 8 : 9} m={0} plate={{hide: t > ch + 0.2 && t < nine - 0.12, k: t > nine - 0.12 ? popIn(t, nine - 0.12) : 1}} strip={<Strip t={t} g={9} />}><Old t={t} a={ch + 0.2} n={8} /><Cradle t={t} at0={s0(10) + 0.35} mood={t > nine ? 'happy' : 'calm'} /></Facade></Wall>;
   if (t < min) { const k = 3 * pr(t, sh - 0.35, sh + 0.45, (x) => x); return <Wall id="works" v={path(t, [[wh, 960, 540, 1.03], [sh, 960, 540, 1.02]])}><Watch t={t} /><Pair t={t} by={3} a={{n: 6, x: 540, r: 138, done: (k * 2) / 3, who: 'tiger'}} b={{n: 9, x: 1320, r: 206, done: k, who: 'goat'}} small={[930, 300]} /></Wall>; }
   if (t < sq) return <Crash t={t} i={10} hit={hit} from={hit - 0.36} end={sq} strip={t < hit - 0.05 ? undefined : null} v={path(t, [[min, 960, 560, 1.0], [hit - 0.45, 960, 550, 1.04], [hit - 0.02, 960, 520, 1.27]])} />;
   const inn = t > splat, p = cl((t - splat + 0.3) / 0.3), take = wd(10, 'some');
@@ -231,12 +231,12 @@ const S10: React.FC<T> = ({t}) => {
 /* 11 ---- seven */
 const S11: React.FC<T> = ({t}) => {
   const sev = wd(11, 'seven') + 0.1, wh = wd(11, 'Six') - 0.08, sh = wd(11, 'share') - 0.1, ex = wd(11, 'except') - 0.15, cop = wd(11, 'co-prime'), so = wd(11, 'So') - 0.2, f2 = wd(11, 'Forty-two') + 0.1, lon = wd(11, 'show'), gt = wd(11, 'The', 2) - 0.1, hel = wd(11, 'helmet');
-  if (t < wh) return <Wall v={path(t, [[s0(11), 1232, 510, 1.3], [wh, 1236, 510, 1.32]])}><Facade t={t} g={t < sev - 0.2 ? 9 : 7} m={0} plate={{hide: t > sev - 0.35 && t < sev - 0.1, k: t > sev - 0.1 ? popIn(t, sev - 0.1, 0.28) : 1}} strip={<Strip t={t} g={7} />}><Old t={t} a={sev - 0.35} n={9} /><Cradle t={t} at0={s0(11) - 1} mood="worry" /></Facade></Wall>;
+  if (t < wh) return <Wall v={path(t, [[s0(11), 1232, 520, 1.23], [wh, 1236, 520, 1.25]])}><Facade t={t} g={t < sev - 0.2 ? 9 : 7} m={0} plate={{hide: t > sev - 0.35 && t < sev - 0.1, k: t > sev - 0.1 ? popIn(t, sev - 0.1, 0.28) : 1}} strip={<Strip t={t} g={7} />}><Old t={t} a={sev - 0.35} n={9} /><Cradle t={t} at0={s0(11) - 1} mood="worry" /></Facade></Wall>;
   if (t < so) {
     const by = t < ex ? 2 : 3, a0 = t < ex ? sh : ex, k = pr(t, a0, a0 + 0.55, (x) => x), full = Math.floor(7 / by), fail = pr(t, a0 + 0.5, a0 + 0.65);
     return <Wall id="works" v={path(t, [[wh, 960, 540, 1.04], [sh, 960, 540, 1.02]])}><Watch t={t} look={-0.3} /><Cloth t={t} cords x={950} y={850} rows={['co-prime']} s={132} k={popIn(t, cop - 0.05, 0.45)} /><Pair t={t} by={by} y={430} a={{n: 6, x: 560, r: 138, done: k * (6 / by), who: 'tiger'}} b={{n: 7, x: 1330, r: 161, done: k * full, fail, who: 'goat'}} small={[950, 230]} /></Wall>;
   }
-  if (t < gt) { const both = t > f2, mt = pr(t, f2 + 0.02, f2 + 0.3, eio); return <Wall v={path(t, [[so, 760, 560, 1.06], [f2, 960, 560, 1.0], [lon - 0.2, 960, 560, 1.0], [lon + 0.5, 1010, 545, 1.16]])}><Now i={11} t={t} strip={{star: both ? 42 : 0, rest: pr(t, lon - 0.1, lon + 0.3)}} tiger={both ? {out: mt, x: mix(DX.tiger, 850, mt), lx: 0.9, sq: 0.12 * bump(t, f2 + 0.26, f2 + 0.5)} : undefined} goat={both ? {out: mt, x: mix(DX.goat, 1072, mt), lx: -0.9, mood: t < lon ? 'shock' : 'smug', sq: 0.12 * bump(t, f2 + 0.26, f2 + 0.5)} : undefined} /></Wall>; }
+  if (t < gt) { const both = t > f2, mt = pr(t, f2 + 0.02, f2 + 0.3, eio); return <Wall v={path(t, [[so, 850, 560, 1.06], [f2, 960, 560, 1.0], [lon - 0.2, 960, 560, 1.0], [lon + 0.5, 1010, 545, 1.16]])}><Now i={11} t={t} strip={{star: both ? 42 : 0, rest: pr(t, lon - 0.1, lon + 0.3)}} tiger={both ? {out: mt, x: mix(DX.tiger, 850, mt), lx: 0.9, sq: 0.12 * bump(t, f2 + 0.26, f2 + 0.5)} : undefined} goat={both ? {out: mt, x: mix(DX.goat, 1072, mt), lx: -0.9, mood: t < lon ? 'shock' : 'smug', sq: 0.12 * bump(t, f2 + 0.26, f2 + 0.5)} : undefined} /></Wall>; }
   const ha = wd(11, 'puts') - 0.05, hb = wd(11, 'on') + 0.1, h = cl((t - ha) / (hb - ha)), nudge = pr(t, hel + 0.1, hel + 0.28, back), slip = pr(t, hb, hb + 0.1) * (1 - 0.85 * nudge);
   return <Wall v={path(t, [[gt, DX.goat, 575, 2.15], [hel + 0.4, DX.goat, 562, 2.4]])}><Facade t={t} g={7} m={42} strip={null} goat={{out: 0.3, open: 1, x: DX.goat, helmet: h > 0 ? Math.max(0.02, h * h) : 0, slip, sq: 0.2 * bump(t, hb, hb + 0.22), lx: 0, armL: h > 0 && h < 1 ? 150 : 14, armR: h > 0 && h < 1 ? -150 : t > hel && t < hel + 0.5 ? -158 : -14, mood: 'smug', ly: h > 0 && h < 1 ? -0.8 : 0}} /></Wall>;
 };
@@ -244,12 +244,12 @@ const S11: React.FC<T> = ({t}) => {
 /* 12 ---- eleven */
 const S12: React.FC<T> = ({t}) => {
   const el = wd(12, 'eleven') + 0.05, wh = wd(12, 'Six') - 0.05, a = wd(12, 'eleven', 2), cop = wd(12, 'co-prime'), so = wd(12, 'Six', 2) - 0.75, n = when(12, 66), over = wd(12, 'over');
-  if (t < wh) return <Wall v={path(t, [[s0(12), 1232, 510, 1.3], [wh, 1236, 510, 1.32]])}><Facade t={t} g={t < el - 0.2 ? 7 : 11} m={0} plate={{hide: t > el - 0.35 && t < el - 0.1, k: t > el - 0.1 ? popIn(t, el - 0.1, 0.28) : 1}} strip={<Strip t={t} g={11} />}><Old t={t} a={el - 0.35} n={7} /><Cradle t={t} at0={s0(12) - 1} mood="happy" /></Facade></Wall>;
+  if (t < wh) return <Wall v={path(t, [[s0(12), 1232, 520, 1.23], [wh, 1236, 520, 1.25]])}><Facade t={t} g={t < el - 0.2 ? 7 : 11} m={0} plate={{hide: t > el - 0.35 && t < el - 0.1, k: t > el - 0.1 ? popIn(t, el - 0.1, 0.28) : 1}} strip={<Strip t={t} g={11} />}><Old t={t} a={el - 0.35} n={7} /><Cradle t={t} at0={s0(12) - 1} mood="happy" /></Facade></Wall>;
   if (t < so) {
     const by = t < a + 0.25 ? 2 : 3, a0 = by === 2 ? wh + 0.25 : a + 0.25, k = pr(t, a0, a0 + 0.45, (x) => x);
     return <Wall id="works" v={path(t, [[wh, 960, 540, 1.04], [cop, 960, 540, 1.02]])}><Watch t={t} look={-0.3} /><Cloth t={t} cords x={880} y={900} rows={['co-prime']} s={118} k={popIn(t, cop - 0.05, 0.45)} /><Pair t={t} by={by} y={420} a={{n: 6, x: 500, r: 128, done: k * (6 / by), who: 'tiger'}} b={{n: 11, x: 1290, r: 222, done: k * Math.floor(11 / by), fail: pr(t, a0 + 0.42, a0 + 0.55), who: 'goat'}} small={[880, 230]} /></Wall>;
   }
-  return <Wall v={path(t, [[so, 800, 560, 1.06], [n, 1062, 582, 1.12], [over + 0.5, 960, 560, 1.0]])}><Now i={12} t={t} strip={{star: t > wd(12, 'show') - 0.1 ? 60 : 0, flags: [[66, popIn(t, n)]]}} mid={t > n && <Pigeon t={t} x={1118} y={FLOOR - 40} s={0.95} hat={0} lid={0.3} ly={0.6} />} /></Wall>;
+  return <Wall v={path(t, [[so, 850, 560, 1.06], [n, 1052, 575, 1.1], [over + 0.5, 960, 560, 1.0]])}><Now i={12} t={t} strip={{star: t > wd(12, 'show') - 0.1 ? 60 : 0, flags: [[66, popIn(t, n)]]}} mid={t > n && <Pigeon t={t} x={1118} y={FLOOR - 40} s={0.95} hat={0} lid={0.3} ly={0.6} />} /></Wall>;
 };
 
 /* 13 ---- a perfect hour */
@@ -272,7 +272,7 @@ const Garden: React.FC<{t: number; m: number; say?: string; a?: number; b?: numb
 const S14: React.FC<T> = ({t}) => {
   const p = wd(14, 'peacock'), e = wd(14, 'elephant'), wh = wd(14, 'When'), mn = wd(14, 'minutes'), ten = wd(14, 'ten'), nod = LE(14) + 1.7, a = pr(t, p - 0.1, p + 0.25) * (1 - pr(t, mn + 0.1, mn + 0.45)), b = pr(t, e - 0.1, e + 0.25) * (1 - pr(t, ten + 0.15, ten + 0.5)), stomp = shake({cx: 0, cy: 0, z: 1}, t, e, 9, 0.4), thump = bump(t, nod, nod + 0.3);
   return (
-    <Wall id="garden" v={path(t, [[s0(14), 480, 640, 1.35], [wd(14, 'another'), 960, 540, 1.02], [p - 0.4, 960, 540, 1.02], [p + 0.05, 912, 495, 2.28], [mn + 0.25, 910, 495, 2.32], [e - 0.05, 1330, 500, 2.08], [ten + 0.25, 1334, 500, 2.14], [wh, 960, 540, 1.0], [LE(14) + 2.4, 1000, 530, 1.05]])}><g transform={`translate(${stomp.cx} ${stomp.cy - 5 * thump})`}>
+    <Wall id="garden" v={path(t, [[s0(14), 480, 640, 1.35], [wd(14, 'another'), 960, 540, 1.02], [p - 0.4, 960, 540, 1.02], [p + 0.05, 912, 488, 2.28], [mn + 0.25, 910, 488, 2.3], [e - 0.05, 1330, 500, 2.08], [ten + 0.25, 1334, 500, 2.14], [wh, 960, 540, 1.0], [LE(14) + 2.4, 1000, 530, 1.05]])}><g transform={`translate(${stomp.cx} ${stomp.cy - 5 * thump})`}>
       <Garden t={t} m={0} say="?" hot={t > wh ? 0.5 + 0.5 * sn(t, 0.8) : 0} a={cl(a * 1.6)} b={cl(b * 1.6)} pea={a > 0 && <Peacock t={t} x={0} y={-6} s={0.86 + 0.1 * a} fan={0.12} lx={0.4} />} ele={b > 0 && <Elephant t={t} x={0} y={-6 - 10 * bump(t, e - 0.12, e)} s={0.84 + 0.1 * b} lx={-0.5} />} /></g>
       <Kid t={t} id="ask" x={300} y={1030} gh={640} mood={t > wh ? 'sly' : 'happy2'} was="happy2" since={wh} lx={t > wd(14, 'another') && t < wh ? 0.9 : 0} ly={t > wd(14, 'another') && t < wh ? -0.3 : 0} lean={sn(t, 3)} />
       <Pigeon t={t} x={1490} y={1000 - 95 * thump} s={1.2} face={-1} hat={0} ly={-0.8} lid={t > nod ? 0 : 0.95 * pr(t, LE(14) + 0.3, LE(14) + 1.1)} fly={thump > 0 ? 1 : 0} /></Wall>
@@ -284,8 +284,8 @@ const S15: React.FC<T> = ({t}) => {
   const g2 = popIn(t, wd(15, 'share') - 0.05, 0.4) * (1 - pr(t, some - 0.35, some - 0.1, ei));
   return (
     <Wall id="garden" v={path(t, [[s0(15), 1080, 440, 1.2], [n + 0.6, 1080, 480, 1.22], [two + 0.2, 1080, 470, 1.14], [some + 0.2, 1100, 540, 1.45], [LE(15) + 0.4, 1090, 550, 1.62]])}><g transform={`translate(${stomp * sn(t, 0.09) * 7} ${stomp * 12})`}>
-      <Garden t={t} m={m} hot={bump(t, n, n + 0.35)} a={cl(out * 1.5)} b={cl(pr(t, n + 0.15, n + 0.6))} ele={el <= 0 && <Elephant t={t} x={0} y={-6} s={0.95} lx={-1} />}>
-        <Peacock t={t} x={mix(DX.tiger, 940, out)} y={FLOOR - 6} s={mix(0.8, 1.02, cl(out))} fan={mix(0.1, 1, pr(t, n + 0.6, n + 1.1, back)) * fan} lx={t > some ? 1 : 0} shock={pr(t, some + 0.3, some + 0.6)} />
+      <Garden t={t} m={m} hot={bump(t, n, n + 0.35)} a={cl(out * 3)} pea={out > 0.01 && out < 0.3 && <Peacock t={t} x={mix(0, 940 - DX.tiger, out)} y={-6} s={mix(0.8, 1.02, out)} fan={0.1} />} b={cl(pr(t, n + 0.15, n + 0.6))} ele={el <= 0 && <Elephant t={t} x={0} y={-6} s={0.95} lx={-1} />}>
+        {out >= 0.3 && <Peacock t={t} x={mix(DX.tiger, 940, out)} y={FLOOR - 6} s={mix(0.8, 1.02, cl(out))} fan={mix(0.1, 1, pr(t, n + 0.6, n + 1.1, back)) * fan} lx={t > some ? 1 : 0} shock={pr(t, some + 0.3, some + 0.6)} />}
         {el > 0 && <g><Glow x={mix(1200, 950, el)} y={590} r={260} c="#6a55b0" o={0.5 * el} /><Elephant t={t} x={mix(DX.goat, 1172, el)} y={FLOOR - 6 - Math.abs(sn(t, 0.7)) * 9} s={mix(0.95, 1.22, el)} lx={-0.4} /></g>}
         {g2 > 0 && [DX.tiger, DX.goat].map((x) => <Small key={x} t={t} x={x} y={164} n={2} s={0.98 * g2} r={t * 60} />)}</Garden></g>
       </Wall>
@@ -301,7 +301,7 @@ const S16: React.FC<T> = ({t}) => {
       <Pigeon t={t} x={620} y={1048} s={1.15} hat={0} lid={0.95 * (1 - pr(t, wd(16, 'But'), wd(16, 'nobody')))} ly={-1} /></Wall>
   );
   const g = pr(t, op + 0.2, sh, eio), sl = pr(t, sv, ck, eio), shut = t > sh && t < ck + 0.35, m = minute(16, t);
-  const v = path(t, [[cut, 960, 520, 1.12], [n, 960, 520, 1.2], [op, 960, 520, 1.2], [sh, 960, 650, 1.72], [sv, 960, 632, 1.82], [me, 975, 610, 1.98], [LE(16) + 0.1, 975, 610, 1.98], [end + 0.3, 960, 528, 1.25]]);
+  const v = path(t, [[cut, 960, 540, 1.05], [n, 960, 540, 1.1], [op + 0.65, 960, 540, 1.1], [sh - 0.2, 960, 650, 1.72], [sh, 960, 650, 1.72], [sv, 960, 632, 1.82], [me, 975, 610, 1.98], [LE(16) + 0.1, 975, 610, 1.98], [end + 0.3, 960, 528, 1.25]]);
   return (
     <Wall v={v} warm={0.5} over={t > end && <g>{(() => { const k = pr(t, end, end + 0.55, back), y = 1330 - 435 * k, hw = widthOf('Co-prime, meet at the product.', 86) / 2 + 56; return <><Cloth t={t} x={960} y={y} rows={['Share a factor, meet early.', 'Co-prime, meet at the product.']} s={86} /><Pigeon t={t} x={960 - hw - 66} y={y - 46} s={1.05} fly={1} /><Pigeon t={t} x={960 + hw + 66} y={y - 46} s={1.05} fly={1} hat={0} face={-1} /></>; })()}</g>}>
       <Glow x={960} y={560} r={700} c="#fff0b8" o={0.6} />

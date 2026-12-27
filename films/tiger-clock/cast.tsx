@@ -280,7 +280,7 @@ export const Strip: React.FC<{t: number; g: number; upto?: number; k?: number; b
         {rest > 0 && <rect x={at(42)} y={SY - 34} width={at(60) - at(42)} height={68} fill="#ff9d5c" opacity={0.6 * rest} stroke="none" />}
         {[...Array(61).keys()].filter((m) => at(m) < e - 20).map((m) => <path key={m} data-tick={m} d={`M${at(m)} ${SY - 34}V${SY - 34 + (m % 5 ? 11 : 20)}`} stroke="#8a5a1c" strokeWidth={m % 5 ? 3 : 5} />)}
         {k < 1 && <g><circle cx={e} cy={SY} r={52} fill="url(#cTape)" /><path d={`M${e - 24} ${SY}a24 24 0 1 1 24 24a14 14 0 1 1 0 -28`} fill="none" stroke="#a8701f" /></g>}</g>
-      <Txt x={at(0)} y={SY + 32} s={50} c="#6b3d12">0</Txt>{k > 0.97 && <Txt x={at(60) - 1} y={SY + 32} s={50 * (1 + 0.3 * bump(t, 0, 0))} c="#6b3d12">60</Txt>}
+      {k > 0.08 && <Txt x={at(0)} y={SY + 32} s={50} c="#6b3d12">0</Txt>}{k >= 1 && <Txt x={at(60) - 1} y={SY + 32} s={50 * (1 + 0.3 * bump(t, 0, 0))} c="#6b3d12">60</Txt>}
       {ms.filter((m) => m % 6 === 0).map((m) => <Mark key={'t' + m} who="tiger" m={m} y={SY - 70} k={born(m)} />)}
       {ms.filter((m) => m % g === 0).map((m) => <Mark key={'g' + m} who="goat" m={m} y={SY + 78} k={born(m)} />)}
       {star > 0 && <g transform={`translate(${at(star)} ${SY})`} data-star={star}>{star === 60 ? <circle cx={-1} cy={13} r={55 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={11} /> : <><circle r={46 + 4 * sn(t, 0.8)} fill="none" stroke={CORAL} strokeWidth={10} /><Glow x={0} y={0} r={110} c="#fff2a8" o={0.7} /><Spark x={0} y={0} r={36 + 5 * sn(t, 0.6)} c="#fff" /></>}</g>}
