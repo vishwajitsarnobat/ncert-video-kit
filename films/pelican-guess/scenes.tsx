@@ -126,7 +126,7 @@ const S2: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const v = knock(cam(t, [[fly, 960, 560, 1.03], [wake + 0.5, 960, 560, 1.05], [wd(2, 'beach'), 960, 560, 1.06], [wd(2, 'balls') + 0.1, 960, 244, 2.28], [pick - 0.2, 960, 241, 2.34], [pick + 0.35, 1000, 720, 1.65], [guess - 0.1, 1000, 720, 1.7], [guess + 0.4, 620, 520, 1.4], [wrong, 610, 510, 1.44]]), t, wake, 14);
+  const v = knock(cam(t, [[fly, 960, 560, 1.03], [wake + 0.5, 960, 560, 1.05], [wd(2, 'beach'), 960, 560, 1.06], [wd(2, 'balls') + 0.1, 960, 244, 2.28], [pick - 0.2, 960, 241, 2.34], [pick + 0.35, 1000, 720, 1.65], [guess - 0.1, 1000, 720, 1.7], [guess + 0.4, 690, 540, 1.24], [wrong, 685, 535, 1.27]]), t, wake, 14);
   const gone = pr(t, wake, wake + 0.35, eo), drop = pr(t, guess, guess + 0.4, back);
   return (
     <g>
@@ -211,7 +211,7 @@ const S4: React.FC<T> = ({t}) => {
 /* 5 ---- again, again: stuck */
 const S5: React.FC<T> = ({t}) => {
   const st = wd(5, 'stuck'), it = wd(5, 'It');
-  const v0 = cam(t, [[START(5), PANEL[0], PANEL[1], 1.7], [it - 0.3, 965, 650, 1.6], [it + 0.45, 960, 590, 1.03], [LE(5) + 0.4, 960, 590, 1.04]]);
+  const v0 = cam(t, [[START(5), PANEL[0], PANEL[1], 1.7], [it - 0.03, 965, 650, 1.6], [it - 0.01, 960, 590, 1.03], [LE(5) + 0.4, 960, 590, 1.04]]);
   const v = FIRST.slice(1).reduce((q, r) => knock(q, t, r.press, 8, 0.3), v0), hm = pr(t, it, it + 0.3, back);
   return (
     <g>
@@ -249,7 +249,7 @@ const S6: React.FC<T> = ({t}) => {
   }
   if (t >= but) {
     const look: [number, number] = t < but + 0.22 ? [-1, 0.1] : t < but + 0.46 ? [1, 0.1] : [0.9, 0.9];
-    return <g><Paint /><Set id="pavilion" v={cam(t, [[but, 960, 400, 2.0], [pot, 960, 400, 2.15]])}><Machine t={t} rounds={FIRST} glow={0.6} look={look} brow={t > but + 0.46 ? 1.2 : 0} mouth={t > but + 0.46 ? 'o' : 'flat'} sq={-boing(t, but + 0.46, 3, 5) * 0.05} /></Set></g>;
+    return <g><Paint /><Set id="pavilion" v={cam(t, [[but, 960, 400, 2.0], [pot, 960, 400, 2.15]])}><Machine t={t} shutter look={look} brow={t > but + 0.46 ? 1.2 : 0} mouth={t > but + 0.46 ? 'o' : 'flat'} sq={-boing(t, but + 0.46, 3, 5) * 0.05} /></Set></g>;
   }
   const f = Math.max(0, t - snap - 0.45), drop = 1700 * f * f, land = snap + 0.45 + Math.sqrt(500 / 1700);
   return (
@@ -315,13 +315,13 @@ const S8: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const v = cam(t, [[START(8), 420, 690, 1.75], [wd(8, 'picks') - 0.1, 420, 690, 1.8], [wd(8, 'one', 1) + 0.1, 800, 700, 1.36], [hun - 0.3, 800, 700, 1.36], [hun + 0.05, 440, 590, 1.9], [six, 440, 585, 1.92]]);
+  const v = cam(t, [[START(8), 420, 690, 1.75], [wd(8, 'picks') - 0.1, 420, 690, 1.8], [wd(8, 'one', 1) + 0.1, 715, 660, 1.22], [hun - 0.3, 715, 660, 1.22], [hun + 0.05, 440, 590, 1.9], [six, 440, 585, 1.92]]);
   return (
     <g>
       <Paint />
       <Set id="pavilion" v={v}>
         <Machine t={t} rounds={SECOND} look={t < hun - 0.2 ? [-0.4, 0.8] : [-1, 0]} mouth="calm" brow={t > hun ? 0.9 : 0} />
-        <Slate x={420} y={SLY - 20} n="100" p={cl((t - hun) / 0.3)} a={boing(t, n100 + 0.2, 1.2, 2) * 6} />
+        <Slate x={420} y={SLY - 20} n="100" p={cl((t - hun) / 0.3)} a={boing(t, n100 + 0.2, 1.2, 2) * 6} drop={-520 * (1 - pr(t, wd(8, 'one') - 0.25, wd(8, 'one') + 0.15, back))} />
         <Kid t={t} id="sahildrip" x={128} y={1024} gh={G} mood={t < wd(8, 'big') + 0.6 ? 'worry' : 'calm'} lx={0.9} />
         <Puddle t={t} x={130} y={1044} w={250} /><Pudding t={t} id="sahildrip" x={128} y={1024} gh={G} />
         <Kid t={t} id={t < wd(8, 'She') - 0.1 ? 'pihuhips' : 'pihupick'} x={t < wd(8, 'She') - 0.1 ? 420 : 375} y={1024} gh={G} mood={t > hun ? 'happy' : 'sly'} was="sly" since={hun} lx={t < wd(8, 'She') - 0.1 ? -0.8 : 0.6} ly={t < wd(8, 'She') ? 0 : -0.4} lean={2.5 * bump(t, wd(8, 'one'), wd(8, 'one') + 0.4) + 2 * bump(t, n100 - 0.1, n100 + 0.4)} seed={0.8} />
@@ -590,7 +590,7 @@ const S14: React.FC<T> = ({t}) => {
     return (
       <g>
         <Paint />
-        <Set id="roof" v={cam(t, [[so, 960, 650, 1.3], [help + 0.7, 960, 640, 1.42]])}>
+        <Set id="roof" v={cam(t, [[so, 960, 622, 1.26], [help + 0.7, 960, 612, 1.35]])}>
           <Shimmer t={t} y0={800} y1={880} x0={500} x1={1800} n={24} c="#fff6d0" o={0.7} />
           <Kid t={t} id="sahilturn" x={640} y={958} gh={690} mood={t > help ? 'happy' : 'happy2'} was="happy2" since={help} lx={0.7} ly={-0.5} lean={2 * w} />
           <Kid t={t} id="pihuturn" flip x={1310} y={958} gh={690} mood={t > help ? 'happy' : 'happy2'} was="happy2" since={help + 0.1} lx={-0.7} ly={-0.5} lean={-2 * w} seed={0.9} />
@@ -626,7 +626,7 @@ const Pendulum: React.FC<T & {x: number; y: number}> = ({t, x, y}) => (
 /* 15 ---- your turn */
 const S15: React.FC<T> = ({t}) => {
   const help = wd(15, 'Help'), make = wd(15, 'Make') - 0.1, big = wd(15, 'biggest'), small = wd(15, 'smallest'), take = wd(15, 'Take'), where = wd(15, 'Where'), end = LE(15);
-  const v0 = cam(t, [[START(15), 740, 660, 1.26], [help - 0.1, 740, 690, 1.3], [help + 0.25, 650, 720, 1.42], [make - 0.05, 650, 720, 1.43]]) , v = t < make ? v0 : t < where - 0.12 ? cam(t, [[make, 955, 655, 1.5], [where, 955, 655, 1.66]]) : cam(t, [[where - 0.12, 960, 575, 1.03], [end + 2.6, 960, 590, 1.05]]);
+  const v0 = cam(t, [[START(15), 740, 660, 1.26], [help - 0.1, 740, 690, 1.3], [help + 0.25, 690, 720, 1.36], [make - 0.05, 690, 720, 1.37]]) , v = t < make ? v0 : t < where - 0.12 ? cam(t, [[make, 955, 655, 1.5], [where, 955, 655, 1.66]]) : cam(t, [[where - 0.12, 960, 575, 1.03], [end + 2.6, 960, 590, 1.05]]);
   const full = pr(t, where, end + 2.4), hold = pr(t, where - 0.2, where + 0.1, back), sh = full * Math.sin(t * 55) * 4;
   return (
     <g>
@@ -651,7 +651,7 @@ const S16: React.FC<T> = ({t}) => {
     return (
       <g>
         <Paint />
-        <Set id="pavilion" v={knock(cam(t, [[START(16), 960, 570, 1.12], [w[0], 960, 560, 1.04], [inn, 960, 560, 1.06], [inn + 0.4, 960, 600, 1.16], [no, 960, 600, 1.18]]), t, w[0], 14)}>
+        <Set id="pavilion" v={knock(cam(t, [[START(16), 960, 570, 1.12], [w[0], 960, 560, 1.04], [inn, 960, 560, 1.06], [inn + 0.4, 960, 565, 1.05], [no, 960, 565, 1.06]]), t, w[0], 14)}>
           <Machine t={t} rounds={LAST} look={[0, 0.6]} mouth="smile" brow={1} glow={t > w[3] ? 0.8 : 0} sq={-0.05 * w.reduce((n, a) => n + bump(t, a, a + 0.2), 0)} />
           <Kid t={t} id="sahilcheer" x={225} y={1024} gh={G} mood="happy" was="shock" since={w[0]} dip={0.05 * w.reduce((n, a) => n + bump(t, a, a + 0.25), 0)} lx={0.5} />
           <Kid t={t} id="pihucheer" x={1700} y={1024} gh={G} mood="happy" was="shock" since={w[0]} dip={0.05 * w.reduce((n, a) => n + bump(t, a, a + 0.25), 0)} lx={-0.5} seed={0.8} />
@@ -675,7 +675,7 @@ const S16: React.FC<T> = ({t}) => {
         {t > blow && <g transform="translate(1290 398) rotate(-14)"><path d={curl} fill="none" stroke={LINE} strokeWidth={21} strokeLinecap="round" /><path d={curl} fill="none" stroke="#ffcf3d" strokeWidth={12} strokeLinecap="round" /></g>}
         <Potli t={t} x={1720} y={1042} s={0.95} flip lid={0.5} lx={0} wing2={mix(172, 150, fold)} hold2={<Umbrella s={1.5} o={1 - fold} a={0} />} beak={28 - 8 * fold} brow={0.6 * fold} />
       </Set>
-      {good && <Confetti t={t} a={win} x={900} y={330} n={70} v={1100} g={600} seed={3} />}
+      {good && <Confetti t={t} a={win} x={1130} y={250} n={34} v={560} g={420} seed={3} />}
     </g>
   );
 };

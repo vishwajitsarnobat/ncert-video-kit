@@ -19,8 +19,8 @@ export const HEADS: Record<string, Head> = {
   sahildrip: {x: 358, y: 212, r: 84, nose: 42, lips: 69, skin: '#cb8b5a', build: 'child'},
   sahilturn: {x: 260, y: 190, r: 80, nose: 42, lips: 67, turn: 28, tilt: -3, skin: '#cc8b5b', build: 'child'},
   sahilcheer: {x: 402, y: 240, r: 84, nose: 42, lips: 66, skin: '#cd8b5c', build: 'child'},
-  pihuhips: {x: 121, y: 232, r: 80, nose: 40, lips: 64, turn: -26, tilt: -7, skin: '#dc9965', build: 'child'},
-  pihupick: {x: 312, y: 174, r: 78, nose: 40, lips: 64, turn: 28, tilt: -3, skin: '#dc9a65', build: 'child'},
+  pihuhips: {x: 125, y: 232, r: 78, nose: 40, lips: 64, turn: -26, tilt: -7, skin: '#dc9965', build: 'child'},
+  pihupick: {x: 303, y: 174, r: 75, nose: 41, lips: 66, turn: 27, tilt: -3, skin: '#dc9a65', build: 'child'},
   pihudrip: {x: 349, y: 216, r: 85, nose: 41, lips: 68, skin: '#db9965', build: 'child'},
   pihuturn: {x: 338, y: 158, r: 70, nose: 40, lips: 64, turn: 25, tilt: -5, skin: '#dc9b67', build: 'child'},
   pihucheer: {x: 318, y: 214, r: 83, nose: 42, lips: 67, turn: -12, tilt: 2, skin: '#dd9b67', build: 'child'},
@@ -335,7 +335,7 @@ const PAINT = ['#8a7bd8', '#ef6a4f', '#3fae7a', '#f2a81d', '#2f8fd0', '#e0578f',
 export const Buoy: React.FC<{x: number; y: number; r: number; d?: string; c?: number; a?: number; sq?: number; k?: number; glow?: number; children?: any; dim?: number}> = ({x, y, r, d, c, a = 0, sq = 0, k = 1, glow = 0, children, dim = 0}) =>
   k <= 0.01 ? null : (
     <g transform={`translate(${x} ${y}) scale(${k * (1 + sq * 0.5)} ${k * (1 - sq)})`} data-d={d}>
-      {glow > 0 && <circle r={r * 1.45} fill="#fff3a0" opacity={glow * 0.75} />}
+      {glow > 0 && <circle r={r * 1.2} fill="#fff3a0" opacity={glow * 0.9} />}
       <g transform={`rotate(${a})`}>
         <circle r={r} fill={d ? PAINT[+d] : c !== undefined ? PAINT[c] : '#6fb7d6'} stroke={LINE} strokeWidth={r * 0.09} />
         {[45, 135, 225, 315].map((q) => <path key={q} d={`M${-r * 0.17} ${-r * 0.95}L${r * 0.17} ${-r * 0.95}L${r * 0.14} ${-r * 0.74}L${-r * 0.14} ${-r * 0.74}Z`} fill="#fff6e0" transform={`rotate(${q})`} />)}
