@@ -23,33 +23,36 @@ const Holiday: React.FC<{t: number; x: number; y: number; s: number; lx?: number
   return (
     <g>
       {duck && <Duck t={t} x={duck[0]} y={duck[1]} s={ds} lx={0.6} ly={ly * 0.9} />}
-      <Deckchair x={x} y={y + 14 * s} s={s} /><Chakri t={t} x={x} y={y} s={s} p={p} cross armsBack mood={mood} lx={lx} ly={ly} cap wag={0.5} />
+      <Deckchair x={x} y={y + 14 * s} s={s * 1.14} /><Chakri t={t} x={x} y={y} s={s} p={p} cross armsBack mood={mood} lx={lx} ly={ly} cap wag={0.5} />
     </g>
   );
 };
 
 /* ---- the floor from above ---- */
 const R = 300;
-type FloorP = {t: number; v?: View; x?: number; rot?: number; lift?: number; up?: boolean; print?: number; tiles?: any; lid?: P | null; glow?: number; water?: number; goo?: boolean; under?: any; children?: any; id?: string};
+type FloorP = {t: number; v?: View; x?: number; rot?: number; lift?: number; up?: boolean; print?: number; tiles?: any; lid?: P | null; glow?: number; water?: number; goo?: boolean; under?: any; children?: any; id?: string; s?: number};
 /** lift = 0 the lid lies in its hole .. 1 held above it */
-const Floor: React.FC<FloorP> = ({t, v = V(), x = 960, rot = 0, lift = 0, up = true, print = 0, tiles = {}, lid = [0, 0], glow = 0, water = 0, goo, under, children, id = 'f'}) => (
+const Floor: React.FC<FloorP> = ({t, v = V(), x = 960, rot = 0, lift = 0, up = true, print = 0, tiles = {}, lid = [0, 0], glow = 0, water = 0, goo, under, children, id = 'f', s = 1}) => (
   <Set id="floor" v={v}>
-    <Tiles t={t} x={x} {...tiles} />
+    <g transform={`translate(${x} 540) scale(${s}) translate(${-x} -540)`}>
+    <Tiles t={t} x={x} {...tiles} part="ring" />
     <Hole t={t} x={x} y={540} R={R} id={id} glow={glow} water={water} />
     {under}
     {lid && <g transform={`translate(${x + lid[0]} ${540 + lid[1] - 10 * lift}) scale(${1 + 0.05 * lift})`}><Lid x={0} y={0} R={R - 5} rot={rot} up={up} th={lift > 0.02 ? 22 : 7} shadow={34 * lift} print={print} goo={goo} /></g>}
     {children}
+    <Tiles t={t} x={x} {...tiles} part="words" />
+    </g>
   </Set>
 );
-/** his arm holds the lowest arm of the lid while it turns by q degrees; away = 0..1 gone below the picture */
+/** his arm holds the lowest arm of the lid while it turns by q degrees; away = 0..1 gone out of the lower left corner. It never crosses a number */
 const Turner: React.FC<{q: number; away?: number; x?: number; r?: number}> = ({q, away = 0, x = 960, r = 0.8}) => {
-  const [a, b] = armPoint(R, 2, r, q), X = x + a, Y = 530 + b + away * 520;
-  return away >= 1 ? null : <Reach x={X} y={Y} from={[x - 190 + a * 0.45, 1240 + away * 300]} bend={-70} />;
+  const [a, b] = armPoint(R, 2, r, q), X = x + a - away * 620, Y = 530 + b + away * 560;
+  return away >= 1 ? null : <Reach x={X} y={Y} from={[x - 760 - away * 620, 1250 + away * 560]} bend={-30} />;
 };
 /** a small photo of the lid in its ring, on the floor */
-const Photo: React.FC<{x: number; y: number; r: number; k: number; children: any}> = ({x, y, r, k, children}) =>
+const Photo: React.FC<{x: number; y: number; r: number; k: number; s?: number; children: any}> = ({x, y, r, k, s = 1, children}) =>
   k <= 0 ? null : (
-    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${2 - Math.min(1, k)}) `} opacity={cl(k * 3)}>
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s * (2 - Math.min(1, k))})`} opacity={cl(k * 3)}>
       <rect x={-186} y={-190} width={372} height={420} rx={10} fill="#46467a" opacity={0.25} transform="translate(12 20)" /><rect x={-186} y={-190} width={372} height={420} rx={10} fill="#fffdf6" stroke={INK} strokeWidth={6} /><rect x={-158} y={-162} width={316} height={316} rx={4} fill="#8fdde6" stroke={INK} strokeWidth={4} />
       <rect x={-46} y={-212} width={92} height={36} rx={5} fill="#ffb9a6" opacity={0.92} transform="rotate(-4)" />
       <circle r={148} fill="#fbf0d8" stroke="#c8b48c" strokeWidth={4} /><g transform="translate(0 -4)">{children}</g>
@@ -61,9 +64,9 @@ const S0: S = ({t}) => {
   const w = (q: string, n = 1) => wd(0, q, n), n = shot(t, w('Same') - 0.12, w('So') - 0.12), hit1 = w('not'), hit2 = w('hole.');
   if (n === 0) {
     const f = w('fountain.');
-    let v = fly(t, [[0, 930, 262, 2.35], [f - 0.35, 930, 262, 2.45], [f + 0.6, 960, 540, 1.03], [w('Now') - 0.1, 960, 540, 1.03], [w('lid') + 0.4, 1090, 640, 1.2], [hit2, 1090, 640, 1.24]]);
+    let v = fly(t, [[0, 930, 262, 2.35], [f - 0.35, 930, 262, 2.45], [f + 0.6, 960, 540, 1.03], [w('Now') - 0.1, 960, 540, 1.03], [w('lid') + 0.4, 990, 552, 1.05], [hit2, 990, 552, 1.06]]);
     v = knock(knock(v, t, hit1, 16), t, hit2, 22);
-    const X = kf(t, [[3.9, 1650], [w('lid') + 0.1, 1290], [hit1 - 0.16, 1330], [hit1, 1190], [hit1 + 0.22, 1400], [hit2 - 0.3, 1370], [hit2, 1175], [hit2 + 0.28, 1430], [8.6, 1360]]);
+    const X = kf(t, [[3.9, 1340], [w('lid') + 0.1, 1300], [hit1 - 0.16, 1330], [hit1, 1190], [hit1 + 0.22, 1400], [hit2 - 0.3, 1370], [hit2, 1175], [hit2 + 0.28, 1430], [8.6, 1360]]);
     const LY = 800 + sn(t, 1.4) * 8, tilt = ring(t, hit1, 2.4, 2.5) * 20 + ring(t, hit2, 2.4, 2.2) * 26, hop = sn(t, 0.9) * 7, wave = t > w('sitting') - 0.2 && t < f + 0.5 ? 1 : 0, wv = pr(t, w('sitting') - 0.25, w('sitting') + 0.1, back) * (1 - pr(t, f + 0.1, f + 0.45)), some = pr(t, w('turned') - 0.1, w('turned') + 0.2) * (1 - pr(t, w('something.') + 0.6, w('something.') + 0.9));
     const base = {...POSE.lie}, p = {...base, ar: [mix(150, 170, wv + some), mix(-230, -190, wv + some), mix(80, 232 + 26 * Math.sin(t * 17) * wave, wv) + some * 150, mix(-266, -236, wv) + some * (90 + Math.sin(t * 14) * 20)] as any};
     return (
@@ -102,7 +105,7 @@ const S0: S = ({t}) => {
       <Set id="plaza" v={fly(t, [[10, 960, 600, 1.12], [11.9, 960, 600, 1.2]])}>
         <Hole t={t} x={HX} y={HY - 30} R={HR} ky={KY} id="s0c" /><Jet t={t} x={HX} y={HY - 30} top={-80} w={120} foam={false} />
         <Kid t={t} id="eshaask" x={500} y={1090} gh={760} mood="worry" lx={0} ly={0} lean={ring(t, g, 1.2, 3) * 3} seed={0.7} /><Kid t={t} id="vikrampuzzled" x={1430} y={1095} gh={790} mood="worry" lean={-2 + sn(t, 1.3) * 1.5} seed={0.2} />
-        <Chakri t={t} x={960} y={mix(-330, 118, dn)} s={0.86} a={180 + sn(t, 1.6) * 3} p={{...POSE.star, al: [-120, -190, -150, -290], ar: [120, -190, 150, -290]}} mood={t > g + 0.2 ? 'grin' : 'innocent'} hl="open" hr="open" />
+        <Chakri t={t} x={960} y={mix(-560, 118, dn)} s={0.86} a={180 + sn(t, 1.6) * 3} p={{...POSE.star, al: [-120, -190, -150, -290], ar: [120, -190, 150, -290]}} mood={t > g + 0.2 ? 'grin' : 'innocent'} hl="open" hr="open" />
         <Crab t={t} x={960} y={1058} s={0.8} mood="stare" ly={0} up={1} />
       </Set>
     </g>
@@ -111,7 +114,7 @@ const S0: S = ({t}) => {
 
 /* ================================================================ 1 */
 const S1: S = ({t}) => {
-  const w = (q: string, n = 1) => wd(1, q, n), n = shot(t, w('Chakri') - 0.12, w('Taps.') - 0.14, w('Hats.') - 0.12, w('The') - 0.05, w('Once,') - 0.1);
+  const w = (q: string, n = 1) => wd(1, q, n), n = shot(t, w('Chakri') - 0.12, w('Taps.') - 0.14, w('Hats.') - 0.12, w('party') - 0.1, w('Once,') - 0.1);
   if (n === 0) {
     const p = pr(t, 11.95, 13.15, eio), top = mix(TOP, HY + 4, p), rw = 1 - pr(t, 13.1, 13.35), y = Math.min(top - 8, 905), lidIn = pr(t, 12.5, 13.12, ei), sh = rw * 7;
     return (
@@ -158,8 +161,8 @@ const S1: S = ({t}) => {
     const a = w('Hats.') + 0.02, p = pr(t, a, a + 0.26, eio);
     return (
       <g><Paint /><Set id="plaza" v={V(960, 540, 1.3)} blur={1}>
-        <Kid t={t} id="vikramshock" x={960} y={2010} gh={1900} mood={p > 0.6 ? 'shock' : 'calm'} was="calm" since={a + 0.15} cap={p} lx={p > 0.6 ? 0.5 : 0} ly={-0.5} shade={false} />
-        <Reach x={mix(1130, 900, p) + pr(t, a + 0.3, a + 0.5) * 500} y={250} from={[1850, 330]} bend={40} s={1.5} k="grab" ha={-90} />
+        <Kid t={t} id="vikramshock" x={960} y={2100} gh={1900} mood={p > 0.6 ? 'shock' : 'calm'} was="calm" since={a + 0.15} cap={p} lx={p > 0.6 ? 0.5 : 0} ly={-0.5} shade={false} />
+        <Reach x={mix(1130, 900, p) + pr(t, a + 0.3, a + 0.5) * 500} y={340} from={[1850, 420]} bend={40} s={1.5} k="grab" ha={-90} />
       </Set></g>
     );
   }
@@ -176,14 +179,20 @@ const S1: S = ({t}) => {
   const sp = (t - 18) * 330 * pr(t, 18, 18.9), out = pr(t, 18.1, 18.9), bob = Math.sin(t * 13) * 9, g = (t - 18);
   return (
     <g><Paint /><Set id="plaza" v={fly(t, [[17.9, 960, 640, 1.12], [18.9, 960, 600, 1.12], [20.6, 960, 590, 1.18]])}>
-      {[...Array(10)].map((_, i) => { const u = ((t * 1.1 + i * 0.31) % 1), d = i % 2 ? 1 : -1, c = ['#ff9db0', '#9fe0c0', '#ffe08a', '#c9b0f5'][i % 4]; return g < 0.3 ? null : <Scoop key={i} x={1010 + d * (180 + 780 * u)} y={620 - 330 * u * (1 - u) * 2 + 420 * u * u - (i % 3) * 60} c={c} a={u * 400 * d} r={38} />; })}
+      {[...Array(10)].map((_, i) => { const u = ((t * 1.1 + i * 0.31) % 1), d = i % 2 ? 1 : -1, c = ['#ff9db0', '#9fe0c0', '#ffe08a', '#c9b0f5'][i % 4]; return g < 0.3 ? null : <Scoop key={i} x={1010 + d * (180 + 780 * u)} y={620 - 330 * u * (1 - u) * 2 + 420 * u * u - (i % 3) * 60} c={c} a={d * 24 + Math.sin(t * 9 + i) * 10} r={34} />; })}
       <Shop t={t} x={1010} y={985} s={1.02} spin={sp}>
-        <Kid t={t} id="seller" x={mix(330, 420, out)} y={mix(30, -205, out) + bob} gh={400} a={mix(0, -66, out)} mood="shock" lx={-0.6} shade={false} />
       </Shop>
+      <Flying t={t} x={1010 + 1.02 * 222} y={985 - 1.02 * 172} a={mix(4, 62, out) + bob * 0.7} />
       <Chakri t={t} x={560} y={925} s={0.72} p={{...POSE.reach, ar: [130, -150, 262, -128 + Math.sin(t * 20) * 8]}} mood="laugh" hr="point" lx={0.5} />
       <Crab t={t} x={300} y={1030} s={0.75} mood="stare" lx={0} ly={0} />
     </Set></g>
   );
+};
+
+/** the seller holds the edge of the counter; the rest of her flies out like a flag */
+const Flying: React.FC<{t: number; x: number; y: number; a: number}> = ({t, x, y, a}) => {
+  const h = at('seller', 0, 0, 440, HAND.seller);
+  return <g transform={`translate(${x} ${y}) rotate(${-a}) translate(${-h[0]} ${-h[1]})`}><Kid t={t} id="seller" x={0} y={0} gh={440} mood="shock" lx={-0.6} shade={false} /></g>;
 };
 
 /* ================================================================ 2 */
@@ -226,21 +235,21 @@ const S3: S = ({t}) => {
     return (
       <g><Paint />
         <Floor t={t} v={v} rot={q} lift={lift} print={pr(t, 30.7, 30.95) * dry} tiles={{lit: {90: pr(t, w('Ninety'), w('Ninety') + 0.25, back)}}} id="s3">
-          <Sweep x={960} y={540} r={322} to={q} o={1 - pr(t, w('drops'), w('drops') + 0.4)} />
+          <Sweep x={960} y={540} r={284} to={q} o={1 - pr(t, w('drops'), w('drops') + 0.4)} />
           <Thud t={t} a={cl1} x={960} y={540} R={R} />
           <Turner q={q} away={pr(t, cl1 - 0.35, cl1, ei)} />
           <Crab t={t} x={1620} y={990 - Math.max(0, ring(t, cl1, 0.9, 1.5)) * 110} s={0.85} mood={t > cl1 && t < cl1 + 0.7 ? 'shock' : 'calm'} lx={-0.9} ly={-0.6} />
-          <Photo x={270} y={530 - Math.abs(same) * 40} r={-5} k={popIn(t, pic)}><MiniLid rot={0} print={dry} /></Photo><Photo x={1650} y={530 - Math.abs(same) * 40} r={4} k={popIn(t, pic + 0.25)}><MiniLid rot={90} print={dry} /></Photo>
+          <Photo s={0.86} x={262} y={530 - Math.abs(same) * 40} r={-5} k={popIn(t, pic)}><MiniLid rot={0} print={dry} /></Photo><Photo s={0.86} x={1664} y={530 - Math.abs(same) * 40} r={4} k={popIn(t, pic + 0.25)}><MiniLid rot={90} print={dry} /></Photo>
         </Floor>
       </g>
     );
   }
   const k = w('know.'), lx = kf(t, [[cut + 0.05, 0], [cut + 0.2, -1], [cut + 0.5, -1], [cut + 0.66, 1], [k - 0.12, 1], [k, 0]]), sh = pr(t, k - 0.12, k + 0.05, back);
   return (
-    <g><Paint /><Set id="plaza" v={fly(t, [[cut, 940, 640, 1.5], [38.5, 960, 640, 1.6]])} blur={0.85}>
+    <g><Paint /><Set id="plaza" v={fly(t, [[cut, 950, 710, 1.38], [38.5, 960, 716, 1.46]])} blur={0.85}>
       <Hole t={t} x={HX} y={HY} R={HR} ky={KY} id="s3b" /><FloorLid />
       <Chakri t={t} x={800} y={900} s={1.05} p={pose(POSE.stand, {...POSE.stand, ar: [170, -90, 34, -192]}, sh)} mood={sh > 0.5 ? 'sly' : 'whistle'} lx={lx} hr={sh > 0.3 ? 'point' : 'mitt'} hra={sh > 0.3 ? -8 : undefined} a={sn(t, 0.8) * 1.5} />
-      {sh < 0.4 && [0, 1].map((i) => { const u = (t * 1.6 + i * 0.5) % 1; return <g key={i} transform={`translate(${850 + lx * 40 + u * 90} ${640 - u * 130}) rotate(${sn(t, 0.6, i) * 14})`} opacity={1 - u}><ellipse rx={13} ry={10} fill={INK} /><path d="M11 -2V-46Q30 -40 28 -20" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" /></g>; })}
+      {sh < 0.4 && [0, 1].map((i) => { const u = (t * 1.6 + i * 0.5) % 1; return <g key={i} transform={`translate(${850 + lx * 40 + u * 90} ${640 - u * 130}) rotate(${sn(t, 0.6, i) * 14})`} opacity={cl((1 - u) * 4)}><ellipse rx={13} ry={10} fill={INK} /><path d="M11 -2V-46Q30 -40 28 -20" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" /></g>; })}
       <Crab t={t} x={1210} y={1005} s={1.2} mood="stare" lx={t > k ? 0 : -1} ly={t > k ? 0 : -0.8} up={0.05} />
     </Set></g>
   );
@@ -256,7 +265,7 @@ const S4: S = ({t}) => {
   return (
     <g><Paint />
       <Floor t={t} v={v} rot={rot} lift={lift} tiles={{full: pr(t, c[2] - 0.05, c[2] + 0.3), lit: {0: pr(t, c[2], c[2] + 0.2, back), 90: 1 - pr(t, c[0], c[0] + 0.2), 180: pr(t, c[0], c[0] + 0.2, back) * (1 - pr(t, c[1], c[1] + 0.2)), 270: pr(t, c[1], c[1] + 0.2, back) * (1 - pr(t, c[2], c[2] + 0.2))}}} id="s4">
-        <Sweep x={960} y={540} r={322} from={90 + i * 90} to={rot} o={1 - pr(t, c[i], c[i] + 0.12)} />
+        <Sweep x={960} y={540} r={284} from={90 + i * 90} to={rot} o={1 - pr(t, c[i], c[i] + 0.12)} />
         {c.map((k, j) => <Thud key={j} t={t} a={k} x={960} y={540} R={R} />)}
         <Turner q={q} away={away} />
         <Crab t={t} x={1640} y={985 - jump} s={0.95} mood={jump > 5 ? 'shock' : 'calm'} lx={-0.9} ly={-0.5} up={jump > 5 ? 1 : 0} sq={Math.max(...c.map((k, j) => ring(t, k + 0.42 + j * 0.16, 3, 7))) * 0.25} />
@@ -267,17 +276,17 @@ const S4: S = ({t}) => {
 
 /* ================================================================ 5 */
 const Ghost: React.FC<{x?: number; rot: number; lift: number; o?: number}> = ({x = 960, rot, lift, o = 0.72}) => <g opacity={o} transform={`translate(${x} ${540 - 14 * lift}) scale(${1 + 0.05 * lift})`}><g transform={`translate(${12 * lift} ${30 * lift}) rotate(${rot})`}><path d={lidPath(R)} fill="#46467a" opacity={0.3} /></g><g transform={`rotate(${rot})`}><path d={lidPath(R)} fill="#fffce8" stroke="#e4583f" strokeWidth={9} strokeLinejoin="round" /></g></g>;
-export const SNAPS = [wd(5, 'four'), wd(5, 'times'), wd(5, 'in'), wd(5, 'full', 2)];
+export const SNAPS = [wd(5, 'four'), wd(5, 'times'), wd(5, 'in'), wd(5, 'turn', 2)];
 const S5: S = ({t}) => {
-  const w = (q: string, n = 1) => wd(5, q, n), n = shot(t, w('That') - 0.12, w('Its') - 0.12, w('It') - 0.14);
+  const w = (q: string, n = 1) => wd(5, q, n), n = shot(t, w('That') - 0.12, w('Its') - 0.12, w('It', 2) - 0.14);
   if (n === 0 || n === 2) {
     const a = n ? w('smallest') : w('Less') + 0.2, b = n ? w('angle') + 0.45 : w('looks'), q = pr(t, a, b - 0.12, eio) * 90, lift = pr(t, a - 0.1, a + 0.15) * (1 - pr(t, b - 0.12, b, ei)), lit = n ? 1 + 0.35 * Math.max(0, ring(t, w('ninety'), 1.1, 1.6)) : pr(t, b, b + 0.2, back);
-    const v = n ? fly(t, [[50, 1080, 400, 1.18], [51.2, 1130, 400, 1.38], [53.4, 1130, 400, 1.42]]) : knock(fly(t, [[44.2, 960, 540, 1.06], [48.2, 960, 540, 1.02]]), t, b, 8);
+    const v = n ? fly(t, [[50, 1040, 420, 1.14], [51.2, 1080, 400, 1.34], [53.4, 1080, 400, 1.37]]) : knock(fly(t, [[44.2, 960, 540, 1.06], [48.2, 960, 540, 1.02]]), t, b, 8);
     return (
       <g><Paint />
         <Floor t={t} v={v} tiles={{full: n ? 0 : 1 - pr(t, 44.75, 45.05), lit: {90: (n ? pr(t, b, b + 0.2) : 1) * lit}}} id={'s5' + n}>
           <Ghost rot={q} lift={lift} o={0.72 * (1 - pr(t, b + 0.15, b + 0.5))} />
-          <Sweep x={960} y={540} r={322} to={q} />
+          <Sweep x={960} y={540} r={284} to={q} />
           <Thud t={t} a={b} x={960} y={540} R={R} />
           {!n && <Crab t={t} x={1640} y={985} s={0.95} mood={t > b ? 'happy' : 'calm'} lx={-0.9} ly={-0.5} />}
         </Floor>
@@ -296,14 +305,14 @@ const S5: S = ({t}) => {
     );
   }
   let i = SNAPS.filter((k) => t >= k).length; // how often it has fitted
-  const from = i ? SNAPS[i - 1] + 0.1 : w('It'), to = SNAPS[Math.min(3, i)], q = i > 3 ? 360 : i * 90 + pr(t, from, to - 0.08, eio) * 90, lift = i > 3 ? 0 : pr(t, from - 0.02, from + 0.1) * (1 - pr(t, to - 0.08, to, ei)), X = 700, last = SNAPS[Math.max(0, i - 1)], od = w('order');
+  const from = i ? SNAPS[i - 1] + 0.1 : w('It', 2), to = SNAPS[Math.min(3, i)], q = i > 3 ? 360 : i * 90 + pr(t, from, to - 0.08, eio) * 90, lift = i > 3 ? 0 : pr(t, from - 0.02, from + 0.1) * (1 - pr(t, to - 0.08, to, ei)), X = 700, last = SNAPS[Math.max(0, i - 1)], od = w('order');
   let v = fly(t, [[53, 960, 540, 1.02], [57.8, 960, 540, 1.05]]);
   SNAPS.forEach((k) => { v = knock(v, t, k, 10, 0.3); });
   return (
     <g><Paint />
       <Floor t={t} v={v} x={X} tiles={{full: pr(t, SNAPS[3] - 0.05, SNAPS[3] + 0.25), lit: {0: i > 3 ? pr(t, SNAPS[3], SNAPS[3] + 0.2) : 0, 90: i >= 1 ? 1 : 0, 180: i >= 2 ? 1 : 0, 270: i >= 3 ? 1 : 0}}} id="s5c">
         <Ghost x={X} rot={q} lift={lift} o={0.78 * (1 - pr(t, SNAPS[3] + 0.3, SNAPS[3] + 0.7))} />
-        <Sweep x={X} y={540} r={322} to={q} o={1} />
+        <Sweep x={X} y={540} r={284} to={q} o={1} />
         {SNAPS.map((k) => <Thud key={k} t={t} a={k} x={X} y={540} R={R} />)}
         <SwimRing t={t} x={1540} y={520} s={1.1 + 0.12 * pr(t, od - 0.1, od + 0.3, back)} n={i} word={pr(t, od - 0.05, od + 0.3, back)} hop={i ? Math.abs(ring(t, last, 2, 6)) + Math.abs(ring(t, w('four.'), 2, 3)) : 0} />
         <Crab t={t} x={1540} y={985 - Math.max(0, ring(t, last, 1.6, 3)) * 70} s={0.95} mood={i ? 'happy' : 'calm'} lx={-0.7} ly={-0.7} />
@@ -319,7 +328,7 @@ const S6: S = ({t}) => {
   const w = (q: string, n = 1) => wd(6, q, n), n = shot(t, w('And') - 0.1, w('Look') - 0.18), hum = pr(t, w('pump') - 0.1, w('up.')), dx = Math.sin(t * 95) * 5 * hum;
   if (n === 0)
     return (
-      <g><Paint /><Set id="plaza" v={fly(t, [[57.2, 960, 660, 1.2], [60, 960, 760, 1.42]])}>
+      <g><Paint /><Set id="plaza" v={fly(t, [[57.2, 960, 640, 1.12], [60, 940, 690, 1.28]])}>
         <Hole t={t} x={HX} y={HY} R={HR} ky={KY} id="s6" /><FloorLid dy={-Math.abs(Math.sin(t * 40)) * 9 * hum} tilt={Math.sin(t * 47) * 1.4 * hum} />
         <Leaks t={t} a={w('pump')} h={120} />
         <Jelly t={t} x={1400} y={960} s={0.62} mood={hum > 0.3 ? 'shock' : 'calm'} wob={Math.sin(t * 60) * 0.35 * hum} />
@@ -331,15 +340,15 @@ const S6: S = ({t}) => {
     const st = w('stopped') + 0.1, q = pr(t, 59.75, st, eio) * 45, f5 = w('forty-five');
     return (
       <g><Paint />
-        <Floor t={t} v={knock(fly(t, [[59.8, 960, 540, 1.04], [61, 1040, 480, 1.16], [62.6, 1060, 470, 1.22]]), t, st, 6, 1.6)} rot={q} lift={0.35 + Math.abs(Math.sin(t * 40)) * 0.14 * pr(t, st, st + 0.3)} water={pr(t, st, st + 0.6)} tiles={{mid: popIn(t, f5 - 0.1)}} id="s6b">
-          <Sweep x={960} y={540} r={322} to={q + 4} />
+        <Floor t={t} v={knock(fly(t, [[59.8, 960, 540, 1.02], [61, 970, 536, 1.05], [62.6, 975, 534, 1.06]]), t, st, 6, 1.6)} rot={q} lift={0.35 + Math.abs(Math.sin(t * 40)) * 0.14 * pr(t, st, st + 0.3)} water={pr(t, st, st + 0.6)} tiles={{mid: popIn(t, f5 - 0.1)}} id="s6b">
+          <Sweep x={960} y={540} r={272} to={q + 6} />
           {[0, 1, 2, 3].map((i) => <Burst key={i} t={t} a={st + 0.25 + i * 0.34} x={960 + Math.cos(0.8 + i * 1.57) * 170} y={540 + Math.sin(0.8 + i * 1.57) * 170} n={9} wide={360} v={430} g={0} life={0.6} seed={i * 7} />)}
           <Turner q={q} away={pr(t, f5 + 0.35, f5 + 0.8, ei)} />
         </Floor>
       </g>
     );
   }
-  const d = w('Down!'), see = pr(t, d + 0.12, d + 0.3), rat = 1 + pr(t, 62.4, 64.2) * 1.4;
+  const d = w('Down!', 2), see = pr(t, d + 0.12, d + 0.3), rat = 1 + pr(t, 62.4, 64.2) * 1.4;
   return (
     <g><Paint /><Set id="plaza" v={fly(t, [[62.3, 960, 720, 1.4], [64.4, 960, 730, 1.62]])} blur={0.7}>
       <Hole t={t} x={HX} y={HY} R={HR + 40} ky={KY} id="s6c" />
@@ -374,7 +383,7 @@ const S7: S = ({t}) => {
       <g><Paint /><Set id="sky" v={fly(t, [[c1, 960, 640, 1.04], [66.6, 960, 520, 1.08], [68.4, 1000, 520, 1.12]])}>
         <Jet t={t} x={760} y={1200} top={y + 118} w={170} />
         <Chakri t={t} x={760} y={y + sn(t, 0.5) * 8} s={0.98} p={pose(POSE.proud, POSE.star, late)} mood={t > face ? 'shock' : 'proud'} lag={(1 - pr(t, w('monkey.') - 0.1, face)) * 62} lx={t > a ? 0.9 : 0} ly={t > a ? (ly - 400) / 500 : t > face + 0.2 ? 0.9 : 0} hl={late > 0.4 ? 'open' : 'grab'} hr={late > 0.4 ? 'open' : 'grab'} sy={1 + 0.3 * (1 - pr(t, c1, face))} />
-        {t > a - 0.1 && <Lid x={lx} y={ly} R={215} ky={1} rot={30 + u * 70} flip={u * 540} th={16} />}
+        {t > a - 0.1 && <Lid x={lx} y={ly} R={215} ky={1} rot={30 + u * 70} flip={180 * pr(u, 0.22, 0.66, eio)} th={16} />}
         {[...Array(6)].map((_, i) => <path key={i} d={`M${rnd(i) * 1900} ${((t * 2600 + rnd(i * 5) * 1400) % 1500) - 200}v190`} stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.7 * (1 - pr(t, 66, 66.5))} />)}
       </Set></g>
     );
@@ -412,7 +421,7 @@ const S8: S = ({t}) => {
   }
   const stops = [90, 180, 270], j = t < no[1] - 0.22 ? 0 : t < no[2] - 0.45 ? 1 : 2, rot = t < no[0] ? kf(t, [[74.4, 0], [76.15, 360 + 70], [no[0] - 0.05, 450]]) : t < no[1] ? kf(t, [[no[0] + 0.2, 90], [no[1] - 0.04, 180]]) : kf(t, [[no[1] + 0.25, 180], [no[2] - 0.06, 270]]);
   const drop = no.reduce((s, k) => s + (t > k - 0.12 && t < k + 0.2 ? 1 : 0), 0), lift = 0.55 - 0.4 * drop + Math.abs(Math.sin(t * 31)) * 0.1, lit: Record<number, number> = {};
-  no.forEach((k, i) => { lit[stops[i]] = pr(t, k - 0.05, k + 0.1) * (1 - pr(t, k + 0.4, k + 0.6)); });
+  no.forEach((k, i) => { lit[stops[i]] = pr(t, k - 0.05, k + 0.1) * (1 - pr(t, (no[i + 1] ?? k + 9) - 0.3, (no[i + 1] ?? k + 9) - 0.15)); });
   const jets = (x: number) => [0, 1, 2, 3, 4, 5].map((i) => <Burst key={i} t={t} a={74.5 + i * 0.62} x={x + Math.cos(i * 2.2) * 200} y={540 + Math.sin(i * 2.2) * 200} n={14} wide={360} v={640} g={0} life={0.75} seed={i * 11} />);
   if (n === 1)
     return (
@@ -434,9 +443,9 @@ const S8: S = ({t}) => {
         </Kid>
         {wet && [...Array(9)].map((_, i) => { const u = (t * 1.3 + rnd(i)) % 1; return <ellipse key={i} cx={face[0] - 120 + rnd(i * 3) * 240} cy={face[1] - 40 + u * 520} rx={9} ry={15} fill="#d9f8ff" stroke="#2b86ab" strokeWidth={4} opacity={1 - u} />; })}
       </g>
-      <g clipPath="url(#panL)"><g transform="translate(-440 0)"><Floor t={t} v={V(960, 540, 1.02)} rot={rot} lift={lift} up={false} goo water={1} tiles={{lit}} id="s8c">{jets(960)}</Floor></g></g>
+      <g clipPath="url(#panL)"><g><Floor t={t} x={528} s={0.86} v={V(960, 540, 1.02)} rot={rot} lift={lift} up={false} goo water={1} tiles={{lit}} id="s8c">{jets(528)}</Floor></g></g>
       <path d="M1100 -10L1000 1090" stroke={INK} strokeWidth={30} /><path d="M1100 -10L1000 1090" stroke="#fffdf6" strokeWidth={17} />
-      {no.map((k, i) => <Squirt key={i} t={t} p={[760, 620 - i * 60]} q={[face[0] - 20, face[1]]} k={hits[i]} off={pr(t, k + 0.12, k + 0.34, lin)} w={76} up={[170, 230, 120][i]} />)}
+      {no.map((k, i) => <Squirt key={i} t={t} p={[690, 372 - i * 12]} q={[face[0] - 20, face[1]]} k={hits[i]} off={pr(t, k + 0.12, k + 0.34, lin)} w={76} up={[170, 230, 120][i]} />)}
       {no.map((k, i) => <Burst key={i} t={t} a={k} x={face[0] - 20} y={face[1]} n={34} v={900} wide={300} r={17} seed={i * 13} life={0.7} />)}
     </g>
   );
@@ -449,14 +458,14 @@ const S9: S = ({t}) => {
   const rise = pr(t, w('giant') - 0.35, dk + 0.25, eo), p = pose(pose(POSE.sit, {...POSE.star, al: [-130, -190, -120, -290], ar: [130, -190, 120, -290]}, pr(t, hat - 0.3, hat - 0.05) * (1 - pr(t, hat + 0.1, hat + 0.4))), POSE.lie, lie), back0 = t > hol - 0.1, arms = pr(t, hol - 0.12, hol + 0.2, back);
   const pp = {...p, al: lie > 0.5 && !back0 ? ([-150, -90, -120, -20] as any) : p.al, ar: lie > 0.5 ? ([mix(150, 150, arms), mix(-100, -230, arms), mix(120, 80, arms), mix(-20, -266, arms)] as any) : p.ar};
   return (
-    <g><Paint /><Set id="sky" v={fly(t, [[78.2, 960, 560, 1.12], [82, 960, 540, 1.04], [84.4, 1010, 540, 1.02], [86.8, 940, 520, 1.12]])}>
-      <Duck t={t} x={1480} y={mix(1700, 700 + sn(t, 2.2) * 12, rise)} s={1.02} a={sn(t, 3) * 3} lx={-0.7} ly={-0.2} />
+    <g><Paint /><Set id="sky" v={fly(t, [[78.2, 960, 560, 1.12], [82, 960, 540, 1.04], [84.4, 1010, 540, 1.02], [86.8, 945, 530, 1.05]])}>
+      <Duck t={t} x={1480} y={mix(1700, 770 + sn(t, 2.2) * 10, rise)} s={1.02} a={sn(t, 3) * 3} lx={-0.7} ly={-0.2} />
       <Jet t={t} x={800} y={1210} top={Y + 34} w={160} />
-      {throwUp.map(([a, x, c], i) => { const u = (t - a) / 1.7; return u > 0 && u < 1 ? <Scoop key={i} x={x + u * 90} y={1200 - 4 * u * (1 - u) * 1000} c={c} a={u * 500} r={46} /> : null; })}
+      {throwUp.map(([a, x, c], i) => { const u = (t - a) / 1.7; return u > 0 && u < 1 ? <Scoop key={i} x={x + u * 90} y={1200 - 4 * u * (1 - u) * 1000} c={c} a={Math.sin(t * 5 + i) * 22} r={44} /> : null; })}
       {t > ch - 0.4 && <Deckchair x={800} y={mix(1300, Y + 12, pr(t, ch - 0.4, ch, eo))} open={open} a={(1 - open) * 40} s={1} />}
       <Chakri t={t} x={800} y={Y - 6 - Math.max(0, ring(t, ch + 0.1, 1.2, 4)) * 60} s={0.98} p={pp} cross armsBack={back0} mood={back0 ? 'bliss' : t < hat - 0.3 ? 'innocent' : t < hat + 0.35 ? 'shock' : t < ch - 0.05 ? 'happy' : t < ch + 0.4 ? 'shock' : 'happy'} lx={t > dk - 0.6 && !back0 ? 0.9 : 0} ly={t < hat ? -0.9 : t < ch ? 0 : 0.2} cap={t > hat ? ring(t, hat, 1.5, 4) * 0.4 : undefined} wag={back0 ? 0.6 : 1.2} />
       {t > hat - 0.8 && t <= hat && <g transform={`translate(800 ${hy + 10}) rotate(${(hat - t) * 700})`}><Cap s={0.96} short /></g>}
-      <g transform={`translate(${kf(t, [[84, 2050], [86.2, 1130]], lin)} ${230 + sn(t, 1.4) * 14}) rotate(${sn(t, 1.4, 0.2) * 7})`}>{t > 84 && <g><path d="M-116 0Q0 -170 116 0Q90 -24 58 0Q30 -24 0 0Q-30 -24 -58 0Q-90 -24 -116 0Z" fill="url(#cCoral)" stroke={INK} strokeWidth={6} strokeLinejoin="round" /><path d="M0 -4V96" stroke={INK} strokeWidth={9} /><Crab t={t} x={30} y={196} s={0.7} mood="stare" lx={-0.8} ly={0.4} up={0.9} shade={false} /></g>}</g>
+      <g transform={`translate(${kf(t, [[84, 2050], [86.2, 1130]], lin)} ${126 + sn(t, 1.4) * 8}) scale(0.9) rotate(${sn(t, 1.4, 0.2) * 7})`}>{t > 84 && <g><path d="M-116 0Q0 -170 116 0Q90 -24 58 0Q30 -24 0 0Q-30 -24 -58 0Q-90 -24 -116 0Z" fill="url(#cCoral)" stroke={INK} strokeWidth={6} strokeLinejoin="round" /><path d="M0 -4V136" stroke={INK} strokeWidth={9} /><Crab t={t} x={-35} y={204} s={0.7} mood="stare" lx={-0.8} ly={0.4} up={0.9} shade={false} /></g>}</g>
       {t > hol && [0, 1, 2].map((i) => <path key={i} d={`M${640 + i * 26} ${Y - 300 - i * 14}l-34 -40`} stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={1 - pr(t, hol + 0.1, hol + 0.6)} />)}
     </Set></g>
   );
@@ -495,9 +504,9 @@ const Fist: React.FC<{E: {x: number; y: number; gh: number}; t: number; id?: str
 const S11: S = ({t}) => {
   const w = (q: string, n = 1) => wd(11, q, n), cut = w('And') - 0.14;
   if (t < cut) {
-    const E = {x: 470, y: 1130, gh: 1010}, h = at('eshapoint', E.x, E.y, E.gh, HAND.eshapoint), u = w('upside'), hop = ring(t, w('lid'), 1.5, 3);
+    const E = {x: 520, y: 1036, gh: 890}, h = at('eshapoint', E.x, E.y, E.gh, HAND.eshapoint), u = w('upside'), hop = ring(t, w('lid'), 1.5, 3);
     return (
-      <g><Paint /><Set id="plaza" v={fly(t, [[94, 960, 560, 1.06], [97.6, 1010, 540, 1.12]])}>
+      <g><Paint /><Set id="plaza" v={fly(t, [[94, 960, 550, 1.04], [97.6, 985, 552, 1.08]])}>
         <Crane t={t} x={1370} hy={300} mast={1790} lx={-0.8} ly={t > u ? 1 : 0.3} end={1000} />
         <Hung hx={1370} hy={300} x={1370} y={505} R={270} ky={0.62} rot={sn(t, 3) * 8} tilt={sn(t, 1.7) * 3 + ring(t, u, 2, 3) * 12} />
         <Windmill x={h[0] - 26} y={h[1] - 168} R={104} turn={1} rot={t * 20} sl={210} sa={-9} />
@@ -523,7 +532,7 @@ const DevSmall: React.FC<{t: number}> = ({t}) => <Kid t={t} id="vikrampuzzled" x
 /* ================================================================ 12 */
 const S12: S = ({t}) => {
   const w = (q: string, n = 1) => wd(12, q, n), A = w('This'), a1 = w('No.'), B = w('That'), b1 = w('No.', 2), off = w('no', 3), first = t < B - 0.12;
-  const fold = first ? pr(t, A + 0.02, a1 - 0.08, eio) * (1 - pr(t, a1 + 0.42, B - 0.15, eio)) : pr(t, B + 0.02, b1 - 0.06, eio) * (1 - pr(t, b1 + 0.42, off + 0.02, eio)), miss = first ? pr(t, a1 - 0.06, a1 + 0.05) : pr(t, b1 - 0.05, b1 + 0.05), line = first ? 0 : 36;
+  const fold = first ? pr(t, A + 0.02, a1 - 0.08, eio) * (1 - pr(t, a1 + 0.42, B - 0.15, eio)) : pr(t, B + 0.02, b1 - 0.06, eio) * (1 - pr(t, b1 + 0.36, b1 + 0.74, eio)), miss = first ? pr(t, a1 - 0.06, a1 + 0.05) : pr(t, b1 - 0.05, b1 + 0.05), line = first ? 0 : 36;
   const slide = pr(t, off + 0.05, off + 0.95, ei), neat = w('neat.'), y = 545, shy = t > a1 + 0.4, preen = pr(t, w('looks') - 0.1, neat + 0.3, eio), wag = ring(t, a1, 3, 3) * 5 + ring(t, b1, 3, 3) * 5;
   const crease = t < w('fold') - 0.1 || t > b1 ? 0 : first ? pr(t, w('fold'), w('fold') + 0.3) * (1 - pr(t, a1 + 0.3, a1 + 0.4)) : 1;
   return (
@@ -537,7 +546,7 @@ const S12: S = ({t}) => {
       {t > neat - 0.1 && t < neat + 0.9 && [[770, 330], [1350, 380], [1300, 760], [820, 740]].map(([x0, y0], i) => { const k = Math.sin(cl((t - neat + 0.1 - i * 0.12) / 0.6) * Math.PI); return <path key={i} transform={`translate(${x0} ${y0}) scale(${46 * k})`} d="M0-1Q.12-.12 1 0Q.12.12 0 1Q-.12.12-1 0Q-.12-.12 0-1Z" fill="#fffbd8" stroke="#e0a51d" strokeWidth={0.07} />; })}
       <Kid t={t} id={t < A - 0.1 ? 'eshaask' : t < off + 0.2 ? 'eshalook' : 'eshaask'} x={t < A - 0.1 || t >= off + 0.2 ? 390 : 330} y={1062} gh={730} mood={t < A - 0.1 ? 'happy2' : t < off + 0.2 ? 'worry' : 'happy'} lx={t < A - 0.1 ? 0.5 : 0.9} ly={-0.3} seed={0.15} />
       <Crab t={t} x={1640} y={1046} s={0.85} mood={t > a1 && t < a1 + 0.5 ? 'shock' : t > b1 && t < b1 + 0.6 ? 'shock' : 'calm'} lx={-0.8} ly={-0.8} a={first ? 0 : pr(t, B, B + 0.3) * -24} />
-      <g transform={`translate(${slide * 620} ${slide * slide * 1150}) rotate(${slide * 38} 1060 146)`}><Ribbon t={t} a={w('both') - 0.1} x={1060} y={146} s={74} c="#2f8f9b">line of symmetry?</Ribbon></g>
+      <g transform={`translate(${slide * 1350} ${slide * slide * 1150}) rotate(${slide * 38} 1060 146)`}>{slide <= 0 && t > w('both') + 0.12 && [730, 1390].map((x0) => <g key={x0}><path d={`M${x0} -40V120`} stroke={INK} strokeWidth={8} /><path d={`M${x0} -40V120`} stroke="#e6c48d" strokeWidth={3.5} /></g>)}<Ribbon t={t} a={w('both') - 0.1} x={1060} y={146} s={74} c="#2f8f9b">line of symmetry?</Ribbon></g>
     </Set></g>
   );
 };
@@ -570,9 +579,9 @@ const After: S = ({t}) => {
   );
 };
 const S13: S = ({t}) => {
-  const w = (q: string, n = 1) => wd(13, q, n), C = w('Clunk!'), f0 = w('flips') - 0.18, n = shot(t, w('The', 2) - 0.12, w('He') - 0.1, w('Oh.') - 0.14, w('Boing!') - 0.44);
+  const w = (q: string, n = 1) => wd(13, q, n), C = w('Clunk!'), f0 = w('flips') - 0.18, n = shot(t, w('The', 3) - 0.12, w('He') - 0.1, w('Oh.') - 0.14, w('Boing!') - 0.44);
   if (n === 0) {
-    const u = cl((t - f0) / (C - f0)), x = mix(1290, HX, u), y = mix(700, HY, u) - 4 * u * (1 - u) * 560, jt = mix(TOP, HY + 2, pr(t, C + 0.04, w('stops.') + 0.1, eio)), hx = 1290, wind = t < f0 ? pr(t, f0 - 0.35, f0 - 0.08) * 60 : 0, hook = 520 + wind - pr(t, f0 - 0.05, f0 + 0.15, eo) * 170;
+    const u = cl((t - f0) / (C - f0)), x = mix(1290, HX, u), y = mix(700, HY, u) - 4 * u * (1 - u) * 270, jt = mix(TOP, HY + 2, pr(t, C + 0.04, w('stops.') + 0.1, eio)), hx = 1290, wind = t < f0 ? pr(t, f0 - 0.35, f0 - 0.08) * 60 : 0, hook = 520 + wind - pr(t, f0 - 0.05, f0 + 0.15, eo) * 170;
     let v = fly(t, [[110, 960, 560, 1.06], [C, 960, 580, 1.08], [114.6, 960, 560, 1.04]]); v = knock(v, t, C, 24);
     return (
       <g><Paint /><Set id="plaza" v={v}>
@@ -593,7 +602,7 @@ const S13: S = ({t}) => {
   if (n === 1 || n === 3) {
     const st = n === 3, tap = st ? 0 : Math.max(0, Math.sin((t - 115.0) * 9)) * pr(t, 115, 115.2);
     return (
-      <g><Paint /><Set id="plaza" v={st ? fly(t, [[117.4, 960, 285, 1.75], [118.2, 950, 270, 2.0]], 0) : fly(t, [[114.4, 850, 340, 1.35], [116.6, 860, 330, 1.5]])} blur={0.5}>
+      <g><Paint /><Set id="plaza" v={st ? fly(t, [[117.4, 925, 300, 1.55], [118.2, 925, 295, 1.66]], 0) : fly(t, [[114.4, 850, 340, 1.35], [116.6, 860, 330, 1.5]])} blur={0.5}>
         <Holiday t={t} x={HX} y={TOP - 8} s={0.6} mood={st ? 'blank' : t > 115.6 ? 'worry' : 'calm'} lx={st ? 0 : t > 115 ? 0.9 : 0} ly={st ? 0 : t > 115 ? 0.7 : 0} foot={tap} duck={DUCKUP} ds={0.5} />
         {!st && t > 115 && [0, 1].map((i) => { const u = ((t - 115) * 1.43 + i * 0.5) % 1; return <ellipse key={i} cx={1086} cy={332} rx={14 + 44 * u} ry={5 + 14 * u} fill="none" stroke="#fff" strokeWidth={6} opacity={1 - u} />; })}
       </Set></g>
@@ -603,7 +612,7 @@ const S13: S = ({t}) => {
     // straight down below him: the lid is shut, the floor is far, and the crab is already pushing the jelly into place
     const u = pr(t, w('looks') + 0.05, w('Oh.') - 0.2, eio), x = mix(420, HX, u);
     return (
-      <g><Paint /><Set id="plaza" v={fly(t, [[116.2, 960, 330, 1.16], [116.75, 960, 690, 1.16], [117.8, 960, 700, 1.24]])}>
+      <g><Paint /><Set id="plaza" v={fly(t, [[116.2, 960, 420, 1.18], [116.75, 960, 560, 1.05], [117.8, 960, 566, 1.09]])}>
         <Hole t={t} x={HX} y={HY} R={HR} ky={KY} id="s13d" /><FloorLid />
         <Holiday t={t} x={HX} y={TOP - 8} s={0.6} mood="shock" lx={0} ly={1} duck={DUCKUP} ds={0.5} />
         <Jelly t={t} x={x} y={1005} s={0.86} cherry={false} mood="shock" wob={u > 0 && u < 1 ? -0.7 + Math.sin(t * 30) * 0.2 : ring(t, 117.5, 3, 3) * 0.8} />
@@ -629,17 +638,18 @@ const S14: S = ({t}) => {
       {plain < 1 && <g transform={`translate(960 540) scale(${z}) translate(-960 -540)`}><clipPath id="scr"><rect width={1920} height={1080} /></clipPath><g clipPath="url(#scr)"><After t={t} /></g><rect width={1920} height={1080} fill="none" stroke={INK} strokeWidth={z < 0.98 ? 11 : 0} /></g>}
       {plain > 0 && <g opacity={plain}><Sheet rot={0} /></g>}
       {t > w('rectangle.') && t < w('rectangle.') + 0.95 && <rect x={x - W / 2} y={y - H / 2} width={W} height={H} fill="none" stroke="#ff7a5c" strokeWidth={16} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pr(t, w('rectangle.') - 0.05, w('rectangle.') + 0.6)} strokeLinecap="round" opacity={1 - pr(t, w('rectangle.') + 0.7, w('rectangle.') + 0.95)} />}
+      <Sweep x={960} y={540} r={150} to={360 * pr(t, w('one') - 0.05, w('turn,', 2) + 0.35, eio)} fill={0} o={1 - pr(t, w('times') - 0.1, w('times') + 0.3)} />
       {z < 0.6 && <g>
         <Kid t={t} id="eshaask" x={1700} y={1056} gh={620} mood={t > q ? 'happy2' : 'calm'} was="calm" since={q} lx={t > LE(14) ? 0 : -0.7} ly={-0.2} lean={ring(t, q, 1, 2) * 3} seed={0.6} />
         <Crab t={t} x={mix(560, 1120, pr(t, 121.4, 123.4, eio))} y={y - H / 2 - 6} s={0.78} run={t > 121.4 && t < 123.4 ? 1 : 0} mood="calm" lx={think ? Math.sin(t * 4) : 0.6} ly={0.8} up={think * (0.5 + 0.5 * Math.sin(t * 7))} />
-        <Chakri t={t} x={mix(-160, 150, pk)} y={940} s={0.8} p={{...POSE.stand, rot: 4, ar: [150, -100, mix(104, 62, think), mix(-40, -186, think)]}} mood={think ? 'worry' : 'innocent'} lx={0.8} ly={-0.4} hr={think ? 'point' : 'mitt'} hra={think ? -14 : undefined} a={sn(t, 2) * 2} />
+        <Chakri t={t} x={mix(-200, 225, pk)} y={940} s={0.8} p={{...POSE.stand, rot: 4, ar: [150, -100, mix(104, 62, think), mix(-40, -186, think)]}} mood={think ? 'worry' : 'innocent'} lx={0.8} ly={-0.4} hr={think ? 'point' : 'mitt'} hra={think ? -14 : undefined} a={sn(t, 2) * 2} />
       </g>}
     </g>
   );
 };
 const S15: S = ({t}) => {
   const w = (q: string, n = 1) => wd(15, q, n), a0 = w('quarter') - 0.02, no = w('No!'), h0 = w('Half') + 0.06, y1 = w('Yes.'), f0 = w('full') - 0.02, y2 = w('Yes.', 2);
-  const rot = kf(t, [[a0, 0], [no - 0.12, 90]], back) + kf(t, [[h0, 0], [y1 - 0.05, 90]]) + kf(t, [[f0, 0], [y2 - 0.05, 180]]) + ring(t, no, 5, 5) * 3, shove = no - 0.35, u = (t - shove) / 1.05, od = w('order'), two = t > w('two.') - 0.45;
+  const rot = kf(t, [[a0, 0], [no - 0.12, 90]], back) + kf(t, [[h0, 0], [y1 - 0.05, 90]]) + kf(t, [[f0, 0], [y2 - 0.05, 180]]) + ring(t, no, 5, 5) * 3, shove = no - 0.35, u = (t - shove) / 1.05, od = w('order'), two = t > w('So') - 0.1;
   const click = Math.max(0, 1 - Math.abs(t - y1 - 0.2) / 0.42) * (t > y1 - 0.05 ? 1 : 0) + (t > y2 - 0.05 ? 1 - pr(t, y2 + 0.4, y2 + 0.9) : 0), n = t >= y2 ? 2 : t >= y1 ? 1 : 0, bad = t > no - 0.05 && t < h0 ? 1 - pr(t, h0 - 0.2, h0) : 0;
   const v = `translate(${ring(t, no, 6, 6) * 10} ${ring(t, y1, 6, 8) * 7 + ring(t, y2, 6, 8) * 9})`;
   return (
@@ -648,9 +658,9 @@ const S15: S = ({t}) => {
       <Sheet rot={rot} c={bad > 0.3 ? '#ffd3c8' : click > 0.3 ? '#dcffd9' : '#d4f0fb'} />
       {u >= 0 && u < 1 && <g transform={`translate(${1140 + 210 * u} ${264 - 760 * u + 1700 * u * u}) rotate(${u * 540})`}><Crab t={t} x={0} y={0} s={0.78} mood="shock" up={1} shade={false} /></g>}
       {t > w('Half') + 0.6 && <Crab t={t} x={kf(t, [[131.5, 1420], [132.4, 1330]])} y={1062} s={0.72} mood={t > y2 ? 'happy' : 'dizzy'} lx={-0.6} ly={-0.7} />}
-      <SwimRing t={t} x={236} y={330} s={0.78 * popIn(t, 129.2)} n={n} word={pr(t, od - 0.05, od + 0.3, back)} hop={Math.abs(ring(t, y1, 2, 5)) + Math.abs(ring(t, y2, 2, 5)) + Math.abs(ring(t, w('two.'), 2, 4))} />
-      <Kid t={t} id={two ? 'eshatwo' : 'eshaask'} x={1710} y={1056} gh={620} mood={t < no ? 'calm' : t < y1 ? 'worry' : 'happy'} was={t < no ? 'calm' : t < y1 ? 'calm' : 'worry'} since={t < y1 ? no : y1} lx={two ? 0 : -0.8} ly={-0.1} lean={ring(t, w('two.') - 0.45, 1.4, 4) * 4} seed={0.6} />
-      <Chakri t={t} x={150} y={940} s={0.8} p={pose(POSE.stand, POSE.star, pr(t, y1, y1 + 0.2) * (1 - pr(t, y1 + 0.6, y1 + 0.8)) + pr(t, y2, y2 + 0.2))} mood={t > y1 ? 'laugh' : t > no ? 'shock' : 'worry'} lx={0.9} ly={-0.3} hl="open" hr="open" />
+      <SwimRing t={t} x={236} y={330} s={0.78 * popIn(t, 129.2)} n={n} word={pr(t, w('So') - 0.1, w('So') + 0.25, back)} hop={Math.abs(ring(t, y1, 2, 5)) + Math.abs(ring(t, y2, 2, 5)) + Math.abs(ring(t, od, 2, 5)) * 0.6 + Math.abs(ring(t, w('two.'), 2, 4))} />
+      <Kid t={t} id={two ? 'eshatwo' : 'eshaask'} x={1710} y={1056} gh={620} mood={t < no ? 'calm' : t < y1 ? 'worry' : 'happy'} was={t < no ? 'calm' : t < y1 ? 'calm' : 'worry'} since={t < y1 ? no : y1} lx={two ? 0 : -0.8} ly={-0.1} lean={ring(t, w('So') - 0.1, 1.4, 4) * 4} seed={0.6} />
+      <Chakri t={t} x={225} y={940} s={0.8} p={pose(POSE.stand, POSE.star, pr(t, y1, y1 + 0.2) * (1 - pr(t, y1 + 0.6, y1 + 0.8)) + pr(t, y2, y2 + 0.2))} mood={t > y1 ? 'laugh' : t > no ? 'shock' : 'worry'} lx={0.9} ly={-0.3} hl="open" hr="open" />
     </g></g>
   );
 };
@@ -673,7 +683,7 @@ const Garden: React.FC<{t: number; v?: View; pr1?: number; steal?: number; mood:
   );
 };
 const S16: S = ({t}) => {
-  const w = (q: string, n = 1) => wd(16, q, n), any = w('anything') - 0.1, C = w('Chakri?'), hp = pr(t, w('promises') - 0.2, w('promises') + 0.1, back), st = pr(t, any - 0.35, any + 0.05, ei), hand = pr(t, any + 0.15, any + 0.55, eo), tug = pr(t, C + 0.35, 142.6, eio) * 5;
+  const w = (q: string, n = 1) => wd(16, q, n), any = w('anything') - 0.1, C = w('Chakri?', 2), hp = pr(t, w('promises') - 0.2, w('promises') + 0.1, back), st = pr(t, any - 0.35, any + 0.05, ei), hand = pr(t, any + 0.15, any + 0.55, eo), tug = pr(t, C + 0.35, 142.6, eio) * 5;
   const v = fly(t, [[135.2, 960, 640, 1.35], [137.6, 960, 560, 1.06], [139.4, 960, 560, 1.06], [140.6, 960, 540, 1.02]], 1 - pr(t, 139, 140.6));
   return (
     <g><Paint /><Wall t={t} />
@@ -684,16 +694,16 @@ const S16: S = ({t}) => {
   );
 };
 const S17: S = ({t}) => {
-  const w = (q: string, n = 1) => wd(17, q, n), z0 = mix(1, 0.5, pr(t, 141.85, 142.55, eio)), done = w('turn.') + 0.62, rot = 5 * (1 - pr(t, 141.9, 142.1)) * 0 + mix(4.2, 180, pr(t, 142.0, done, eio)), zoom = mix(1, 1.86, pr(t, w('Now') - 0.05, w('fountain') + 0.45, eio)), go = done + 0.05;
+  const w = (q: string, n = 1) => wd(17, q, n), z0 = mix(1, 0.5, pr(t, 141.85, 142.55, eio)), done = w('turn.') + 0.62, rot = 5 * (1 - pr(t, 141.9, 142.1)) * 0 + mix(4.2, 180, pr(t, 142.0, done, eio)), zoom = mix(1, 2.16, pr(t, w('Now') - 0.05, w('fountain') + 0.45, eio)), go = done + 0.05;
   const glow = pr(t, w('still') - 0.1, w('fits.')) * (1 - pr(t, w('The', 2), w('The', 2) + 0.4)), pic = w('picture'), thumb = pr(t, w('monkey.') - 0.15, w('monkey.') + 0.2, back), sqk = LE(17) + 1.7, duck = t > sqk ? Math.max(0, Math.sin(cl((t - sqk) / 0.4) * Math.PI)) + Math.max(0, Math.sin(cl((t - sqk - 0.55) / 0.3) * Math.PI)) * 0.7 : 0;
-  const c = Math.cos((rot * Math.PI) / 180), s = Math.sin((rot * Math.PI) / 180), px = 886 * z0, py = -476 * z0, hx = 960 + px * c - py * s, hy = 540 + px * s + py * c, away = pr(t, go, go + 0.35, ei), tip = pr(t, pic - 0.05, pic + 0.4, back);
+  const c = Math.cos((rot * Math.PI) / 180), s = Math.sin((rot * Math.PI) / 180), px = 886 * z0, py = -476 * z0, hx = 960 + px * c - py * s, hy = 540 + px * s + py * c, away = pr(t, go, go + 0.35, ei), tip = pr(t, pic - 0.05, pic + 0.35, ei), drop = Math.max(0, t - pic - 0.3);
   return (
     <g><Paint />
-      <g transform={`translate(960 540) scale(${zoom}) translate(-960 -540)`}>
+      <g transform={`translate(960 540) scale(${zoom}) translate(-960 ${-mix(540, 482, cl((zoom - 1) / 1.16))})`}>
         <Wall t={t} glow={cl(glow)} c="#b8ffb0" />
         <g transform={`translate(960 540) rotate(${rot}) scale(${z0}) translate(-960 -540)`}><clipPath id="gar"><rect width={1920} height={1080} /></clipPath><g clipPath="url(#gar)"><Garden t={t} steal={1 - pr(t, go + 0.2, go + 0.7, eo)} mood={t < done ? 'grin' : t < w('Now') ? 'innocent' : thumb > 0.3 ? (t > sqk && t < sqk + 1 ? 'shock' : 'happy') : 'grin'} lx={t > sqk && t < sqk + 1.1 ? -0.9 : t > pic && t < w('Now') ? 0.7 : 0} ly={0} thumb={thumb} duck={duck} /></g><rect width={1920} height={1080} fill="none" stroke={INK} strokeWidth={13} /></g>
         {away < 1 && <Reach x={hx + away * 700} y={hy + away * 300} from={[mix(2300, 1500, pr(t, 142, done)), mix(380, 1300, pr(t, 142, done))]} bend={60} s={1.9 * mix(1, 0.62, pr(t, 141.85, 142.55))} ha={-64 + rot * 0.6} />}
-        {t > done && <g transform={`translate(1180 ${264}) rotate(${0})`}><g transform={`rotate(${tip * 168} 0 -44)`}><Crab t={t} x={0} y={0} s={0.72} mood={t > w('not.') ? 'dizzy' : t > pic ? 'shock' : 'happy'} lx={-0.6} ly={0.8} shade={false} /></g></g>}
+        {t > done && drop < 1 && <g transform={`translate(${1180 + drop * 260} ${264 - drop * 300 + drop * drop * 2200})`}><g transform={`rotate(${tip * 60 + drop * 500} 0 -44)`}><Crab t={t} x={0} y={0} s={0.72} mood={t > w('not.') ? 'dizzy' : t > pic ? 'shock' : 'happy'} lx={-0.6} ly={0.8} shade={false} /></g></g>}
       </g>
     </g>
   );
