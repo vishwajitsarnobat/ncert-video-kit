@@ -8,7 +8,7 @@ type T = {t: number};
 const ALL = [true, true, true, true];
 /* the row on the lake, left to right. Norbu and his deck stand at the left */
 const ROW: Who[] = ['coal', 'gola', 'snow'], RX = [600, 955, 1310], RY = 975, RS = 0.95;
-const NX = 200, NY = 952, NG = 390; // Norbu on the deck
+const NX = 215, NY = 952, NG = 390; // Norbu on the deck
 const PN = 690, PY = 952, PG = 560, MX = 1200, MY = 955; // Norbu and the machine in the pavilion
 const W = {in: '#fff1cf'}; // daylight washed over the wooden room
 
@@ -48,7 +48,7 @@ const S0: React.FC<T> = ({t}) => {
   }
   // low on the ice: one yak for each sound
   const go = [[cut - 0.05, crash - 0.16], [cut + 0.42, crash - 0.08], [wd(0, 'Wheee') - 0.12, crash]], HXs = [1130, 1360, 1590];
-  const v = knock(fly(t, [[cut, 760, 640, 1.18], [crash, 1240, 640, 1.2], [crash + 0.6, 1280, 640, 1.2], [how, 1280, 650, 1.25], [LE(0) + 0.6, 1330, 690, 1.52]], 0.5), t, crash, 34, 0.7);
+  const v = knock(fly(t, [[cut, 760, 640, 1.18], [crash, 1240, 640, 1.2], [crash + 0.6, 1280, 640, 1.2], [how, 1280, 650, 1.25], [LE(0) + 0.6, 1270, 680, 1.3]], 0.5), t, crash, 34, 0.7);
   const x = (i: number) => mix(i ? -420 : -130, HXs[i] - 40, cl((t - go[i][0]) / (go[i][1] - go[i][0])));
   const sag = pr(t, yak, yak + 0.35);
   return (
@@ -81,7 +81,7 @@ const S1: React.FC<T> = ({t}) => {
   const bx = kf(t, [[down - 0.1, 250], [down + 0.35, 668]], eo), run = push * t * 30;
   const v = knock(fly(t, [[L(1) - 0.4, 960, 590, 1.2], [down, 960, 600, 1.16], [room, 900, 660, 1.35]], 0.4), t, down + 0.2, 13);
   // the pavilion
-  const w = knock(fly(t, [[room, 930, 590, 1.24], [but - 0.1, 980, 600, 1.34], [but + 1.1, 1200, 742, 1.82], [LE(1) + 0.6, 1200, 742, 1.95]], 0.5), t, mach + 0.2, 8);
+  const w = knock(fly(t, [[room, 930, 590, 1.24], [but - 0.1, 980, 600, 1.34], [but + 0.5, 1370, 742, 1.86], [LE(1) + 0.6, 1370, 742, 1.95]], 0.5), t, mach + 0.2, 8);
   const wake = t > mach;
   return (
     <g>
@@ -136,7 +136,7 @@ const PILE: Who[] = ['snow', 'coal', 'gola'];
 const S2: React.FC<T> = ({t}) => {
   const three = wd(2, 'Three') - 0.05, says = wd(2, 'says'), so = wd(2, 'So') - 0.15, num = wd(2, 'three', 2), oh = wd(2, 'Oh') - 0.12, cut = wd(2, 'Round') - 0.2, splat = wd(2, 'Splat');
   if (t < cut) {
-    const v = knock(fly(t, [[L(2) - 0.33, 1200, 742, 1.95], [three + 0.3, 690, 570, 1.38], [says, 730, 580, 1.42], [so, 900, 590, 1.24], [oh, 900, 590, 1.24], [oh + 0.2, 770, 590, 1.75], [cut, 760, 585, 1.82]], 0.5), t, num, 9);
+    const v = knock(fly(t, [[L(2) - 0.33, 1370, 742, 1.95], [three + 0.3, 690, 570, 1.38], [says, 730, 580, 1.42], [so, 900, 590, 1.24], [oh, 900, 590, 1.24], [oh + 0.2, 865, 600, 1.58], [cut, 865, 600, 1.62]], 0.5), t, num, 9);
     const id = t < so ? 'proud' : t < oh ? 'lever' : 'hide', fist = t >= so && t < oh ? at('lever', PN, PY, PG, FIST, -3 + 7 * pr(t, so, num, back)) : at('lever', PN, PY, PG, FIST, 4);
     const [tx, ty] = trumpet(MX, MY, 1);
     return (
@@ -180,7 +180,7 @@ const S2: React.FC<T> = ({t}) => {
         })}
         <Burst t={t} a={splat} x={960} y={985} n={30} v={820} r={24} />
       </Set>
-      <Pop t={t} a={splat + 0.02} b={LE(2) + 0.5} x={480} y={330} s={150} c="#ff8a4a" r={-8}>SPLAT!</Pop>
+      <Pop t={t} a={splat + 0.02} b={L(3) + 0.35} x={480} y={330} s={150} c="#ff8a4a" r={-8}>SPLAT!</Pop>
       <Snow t={t} />
     </g>
   );
@@ -207,7 +207,8 @@ const S3: React.FC<T> = ({t}) => {
         <Flying t={t} a={flick + 0.05} b={horn} from={from} to={to} c="gola" h={95} s={0.86} turns={2} />
         {on && t < G && [0, 1, 2].map((i) => <Spark key={i} x={to[0] + [-80, 78, 30][i]} y={to[1] + [30, 60, -50][i]} r={40 * bump(t, horn + i * 0.13, horn + 0.6 + i * 0.13)} c="#ffffff" />)}
       </Set>
-      <Ribbon t={t} a={up + 0.1} b={horn - 0.45} x={400} y={300} s={112} c="#2f74d8" r={-4}>Gola</Ribbon>
+      <Pop t={t} a={wd(2, 'Splat') + 0.02} b={L(3) + 0.35} x={480} y={330} s={150} c="#ff8a4a" r={-8}>SPLAT!</Pop>
+      <Ribbon t={t} a={up + 0.25} b={horn - 0.45} x={400} y={300} s={112} c="#2f74d8" r={-4}>Gola</Ribbon>
       <Snow t={t} />
     </g>
   );
@@ -220,8 +221,8 @@ const Tumble: React.FC<T & {q: number}> = ({t, q}) => {
     <g>
       <Snowman t={t} x={1780} y={988} s={0.75} lx={-0.6} ly={-1} oh={1} hat={false} a={5 * Math.exp(-q * 3)} />
       <Hat x={1780 + 10 * q} y={790 - fall(800, 420)} s={0.8} a={q * 130} />
-      <Yak t={t} who="snow" x={sx - 30 * q} y={RY - fall(1120)} s={RS} a={q * 128} mood="oh" sh={Math.max(0.2, 1 - q)} feet={[{dx: -40, up: 10}, {dx: -20, up: 30}, {dx: 30, up: 20}, {dx: 40, up: 40}]} />
-      <Yak t={t} who="gola" x={gx + 10 * q} y={RY - fall(1240)} s={RS} a={-q * 150} mood="oh" sh={Math.max(0.2, 1 - q)} feet={[{dx: -40, up: 30}, {dx: -20, up: 10}, {dx: 30, up: 30}, {dx: 40, up: 10}]} />
+      <Yak t={t} who="snow" x={sx + 40 * q} y={RY - fall(1120)} s={RS} a={q * 128} mood="oh" sh={Math.max(0.2, 1 - q)} feet={[{dx: -40, up: 10}, {dx: -20, up: 30}, {dx: 30, up: 20}, {dx: 40, up: 40}]} />
+      <Yak t={t} who="gola" x={gx - 60 * q} y={RY - fall(1240)} s={RS} a={-q * 150} mood="oh" sh={Math.max(0.2, 1 - q)} feet={[{dx: -40, up: 30}, {dx: -20, up: 10}, {dx: 30, up: 30}, {dx: 40, up: 10}]} />
       <Yak t={t} who="coal" x={Math.min(gx + 60, gx - 200 + 900 * q) + 34 * q} y={RY} s={RS} a={-20 + 14 * cl(q)} low={66} mood="joy" feet={[{dx: 50}, {dx: 60, up: 10}, {dx: 86, up: 70, a: -40}, {dx: 66, up: 96, a: -46}]} />
       {[0, 1, 2, 3, 4, 5, 6].map((i) => { const c = i < 4 ? 'snow' : 'gola', x0 = i < 4 ? sx : gx, k = [-0.6, 0.35, 0.72, -0.15, -1.1, -0.8, -0.42][i]; return <Sock key={i} kind="fly" c={c} x={x0 + k * 330 * q} y={RY - 40 - fall(1130 + [170, 60, -160, 330, -240, 160, 390][i] * 0.9)} s={0.84} a={(i % 2 ? 1 : -1) * q * (150 + i * 46)} />; })}
     </g>
@@ -327,7 +328,7 @@ const S5: React.FC<T> = ({t}) => {
   const stop = wd(5, 'Stop') + 0.02, look = wd(5, 'look') - 0.12, neat = wd(5, 'One') - 0.42, one = wd(5, 'one', 2) - 0.02, four = wd(5, 'four') - 0.02, how = wd(5, 'How') - 0.2, grp = wd(5, 'groups') - 0.25, three = wd(5, 'Three') - 0.04, eq = wd(5, 'equal') - 0.05;
   const n = [wd(5, 'Four', 2), wd(5, 'four', 3), wd(5, 'four', 4)], p = pr(t, neat - 0.1, neat + 0.4, ei);
   const q = Math.min(t, stop) - CRASH(), froz = t >= stop, z = knock(fly(t, [[L(5) - 0.4, 1000, 610, 1.08], [stop, 990, 590, 1.06], [neat + 0.4, 960, 580, 1.1]], froz ? 0 : 0.4), t, stop, 10, 0.25);
-  const v = fly(t, [[neat, 780, 760, 1.2], [one, 660, 800, 1.6], [four + 0.7, 650, 810, 1.66], [how + 0.75, 930, 660, 1.1], [n[2], 900, 690, 1.17], [LE(5) + 0.6, 950, 600, 1.05]], 0.5);
+  const v = fly(t, [[neat, 780, 760, 1.2], [one, 660, 800, 1.6], [four + 0.7, 650, 810, 1.66], [how + 0.75, 965, 635, 1.07], [n[2], 965, 645, 1.08], [LE(5) + 0.6, 960, 600, 1.05]], 0.5);
   const beat = [0, 1, 2].map((i) => Math.max(bump(t, three + i * 0.17, three + 0.3 + i * 0.17), bump(t, eq, eq + 0.5), bump(t, n[i] - 0.05, n[i] + 0.3)));
   const rings = [one, grp, grp + 0.2];
   return (
@@ -383,8 +384,8 @@ const Banner: React.FC<T & {a: number; b: number[]; c: number; d: number[]}> = (
   );
 };
 const COLS = ['#e08a12', '#2f74d8', '#e8463c'];
-const Counts: React.FC<T & {at: number[]; n: string[]; b?: number}> = ({t, at: a, n, b}) => (
-  <g>{ROW.map((w, i) => <Balloon key={w} t={t} a={a[i]} b={b} x={RX[i] - 118} y={478} tx={RX[i] - 118} ty={RY - 292 * RS} c={COLS[i]} r={64}>{n[i]}</Balloon>)}</g>
+const Counts: React.FC<T & {at: number[]; n: string[]; b?: number; y?: number}> = ({t, at: a, n, b, y = 478}) => (
+  <g>{ROW.map((w, i) => <Balloon key={w} t={t} a={a[i]} b={b} x={RX[i] - 118} y={y} tx={RX[i] - 118} ty={RY - 292 * RS} c={COLS[i]} r={64}>{n[i]}</Balloon>)}</g>
 );
 
 /* 6  So add four, three times. Four. Eight. Twelve! Three groups of four make twelve. Three times four is twelve. */
@@ -433,7 +434,7 @@ const S7: React.FC<T> = ({t}) => {
           <Machine t={t} x={MX} y={MY + 0} n={t > num ? '12' : ''} na={num} fist={at('lever', PN, PY, PG, FIST, lean)} look={t < pop ? 'work' : t < num ? 'burp' : 'happy'} lx={t < pop ? 0 : -0.4} ly={-0.6} work={t < pop ? 1 : 0.3} hop={46 * bump(t, c1, c1 + 0.17) + 60 * bump(t, c2, c2 + 0.18) + 150 * bump(t, pop, pop + 0.42)} a={4 * bump(t, c1, c1 + 0.2) - 5 * bump(t, c2, c2 + 0.2) + ring(t, pop + 0.42, 3, 5) * 4} sq={-0.16 * swell + 0.2 * ring(t, pop + 0.42, 3, 6)} burp={swell + cl((t - pop) * 9) * (1 - pr(t, num, num + 0.3))} />
           <Kid t={t} id="lever" x={PN} y={PY} gh={PG} mood={t > pop ? 'laugh' : 'happy2'} was="happy2" since={pop} lx={0.8} ly={t > pop ? -0.6 : 0} lean={lean} />
         </Set>
-        <Pop t={t} a={pop} b={num - 0.12} x={1640} y={190} s={128} c="#ffd23a" r={7}>POP!</Pop>
+        <Pop t={t} a={pop} b={num + 0.45} x={1705} y={118} s={128} c="#ffd23a" r={7}>POP!</Pop>
       </g>
     );
   }
@@ -442,11 +443,11 @@ const S7: React.FC<T> = ({t}) => {
     <g>
       <Paint />
       <Set id="lakeday" v={v} blur={0.8}>
-        <Yak t={t} who="coal" x={400} y={1130} s={1.35} socks={ALL} mood={look ? 'flat' : 'happy'} lx={1} ly={0} seed={0.2} cloth num="4" />
+        <Yak t={t} who="coal" x={400} y={1130} s={1.35} socks={ALL} mood={look ? 'flat' : 'happy'} lx={1} ly={0} seed={0.2} />
         <Yak t={t} who="snow" flip x={1700} y={1130} s={1.35} socks={ALL} mood={look ? 'flat' : 'happy'} lx={-1} ly={0} seed={0.6} />
         <Halo t={t} x={1090} y={560} r={520} o={0.7 * (1 - pr(t, G, G + 0.2))} rays={0.25} />
-        <Yak t={t} who="gola" x={870} y={1290} s={2} sh={0} ears={[!q, !q]} mood={t > G ? 'oh' : 'smug'} lx={t > G ? -1 : sn(t, 1.1)} ly={t > G ? 0.4 : 0} head={t > G ? 0 : sn(t, 0.75) * 9} seed={0.9} />
-        {q && [-1, 1].map((d) => <Flying key={d} t={t} a={G + 0.14} b={G + 0.6} from={[870 + (112 + d * 121) * 2, 1290 - 270 * 2 + 140]} to={[870 + d * 120, 1290]} c="gola" h={130} s={1.9} turns={0.5} keep />)}
+        <Yak t={t} who="gola" x={870} y={1262} s={2} sh={0} ears={[!q, !q]} mood={t > G ? 'oh' : 'smug'} lx={t > G ? -1 : sn(t, 1.1)} ly={t > G ? 0.4 : 0} head={t > G ? 0 : sn(t, 0.75) * 9} seed={0.9} />
+        {q && [-1, 1].map((d) => <Flying key={d} t={t} a={G + 0.14} b={G + 0.6} from={[870 + (112 + d * 121) * 2, 1262 - 270 * 2 + 140]} to={[870 + (112 + d * 178) * 2, 1290]} c="gola" h={130} s={1.9} turns={0.5} keep />)}
       </Set>
       <Snow t={t} />
     </g>
@@ -466,7 +467,7 @@ const S8: React.FC<T> = ({t}) => {
   const base = {socks: ALL, scarf: 1, mood: 'calm' as const};
   const glow = <><Glow x={960} y={560} r={900} c="#fff0c0" o={0.42} /><Rays x={960} y={420} n={18} r={1700} c="#fff3d0" o={0.12} a={t * 3} /></>;
   if (t < wide) {
-    const v = fly(t, [[L(8) - 0.4, 905, 800, 1.27], [sl, 915, 810, 1.33], [wide, 1110, 800, 1.36]], 0.4), g = 260 * pr(t, sl - 0.05, wide + 0.3, eo);
+    const v = fly(t, [[L(8) - 0.4, 905, 800, 1.27], [sl - 0.1, 915, 805, 1.28], [sl + 0.4, 1110, 800, 1.26], [wide, 1130, 800, 1.27]], 0.4), g = 260 * pr(t, sl - 0.05, wide + 0.3, eo);
     const A = bump(t, s1 - 0.3, s1 + 0.02), B = bump(t, s2 - 0.3, s2 + 0.02);
     return (
       <g>
@@ -554,7 +555,7 @@ const S10: React.FC<T> = ({t}) => {
           <Row t={t} rings={[0, 0, 0]} beat={c.map((a) => bump(t, a, a + 0.5))} side={{ly: -0.5, hop: t > c[2] ? sn(t, 0.6) : 0, mood: 'happy'}}
             yak={(i) => { const got = t >= c[i]; return {socks: ALL, horns: [got, got], wish: got ? 0 : 1, scarf: 1, num: '6', lights: [1, 1, 1, 1], hornLights: got ? [0, 0] : [0.9, 0.9], mood: got ? 'joy' : 'oh', ly: got ? 0 : -1, head: got ? sn(t, 0.6, i * 0.2) * 7 : 0}; }}
             kid={{id: t < c[2] ? 'count' : 'cheer', mood: t < c[2] ? 'happy' : 'laugh', lx: 0.7, dip: t > c[2] ? 0.05 * Math.abs(sn(t, 0.6)) : 0, lean: t < c[2] ? 1.6 * (bump(t, c[0], c[0] + 0.4) + bump(t, c[1], c[1] + 0.4)) : 0}}
-            over={<>{ROW.map((q, i) => HORNS(i).map((h, k) => <Flying key={q + k} t={t} a={c[i] - 0.5 + k * 0.05} b={c[i]} from={[1800, 380]} to={h} c={q} h={190} s={0.9} turns={1.5} />))}<Counts t={t} at={c} n={['6', '12', '18']} /></>} behind={<Confetti t={t} a={c[2]} x={1000} y={430} n={60} v={1100} />} />
+            over={<>{ROW.map((q, i) => HORNS(i).map((h, k) => <Flying key={q + k} t={t} a={c[i] - 0.5 + k * 0.05} b={c[i]} from={[1800, 380]} to={h} c={q} h={190} s={0.9} turns={1.5} />))}<Counts t={t} at={c} n={["6", "12", "18"]} y={378} /></>} behind={<Confetti t={t} a={c[2]} x={1000} y={430} n={60} v={1100} />} />
         </Set>
       )}
       <Iris id="i10" x={960} y={560} p={p} c="#ffd98a">
@@ -597,11 +598,11 @@ const S11: React.FC<T> = ({t}) => {
   const k1 = wd(11, 'Knock'), k2 = wd(11, 'knock', 2), open = wd(11, 'now') - 0.2, a1 = wd(11, 'Two') - 0.08, a2 = wd(11, 'spiders') - 0.1, eight = wd(11, 'eight') - 0.08, oh = wd(11, 'Oh') - 0.12, faint = wd(11, 'Norbu') + 0.02, start = wd(11, 'Start') - 0.05, mach = wd(11, 'machine') - 0.1, rec = LE(11) + 1.0;
   const turn = pr(t, oh, oh + 0.01, lin) > 0;
   const v = knock(knock(fly(t, turn
-    ? [[oh, 600, 590, 2.06], [faint - 0.06, 604, 590, 2.12], [faint + 0.1, 1130, 620, 1.18], [start + 0.2, 1120, 615, 1.17], [rec, 1070, 590, 1.12]]
-    : [[L(11) - 0.4, 960, 580, 1.2], [k1, 1050, 590, 1.24], [k2, 1090, 600, 1.26], [open - 0.02, 1511, 772, 1.88], [a2 + 0.5, 1511, 776, 1.9], [oh, 1511, 778, 1.92]], 0.4), t, k1, 12, 0.18), t, k2, 12, 0.18);
+    ? [[oh, 600, 590, 2.06], [faint - 0.06, 604, 590, 2.12], [faint + 0.1, 1150, 620, 1.18], [start + 0.2, 1150, 615, 1.17], [rec, 1105, 590, 1.13]]
+    : [[L(11) - 0.4, 960, 580, 1.2], [k1, 1050, 590, 1.24], [k2, 1090, 600, 1.26], [open - 0.02, 1511, 752, 1.86], [a2 + 0.5, 1511, 752, 1.88], [oh, 1511, 752, 1.9]], 0.4), t, k1, 12, 0.18), t, k2, 12, 0.18);
   const sh = Math.max(bump(t, k1 - 0.02, k1 + 0.2), bump(t, k2 - 0.02, k2 + 0.2)), dk = pr(t, open, open + 0.4, back);
   const hop = (a: number, to: P): [P, number] => { const q = t < a ? 0 : pr(t, a, a + 0.42, lin); return [[mix(1697, to[0], q), mix(905, to[1], q) - Math.sin(q * Math.PI) * 130], mix(0.4, 0.76, q)]; };
-  const [p1, z1] = hop(a1, [1442, 985]), [p2, z2] = hop(a2, [1782, 1003]);
+  const [p1, z1] = hop(a1, [1452, 985]), [p2, z2] = hop(a2, [1782, 1003]);
   const lights = cl((t - eight) / 0.62) * 8, spinning = t > start + 0.15, isDown = t > faint && t < start + 0.05;
   const kid = t < oh ? 'closer' : t < start ? 'stare' : 'lever', lean = kid === 'lever' ? -3 + 8 * pr(t, start, mach, back) : 0;
   const w1 = t > a2 ? 1 : 0.4;
@@ -612,23 +613,23 @@ const S11: React.FC<T> = ({t}) => {
         <Peek t={t} a={[0, 0, 0]} horns lx={1} mood={t > oh ? 'oh' : 'happy'} />
         <Door t={t} k={dk} /><Knocks t={t} a={k1} y={560} /><Knocks t={t} a={k2} y={600} />
         {dk > 0 && <Halo t={t} x={1697} y={650} r={380} o={0.8 * dk} rays={0.16} />}
-        <Machine t={t} x={MX} y={MY} n="18" fist={at('lever', PN, PY, PG, FIST, lean)} look={isDown ? 'faint' : t > a1 ? 'oh' : 'idle'} lx={turn ? (t > start ? 0 : -0.6) : 1} ly={turn ? 0 : 0.4} a={isDown ? 11 * pr(t, faint, faint + 0.22, back) : t > start ? 11 * (1 - pr(t, start, start + 0.2, back)) : 0} sq={isDown ? 0.13 * pr(t, faint, faint + 0.2, back) : t > start ? 0.13 * (1 - pr(t, start, start + 0.2)) : 0} spin={spinning ? 1 : 0} work={spinning ? 0.9 : 0} hop={spinning ? 22 * Math.abs(sn(t, 0.36)) : 26 * bump(t, a1, a1 + 0.2) + 14 * sh} />
+        <Machine t={t} x={MX} y={MY} n="18" fist={at('lever', PN, PY, PG, FIST, lean)} look={isDown ? 'faint' : t > a1 ? 'oh' : 'idle'} lx={turn ? (t > start ? 0 : -0.6) : 1} ly={turn ? 0 : 0.4} a={isDown ? 8 * pr(t, faint, faint + 0.22, back) : t > start ? 8 * (1 - pr(t, start, start + 0.2, back)) : 0} sq={isDown ? 0.13 * pr(t, faint, faint + 0.2, back) : t > start ? 0.13 * (1 - pr(t, start, start + 0.2)) : 0} spin={spinning ? 1 : 0} work={spinning ? 0.9 : 0} hop={spinning ? 22 * Math.abs(sn(t, 0.36)) : 26 * bump(t, a1, a1 + 0.2) + 14 * sh} />
         <Kid t={t} id={kid} x={PN} y={PY} gh={PG} mood={kid === 'closer' ? (t > a1 ? 'shock' : 'happy2') : kid === 'stare' ? 'shock' : 'happy'} was="happy2" since={a1} lx={kid === 'stare' ? 0 : 1} ly={0} lean={kid === 'closer' ? 2 * pr(t, k2, k2 + 0.3) : lean} sh={0.22} />
         {t > a1 && t < rec + 0.45 && <Spider t={t} x={p1[0]} y={p1[1]} s={z1} lights={lights} wave={w1} lx={t > oh ? -1 : 0} />}
         {t > a2 && t < rec + 0.45 && <Spider t={t} x={p2[0]} y={p2[1]} s={z2} c={1} lights={lights} seed={0.4} lx={t > oh ? -1 : 0} />}
       </Set>
-      {t > faint && t < start + 0.6 && (() => { const [px, py] = spot(v, MX + 40, 420), q = popIn(t, faint, 0.3), o = 1 - pr(t, start, start + 0.5); return (
-        <g transform={`translate(${px + 30} ${py - 10 - 60 * (1 - o)}) scale(${q * (1 + 0.25 * (1 - o))})`} opacity={o}>
+      {t > faint - 0.1 && t < start + 1 && (() => { const [px, py] = spot(v, MX + 40, 420), q = popIn(t, faint - 0.1, 0.25), o = 1 - pr(t, start + 0.5, start + 0.95), up = 46 * pr(t, start - 0.05, start + 0.3); return (
+        <g transform={`translate(${px + 30} ${py - 10 - up - 60 * (1 - o)}) scale(${q * (1 + 0.25 * (1 - o))})`} opacity={o}>
           {['#c3d0e8', '#ffffff'].map((c, k) => <g key={c} fill={c}>{[[-190, 20, 82], [-110, -44, 98], [0, -66, 112], [110, -40, 98], [190, 24, 80], [90, 58, 86], [-20, 66, 92], [-120, 58, 80], [0, 0, 130]].map(([x, y, r0], i) => <circle key={i} cx={x} cy={y + sn(t, 1.3, i * 0.17) * 6} r={r0 + (k ? 0 : 7)} />)}</g>)}
         </g>
       ); })()}
-      <Pop t={t} a={faint + 0.05} b={start + 0.05} x={spot(v, MX + 40, 420)[0] + 30} y={spot(v, MX + 40, 420)[1] - 10} s={112} c="#4f86c6" edge="#1f3f6e" r={-4}>PUFF!</Pop>
+      <Pop t={t} a={faint - 0.08} b={start + 0.6} x={spot(v, MX + 40, 420)[0] + 30} y={spot(v, MX + 40, 420)[1] - 10 - 46 * pr(t, start - 0.05, start + 0.3)} s={112} c="#4f86c6" edge="#1f3f6e" r={-4}>PUFF!</Pop>
       <Recap t={t} a={rec} rows={[
-        {q: 'Equal groups: 4, 4, 4', pic: <g>{[-56, -4, 48].map((x, i) => <g key={x} transform={`translate(${x} 0) scale(.62)`}>{four([SOCK.coal[0], SOCK.gola[0], SOCK.snow[0]][i])}</g>)}</g>},
-        {q: '3 groups of 4 make 12', pic: <HoofPic s={1.35} />},
-        {q: '3 × 4 = 12', pic: <Sock c="snow" kind="card" x={-8} y={42} s={1} />},
+        {q: 'Equal groups: 4, 4, 4', pic: <g>{[-46, -4, 38].map((x, i) => <g key={x} transform={`translate(${x} 0) scale(.5)`}>{four([SOCK.coal[0], SOCK.gola[0], SOCK.snow[0]][i])}</g>)}</g>},
+        {q: '3 groups of 4 make 12', pic: <g>{ROW.map((c, i) => <Sock key={c} c={c} kind="card" x={-46 + i * 42} y={24} s={0.5} />)}</g>},
+        {q: '3 × 4 = 12', pic: <HoofPic s={1.3} />},
       ]} />
-      {t > rec + 0.5 && [0, 1].map((i) => { const k = popIn(t, rec + 0.6 + i * 0.3, 0.45); return <Spider key={i} t={t} x={1500} y={mix(-300, [570, 890][i], k)} s={0.86} c={i} lights={8} seed={i * 0.4} thread={i ? 1300 : 900} />; })}
+      {t > rec + 0.5 && [1, 0].map((i) => { const k = popIn(t, rec + 0.6 + i * 0.3, 0.45); return <Spider key={i} t={t} x={[1490, 1385][i]} y={mix(-300, [570, 890][i], k)} s={0.86} c={i} lights={8} seed={i * 0.4} thread={i ? 1300 : 900} />; })}
     </g>
   );
 };
