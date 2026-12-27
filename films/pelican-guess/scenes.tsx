@@ -194,7 +194,7 @@ const eyesOn = (t: number, rounds: Round[]): [number, number] => {
 /* 4 ---- biggest take away smallest, once */
 const S4: React.FC<T> = ({t}) => {
   const tk = wd(4, 'Take'), aw = wd(4, 'away');
-  const v = knock(cam(t, [[START(4), 900, 580, 1.15], [wd(4, 'biggest') + 0.1, ...PANEL], [LE(4), PANEL[0], PANEL[1], 1.7]]), t, aw, 9);
+  const v = knock(cam(t, [[START(4), 948, 640, 1.58], [wd(4, 'biggest') + 0.1, ...PANEL], [LE(4), PANEL[0], PANEL[1], 1.7]]), t, aw, 9);
   const stomp = bump(t, tk - 0.05, aw);
   return (
     <g>
