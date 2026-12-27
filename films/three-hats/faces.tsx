@@ -21,7 +21,7 @@ const BUILDS = {
   man: {a: 25, up: 11.5, down: 7.5, iris: 12.8, lash: 3.6, flick: 0.5, gap: 29, brow: 10, bw: 34, jaw: 0.62, set: 29, wing: 17, lip: 15, full: 0.7, hair: '#191a2e', age: 0.3, blush: 0},
   // glasses: the brow has to clear the painted rim
   specs: {a: 25, up: 15.5, down: 10.5, iris: 16.5, lash: 4.4, flick: 1.5, gap: 47, brow: 6, bw: 30, jaw: 1, set: 28, wing: 11, lip: 15, full: 1, hair: '#191a2e', age: 0, blush: 0.2},
-  grandfather: {a: 25, up: 12, down: 7.5, iris: 13, lash: 3.4, flick: 0.5, gap: 31, brow: 10, bw: 32, jaw: 0.9, set: 28, wing: 17, lip: 17, full: 0.7, hair: '#d9d9e0', age: 1, blush: 0.12},
+  grandfather: {a: 25, up: 12, down: 7.5, iris: 13, lash: 3.4, flick: 0.5, gap: 44, brow: 8, bw: 32, jaw: 0.9, set: 28, wing: 17, lip: 17, full: 0.7, hair: '#d9d9e0', age: 1, blush: 0.12},
   woman: {a: 26, up: 13, down: 8, iris: 14, lash: 4.6, flick: 2.5, gap: 31, brow: 6, bw: 30, jaw: 0.85, set: 28, wing: 13, lip: 15, full: 1.15, hair: '#191a2e', age: 0.2, blush: 0.12},
 };
 /** open = the lids, arc = closed eyes curve up (laughing), cheek = the lower lid rises, bi/bo = inner and outer end of the brow go up,

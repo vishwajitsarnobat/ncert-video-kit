@@ -42,6 +42,55 @@ export const HEADS: Record<string, Head[]> = {
 export const CROWN: Record<string, [number, number, number, number]> = {
   zubinready: [352, 104, 0, 1.92], zubinspoon: [446, 176, 5, 1.92], meenalready: [364, 92, 0, 1.86], meenallisten: [176, 104, -9, 1.86], meenaltip: [276, 100, -4, 1.86], officer: [322, 100, 0, 1.6],
 };
+/* ---- the grandfather in the lift is an ordinary neighbour: a long buttoned cardigan, a woolly cap and round glasses, drawn in the picture's own
+   pixels so that they lean, dip and stretch with him ---- */
+const INK = '#4c2a14', WOOL = '#e2a22f', WOOL2 = '#bf7d1e', WOOL3 = '#f3c262', TEAL = '#2b8f92', TEAL2 = '#1d6a70', TEAL3 = '#5cb9b6';
+const SLEEVES = ['M534 378C494 398 474 440 454 482C436 520 396 556 352 584L376 668C430 650 478 616 520 570Z', 'M788 378C828 398 850 440 870 482C888 520 926 556 970 584L944 668C892 650 844 616 802 570Z'];
+const BODY = 'M598 346C572 360 540 366 516 384C510 450 508 520 500 590C494 660 490 780 486 906Q660 944 836 906C832 780 828 660 818 590C812 520 808 450 804 384C780 366 748 360 722 346C718 380 704 400 690 424C680 462 672 498 661 530C650 498 642 462 632 424C618 400 602 380 598 346Z';
+const Cardigan: React.FC = () => (
+  <g stroke={INK} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round">
+    {SLEEVES.map((d, i) => (
+      <g key={i}>
+        <path d={d} fill={WOOL} />
+        <g transform={i ? 'translate(1322 0) scale(-1 1)' : undefined}>
+          <path d="M384 660C436 640 480 608 515 566L516 520C478 570 430 606 374 632Z" fill={WOOL2} stroke="none" opacity={0.75} />
+          <path d="M500 420C484 444 474 470 462 494" stroke={WOOL3} strokeWidth={9} fill="none" /><path d="M436 540Q452 542 464 556M470 508Q486 514 494 528" stroke={WOOL2} strokeWidth={5} fill="none" />
+          {/* the ribbed cuff, turned back */}
+          <path d="M385 563L350 582Q354 630 372 672L410 657Q392 612 385 563Z" fill={WOOL} /><path d="M362 582Q366 626 383 662M374 575Q378 620 396 658" stroke={WOOL2} strokeWidth={4} fill="none" />
+        </g>
+      </g>
+    ))}
+    <path d={BODY} fill={WOOL} />
+    <g stroke="none"><path d="M513 420C510 500 506 560 502 600C496 680 493 790 490 902L540 911C536 780 540 640 528 560Z" fill={WOOL2} opacity={0.75} /><path d="M807 420C810 500 812 560 816 600C824 680 828 790 832 902L776 912C784 780 782 640 794 560Z" fill={WOOL2} opacity={0.75} /></g>
+    {/* the knit: rows of small stitches */}
+    <g stroke={WOOL2} strokeWidth={4} fill="none" opacity={0.7}>
+      {[0, 1, 2, 3, 4, 5, 6].map((j) => [560, 600, 730, 770].map((x) => <path key={j + '-' + x} d={`M${x - 9 + (j % 2) * 12} ${450 + j * 52}l9 11l9 -11`} opacity={j < 2 && (x === 600 || x === 730) ? 0 : 1} />))}
+    </g>
+    {/* pockets */}
+    {[540, 714].map((x) => <g key={x}><path d={`M${x} 726H${x + 72}V806Q${x + 36} 818 ${x} 806Z`} fill={WOOL} strokeWidth={5} /><path d={`M${x} 726H${x + 72}V746H${x}Z`} fill={TEAL} strokeWidth={5} /></g>)}
+    {/* the ribbed hem with a teal stripe */}
+    <path d="M487 868Q660 906 835 868L836 906Q660 944 486 906Z" fill={TEAL} /><g stroke={TEAL2} strokeWidth={4}>{Array.from({length: 14}, (_, i) => { const x = 510 + i * 23, b = 38 * (1 - ((x - 661) / 175) ** 2) * 0.5; return <path key={i} d={`M${x} ${877 + b}V${901 + b}`} />; })}</g>
+    {/* the button band goes round the neck; four big buttons keep it closed */}
+    <path d="M598 346C602 380 618 400 632 424C642 462 650 498 661 530C672 498 680 462 690 424C704 400 718 380 722 346L748 357C742 440 716 510 682 560V925Q661 927 640 925V560C606 510 580 440 574 357Z" fill={WOOL3} /><path d="M661 540V922" stroke={WOOL2} strokeWidth={4} />
+    {[584, 658, 732, 806].map((y) => <g key={y}><circle cx={661} cy={y} r={14} fill={TEAL} strokeWidth={5} /><path d={`M656 ${y}h1M665 ${y}h1`} stroke="#eafaf6" strokeWidth={5} /></g>)}
+  </g>
+);
+const WoolCap: React.FC = () => (
+  <g stroke={INK} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round">
+    <path d="M543 176C536 92 596 52 661 52C726 52 786 92 779 176Q661 100 543 176Z" fill={TEAL} />
+    <path d="M722 66C772 88 786 126 779 170L742 160C750 120 742 90 722 66Z" fill={TEAL2} stroke="none" opacity={0.7} /><path d="M574 104Q590 76 622 68" stroke={TEAL3} strokeWidth={9} fill="none" />
+    <path d="M548 132L570 108L592 124L615 98L638 114L661 92L684 114L707 98L730 124L752 108L774 132" stroke={WOOL} strokeWidth={13} fill="none" />
+    <path d="M541 152Q661 84 781 152Q788 178 780 204Q661 132 542 204Q534 178 541 152Z" fill={WOOL} />
+    <g stroke={WOOL2} strokeWidth={4}>{Array.from({length: 13}, (_, i) => { const x = 559 + i * 17, d = 34 * (1 - ((x - 661) / 120) ** 2); return <path key={i} d={`M${x} ${160 - d}V${193 - d * 1.05}`} />; })}</g>
+    <path d="M661 12l11 7l13 -3l5 12l12 6l-4 13l5 12l-11 8l-4 12l-14 -1l-13 6l-11 -7l-14 1l-4 -12l-11 -8l5 -12l-4 -13l12 -6l5 -12l13 3Z" fill={WOOL} /><path d="M650 28l4 10M674 28l-4 10M642 48l10 2M680 48l-10 2M661 56v8" stroke={WOOL2} strokeWidth={4} />
+  </g>
+);
+const RoundGlasses: React.FC = () => (
+  <g fill="none" stroke={TEAL2} strokeWidth={8} strokeLinecap="round">
+    {[616, 706].map((x) => <g key={x}><circle cx={x} cy={233} r={39} fill="#f4fdff" fillOpacity={0.16} /><path d={`M${x - 25} ${222}Q${x - 21} ${210} ${x - 10} ${206}`} stroke="#ffffff" strokeWidth={6} opacity={0.85} /></g>)}
+    <path d="M654 228Q661 221 668 228M577 229L562 224M745 229L760 224" />
+  </g>
+);
 const CHILD = 0.8;
 export const SIZE: Record<string, number> = {riyacross: CHILD, riyathink: CHILD, riyalaugh: CHILD, zubinready: CHILD, zubinspoon: CHILD, meenalready: CHILD, meenallisten: CHILD, meenaltip: CHILD, officer: 1, lift: 1, team: 0.93};
 const RULER = 1310; // the officer, in his own pixels
@@ -56,10 +105,12 @@ export const Kid: React.FC<Act & {t: number; id: string; x: number; y: number; g
       {shadow && <ellipse cx={x} cy={y - 6 * k} rx={W * k * (id === 'team' || id === 'lift' ? 0.5 : 0.36)} ry={26 * k} fill="#6b6a98" opacity={0.26} />}
       <g transform={`translate(${x} ${y}) skewX(${-lean}) scale(${(flip ? -1 : 1) * k * (1 + dip * 0.3)} ${k * (1 - dip) * (1 + sn(t, 2.8, seed) * 0.003)}) translate(${-W / 2} ${-H + 14})`}>
         <Pic id={id} x={0} y={0} w={W} />
+        {id === 'lift' && <g><Cardigan /><WoolCap /></g>}
         {(HEADS[id] || []).map((h, i) => {
           const a = faces?.[i] || act, m = a.mood || 'calm';
           return <PaintedFace key={i} t={t} head={h} mood={m} was={a.was || m} p={pr(t, a.since || 0, (a.since || 0) + 0.22, eio)} lx={(a.lx || 0) * (flip ? -1 : 1)} ly={a.ly || 0} seed={seed + i * 0.37} />;
         })}
+        {id === 'lift' && <RoundGlasses />}
         {hat && c && <g transform={`translate(${c[0]} ${c[1] - hatUp}) rotate(${c[2] + hatR}) scale(${id === 'zubinspoon' ? -c[3] : c[3]} ${c[3]})`}><Hat t={t} id={hat} sw={3.4} /></g>}
         {children}
       </g>
