@@ -292,7 +292,7 @@ const S5: React.FC<T> = ({t}) => {
   const u = knock(fly(t, [[w8, 960, 700, 1.75], [tow, 940, 700, 1.95], [LE(5) + 0.5, 940, 700, 2.02]]), t, tow, 8);
   // one wheel at a time
   const tilt = kf(t, [[w8 + 0.3, 0], [w8 + 0.45, -9], [w8 + 0.62, 0], [w8 + 0.75, 8], [w8 + 0.92, 0], [tow - 0.25, -5], [tow, 0]]), hopB = Math.abs(tilt) * 3.4;
-  const lamps = (x: number, y: number, d: number, k: number) => [-1, 1].map((e) => <g key={e} opacity={k}><Halo x={x + e * d} y={y} r={150} o={1} /></g>);
+  const lamps = (x: number, y: number, d: number, k: number) => [-1, 1].map((e) => <g key={e} opacity={k * 0.45}><Halo x={x + e * d} y={y} r={150} o={1} /></g>);
   return (
     <g>
       <Paint />
@@ -842,7 +842,7 @@ const S15: React.FC<T> = ({t}) => {
           <Set id="terrace" v={kv} blur={1}>
             <Halo x={960} y={640} r={600} o={0.6} />
             <g transform={`translate(960 1090) scale(1 ${mix(0.86, 1, hood)}) translate(-960 -1090)`}><Raincoats t={t} x={960} y={1090} k={0.9} mood="calm" lx={0} /></g>
-            <Poof t={t} a={kid} x={760} y={560} r={90} c="#fff6c4" /><Poof t={t} a={kid} x={1160} y={560} r={90} c="#fff6c4" seed={5} />
+            <Poof t={t} a={kid} x={640} y={1040} r={90} c="#fff6c4" /><Poof t={t} a={kid} x={1280} y={1040} r={90} c="#fff6c4" seed={5} />
           </Set>
         )}
       </Iris>
