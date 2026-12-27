@@ -1,0 +1,60 @@
+{
+ "title": "Why Did This Ship Eat Its Own Piano?",
+ "chapter": "6-fecu1-11",
+ "topic": "Natural Resources: renewable and non-renewable",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "concepts": [
+  "Fossil fuels such as coal come from nature, but take millions of years to form",
+  "Resources that nature brings back in a reasonable time are renewable; those it cannot are non-renewable",
+  "Renewable resources still need care: use a forest too fast and it cannot recover"
+ ],
+ "mustSay": [
+  "coal",
+  "petroleum",
+  "natural gas",
+  "fossil fuels",
+  "renewable resources",
+  "non-renewable resources",
+  "forests",
+  "wind"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.7,
+  "4": 0.8,
+  "5": 0.5,
+  "7": 0.7,
+  "12": 0.5,
+  "15": 2.0
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a sunny, elegant animated comedy on a grand Indian paddle steamer, no vocals, 112 BPM, F major. Tuba and bassoon for a greedy boiler, pizzicato strings, clarinet, harmonium, hand percussion, small ship's bell. 0-8s sly and tiptoeing; 8-37s jolly paddle-wheel bounce; 37-52s waiting, ticking, comically slow; 52-60s frantic munching gallop; 60-66s everything winds down and stops; 66-105s warm, curious and clear; 105-131s a sudden breeze, then wide, soaring and silly; 131-145s a ticking thinking pause and a bright answer; 145-166s golden lantern waltz, one last tuba joke, clean resolved ending.",
+  "dips": [
+   {
+    "from": "0:What",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "4:start",
+    "to": "4:end",
+    "level": 0.35
+   },
+   {
+    "from": "7:start",
+    "to": "7:end",
+    "level": 0.35
+   },
+   {
+    "from": "15:start",
+    "to": "15:end",
+    "level": 0.5
+   }
+  ]
+ },
+ "ending": 4
+}

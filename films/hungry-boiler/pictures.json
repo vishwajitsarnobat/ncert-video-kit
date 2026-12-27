@@ -1,0 +1,98 @@
+{
+ "palette": "clear sky blue, sunny marigold yellow, crisp white and gold, polished copper and brass, fresh leaf green, coral, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "TOP ROW: figures 1 to 5. BOTTOM ROW: figures 6 to 10 and then item 11. Figures 1 to 5 are the same Indian woman, the captain of a grand river ship, identical in size, face shape, hair and clothes: about fifty, tall, slim and dignified, warm medium-brown skin, black hair with one elegant silver streak in a neat low bun, small gold earrings, a cream double-breasted captain's uniform jacket with two rows of gold buttons and gold cuffs, cream trousers, polished navy shoes. Her captain's hat is a cream peaked cap with a navy band, a gold cord and a short navy peak, with no badge. She wears the hat ONLY in figures 1 and 2; in figures 3, 4 and 5 she is bareheaded. Figures 6 to 9 are the same Indian woman, the ship's engineer, a little shorter than the captain, identical in all four: about thirty, warm brown skin, thick black hair in a high ponytail, deep-teal overalls with rolled sleeves over a white T-shirt, a bright orange scarf round her neck, tan work boots. Nothing on anybody is magenta, pink or purple. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes, feet flat on the ground, with a wide empty gap to its neighbours; no figure touches another.",
+   "items": [
+    {
+     "name": "hathold",
+     "draw": "the captain standing, facing the viewer, wearing her hat and holding it down firmly on her head with BOTH hands, one hand on each side of the hat, elbows out wide, knees a little bent, the whole face visible"
+    },
+    {
+     "name": "watch",
+     "draw": "the captain standing, facing the viewer, wearing her hat, one forearm raised in front of her chest with a gold wristwatch on the wrist, head bent slightly down to it, the other hand pointing to the watch, the whole face visible"
+    },
+    {
+     "name": "blush",
+     "draw": "the captain standing, bareheaded, facing the viewer, terribly embarrassed: both palms pressed on her own cheeks below the ears without covering the face, shoulders raised, knees together"
+    },
+    {
+     "name": "point",
+     "draw": "the captain standing very upright, bareheaded, body and head turned three-quarters to the viewer's right, one arm stretched high up to the right with a pointing finger, the other hand behind her back"
+    },
+    {
+     "name": "captlaugh",
+     "draw": "the captain laughing, bareheaded, facing the viewer, leaning back a little, one hand on her stomach, the other arm out to the side with an open hand"
+    },
+    {
+     "name": "label",
+     "draw": "the engineer standing, body and head turned three-quarters to the viewer's right, head bent down a little, holding up one large BLANK cream paper luggage label with a string in both hands at chest height, the label turned flat to the viewer, not hiding her face"
+    },
+    {
+     "name": "worry",
+     "draw": "the engineer standing, facing the viewer, one hand on the back of her own head, the other arm hanging straight down holding a brass spanner"
+    },
+    {
+     "name": "lean",
+     "draw": "the engineer leaning far forward to the viewer's right from the waist, body and head turned three-quarters to the right, both hands resting side by side at waist height on an invisible rail, hands EMPTY, one foot lifted behind her on its toes; no rail is drawn"
+    },
+    {
+     "name": "cheer",
+     "draw": "the engineer delighted, facing the viewer, both arms thrown up and apart with open hands, hands EMPTY, the scarf ends flying to the viewer's right"
+    },
+    {
+     "name": "guests",
+     "draw": "three elegant Indian ship's passengers standing close together with shoulders touching, so that they are one single connected group, all facing the viewer, every face fully visible: a silver-haired gentleman in a navy bandhgala with gold buttons, one hand raised pointing up to the right; a young woman in a sunny-yellow silk sari; a stout older gentleman with a black moustache in a white sherwani and coral turban, one hand on his heart"
+    },
+    {
+     "name": "hat",
+     "draw": "NOT a person: only the captain's cream hat by itself, seen from the front, drawn large, three times as wide as a head, standing alone at the end of the row"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one trip of a grand white-and-gold paddle steamer on a very wide, sunny Indian river. No other ships.",
+   "items": [
+    {
+     "name": "deck",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the sunny upper deck of the steamer seen exactly straight on: at the far left the white and gold carved doorway of an elegant saloon with potted palms, at the far right a white column with flower garlands, along the back a white railing with gold knobs, beyond it the sparkling blue river, distant green banks and palaces and a huge blue sky; a pale polished wooden deck fills the bottom quarter from edge to edge; the wide middle is completely EMPTY, no furniture"
+    },
+    {
+     "name": "river",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the wide river seen exactly straight on from just above the water: calm sparkling blue water fills the whole bottom third from edge to edge, perfectly level and EMPTY, no boats; behind it on the far bank white and pastel palaces with domes, marble steps, flower gardens and green trees, soft and far away; a huge bright blue sky with small white clouds fills the top half, EMPTY"
+    },
+    {
+     "name": "engine",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the bright engine room inside the steamer seen exactly straight on: cream walls, round portholes with sunshine and blue sky, polished copper pipes, brass wheels and valves only at the far left and far right and along the top, a coal chute opening in the wall at the upper left, a clean pale metal-tiled floor in the bottom quarter; the wide middle is one EMPTY glowing cream wall, no boiler, no furnace, no dials with numbers"
+    },
+    {
+     "name": "landing",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a river landing at golden sunset during a lantern festival, seen exactly straight on: at the back wide marble steps, white pavilions and garden arches, hundreds of glowing golden, orange and coral paper lanterns hanging on strings at the top and at both sides and floating far off on the water, a luminous peach, gold and pale blue sky, still very bright; calm golden water fills the whole bottom third from edge to edge, perfectly level; the wide middle of water and sky is EMPTY, no boats"
+    }
+   ]
+  }
+ ]
+}
