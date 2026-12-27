@@ -1,0 +1,42 @@
+{
+ "palette": "clear turquoise and sky blue, sunny yellow, fresh leaf green, bright orange, crisp white, polished brass, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "TOP ROW: figures 1 to 5. BOTTOM ROW: figures 6 to 10. The rows are well apart and no figure touches another. Figures 1 to 8 are the same Indian girl of nine in all eight drawings, identical in size, face shape, hair and clothes: childlike proportions with a big round head, narrow shoulders and short legs, warm medium-brown skin, dark curly hair gathered in ONE round bun on top of her head with a sunny-yellow hair band, tiny gold stud earrings, a crisp white blouse with short puffed sleeves, teal-blue dungarees with brass buttons, white sneakers with yellow laces. Whenever she is seated, she sits on the same small low plain white stool with both feet on the ground. Figures 9 and 10 are the same Indian man of about fifty, identical in size, face, hair and clothes: one and a half times as tall as the girl, sturdy and kind, warm brown skin, short grey hair and a short neat grey beard along the jaw only, with no moustache; like everybody else he has NO eyebrows, NO nose, NO mouth and NO wrinkles, only smooth blank skin above the beard, a cream shirt with rolled-up sleeves, a leaf-green gardener's apron with pockets, navy trousers, brown boots. Nothing on anybody is magenta, pink, coral or purple. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes.",
+   "items": [
+    {"name": "explain", "draw": "the girl SEATED on the stool, body and head turned three-quarters to the viewer's right, explaining something with great confidence, one hand raised at shoulder height with one finger pointing up, well away from the face, the other hand on her knee"},
+    {"name": "drop", "draw": "the girl SEATED on the stool, body and head turned three-quarters to the viewer's right, leaning a little forward, one arm stretched forward to the right at chest height, the hand turned down with thumb and first finger pinched together as if holding one tiny pebble, but the hand is EMPTY, the other hand on her knee"},
+    {"name": "squeeze", "draw": "the girl SEATED on the stool, body and head turned three-quarters to the viewer's right, pressing her two cupped hands hard together one above the other in front of her chest as if squeezing something small between them, elbows out, shoulders raised with effort, hands EMPTY"},
+    {"name": "bend", "draw": "the girl STANDING, facing the viewer, head bent slightly down, both forearms held forward at waist height, the two hands apart with a wide EMPTY gap between them, palms facing each other and fingers pointing up, as if bending up the two sides of a sheet, hands EMPTY"},
+    {"name": "delight", "draw": "the girl SEATED on the stool, body and head turned three-quarters to the viewer's right, bending forward from the waist to look at something low in front of her, delighted, both hands resting on her knees"},
+    {"name": "fist", "draw": "the girl STANDING, facing the viewer, one arm stretched out to the viewer's right at chest height with a tight closed fist, the other hand on her hip"},
+    {"name": "bowl", "draw": "the girl STANDING, facing the viewer, both hands held together in front of her waist, palms up and fingers curved to make a bowl, the bowl of her hands EMPTY and clearly visible"},
+    {"name": "laugh", "draw": "the girl STANDING, facing the viewer, laughing, both hands pressed softly against her own cheeks below the ears without covering the face, shoulders raised"},
+    {"name": "uncle", "draw": "the man STANDING, body and head turned three-quarters to the viewer's left, watching calmly and kindly, both arms folded loosely across his apron"},
+    {"name": "unclewow", "draw": "the man STANDING, body and head turned three-quarters to the viewer's left, leaning back in great surprise, both arms thrown up and apart with open hands beside his shoulders, not covering the face"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything is in one tall sunlit Victorian-style glass garden house with white iron arches and a few panes of coloured glass, built round one shallow round lily pond with a white marble edge. No boats, no banners, no signs, no fish and no writing anywhere.",
+   "items": [
+    {"name": "glasshouse", "inset": 0.03, "blur": 9, "draw": "the inside of the glass garden house seen exactly straight on: a high arched glass roof with sunlight and blue sky, giant fresh green leaves and orange flowers at the far left and far right; across the middle of the picture lies the round lily pond seen from a little above as a wide flat ellipse of clear turquoise water with a low white marble edge, its water EMPTY except for two lily pads at the far sides; in front of the pond a clean pale stone floor fills the bottom quarter from edge to edge and is completely EMPTY"},
+    {"name": "edge", "inset": 0.03, "blur": 9, "draw": "the pond close up, seen exactly straight on from just above the water: calm level clear turquoise water fills the whole bottom third from edge to edge and is completely EMPTY; behind it the low smooth white marble edge of the pond runs perfectly level across the whole picture; behind the edge soft giant green leaves, orange flowers and sunny glass arches; the wide middle is open and airy"},
+    {"name": "under", "inset": 0.03, "blur": 9, "draw": "the same shallow pond seen from UNDER the water, looking straight ahead: the bright rippling underside of the surface runs level along the very top edge, long sunbeams, a few lily stems and round lily pads from below at the far left and far right, luminous clear pale turquoise water in the wide completely EMPTY middle; along the bottom a level bed of clean smooth pale pebbles and a little soft mud, with a few small water plants only at the far sides"},
+    {"name": "finish", "inset": 0.03, "blur": 9, "draw": "the far end of the pond close up, seen exactly straight on from just above the water: calm level clear turquoise water fills the whole bottom third from edge to edge; at the left and at the right, one very tall strong lily stem each rises straight out of the water with a big open white and yellow water lily on top, like two gate posts, with a wide completely EMPTY gap between them; round lily pads only at the far edges; sunny glass arches and big green leaves soft behind"}
+   ]
+  }
+ ]
+}

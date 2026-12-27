@@ -1,0 +1,51 @@
+{
+ "title": "Why Does the Snail's Boat Keep Sinking?",
+ "chapter": "4-deev1-07",
+ "topic": "Floating and sinking: shape matters",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 8,
+ "concepts": [
+  "Whether a thing floats does not depend only on whether it is heavy or light",
+  "Changing the shape can make the same material float or sink: a wide, hollow shape pushes more water aside"
+ ],
+ "mustSay": [
+  "float",
+  "sink",
+  "heavy",
+  "light",
+  "shape",
+  "hollow"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.8,
+  "3": 0.6,
+  "7": 1.0,
+  "10": 2.2,
+  "12": 0.7
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a playful animated boat race in a sunlit glass garden, no vocals, 114 BPM, A major. Ukulele, marimba, tin whistle sailor tune, light hand percussion, bubbly water sounds. Heroic sailor tune that sinks in pitch each time a boat sinks; curious and tiptoeing; clear and flowing under water; a very serious race played very slowly; hurried building; a ticking thinking pause; silly triumphant ending that goes nowhere, happily.",
+  "dips": [
+   {
+    "from": "2:glub",
+    "to": "2:end",
+    "level": 0.35
+   },
+   {
+    "from": "10:will",
+    "to": "10:end",
+    "level": 0.4
+   },
+   {
+    "from": "12:so",
+    "to": "12:end",
+    "level": 0.4
+   }
+  ]
+ }
+}

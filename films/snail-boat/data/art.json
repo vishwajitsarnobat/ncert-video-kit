@@ -1,0 +1,92 @@
+{
+ "explain": [
+  655,
+  1239,
+  "webp"
+ ],
+ "drop": [
+  792,
+  1225,
+  "webp"
+ ],
+ "squeeze": [
+  655,
+  1232,
+  "webp"
+ ],
+ "bend": [
+  574,
+  1323,
+  "webp"
+ ],
+ "delight": [
+  655,
+  1185,
+  "webp"
+ ],
+ "fist": [
+  785,
+  1275,
+  "webp"
+ ],
+ "bowl": [
+  415,
+  1297,
+  "webp"
+ ],
+ "laugh": [
+  438,
+  1297,
+  "webp"
+ ],
+ "uncle": [
+  462,
+  1338,
+  "webp"
+ ],
+ "unclewow": [
+  916,
+  1323,
+  "webp"
+ ],
+ "glasshouse": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "glasshouse_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "edge": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "edge_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "under": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "under_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "finish": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "finish_blur": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}
