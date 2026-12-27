@@ -14,6 +14,8 @@ export const bump = (t: number, a: number, b: number) => (t <= a || t >= b ? 0 :
 export const ring = (t: number, a: number, size = 1, w = 16, die = 5) => (t < a ? 0 : Math.sin((t - a) * w) * Math.exp(-(t - a) * die) * size);
 /** a throw: the point between two places at p = 0..1, h high */
 export const arc = (a: P, b: P, h: number, p: number): P => [mix(a[0], b[0], p), mix(a[1], b[1], p) - 4 * h * p * (1 - p)];
+/** food goes into a mouth from the side, never across the eyes: d = 1 from the right, -1 from the left */
+export const into = (a: P, m: P, p: number, d = 1): P => { const q: P = [m[0] + d * 250, m[1] - 26], u = 1 - p; return [u * u * a[0] + 2 * u * p * q[0] + p * p * m[0], u * u * a[1] + 2 * u * p * q[1] + p * p * (m[1] + 14)]; };
 /** a mouth that talks */
 export const talk = (t: number, a: number, b: number) => (t < a || t > b ? 0 : (0.12 + 0.34 * Math.abs(Math.sin(t * 12.4) * Math.sin(t * 5.1 + 1))) * cl((t - a) / 0.08) * cl((b - t) / 0.08));
 
@@ -85,6 +87,7 @@ export const Paint: React.FC = () => (
     <V2 id="soil2" c={['#5b3a26', '#46291a', '#381f14']} />
     <V2 id="mach" c={['#ffe08a', '#f7c144', '#dc9a22']} />
     <G2 id="mess" c={['#c9b487', '#a08a5c', '#6f6440']} />
+    <linearGradient id="sweep" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".55" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
     <V2 id="gold" c={['#ffe9a0', '#e9ae3c', '#a8701c']} />
   </defs>
 );
@@ -244,7 +247,7 @@ export const Bin: React.FC<BinP> = ({t, kind, x, y = BY, s = BS, open = 0, lx = 
             <Glove {...h} s={0.92} />
           </g>
         ))}
-        {gleam > 0 && <path d="M0 -1Q.12 -.12 1 0Q.12 .12 0 1Q-.12 .12 -1 0Q-.12 -.12 0 -1Z" transform={`translate(92 -152) scale(${44 * gleam})`} fill="#fff" />}
+        {gleam > 0 && <path d="M0 -1Q.12 -.12 1 0Q.12 .12 0 1Q-.12 .12 -1 0Q-.12 -.12 0 -1Z" transform={`translate(120 -372) scale(${52 * gleam})`} fill="#fff" />}
       </g>
     </g>
   );
@@ -422,6 +425,7 @@ export const Table: React.FC<{x: number; y: number; w: number; top: number; ink?
     <ellipse cx={10} cy={2} rx={w * 0.52} ry={20} fill="#5b4a6b" opacity={0.26} />
     <path d={`M${-w / 2} ${-top}L${-w / 2 - 14} -8${[...Array(9)].map((_, i) => `Q${-w / 2 - 14 + ((w + 28) / 9) * (i + 0.5)} ${i % 2 ? 6 : -20} ${-w / 2 - 14 + ((w + 28) / 9) * (i + 1)} -8`).join('')}L${w / 2} ${-top}Z`} fill="url(#cloth)" stroke={INK} strokeWidth={6} />
     {[...Array(8)].map((_, i) => <path key={i} d={`M${-w / 2 + (w / 8) * (i + 0.5)} ${-top + 40}Q${-w / 2 + (w / 8) * (i + 0.5) + (i - 3.5) * 5} ${-top / 2} ${-w / 2 + (w / 8) * (i + 0.5) + (i - 3.5) * 3} -16`} stroke="#cfcadb" strokeWidth={6} fill="none" />)}
+    {top > 100 && <g>{[...Array(9)].map((_, i) => { const x = -w / 2 + (w / 9) * (i + 0.5), y = -top + 92 + (i % 2) * 6; return <g key={i}><path d={`M${x - w / 18} ${y - 22}Q${x} ${y + 26} ${x + w / 18} ${y - 22}`} fill="none" stroke="#a9cf9a" strokeWidth={6} /><path d={`M${x - 24} ${y + 2}q-20 -4 -24 -20q22 0 24 20M${x + 24} ${y + 2}q20 -4 24 -20q-22 0 -24 20`} fill="#a9cf9a" stroke="none" /><Rose t={0} x={x} y={y + 2} r={17} c={i % 2 ? 'rosey' : 'rosec'} /></g>; })}<path d={`M${-w / 2 - 6} -46${[...Array(9)].map((_, i) => `Q${-w / 2 - 6 + ((w + 12) / 9) * (i + 0.5)} ${i % 2 ? -34 : -58} ${-w / 2 - 6 + ((w + 12) / 9) * (i + 1)} -46`).join('')}`} fill="none" stroke="#f3a596" strokeWidth={6} /></g>}
     <ellipse cy={-top} rx={w / 2 + 4} ry={34} fill="#ffffff" stroke={INK} strokeWidth={6} />
     <ellipse cy={-top + 1} rx={w / 2 - 22} ry={25} fill="none" stroke="#f3a596" strokeWidth={5} />
   </g>
@@ -491,11 +495,11 @@ export const Suitcase: React.FC<It> = (q) => (
   <g transform={put(q)} {...J} stroke={INK} strokeWidth={5}><path d="M-12 -20V-30H12V-20" fill="none" strokeWidth={6} /><rect x={-28} y={-20} width={56} height={40} rx={7} fill="url(#wood)" /><path d="M-14 -20V20M14 -20V20" stroke="#f2d9a6" strokeWidth={5} /></g>
 );
 /** a ribbon of smell that curls up from 0,0 */
-export const Smell: React.FC<{t: number; x: number; y: number; h: number; p: number; seed?: number; w?: number}> = ({t, x, y, h, p, seed = 0, w = 30}) => {
+export const Smell: React.FC<{t: number; x: number; y: number; h: number; p: number; seed?: number; w?: number; o?: number}> = ({t, x, y, h, p, seed = 0, w = 30, o = 0.82}) => {
   if (p <= 0.02) return null;
   const pt = (q: number, d: number) => { const b = Math.sin(q * 7 - t * 2.4 + seed * 3) * 34 * (0.3 + q), wd = w * Math.sin(Math.PI * (0.08 + q * 0.92)) * 0.5; return `${(b + d * wd).toFixed(1)} ${(-q * h * p).toFixed(1)}`; };
   const n = 14, l = [...Array(n + 1)].map((_, i) => pt(i / n, -1)), r = [...Array(n + 1)].map((_, i) => pt(1 - i / n, 1));
-  return <g transform={`translate(${x} ${y})`} opacity={0.82}><path d={`M${l.join('L')}L${r.join('L')}Z`} fill="#b9d64f" stroke="#6f8f2a" strokeWidth={5} strokeLinejoin="round" /><path d={`M${[...Array(n)].map((_, i) => pt(i / n + 0.02, -0.35)).join('L')}`} fill="none" stroke="#e9f7a6" strokeWidth={5} strokeLinecap="round" /></g>;
+  return <g transform={`translate(${x} ${y})`} opacity={o}><path d={`M${l.join('L')}L${r.join('L')}Z`} fill="#b9d64f" stroke="#6f8f2a" strokeWidth={5} strokeLinejoin="round" /><path d={`M${[...Array(n)].map((_, i) => pt(i / n + 0.02, -0.35)).join('L')}`} fill="none" stroke="#e9f7a6" strokeWidth={5} strokeLinecap="round" /></g>;
 };
 /** a puff of pale dust or water drops where something lands */
 export const Burst: React.FC<{t: number; a: number; x: number; y: number; r?: number; c?: string; n?: number; d?: number; drop?: boolean}> = ({t, a, x, y, r = 90, c = '#fff7dc', n = 9, d = 0.5, drop}) => {
@@ -524,10 +528,15 @@ export const Clock: React.FC<{t: number; x: number; y: number; r?: number; h: nu
   </g>
 );
 /** a brass lantern exactly over the painted one, so that it can swing. x = 325 or 1593 on the terrace */
-export const Lantern: React.FC<{x: number; a: number}> = ({x, a}) => (
+export const Lantern: React.FC<{x: number; a: number; b?: number}> = ({x, a, b = 0}) => (
+  <g>
+    <linearGradient id="lpv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".1" stopColor="#fff" /><stop offset=".94" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+    <mask id={`lp${x}`} maskUnits="userSpaceOnUse" x={x - 60} y={176} width={120} height={240}><rect x={x - 50} y={182} width={100} height={226} rx={26} fill="url(#lpv)" /></mask>
+    <g mask={`url(#lp${x})`}>{b < 1 && <Pic id="terrace" x={-96 + (x < 900 ? 94 : -94)} y={-54} w={2112} />}{b > 0 && <Pic id="terrace_blur" x={-96 + (x < 900 ? 94 : -94)} y={-54} w={2112} op={b} />}</g>
   <g transform={`translate(${x} 166) rotate(${a}) scale(1.12)`} {...J} stroke={INK} strokeWidth={4.5}>
     <path d="M0 0V84" strokeWidth={9} /><path d="M0 0V84" stroke="#efc05a" strokeWidth={5} strokeDasharray="9 4" />
     <path d="M-34 104L0 76L34 104Z" fill="url(#gold)" /><circle cy={74} r={8} fill="url(#gold)" /><path d="M-32 106H32L22 178H-22Z" fill="#fff4c4" /><path d="M-11 106L-8 178M11 106L8 178" strokeWidth={4} /><rect x={-38} y={98} width={76} height={11} rx={5} fill="url(#gold)" /><path d="M-26 176H26L14 194H-14Z" fill="url(#gold)" /><circle cy={200} r={6} fill="url(#gold)" /><circle cy={142} r={11} fill="#ffd45a" stroke="none" />
+  </g>
   </g>
 );
 export const Gong: React.FC<{t: number; x: number; y: number; hit: number}> = ({t, x, y, hit}) => {
@@ -602,14 +611,14 @@ export const Bicycle: React.FC<{t: number; x: number; y: number; s?: number; rol
       <circle cx={-22} cy={-92} r={26} fill="url(#gold)" stroke={INK} strokeWidth={5} /><g transform={`rotate(${roll} -22 -92)`}><path d="M-22 -92L-22 -44M-22 -92L-22 -140" stroke={INK} strokeWidth={9} /><path d="M-40 -42H-4M-40 -142H-4" stroke={INK} strokeWidth={13} /></g>
       {/* the handlebar: this was the tin */}
       <g><path d="M98 -276V-318Q100 -336 126 -336H158Q184 -336 182 -308Q178 -288 156 -290" fill="none" stroke={INK} strokeWidth={30} /><path d="M98 -276V-318Q100 -336 126 -336H158Q184 -336 182 -308Q178 -288 156 -290" fill="none" stroke="#dfe8ef" strokeWidth={19} /><path d="M94 -286V-318Q98 -342 126 -341H156" fill="none" stroke="#fff" strokeWidth={6} /><path d="M160 -290H142" stroke="#e8695a" strokeWidth={22} />
-        <path d="M90 -276V-262H108V-276Z" fill="#e8695a" stroke={INK} strokeWidth={4} /></g>
+        <rect x={74} y={-322} width={46} height={44} rx={9} fill="#e8695a" stroke={INK} strokeWidth={5} />{[88, 106].map((e) => <g key={e} transform={`translate(${e} -304) scale(1 ${1 - blink(t, 0.7)})`}><circle r={8} fill="#fff" stroke={INK} strokeWidth={2.5} /><circle cx={1.5} r={4.5} fill="#2a1a2e" /></g>)}<path d="M88 -291Q97 -282 106 -291" fill="none" stroke={INK} strokeWidth={4} /></g>
       <g transform={`translate(112 -358) rotate(${ringing * Math.sin(t * 60) * 14})`} stroke={INK} strokeWidth={5}><path d="M-24 6C-24 -26 24 -26 24 6Z" fill="url(#gold)" /><rect x={-28} y={3} width={56} height={9} rx={4} fill="url(#gold)" /><circle cy={-20} r={5} fill="#fff" /></g>
       {bar > 0 && <><Glint x={170} y={-336} r={60 * bar} /><Glint x={100} y={-300} r={34 * bar} /></>}
     </g>
   );
 };
 /** the friendly machine that stands over the belt: things go in on the left and come out new on the right */
-export const Machine: React.FC<{t: number; x: number; y: number; work?: number; mood?: 'ok' | 'choke'; s?: number}> = ({t, x, y, work = 0, mood = 'ok', s = 1}) => {
+export const Machine: React.FC<{t: number; x: number; y: number; melt?: number; work?: number; mood?: 'ok' | 'choke'; s?: number}> = ({t, x, y, melt = 0, work = 0, mood = 'ok', s = 1}) => {
   const w = Math.sin(t * 40) * 5 * work, sq = Math.sin(t * 17) * 0.035 * work, bad = mood === 'choke';
   return (
     <g transform={`translate(${x + w} ${y}) scale(${s * (1 - sq)} ${s * (1 + sq)})`} {...J} stroke={INK} strokeWidth={7}>
@@ -619,7 +628,7 @@ export const Machine: React.FC<{t: number; x: number; y: number; work?: number; 
       <rect x={-140} y={-404} width={280} height={150} rx={30} fill="#eaf6fb" />
       {[-62, 62].map((e) => <g key={e} transform={`translate(${e} -336)`}><circle r={34} fill="#fff" strokeWidth={6} />{work > 0.3 && !bad ? <path d="M-16 6Q0 -18 16 6" fill="none" strokeWidth={8} /> : bad ? <path d="M-14 -14L14 14M14 -14L-14 14" strokeWidth={8} /> : <g transform={`scale(1 ${1 - blink(t, 0.9)})`}><circle cx={sn(t, 3) * 8} r={17} fill="#2a1a2e" stroke="none" /><circle cx={sn(t, 3) * 8 - 6} cy={-6} r={6} fill="#fff" stroke="none" /></g>}</g>)}
       <path d={bad ? 'M-30 -274Q0 -296 30 -274' : 'M-34 -286Q0 -262 34 -286'} fill="none" strokeWidth={8} />
-      <g transform="translate(0 -150)"><circle r={64} fill="#8fd0f0" /><g transform={`rotate(${t * (30 + 500 * work)})`}>{[0, 60, 120, 180, 240, 300].map((q) => <path key={q} d="M0 0C10 -20 8 -40 -4 -52C-22 -46 -18 -20 0 0Z" transform={`rotate(${q})`} fill="#fffef5" strokeWidth={3} />)}</g><circle r={64} fill="none" /></g>
+      <g transform="translate(0 -150)"><circle r={64} fill={melt > 0 ? '#ffd98a' : '#8fd0f0'} />{melt > 0 && <g><path d={`M${mix(-14, -20, melt)} ${mix(34, 42, melt)}V${mix(-20, -18, melt)}Q${mix(-14, -20, melt)} ${mix(-24, -38, melt)} ${mix(0, 6, melt)} ${mix(-24, -38, melt)}T${mix(14, 34, melt)} ${mix(-20, -14, melt)}`} fill="none" strokeWidth={mix(52, 24, melt)} /><path d={`M${mix(-14, -20, melt)} ${mix(34, 42, melt)}V${mix(-20, -18, melt)}Q${mix(-14, -20, melt)} ${mix(-24, -38, melt)} ${mix(0, 6, melt)} ${mix(-24, -38, melt)}T${mix(14, 34, melt)} ${mix(-20, -14, melt)}`} fill="none" stroke="#dfe8ef" strokeWidth={mix(42, 14, melt)} /></g>}<g opacity={melt > 0 ? 0 : 1} transform={`rotate(${t * (30 + 500 * work)})`}>{[0, 60, 120, 180, 240, 300].map((q) => <path key={q} d="M0 0C10 -20 8 -40 -4 -52C-22 -46 -18 -20 0 0Z" transform={`rotate(${q})`} fill="#fffef5" strokeWidth={3} />)}</g><circle r={64} fill="none" /></g>
       {[-60, 0, 60].map((q, i) => <circle key={q} cx={q} cy={-56} r={13} fill={(Math.floor(t * 6) + i) % 3 === 0 && work > 0.2 ? '#ff7a6a' : '#7fd07a'} strokeWidth={5} />)}
     </g>
   );
