@@ -13,6 +13,8 @@ const BALL = 0.85, // the foil ball, drawn so that the floating cup pushes away 
   LOAD = 72; // how deep the foil boat sits with the captain in it
 /** falls faster and faster, then drifts to rest */
 const sinkY = (t: number, a: number, b: number, y0: number, y1: number) => { const k = cl((t - a) / (b - a)); return mix(y0, y1, k < 0.85 ? (k * k) / 0.81 : 0.892 + 0.108 * eo((k - 0.85) / 0.15)); };
+/** the camera goes down together with the thing that sinks */
+const ride = (t: number, a: number, b: number, y: number, v: ReturnType<typeof fly>) => (t > a && t < b ? {...v, cy: y + sn(t, 5.9, 0.3) * 6} : v);
 /** the mouth opens on every spoken word of the order */
 const talk = (t: number, a: number) => (t < a ? 0 : Math.abs(Math.sin((t - a) * 11)) * cl((a + 1 - t) * 4));
 const Dust: React.FC<{t: number; a: number; x: number; y: number; s?: number}> = ({t, a, x, y, s = 1}) => {
@@ -166,7 +168,7 @@ const S2: S = ({t}) => {
 const Sink: React.FC<{t: number; go: number; off: number; hit: number; thing: React.ReactNode; top: number; hatLag: number; low?: number; old?: React.ReactNode}> = ({t, go, off, hit, thing, top, hatLag, low = 0, old}) => {
   const lip = off + 0.17, x = kf(t, [[go, 560], [off - 0.12, 600], [lip, 905], [lip + 0.2, 960]], lin), deck = WL - 78 - low;
   const wet = lip + 0.12, y = t < lip ? deck : t < wet ? mix(deck, WL + 60, ((t - lip) / 0.12) ** 2) : sinkY(t, wet, hit, WL + 60, FLOOR - low), down = t > wet;
-  const v = knock(fly(t, [[go, 740, 790 - (top - 124) * 1.3, 1.42], [off, 840, 790 - (top - 124) * 1.5, 1.38], [lip, 890, 800 - (top - 124) * 1.4, 1.35], [wet, 960, 920, 1.35], [mix(wet, hit, 0.8), 960, 1660, 1.35], [hit, 960, 1790, 1.4], [hit + 1.2, 960, 1790, 1.55]]), t, hit, 22);
+  const v = knock(ride(t, wet, hit, y - 165, fly(t, [[go, 740, 790 - (top - 124) * 1.3, 1.42], [off, 840, 790 - (top - 124) * 1.5, 1.38], [lip, 890, 800 - (top - 124) * 1.4, 1.35], [wet, 960, 855, 1.35], [hit, 960, 1790, 1.4], [hit + 1.2, 960, 1790, 1.55]])), t, hit, 22);
   const hatY = hatLag > 0.3 ? kf(t, [[wet, y - top - 250], [wet + 0.15, WL + 20], [hit + hatLag, FLOOR - low - top - 236]], lin) : 0, hatNow = hatLag > 0.3 && t > wet && t < hit + hatLag;
   return (
     <g>
@@ -484,7 +486,7 @@ const S9: S = ({t}) => {
   const inn = wd(9, 'comes'), wat = wd(9, 'water'), full = wd(9, 'full'), not = wd(9, 'not'), more = wd(9, 'more'), go = wd(9, 'Full', 2), glub = wd(9, 'Glub'), X = 860, off = more - 0.02, hit = glub - 0.42;
   const fill = kf(t, [[inn, 0], [wat, 0.16], [wd(9, 'boat'), 0.45], [wd(9, 'is'), 0.82], [not + 0.2, 1]], lin), sunk = t > off;
   const y = sunk ? sinkY(t, off, hit, WL + 168, FLOOR - 4) : WL + mix(mix(138, 148, pr(t, inn - 0.35, inn)), 168, fill) + sn(t, 1.4) * 2, tilt = sunk ? mix(-3, -15, pr(t, off, hit)) : -2 - 7 * pr(t, inn - 0.35, inn) * (1 - fill) + sn(t, 1.7) * 0.8;
-  const v = knock(fly(t, [[82.7, X, 900, 1.5], [wat, X - 20, 920, 1.62], [not, X, 920, 1.62], [off, X, 940, 1.5], [mix(off, hit, 0.85), X, 1660, 1.35], [hit, X + 90, 1770, 1.26], [91.4, X + 90, 1770, 1.34]]), t, hit, 22);
+  const v = knock(ride(t, off, hit, y - 180, fly(t, [[82.7, X, 900, 1.5], [wat, X - 20, 920, 1.62], [not, X, 920, 1.62], [off, X, 948, 1.5], [hit, X + 90, 1771, 1.26], [91.4, X + 90, 1771, 1.34]])), t, hit, 22);
   const pour = cl((t - inn + 0.12) * 5) * (1 - pr(t, not, not + 0.3)), bail = t > wd(9, 'And') && t < not + 0.1, bk = bail ? Math.sin((t - 85) * 12) : 0;
   // the captain, the frog and the hat get off at the bottom
   const o = pr(t, hit - 0.15, hit + 0.2, eo), zx = mix(X - 92, 700, o), fx = mix(X + 104, 990, o), hl = glub + 0.02;
