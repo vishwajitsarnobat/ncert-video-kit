@@ -1,0 +1,52 @@
+{
+ "title": "Who Is Turning the Giant Wheel?",
+ "chapter": "5-eeev1-07",
+ "topic": "Sources of energy, and following energy back to where it comes from",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4.5,
+ "concepts": [
+  "Energy makes things move, light up, make sounds and get hot or cold",
+  "Electricity carries energy to a machine, but it has to be made from a source such as wind, sunlight or coal",
+  "Following the energy back from many everyday things leads to the Sun"
+ ],
+ "mustSay": [
+  "energy",
+  "electricity",
+  "source of energy",
+  "solar panels",
+  "windmill",
+  "clean energy",
+  "food"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.8,
+  "6": 0.8,
+  "11": 2.2,
+  "14": 0.7
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, funny animated detective story with a crab inspector at an Indian seaside fair, no vocals, 108 BPM, D minor turning to D major. Pizzicato strings, clarinet, upright bass, wood blocks for crab steps, a small fairground organ. Sly sideways detective theme; bouncing and curious; the tune winds down like a stopping machine, then a hush; wakes up warm and sunny; thoughtful, a ticking pause; proud and confident; a golden sunset ending with one last sly note.",
+  "dips": [
+   {
+    "from": "6:nobody",
+    "to": "7:end",
+    "level": 0.35
+   },
+   {
+    "from": "11:where",
+    "to": "12:start",
+    "level": 0.4
+   },
+   {
+    "from": "14:look",
+    "to": "14:innocent",
+    "level": 0.4
+   }
+  ]
+ }
+}
