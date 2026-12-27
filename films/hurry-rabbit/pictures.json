@@ -1,0 +1,41 @@
+{
+ "palette": "crisp white, clear sky blue, sunny yellow, fresh leaf green, bright carrot orange, polished brass, slate grey-blue floor, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "TOP ROW: figures 1 to 5. BOTTOM ROW: figures 6 to 9. The rows are well apart and no figure touches another. Figures 1 to 7 are the same Indian girl of eight in all seven drawings, identical in size, face shape, hair and clothes: a small child with a big round head, narrow shoulders and short legs, warm medium-brown skin, glossy black hair with a centre parting in TWO short plaits tied with small orange ribbons, a sunny-yellow short-sleeved shirt, sky-blue dungarees with brass buttons, white sneakers. Figures 8 and 9 are the same Indian grandfather of about seventy, identical in size, face, hair and clothes: one and a half times as tall as the girl, slim and cheerful, warm brown skin, neat white hair and a short tidy white beard along the jaw only, with no moustache; like everybody else he has NO eyebrows, NO nose, NO mouth and NO wrinkles, only smooth blank skin above the beard, a leaf-green waistcoat with brass buttons over a long cream kurta, cream trousers, brown leather shoes. Nothing on anybody is magenta, pink, coral or purple. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes.",
+   "items": [
+    {"name": "no", "draw": "the girl STANDING, body and head turned three-quarters to the viewer's right, firmly saying no: one arm stretched forward to the right at chest height with the palm flat and upright, the other hand on her hip"},
+    {"name": "brush", "draw": "the girl STANDING, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right at chest height holding a paint brush with a wooden handle and a tip wet with orange paint, the other arm relaxed at her side"},
+    {"name": "down", "draw": "the girl STANDING, body and head turned three-quarters to the viewer's right, bending forward a little, pleased, one arm pointing down to the right with one finger at something at the height of her waist, the other hand on her knee"},
+    {"name": "ohno", "draw": "the girl STANDING, facing the viewer, dismayed, both hands on top of her own head, elbows out to the sides, the whole face free"},
+    {"name": "wonder", "draw": "the girl STANDING, facing the viewer, asking the viewer a question: one hand held out to the side at waist height with the open palm up, the other hand with one finger touching her own chin without covering the face, head tipped a little to one side"},
+    {"name": "plate", "draw": "the girl STANDING, facing the viewer, proud, holding one very big plain round white plate flat in front of her waist with both hands, one hand at each side of the plate, the plate completely EMPTY"},
+    {"name": "cheer", "draw": "the girl STANDING, facing the viewer, cheering, both arms thrown up and apart with open hands"},
+    {"name": "hang", "draw": "the grandfather STANDING, body and head turned three-quarters to the viewer's right, both arms raised forward to the right to just above head height, the two hands close together as if hanging a picture on a hook on a wall, the hands EMPTY, the arms not covering the face"},
+    {"name": "granlaugh", "draw": "the grandfather STANDING, facing the viewer, laughing heartily, one hand on his stomach, the other arm relaxed at his side, shoulders raised"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one tall elegant white-iron-and-glass garden house on a green hill above tea gardens. No animals, no clock, no calendar, no signs, no labels and no writing anywhere.",
+   "items": [
+    {"name": "hill", "inset": 0.03, "blur": 9, "draw": "the glass garden house seen from outside, standing whole and gleaming on top of a rounded green hill in the middle of the picture, neat curving rows of tea bushes on the slopes all round, blue hills far behind, a huge clear pale blue sky with a few small clouds filling the upper half, EMPTY sky on both sides of the house"},
+    {"name": "inside", "inset": 0.03, "blur": 9, "draw": "inside the glass garden house, seen exactly straight on: tall arched windows with blue sky and tea hills behind, hanging baskets with ferns and orange flowers and brass taps only at the far left and far right; across the whole lower part, from edge to edge, one long raised garden bed with a smooth white-painted wooden front and a level strip of dark brown bare soil on top, completely EMPTY with no plants in it; the wide middle above the soil is open and airy"},
+    {"name": "wall", "inset": 0.03, "blur": 9, "draw": "a cosy corner inside the same glass garden house, seen exactly straight on: a large smooth plain pale cream wall fills the whole middle, completely EMPTY except for one small brass hook in the upper centre; a tall arched window with sunlight at the far left; a narrow wooden table with a watering can and flower pots at the far right; a level slate floor fills the bottom fifth from edge to edge"},
+    {"name": "bed", "inset": 0.03, "blur": 9, "draw": "the raised garden bed very close up at the eye level of a rabbit: level dark brown crumbly bare soil fills the whole bottom quarter from edge to edge, completely EMPTY; a few leafy lettuces only at the far left and far right edges; behind it the tall arched windows of the glass house soft and far away with bright pale blue sky; the whole middle open and EMPTY"}
+   ]
+  }
+ ]
+}
