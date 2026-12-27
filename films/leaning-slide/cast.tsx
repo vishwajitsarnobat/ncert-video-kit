@@ -416,8 +416,8 @@ export const Snail: React.FC<{t: number; x: number; y: number; s?: number; v?: n
   </g>
 );
 export const Duck: React.FC<{t: number; x: number; y: number; s?: number; a?: number; flip?: boolean}> = ({x, y, s = 1, a = 0, flip}) => (
-  <g transform={`translate(${x} ${y}) rotate(${a}) scale(${flip ? -s : s} ${s})`} stroke={INK} strokeWidth={3.8} strokeLinejoin="round">
-    <path d="M-34 -14Q-46 -34 -30 -30Q-14 -24 0 -28Q34 -26 30 -8Q26 4 -4 4Q-28 4 -34 -14Z" fill="url(#cP1)" /><path d="M-14 -14Q2 -24 12 -10Q2 0 -14 -14Z" fill="#ffd96a" strokeWidth={3} /><circle cx={20} cy={-40} r={17} fill="url(#cP1)" /><path d="M34 -42Q50 -42 50 -35Q42 -30 32 -33Z" fill="#f2654e" strokeWidth={3} /><circle cx={24} cy={-44} r={4} fill={INK} stroke="none" /><circle cx={25.5} cy={-45.5} r={1.4} fill="#fff" stroke="none" />
+  <g transform={`translate(${x} ${y}) rotate(${a}) scale(${flip ? -s : s} ${s})`} stroke={INK} strokeWidth={s > 3 ? 1.7 : 3.8} strokeLinejoin="round">
+    <path d="M-34 -14Q-46 -34 -30 -30Q-14 -24 0 -28Q34 -26 30 -8Q26 4 -4 4Q-28 4 -34 -14Z" fill="url(#cP1)" /><path d="M-14 -14Q2 -24 12 -10Q2 0 -14 -14Z" fill="#ffd96a" strokeWidth={s > 3 ? 1.4 : 3} /><circle cx={20} cy={-40} r={17} fill="url(#cP1)" /><path d="M34 -42Q50 -42 50 -35Q42 -30 32 -33Z" fill="#f2654e" strokeWidth={s > 3 ? 1.4 : 3} /><circle cx={24} cy={-44} r={4} fill={INK} stroke="none" /><circle cx={25.5} cy={-45.5} r={1.4} fill="#fff" stroke="none" />
   </g>
 );
 export const Leaf: React.FC<{x: number; y: number; s?: number; a?: number}> = ({x, y, s = 1, a = 0}) => (

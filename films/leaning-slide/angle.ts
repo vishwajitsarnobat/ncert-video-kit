@@ -6,6 +6,7 @@ export const M = 100; // one metre
 export const PIECE = 3 * M; // one piece of the slide
 export const FAN = 162; // the golden fan is always this big
 const lin = (x: number) => x;
+const soft = (x: number) => (x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x));
 export const cutOf = (line: number) => L(line) - 0.32; // the moment a scene starts
 
 /** the angle of the slide in degrees, measured from the ground on the right of the hinge, anticlockwise */
@@ -14,9 +15,9 @@ export const TH = (t: number) => {
   if (t < cutOf(5)) return kf(t, [[wd(4, 'twice', 2) - 0.1, 30], [wd(4, 'Sixty'), 60]], eio);
   if (t < cutOf(6)) return 60;
   if (t < wd(7, 'Stop')) return kf(t, [[wd(6, 'Up'), 30], [wd(6, 'Less'), 40], [wd(6, 'acute'), 68], [wd(7, 'Ninety'), 90]], lin);
-  if (t < cutOf(12)) return kf(t, [[wd(7, 'Stop') + 0.05, 90], [wd(7, 'twenty'), 120]], eio);
+  if (t < cutOf(12)) return kf(t, [[wd(7, 'Stop') + 0.05, 90], [wd(7, 'twenty'), 120]], soft);
   if (t < cutOf(16)) return kf(t, [[wd(12, 'turns'), 120], [wd(12, 'thirty'), 30]], eio);
-  return kf(t, [[wd(16, 'somebody') + 0.2, 30], [wd(16, 'Ninety'), 90], [wd(16, 'twenty'), 120]], lin);
+  return kf(t, [[wd(16, 'somebody') + 0.2, 30], [wd(16, 'Ninety'), 90], [wd(16, 'Ninety') + 0.35, 90], [wd(16, 'twenty'), 120]], lin);
 };
 /** the pieces of the slide: how far each one has clicked into place, 0..1. The wheel never turns while a piece is moving. */
 export const PIECES = (t: number): number[] => {
