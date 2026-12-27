@@ -1,7 +1,7 @@
 // "Who Sewed This Leaf?"  One scene per line of script.txt.
 import React from 'react';
-import {Glow, L, LE, Motes, Pic, Point, Rays, Spark, Sparks, Txt, back, cl, ei, eio, eo, fly, kf, knock, mix, pr, rnd, sn, wd, type P, type Scene} from '@kit';
-import {Pop} from './text';
+import {Glow, L, LE, Motes, Pic, Rays, Spark, Sparks, back, cl, ei, eio, eo, fly, kf, knock, mix, pr, rnd, sn, wd, type P, type Scene} from '@kit';
+import {Point, Ribbon, Txt} from './text';
 import {
   Bat, Bird, Bough, CutFlower, DressTag, GH, Grub, INK, Inside, Iris, Kid, LEAFINK, Leaf, Leopard, Lunch, NST, Owl, PX, PY, Paint, Plant, Rail, SS, edge, SX, SY, Samosa, Set, Sewn, Shears, Squirrel, Stitch, Tara, Word,
   bump, fluff, lin, popIn, seam, spot,
@@ -503,7 +503,7 @@ const S10: React.FC<T> = ({t}) => {
           <Bird t={t} kind="tailor" x={flying ? bx : PERCH[0]} y={flying ? by : PERCH[1]} s={0.5} fly={flying ? 1 : 0} a={flying ? 8 : mix(0, 46, feed)} nod={mix(0, 30, feed)} carry={t < din + 0.62 ? 'insect' : null} tail={flying ? 0 : 12 * bump(t, land, land + 0.4)} />
         </Set>
       )}
-      <Pop t={t} a={name} b={sew + 0.15} x={960} y={112} s={124} c="#ffe08a">TAILORBIRD</Pop>
+      <Ribbon t={t} a={name} b={sew + 0.15} x={960} y={125} s={100} c="#2f8f6b">TAILORBIRD</Ribbon>
       <Iris id="i10" x={960} y={480} p={p} c="#fff6d8">
         <Set id="garden" v={w} blur={1}>
           <rect x={-100} y={-60} width={2120} height={1200} fill="#fffbe6" opacity={0.3} />

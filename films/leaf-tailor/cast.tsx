@@ -2,7 +2,8 @@
 // every animal are drawn here, in the paintings' own manner: brown outline, light from the upper left, crisp shade.
 import React from 'react';
 import {PaintedFace, type Head} from './faces';
-import {Glow, Pic, Txt, back, blink, cl, eio, fontFamily, hOf, mix, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
+import {Glow, Pic, back, blink, cl, eio, hOf, mix, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
+import {K, Txt, fontFamily} from './text';
 
 export const INK = '#43291c', NAVY = '#17324d', LEAFINK = '#2f5226';
 export const popIn = (t: number, a: number, d = 0.35) => (t < a ? 0 : pr(t, a, a + d, back));
@@ -844,5 +845,5 @@ export const CutFlower: React.FC<{t: number; x: number; y: number; s?: number; s
   </g>
 );
 export const Word: React.FC<{x: number; y: number; s: number; c: string; children: string; k?: number}> = ({x, y, s, c, children, k = 1}) => (
-  <text x={x} y={y} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={s * k} fill={c} stroke="#fffdf7" strokeWidth={s * 0.22} strokeLinejoin="round" paintOrder="stroke">{children}</text>
+  <text x={x} y={y} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={(s * k) * K} fill={c} stroke="#fffdf7" strokeWidth={s * 0.22} strokeLinejoin="round" paintOrder="stroke">{children}</text>
 );
