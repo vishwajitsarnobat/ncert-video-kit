@@ -526,9 +526,11 @@ const Notebook: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => <g 
 const S11: React.FC<T> = ({t}) => {
   const made = wd(11, 'made'), nw = wd(11, 'new'), tin = wd(11, 'An') - 0.2, can = wd(11, 'can'), part = wd(11, 'part'), bike = wd(11, 'bicycle') - 0.05, that = wd(11, 'That') - 0.05, rec = wd(11, 'called') - 0.42;
   const speed = 215, off = (t - L(11)) * speed;
-  const v0 = fly(t, [[L(11) - 0.4, 800, 600, 1.3], [made, 900, 610, 1.22], [nw + 0.4, 1080, 610, 1.25], [tin, 1060, 620, 1.25]], 0.4), v1 = fly(t, [[tin, 333, 712, 2.26], [can - 0.25, 335, 712, 2.26], [can + 0.35, 720, 620, 1.4], [part, 800, 610, 1.36], [bike, 1080, 600, 1.25], [bike + 0.5, 1400, 600, 1.55], [that - 0.1, 1410, 600, 1.6], [that + 0.35, 1070, 720, 1.38], [LE(11) + 0.8, 1070, 735, 1.42]], 0.4);
+  const v0 = fly(t, [[L(11) - 0.4, 800, 600, 1.3], [made, 900, 610, 1.22], [nw + 0.4, 1080, 610, 1.25], [tin, 1060, 620, 1.25]], 0.4), v1 = fly(t, [[tin, 333, 712, 2.26], [can - 0.25, 335, 712, 2.26], [can + 0.35, 720, 620, 1.4], [part, 800, 610, 1.36], [bike, 1080, 600, 1.25], [bike + 0.5, 1400, 600, 1.55], [that - 0.1, 1410, 600, 1.6], [that + 0.35, 1070, 720, 1.38], [LE(11) + 0.8, 1070, 735, 1.42], [LE(11) + 2.3, 1070, 738, 1.44]], 0.4);
   const v = knock(t < tin ? v0 : v1, t, bike, 14), inn = part - 0.05; // the tin rides in at `inn`
-  const cx = MX - 150 - (inn - t) * speed, work = t < tin ? pr(t, made - 0.3, made) * (1 - pr(t, nw + 0.3, nw + 0.5)) * 0.8 : pr(t, inn, inn + 0.1) * (1 - pr(t, bike, bike + 0.15));
+  // the word is painted: the bicycle ducks, jumps for joy on its back wheel, rings, and lands with a bounce; then all is calm, so the word can be read
+  const h = LE(11) + 0.35, land = h + 0.5, hop = t > h && t < land ? Math.sin(((t - h) / 0.5) * Math.PI) : 0, duck = 0.1 * bump(t, h - 0.25, h + 0.05) + (t > land ? 0.1 * Math.exp(-(t - land) * 7) * Math.cos((t - land) * 22) : 0);
+  const cx = MX - 150 - (inn - t) * speed, work = t < tin ? pr(t, made - 0.3, made) * (1 - pr(t, nw + 0.3, nw + 0.5)) * 0.8 : Math.max(pr(t, inn, inn + 0.1) * (1 - pr(t, bike, bike + 0.15)), 0.5 * bump(t, land - 0.02, land + 0.4));
   const bx = mix(MX + 60, 1440, pr(t, bike - 0.05, bike + 0.55, eo)), rolled = ((bx - MX) / 70) * 57, pw = pr(t, rec, rec + 0.62, lin), sz = fit('recycling', 104, 440), rx = mix(728, 1200, pw);
   return (
     <g>
@@ -537,7 +539,7 @@ const S11: React.FC<T> = ({t}) => {
         {t < tin && [[Paper, 0], [Bottle, 0.62], [Jar, 1.24], [Can, 1.86], [Paper, 2.48]].map(([K, d]: any, i) => { const x = 330 + off - d * speed + 160; return x > MX - 120 || x < -150 ? null : <K key={i} x={x} y={BELT - 62 - (i === 0 || i === 4 ? -12 : 0)} s={0.92} a={sn(t, 0.7, i * 0.3) * 3} />; })}
         {t < tin && ([[Notebook, nw - 0.35], [Jar, nw + 0.15]] as any).map(([K, a]: any, i: number) => t < a ? null : <g key={i}><K x={MX + 120 + (t - a) * speed * 1.35} y={BELT - 62 - 90 * bump(t, a, a + 0.35)} s={0.95 * popIn(t, a)} /><Glint x={MX + 160 + (t - a) * speed * 1.35} y={BELT - 130} r={34 * bump(t, a + 0.1, a + 0.7)} /></g>)}
         {t >= tin && t < bike + 0.02 && cx < MX - 100 && <g transform={`translate(${cx} ${BELT - 78 - Math.abs(Math.sin(t * 8)) * 9})`}><Can t={t} s={1.25 - 0.45 * pr(t, inn - 0.1, inn + 0.1)} face={t > can ? 'hope' : 'worry'} lx={t > can ? 1 : -0.2} a={Math.sin(t * 8) * 5} /></g>}
-        {t > bike - 0.06 && <Bicycle t={t} x={bx} y={BELT + 12} s={1.02 * popIn(t, bike - 0.06, 0.3)} roll={rolled} bar={bump(t, bike + 0.45, bike + 1.2)} ringing={t > bike + 0.5 && t < bike + 1.1 ? 1 : 0} />}
+        {t > bike - 0.06 && <Bicycle t={t} x={bx} y={BELT + 12} s={1.02 * popIn(t, bike - 0.06, 0.3)} roll={rolled} bar={bump(t, bike + 0.45, bike + 1.2)} ringing={(t > bike + 0.5 && t < bike + 1.1) || (t > h && t < h + 0.75) ? 1 : 0} hop={hop} duck={duck} />}
         <Machine t={t} x={MX} y={BELT + 16} work={work} melt={t > inn && t < bike + 0.1 ? 0.001 + pr(t, inn + 0.1, bike - 0.1) : 0} />
         <Burst t={t} a={bike - 0.02} x={MX + 230} y={BELT - 140} r={200} c="#fff" n={13} />
         {t > inn && t < bike && [0, 1, 2].map((i) => <Glint key={i} x={MX - 110 + i * 105} y={BELT - 600 - ((t * 200 + i * 40) % 90)} r={24} c="#fff" />)}

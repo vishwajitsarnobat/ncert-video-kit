@@ -19,3 +19,7 @@ ok((scenes.match(/, f, th: 999\}/g) || []).length === 4, 'the thumb is folded in
 ok(/w\[0\] - 0\.08 \? null : t < w\[1\] - 0\.08 \? THREE : t < w\[2\] - 0\.08 \? TWO : ONE/.test(scenes), 'the order of the hands is 3, 2, 1');
 const hours = [...scenes.matchAll(/<Clock [^>]*? h=\{([\d.]+)\}/g)].map((m) => +m[1]);
 ok(hours.length === 2 && hours[0] === 5 && hours[1] > hours[0] && hours[1] < 6, `the clock shows ${hours.join(' and then ')}: always before six`);
+// the key word must stay whole long enough for a child to read it twice
+const lines = JSON.parse(read('data/timing.json')).lines, roll = scenes.match(/rec = wd\(11, 'called'\) - ([\d.]+);/), paint = scenes.match(/pr\(t, rec, rec \+ ([\d.]+), lin\)/);
+const whole = lines[12].a - 0.32 - (at(11, 'called') - +roll[1] + +paint[1]);
+ok(whole >= 2.5, `the whole word "recycling" stays for ${whole.toFixed(2)} s before the scene changes`);

@@ -600,12 +600,13 @@ export const Beetle: React.FC<{t: number; x: number; y: number; s?: number; flip
 );
 
 /* ==== THE BICYCLE ==== points right; 0,0 = the ground between the wheels; about 330 high. bar = how the tin's part shines */
-export const Bicycle: React.FC<{t: number; x: number; y: number; s?: number; roll?: number; bar?: number; ringing?: number}> = ({t, x, y, s = 1, roll = 0, bar = 0, ringing = 0}) => {
+export const Bicycle: React.FC<{t: number; x: number; y: number; s?: number; roll?: number; bar?: number; ringing?: number; hop?: number; duck?: number}> = ({t, x, y, s = 1, roll = 0, bar = 0, ringing = 0, hop = 0, duck = 0}) => {
   const wheel = (cx: number) => <g transform={`translate(${cx} -92)`}><circle r={88} fill="none" stroke={INK} strokeWidth={20} /><circle r={79} fill="none" stroke="#e8e4ee" strokeWidth={6} /><g transform={`rotate(${roll})`} stroke="#93a5b5" strokeWidth={3}>{[...Array(10)].map((_, i) => <path key={i} d="M0 0V-78" transform={`rotate(${i * 36})`} />)}</g><circle r={12} fill="url(#steel)" stroke={INK} strokeWidth={5} /></g>;
   const tube = 'M-150 -92L-70 -236L104 -236L-22 -92ZM-22 -92L-78 -254M104 -236L128 -92M104 -236L98 -274';
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} {...J}>
-      <ellipse cx={0} cy={2} rx={240} ry={14} fill="#5b4a6b" opacity={0.25} />
+      <ellipse cx={0} cy={2} rx={240 - 50 * hop} ry={14 - 3 * hop} fill="#5b4a6b" opacity={0.25} />
+      <g transform={`translate(0 ${-46 * hop}) rotate(${-13 * hop} -150 -4) scale(${1 + duck * 0.5} ${1 - duck})`}>
       {wheel(-150)}{wheel(128)}
       <g fill="none"><path d={tube} stroke={INK} strokeWidth={27} /><path d={tube} stroke="#f2675a" strokeWidth={17} /><path d="M-146 -98L-70 -232M-60 -240H92" stroke="#ffc1b4" strokeWidth={5} /></g>
       <path d="M-116 -262Q-76 -280 -38 -260Q-60 -244 -78 -246Q-104 -246 -116 -262Z" fill="#7a4a2a" stroke={INK} strokeWidth={6} />
@@ -615,6 +616,7 @@ export const Bicycle: React.FC<{t: number; x: number; y: number; s?: number; rol
         <rect x={74} y={-322} width={46} height={44} rx={9} fill="#e8695a" stroke={INK} strokeWidth={5} />{[88, 106].map((e) => <g key={e} transform={`translate(${e} -304) scale(1 ${1 - blink(t, 0.7)})`}><circle r={8} fill="#fff" stroke={INK} strokeWidth={2.5} /><circle cx={1.5} r={4.5} fill="#2a1a2e" /></g>)}<path d="M88 -291Q97 -282 106 -291" fill="none" stroke={INK} strokeWidth={4} /></g>
       <g transform={`translate(112 -358) rotate(${ringing * Math.sin(t * 60) * 14})`} stroke={INK} strokeWidth={5}><path d="M-24 6C-24 -26 24 -26 24 6Z" fill="url(#gold)" /><rect x={-28} y={3} width={56} height={9} rx={4} fill="url(#gold)" /><circle cy={-20} r={5} fill="#fff" /></g>
       {bar > 0 && <><Glint x={170} y={-336} r={60 * bar} /><Glint x={100} y={-300} r={34 * bar} /></>}
+      </g>
     </g>
   );
 };
