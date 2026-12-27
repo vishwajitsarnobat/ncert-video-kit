@@ -21,8 +21,8 @@ export const Smoke: React.FC<{t: number; x: number; y: number; k?: number; s?: n
 );
 
 export const Ship: React.FC<{
-  t: number; x: number; y: number; s?: number; a?: number; wheel?: number; smoke?: number; go?: number; face?: React.ReactNode; deck?: React.ReactNode; roof?: React.ReactNode; mast?: React.ReactNode; bare?: boolean; glow?: number; front?: React.ReactNode; tall?: number; behind?: React.ReactNode;
-}> = ({t, x, y, s = 1, a = 0, wheel = 0, smoke = 0, go = 0, face, deck, roof, mast, bare, glow = 0, front, tall = 430, behind}) => {
+  t: number; x: number; y: number; s?: number; a?: number; wheel?: number; smoke?: number; go?: number; face?: React.ReactNode; deck?: React.ReactNode; roof?: React.ReactNode; mast?: React.ReactNode; bare?: boolean; glow?: number; front?: React.ReactNode; tall?: number; behind?: React.ReactNode; name?: boolean;
+}> = ({t, x, y, s = 1, a = 0, wheel = 0, smoke = 0, go = 0, face, deck, roof, mast, bare, glow = 0, front, tall = 430, behind, name = true}) => {
   const id = useId(), hull = 'M-622 -132L-590 44Q-586 66 -560 66H470Q612 44 706 -196Q600 -140 480 -134Z', win = glow > 0 ? '#ffe9a6' : '#a9dcf0';
   return (
     <g transform={`translate(${x} ${y}) rotate(${a + sn(t, 4.4) * 0.5}) scale(${s})`} {...J}>
@@ -55,7 +55,7 @@ export const Ship: React.FC<{
       <circle cx={72} cy={-38} r={84} fill="url(#brass)" stroke={INK} strokeWidth={7} /><circle cx={72} cy={-38} r={66} fill={bare ? '#e9d8c4' : '#ffe3b0'} stroke={INK} strokeWidth={5} />
       <clipPath id={id + 'w'}><circle cx={72} cy={-38} r={64} /></clipPath><g clipPath={`url(#${id}w)`}>{face && <g transform="translate(72 -38)">{face}</g>}</g>
       {[...Array(8)].map((_, i) => <circle key={i} cx={72 + Math.cos(i * 0.785) * 75} cy={-38 + Math.sin(i * 0.785) * 75} r={4.5} fill={INK} />)}
-      <Txt x={372} y={-24} s={62} c="#17325c">River Queen</Txt>
+      {name && <Txt x={386} y={-22} s={68} c="#17325c">River Queen</Txt>}
       <Wheel x={-330} y={-26} r={150} g={wheel} />
       <path d="M-496 -40A166 166 0 0 1 -164 -40" stroke={INK} strokeWidth={26} fill="none" /><path d="M-496 -40A166 166 0 0 1 -164 -40" stroke="#f0bf4c" strokeWidth={14} fill="none" />
       <Spray t={t} x={-420} y={40} s={1.1} o={go} />

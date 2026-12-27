@@ -25,13 +25,14 @@ export const Lump: React.FC<At & {k?: number}> = ({k = 0, ...q}) => (
 /** a turned piano leg that can bend like a noodle; from 0,0 down `len`, bend sideways */
 export const NoodleLeg: React.FC<At & {t: number; len: number; bend?: number}> = ({t, len, bend = 1, ...q}) => {
   const N = 14, p = (u: number): [number, number] => [Math.sin(u * 5 + t * 13) * 26 * bend * u + u * u * 40, u * len];
-  const w = (u: number) => 21 + 11 * Math.abs(Math.sin(u * 9)) - 5 * u;
-  const pts = [...Array(N + 1)].map((_, i) => ({c: p(i / N), w: w(i / N)}));
-  const d = 'M' + pts.map((o) => `${o.c[0] - o.w} ${o.c[1]}`).join('L') + 'L' + [...pts].reverse().map((o) => `${o.c[0] + o.w} ${o.c[1]}`).join('L') + 'Z', [ex, ey] = p(1);
+  const pts = [...Array(N + 1)].map((_, i) => p(i / N)), line = 'M' + pts.map((o) => o.map((v) => v.toFixed(1)).join(' ')).join('L'), [ex, ey] = p(1);
+  const n = Math.max(1, Math.round(len / 46)), bead = [...Array(n)].map((_, i) => ({c: p((i + 0.5) / n), k: i % 2}));
   return len < 4 ? null : (
     <g transform={T(q)} {...J}>
-      <path d={d} fill="#8a4a2a" stroke={INK} strokeWidth={6} /><path d={'M' + pts.map((o) => `${o.c[0] - o.w * 0.4} ${o.c[1]}`).join('L')} stroke="#d99a68" strokeWidth={7} fill="none" opacity={0.8} />
-      <g transform={`translate(${ex} ${ey + 4})`}><rect x={-22} y={-12} width={44} height={20} rx={6} fill="url(#brass)" stroke={INK} strokeWidth={5} /><circle cy={20} r={17} fill="url(#brassG)" stroke={INK} strokeWidth={5} /><circle cy={20} r={5} fill={INK} /></g>
+      <path d={line} stroke={INK} strokeWidth={42} fill="none" />{bead.map((b, i) => <ellipse key={i} cx={b.c[0]} cy={b.c[1]} rx={b.k ? 35 : 28} ry={b.k ? 19 : 11} fill={INK} />)}
+      <path d={line} stroke="#8a4a2a" strokeWidth={30} fill="none" />{bead.map((b, i) => <ellipse key={i} cx={b.c[0]} cy={b.c[1]} rx={b.k ? 29 : 22} ry={b.k ? 14 : 7} fill={b.k ? '#a45c34' : '#f0bf4c'} />)}
+      <path d={line} stroke="#dba072" strokeWidth={6} fill="none" transform="translate(-9 0)" opacity={0.85} />
+      <g transform={`translate(${ex} ${ey + 4})`}><path d="M-26 -14H26L20 12H-20Z" fill="url(#brass)" stroke={INK} strokeWidth={5} /><circle cy={26} r={19} fill="url(#brassG)" stroke={INK} strokeWidth={6} /><circle cy={26} r={5} fill={INK} /></g>
     </g>
   );
 };
@@ -224,7 +225,7 @@ export const Coaly: React.FC<At & {t: number; wake?: number; talk?: number; parc
     {[-1, 1].map((d) => <ellipse key={d} cx={d * 92} cy={-74} rx={20} ry={12} fill="#f08a8a" opacity={0.75} />)}
     {talk > 0.05 ? <ellipse cy={-58} rx={24 + 8 * talk} ry={5 + 24 * talk} fill="#7a2f40" stroke="#1d1626" strokeWidth={6} /> : <path d="M-18 -62Q0 -50 18 -62" stroke="#efeaf6" strokeWidth={7} fill="none" />}
     <g transform="translate(0 -196)"><path d={`M-122 22Q-104 -76 6 -120Q90 -150 ${168 + sn(t, 3) * 5} -84L${176 + sn(t, 3) * 5} -36Q120 -70 84 -46Q104 -10 116 22Z`} fill="url(#pink)" stroke={INK} strokeWidth={7} /><path d="M-82 -36L62 -64M-40 -86L90 -92" stroke="#fff3f0" strokeWidth={15} opacity={0.85} /><path d={fluff(24, 8, t, 3, 0.3)} transform={`translate(${176 + sn(t, 3) * 6} -22)`} fill="#fffdf4" stroke={INK} strokeWidth={5} /><rect x={-134} y={8} width={262} height={36} rx={18} fill="#fffdf4" stroke={INK} strokeWidth={6} /></g>
-    {parcel > 0 && <g transform={`translate(0 ${mix(60, 30, parcel)}) scale(${parcel})`}><Parcel x={0} y={0} s={1} /></g>}
+    {parcel > 0 && <g transform={`translate(0 ${mix(70, 44, parcel)}) scale(${parcel * 0.74})`}><Parcel x={0} y={0} s={1} /></g>}
     {arms && [-1, 1].map((d) => { const up = d > 0 ? wave : 0, X = d * mix(66, 210, up), Y = mix(-10, -170 + Math.sin(t * 13) * 16, up); return <g key={d}><path d={`M${d * 146} -60Q${d * mix(150, 210, up)} ${mix(-6, -90, up)} ${X} ${Y}`} stroke={INK} strokeWidth={26} fill="none" /><path d={`M${d * 146} -60Q${d * mix(150, 210, up)} ${mix(-6, -90, up)} ${X} ${Y}`} stroke="#6b6580" strokeWidth={15} fill="none" /><circle cx={X} cy={Y} r={20} fill="#8c8799" stroke={INK} strokeWidth={6} /></g>; })}
   </g></g>
 );
