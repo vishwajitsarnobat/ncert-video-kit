@@ -2,8 +2,8 @@
 import React from 'react';
 import {Big, Coach, Cushion, Duck, ENGINE, Engine, HAT, Kid, NAVY, OnHat, PAPER, Paint, Planter, Roof, Set, Shade, Tag, Teapot, at, type Id} from './cast';
 import {COACH, CUSHION, CUTS, EDGE, LANDS, MOVES, SITS, SLEEPY, lake, platform, shotAt, type Shot, type Spot} from './roll';
-import {fontFamily, Confetti, L, LE, Motes, Shimmer, back, cl, ei, eio, eo, fly, kf, knock, mix, pr, sn, wd, type Mood, type P, type Scene, type View} from '@kit';
-import {Line} from './text';
+import {Confetti, L, LE, Motes, Shimmer, back, cl, ei, eio, eo, fly, kf, knock, mix, pr, sn, wd, type Mood, type P, type Scene, type View} from '@kit';
+import {K, Line, fontFamily} from './text';
 
 const W = {x: 100, y: 1062, gh: 600}; // where Meera stands on the platform
 const IDX = [...Array(14).keys()];
@@ -55,7 +55,7 @@ const Meera: React.FC<{t: number; x?: number; y?: number; gh?: number; duck?: bo
       <g>
         {m.id === 'calm' && tick && t > wd(5, 'need') && (
           <g transform={`translate(${PAPER[0] - 4} ${PAPER[1] - 8})`}>
-            <text textAnchor="middle" x={-34} y={0} fontFamily={fontFamily} fontWeight={800} fontSize={88} fill="#e8453c">10</text>
+            <text textAnchor="middle" x={-34} y={0} fontFamily={fontFamily} fontWeight={800} fontSize={(88) * K} fill="#e8453c">10</text>
             <path d="M-76 44L-44 78L16 18" fill="none" stroke="#2f9a4a" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${p} 2`} opacity={p > 0 ? 1 : 0} />
           </g>
         )}
@@ -181,7 +181,7 @@ const Numbers: React.FC<{t: number}> = ({t}) => {
       {t > wd(7, 'fourteen') && t < L(9) - 0.4 && (
         <g transform={`translate(${MID + 190} 212) scale(${pr(t, wd(7, 'fourteen'), wd(7, 'fourteen') + 0.25, back)}) rotate(3)`}>
           <rect x={-190} y={-112} width={380} height={224} rx={20} fill="#b9773a" stroke={NAVY} strokeWidth={6} /><rect x={-166} y={-88} width={332} height={178} rx={8} fill="#fffdf6" /><rect x={-48} y={-130} width={96} height={36} rx={10} fill="#c8d2dc" stroke={NAVY} strokeWidth={5} />
-          <text x={-54} y={54} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={146} fill="#2f9a4a">14</text>
+          <text x={-54} y={54} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={(146) * K} fill="#2f9a4a">14</text>
           <rect x={64} y={-34} width={74} height={74} rx={12} fill="#fff" stroke={NAVY} strokeWidth={7} />
         </g>
       )}

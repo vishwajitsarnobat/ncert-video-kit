@@ -2,7 +2,8 @@
 import React from 'react';
 import {PaintedFace, type Head} from './faces';
 import {COACH, SLEEPY, seat} from './roll';
-import {Pic, back, cl, ei, eio, fontFamily, hOf, mix, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
+import {Pic, back, cl, ei, eio, hOf, mix, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
+import {K, Line, fontFamily} from './text';
 
 export const NAVY = '#17324d';
 const LINE = '#a8641a';
@@ -53,7 +54,7 @@ export const OnHat: React.FC<{t: number; id: Id; wake?: number; zz?: number}> = 
       <Duck t={t} i={SLEEPY} asleep wake={wake} />
       {zz > 0 && [0, 1, 2].map((k) => {
         const u = (t * 0.45 + k / 3) % 1;
-        return <text key={k} x={44 + u * 34 + sn(t, 1.6, k * 0.3) * 4} y={-52 - u * 62} fontFamily={fontFamily} fontWeight={800} fontSize={15 + u * 15} fill="#2f6fc4" stroke="#fff" strokeWidth={5} paintOrder="stroke" opacity={Math.sin(u * Math.PI) * zz}>z</text>;
+        return <text key={k} x={44 + u * 34 + sn(t, 1.6, k * 0.3) * 4} y={-52 - u * 62} fontFamily={fontFamily} fontWeight={800} fontSize={(15 + u * 15) * K} fill="#2f6fc4" stroke="#fff" strokeWidth={5} paintOrder="stroke" opacity={Math.sin(u * Math.PI) * zz}>z</text>;
       })}
     </g>
   );
@@ -252,21 +253,15 @@ export const Engine: React.FC<{t: number; x: number; y: number; nani: Id; mood?:
 
 /* ---- words and numbers ---- */
 export const Big: React.FC<{t: number; a: number; b?: number; x: number; y: number; s?: number; c?: string; r?: number; beat?: number; children: any}> = ({t, a, b = 1e9, x, y, s = 150, c = '#e8453c', r = 0, beat = -9, children}) => {
-  if (t < a || t > b) return null;
-  const p = pr(t, a, a + 0.3, back) * (1 - pr(t, b - 0.18, b, ei)), k = t > beat && t < beat + 0.4 ? Math.sin(((t - beat) / 0.4) * Math.PI) * 0.22 : 0;
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${Math.max(0, p * (1 + k))})`} fontFamily={fontFamily} fontWeight={800} fontSize={s} textAnchor="middle" letterSpacing={s * (children === '13' ? -0.045 : 0.035)}>
-      <text y={s * 0.36} fill={NAVY} stroke={NAVY} strokeWidth={s * 0.23} strokeLinejoin="round" opacity={0.9}>{children}</text>
-      <text y={s * 0.36} fill={c} stroke="#fff" strokeWidth={s * 0.14} strokeLinejoin="round" paintOrder="stroke">{children}</text>
-    </g>
-  );
+  const k = t > beat && t < beat + 0.4 ? Math.sin(((t - beat) / 0.4) * Math.PI) * 0.22 : 0;
+  return <g transform={`translate(${x} ${y}) scale(${1 + k})`}><Line t={t} a={a} b={b} x={0} y={0} s={s} c={c} r={r} halo edge={NAVY} bits={[{q: String(children)}]} /></g>;
 };
 /** a round number tag; x,y = its middle */
 export const Tag: React.FC<{x: number; y: number; s?: number; r?: number; c?: string; o?: number; children: any}> = ({x, y, s = 1, r = 0, c = '#e8453c', o = 1, children}) =>
   s <= 0 ? null : (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} opacity={o}>
       <circle r={37} fill={c} stroke={NAVY} strokeWidth={5} /><circle r={29} fill="#fffaf0" />
-      <text textAnchor="middle" y={15} fontFamily={fontFamily} fontWeight={800} fontSize={String(children).length > 1 ? 36 : 42} fill={NAVY}>{children}</text>
+      <text textAnchor="middle" y={15} fontFamily={fontFamily} fontWeight={800} fontSize={(String(children).length > 1 ? 36 : 42) * K} fill={NAVY}>{children}</text>
     </g>
   );
 /** the sign on a coach roof */
@@ -275,7 +270,7 @@ export const Roof: React.FC<{x: number; y: number; s?: number; sq?: number; c?: 
     <g transform={`translate(${x} ${y}) scale(${s * (1 + sq * 0.25)} ${s * (1 - sq * 0.35)})`}>
       <path d="M-54 0V-16M54 0V-16" stroke={NAVY} strokeWidth={12} strokeLinecap="round" />
       <rect x={-92} y={-136} width={184} height={122} rx={28} fill="#fffaf0" stroke={NAVY} strokeWidth={6} /><rect x={-80} y={-124} width={160} height={98} rx={19} fill="none" stroke={c} strokeWidth={7} />
-      <text textAnchor="middle" y={-39} fontFamily={fontFamily} fontWeight={800} fontSize={98} fill={c}>{children}</text>
+      <text textAnchor="middle" y={-39} fontFamily={fontFamily} fontWeight={800} fontSize={(98) * K} fill={c}>{children}</text>
     </g>
   );
 
