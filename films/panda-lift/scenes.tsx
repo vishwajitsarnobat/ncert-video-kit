@@ -193,7 +193,7 @@ const S11: React.FC<T> = ({t}) => {
       <Photo id="ph1" x={386} y={440} r={-3 + sn(t, 4) * 0.5} k={pr(t, inn - 0.36, inn + 0.02, back)} q={LANDING}><Set id="landing" v={{cx: 960, cy: 540, z: 1}} blur={0}><Ride t={a} q={LANDING} shadow panda={{feel: 'laugh', lx: 0.5, ly: 0.8}} /></Set></Photo><Photo id="ph2" x={1534} y={440} r={3 + sn(t, 4, 0.4) * 0.5} k={pr(t, out - 0.36, out + 0.02, back)} q={PHOTO}><Tower t={b} v={{cx: 960, cy: 540, z: 1}} d={far(b) + 260}><Ride t={b} q={PHOTO} /></Tower></Photo></g>;
   }
   const up = pr(t, cut, ding + 0.12, eo), y = mix(1680, TOP_.y, up), party = wd(11, 'party');
-  return <g><Paint /><Set id="roof" v={go(t, [cut, 960, 560, 1.12], [party, 960, 560, 1.03], [L(12), 960, 560, 1.03])} blur={0}><HatsUp t={t} />
+  return <g><Paint /><Set id="roof" v={go(t, [cut, 960, 560, 1.03], [party, 960, 560, 1.03], [L(12), 960, 560, 1.03])} blur={0}><HatsUp t={t} />
     <clipPath id="floor"><rect x={-200} y={-900} width={2400} height={900 + 996} /></clipPath><Party t={t} /><g clipPath={up < 1 ? 'url(#floor)' : undefined}><Ride t={t} q={{...TOP_, y: y + 8 * bump(t, ding + 0.1, ding + 0.4)}} cables={false} shadow={up >= 1} panda={{feel: 'laugh', l: [-66, -176 + 12 * Math.sin(t * 13)], talk: 0.3, lx: 0}} /></g><Party t={t} front />
   </Set><Confetti t={t} a={party} x={1100} y={330} n={90} v={1500} life={4} /></g>;
 };
@@ -203,14 +203,14 @@ const LAND0 = wd(2, 'hop', 1) - 0.55;
 /* 12 ---- one more! */
 const S12: React.FC<T> = ({t}) => {
   const empty = wd(12, 'empty'), but = wd(12, 'But') - 0.15, one = SAY[4][0], more = SAY[4][1], who = wd(12, 'Who') - 0.12, whale = wd(12, 'whale', 1), well = wd(12, 'Well') - 0.08, last = wd(12, 'one', 2) - 0.05, only = wd(12, 'one', 3), card = LE(12) + 0.06;
-  const it = wd(12, 'It') - 0.02, k = pr(t, it, whale + 0.05, eio), rise = pr(t, who + 0.05, who + 0.55, eo);
-  const win = at(TOP_, 0, -357), ws = mix(2.55, 0.86, k), W0: P = [win[0] + 270 * 2.55 + 10, win[1] + (1 - rise) * 900], wx = mix(W0[0], 1125, k), wy = mix(W0[1], 318, k) + sn(t, 3) * 6;
-  const smile = pr(t, whale - 0.02, whale + 0.42, back), gaze = t < it ? sn(t, 1.1) * 0.7 : 0;
-  const Wh = t > who && <Whale t={t} steady={t < whale + 0.5} x={wx} y={wy} s={ws} smile={Math.max(0, smile)} feel={t > whale && t < whale + 0.7 ? 'laugh' : 'happy'} lx={t < it ? gaze : t < well ? -0.3 : 0} ly={t > well ? 0.3 : 0} wave={bump(t, last, last + 1.4) + (t > card ? 0.5 + 0.3 * sn(t, 1.2) : 0)} />;
+  const it = wd(12, 'It') - 0.02, g = pr(t, it - 0.02, it + 0.3, eio), out = whale + 0.18, k = pr(t, out, out + 0.4, eio), rise = pr(t, who + 0.05, who + 0.55, eo);
+  const win = at(TOP_, 0, -357), ws = mix(mix(2.55, 0.95, g), 0.86, k), W0: P = [win[0] + 270 * 2.55 + 10, win[1] + (1 - rise) * 900], wx = mix(mix(W0[0], win[0], g), 1125, k), wy = mix(mix(W0[1], win[1] - 0.95 * 268, g), 318, k) + sn(t, 3) * 6;
+  const smile = mix(0.7, 1, k) * pr(t, it + 0.1, it + 0.5, back), gaze = t < it ? sn(t, 1.1) * 0.7 : 0;
+  const Wh = t > who && <Whale t={t} steady={t < out + 0.6} x={wx} y={wy} s={ws} smile={Math.max(0, smile)} feel={t > out + 0.1 && t < out + 0.75 ? 'laugh' : 'happy'} lx={t < it ? gaze : t < well ? -0.3 : 0} ly={t > well ? 0.3 : 0} wave={bump(t, last, last + 1.4) + (t > card ? 0.5 + 0.3 * sn(t, 1.2) : 0)} />;
   const v = t < but ? go(t, [L(12) - 0.32, 960, 560, 1.03], [empty - 0.35, 960, 560, 1.03], [empty + 0.1, ...all(TOP_, 40, 0.97)] as Stop, [but, ...all(TOP_, 40)] as Stop)
     : t < who ? go(t, [but, ...see(TOP_, 200, -740, 2.6)] as Stop, [who, ...see(TOP_, 200, -745, 3)] as Stop)
-    : t < it ? go(t, [who, ...all(TOP_, 0, 0.97)] as Stop, [it, ...all(TOP_, 0)] as Stop)
-    : t >= well && t < last ? go(t, [well, ...see(TOP_, 600, -857, 1.4)] as Stop, [last, ...see(TOP_, 600, -860, 1.44)] as Stop) : go(t, [it, ...all(TOP_, 0)] as Stop, [whale, 960, 520, 1.03], [LE(12) + 6, 960, 520, 1.03]);
+    : t < out ? go(t, [who, ...all(TOP_, 0, 0.95)] as Stop, [out, ...all(TOP_, 0)] as Stop)
+    : t >= well && t < last ? go(t, [well, ...see(TOP_, 600, -857, 1.4)] as Stop, [last, ...see(TOP_, 600, -860, 1.44)] as Stop) : go(t, [out, ...all(TOP_, 0)] as Stop, [out + 0.4, 960, 520, 1.03], [LE(12) + 6, 960, 520, 1.03]);
   const look = t < but + 0.34 ? -1 : t < but + 0.68 ? 1 : 0;
   const pd: any = t < but ? {lx: 0.9, ly: 0.5, feel: 'happy'} : t < who ? {lx: look, ly: 0, feel: t < but + 0.7 ? 'sly' : t < one ? 'calm' : t > more ? 'laugh' : 'happy', grin: t < but + 0.7 ? 0.1 : mix(0.1, 1, pr(t, but + 0.75, one)), l: t < one - 0.15 ? [-22, -86] : [-66, -170 + 14 * Math.sin(t * 15)], head: look * 6}
     : t < whale + 0.3 ? {lx: -0.5, ly: 0.6, feel: 'shock', grin: 0.2, l: [-60, -60]} : {lx: 0.8, ly: t > well ? 0 : -0.3, feel: t > only ? 'worry' : 'shock', grin: 0, sad: 0.6 * pr(t, whale + 0.25, whale + 0.5), l: t > well ? [-30, -108] : [-60, -60], head: 6};
@@ -219,7 +219,7 @@ const S12: React.FC<T> = ({t}) => {
   return (
     <g><Paint /><Set id="roof" v={knock(knock(v, t, who + 0.05, 12, 0.6), t, whale - 0.1, 14, 0.5)} blur={t > but && t < who ? 0.9 : 0} behind={Wh ? Wh : undefined}>
       <HatsUp t={t} /><Party t={t} wow={t > who ? 1 : 0} />
-      {t > who && k < 0.6 && <rect x={-200} y={-200} width={2400} height={1500} fill="#4a7fc0" opacity={0.2 * rise * (1 - k / 0.6)} />}
+      {t > who && g < 0.6 && <rect x={-200} y={-200} width={2400} height={1500} fill="#4a7fc0" opacity={0.2 * rise * (1 - g / 0.6)} />}
       {/* the elephant and the ant are out in the sunshine now */}
       <Ride t={t} q={TOP_} cables={false} shadow drumBack={t < but} panda={pd} view={view} /><Party t={t} wow={t > who ? 1 : 0} front />
       <Beam x={wx} y={840} w={330} top={-600} o={0.55 * o * (1 - pr(t, card, card + 0.3))} />
