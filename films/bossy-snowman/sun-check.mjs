@@ -17,7 +17,7 @@ ok(sunAt(9)[1] > sunAt(12)[1] && sunAt(17)[1] > sunAt(9)[1], 'the Sun is highest
 ok(String([handsAt(9), handsAt(12), handsAt(17)]) === '270,0,0,0,150,0', 'the clock shows 9, 12 and 5');
 ok(shadeAt(13, 540, 925) === 0, 'at one, the place east of the tower is still sunny (line 10)');
 ok(shadeAt(17, 540, 862) === 1 && shadeAt(17, 1380, 880) === 0, 'at five the shade is east of the tower, and the west side is sunny (lines 9 to 12)');
-ok(shadeAt(17.2, 1420, 890) === 0 && shadeAt(8, 1476, 874) === 1, 'the last sign: sunny at sunset, in the shade next morning (line 13)');
+ok(shadeAt(17.2, 1484, 890) === 0 && shadeAt(8, 1476, 874) === 1, 'the last sign: sunny at sunset, in the shade next morning (line 13)');
 
 const src = fs.readFileSync(new URL('scenes.tsx', here), 'utf8'), size = [...src.matchAll(/^const S(\d+):[\s\S]*?^};/gm)].flatMap((m) => {
   const one = m[0]; // every size written in the scene, in order

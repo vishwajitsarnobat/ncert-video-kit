@@ -146,7 +146,7 @@ export const Thanda: React.FC<{
 }> = ({t, x, y, s = 1, k, feel = 'smug', lx = 0, ly = 0, dir = 1, L = {}, R = {}, fold = 0, hat = 0, hatA = 0, hatLift = 0, puff = 0, sq = 0, lean = 0, a = 0, shade = 0, lit = null, side = -1, hang = 0, wet = 0, rise = null, back: away = false, seed = 0}) => {
   const id = React.useId().replace(/\W/g, ''), g = geo(k), f: Look = FEEL[feel], {r1, r2, r3, y1, y2, y3} = g, thick = 7 + 4 * k;
   const breath = 1 + sn(t, 2.6, seed) * 0.008;
-  const local = (p: P): P => [(p[0] - x) / s, (p[1] - y) / s];
+  const local = (p: P): P => [((p[0] - x) / s + Math.tan((lean * Math.PI) / 180) * ((p[1] - y) / s)) / (1 + sq * 0.6), (p[1] - y) / s / (1 - sq)]; // undoes the lean and the squash, so a hand stays on what it holds
   const arm = (d: number, q: Arm, front: boolean) => {
     const from: P = [d * g.sh[0], g.sh[1]], rest: P = [d * (r2 + 52 * mix(0.6, 1, k)), y2 + r2 * 0.75 + 12], crossed: P = [-d * r2 * 0.5, y2 + r2 * 0.12 + (d > 0 ? 10 : -6)];
     const h0 = q.world ? local(q.world) : q.to || rest, h: P = [mix(h0[0], crossed[0], fold), mix(h0[1], crossed[1], fold)];

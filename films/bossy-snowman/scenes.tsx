@@ -10,12 +10,19 @@ import {
 type T = {t: number};
 const G = 860, GH = 726; // the ground and the size of people in a close shot
 const Air: React.FC<T & {n?: number; c?: string}> = ({t, n = 26, c = '#fff8cf'}) => <Motes t={t} n={n} c={c} o={0.6} r={3.4} />;
-/** shade on the grass between two edges, in a close shot (soft wavy hem) */
-const Patch: React.FC<{t: number; a: number; b: number; y?: number; h?: number; o?: number}> = ({t, a, b, y = G - 62, h = 150, o = 0.42}) => {
-  if (b - a < 6) return null;
-  const w = sn(t, 2.1) * 4;
-  return <g opacity={o}><path stroke={SHADE} strokeWidth={26} strokeLinejoin="round" d={`M${a + 46} ${y}H${b + 34}Q${b + 20 + w} ${y + h * 0.4} ${b - 4 - w} ${y + h * 0.6}T${b - 46} ${y + h}H${a - 34}Q${a - 14 + w} ${y + h * 0.6} ${a + 4 - w} ${y + h * 0.45}T${a + 46} ${y}Z`} fill={SHADE} /></g>;
+/** the wavy edge of a shade, from its top line down: always the same slope, however tall the patch is */
+const hem = (t: number, e: number, y: number, h: number, up = false) => {
+  const w = sn(t, 2.1) * 4, q = h / 150, p: P[] = [[e, y], [e - 14 * q + w, y + h * 0.4], [e - 38 * q - w, y + h * 0.6], [e - 80 * q, y + h]];
+  const z: P = [2 * p[2][0] - p[1][0], 2 * p[2][1] - p[1][1]], c = (a: P) => `${a[0].toFixed(1)} ${a[1].toFixed(1)}`;
+  return up ? `${c(p[3])}Q${c(z)} ${c(p[2])}T${c(p[0])}` : `${c(p[0])}Q${c(p[1])} ${c(p[2])}T${c(p[3])}`;
 };
+/** shade on the grass between two edges, in a close shot; `line`: the light catches one edge */
+const Patch: React.FC<{t: number; a: number; b: number; y?: number; h?: number; o?: number; line?: 'a' | 'b'}> = ({t, a, b, y = G - 62, h = 215, o = 0.42, line}) => (b - a < 6 ? null : (
+  <g>
+    <path opacity={o} stroke={SHADE} strokeWidth={26} strokeLinejoin="round" d={`M${hem(t, b + 34, y, h)}L${hem(t, a + 46, y, h, true)}Z`} fill={SHADE} />
+    {line && <path d={`M${hem(t, line === 'a' ? a + 33 : b + 47, y - 13, h + 26)}`} stroke="#fff6b8" strokeWidth={9} fill="none" opacity={0.85} />}
+  </g>
+));
 /** the drop on his nose: grows, hangs, falls at `hit`, splashes */
 const hanging = (t: number, from: number, hit: number) => (t < from || t > hit ? 0 : pr(t, from, hit - 0.15) * (1 + 0.12 * sn(t, 0.5)));
 const Falling: React.FC<{t: number; hit: number; x: number; y: number; to: number; r?: number}> = ({t, hit, x, y, to, r = 17}) => {
@@ -52,7 +59,7 @@ const S0: React.FC<T> = ({t}) => {
   // the shade goes on tiptoe: a step, a stop, a look back
   const steps = [so + 0.15, so + 0.5, so + 0.85, so + 1.2, so + 1.6], go = steps.reduce((n, a) => n + pr(t, a, a + 0.24, eio), 0), hop = steps.reduce((n, a) => n + bump(t, a, a + 0.24), 0), run = pr(t, leave + 0.45, leave + 1.1, ei) * 900;
   const c = 880 - go * 138 - run, half = 330 - go * 4, edge = c + half;
-  const w = blow(t, hit, [sx, G - 274], 1, 1, [x + 170, 600], [x + 190, 300], 26), gone = pr(t, hit + 0.55, hit + 1.15, lin), fold = pr(t, hit + 0.75, hit + 1.15, back);
+  const w = blow(t, hit, [sx, G - 274], 1, 1, [x + 170, 600], [x + 190, 325], 26), gone = pr(t, hit + 0.55, hit + 1.15, lin), fold = pr(t, hit + 0.75, hit + 1.15, back);
   const feel: Feel = t > leave + 0.35 ? 'shock' : t > so + 0.5 ? 'proud' : t > my - 0.2 ? 'smug' : t > hit - 0.3 ? 'cross' : 'smug';
   return (
     <g>
@@ -102,7 +109,7 @@ const S1: React.FC<T> = ({t}) => {
       <g>
         <Paint />
         <Set id="stalls" v={v}>
-          <Under x={1430} y={y} r={110} /><g transform={`translate(${at('judge', 1430, y, 650, 647, 421, 0, 0, true).join(' ')})`} strokeLinejoin="round" stroke={INK}><rect x={-8} y={-250} width={16} height={y - 505} rx={7} fill="url(#cGold)" strokeWidth={4.5} /><circle cx={0} cy={-256} r={13} fill="#ffd350" strokeWidth={4.5} /><path d={`M8 -236Q60 ${-250 + sn(t, 1.2) * 8} 118 ${-206 + sn(t, 1.2, 0.2) * 10}Q56 ${-190 + sn(t, 1.2) * 6} 8 -166Z`} fill="#ef6a52" strokeWidth={4.5} /></g><Kid t={t} id="judge" x={1430} y={y} gh={650} lx={-0.8} ly={0.1} flip />
+          <Under x={1430} y={y} r={110} /><g transform={`translate(${at('judge', 1430, y, 650, 647, 421, 0, 0, true).join(' ')})`} strokeLinejoin="round" stroke={INK}><rect x={-8} y={-140} width={16} height={y - 615} rx={7} fill="url(#cGold)" strokeWidth={4.5} /><circle cx={0} cy={-146} r={13} fill="#ffd350" strokeWidth={4.5} /><path transform="translate(0 110) scale(-1 1)" d={`M8 -236Q60 ${-250 + sn(t, 1.2) * 8} 118 ${-206 + sn(t, 1.2, 0.2) * 10}Q56 ${-190 + sn(t, 1.2) * 6} 8 -166Z`} fill="#ef6a52" strokeWidth={4.5} /></g><Kid t={t} id="judge" x={1430} y={y} gh={650} lx={-0.8} ly={0.1} flip />
           <Under x={960} y={y} r={200} />
           <g strokeLinejoin="round" stroke={INK}><path d={`M810 ${y - 190}H1110L1126 ${y}H794Z`} fill="url(#cWood)" strokeWidth={6} /><path d={`M790 ${y - 206}H1130V${y - 176}H790Z`} fill="#ef6a52" strokeWidth={6} /><g fill="#fff8e4" strokeWidth={5}><circle cx={960} cy={y - 52} r={36} /><circle cx={960} cy={y - 104} r={26} /></g></g>
           <Glow x={960} y={y - 360} r={330} c="#fff3a8" o={0.8} />
@@ -123,8 +130,7 @@ const S1: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="grass" v={v}>
         <Glow x={560} y={700} r={620} c="#fff6b8" o={0.75} />
-        <Patch t={t} a={900} b={2300} />
-        <path d={`M905 ${G + 80}Q880 ${G} 948 ${G - 62}`} stroke="#fff6b8" strokeWidth={9} fill="none" opacity={0.8} />
+        <Patch t={t} a={900} b={2300} line="a" />
         <Thanda t={t} x={x} y={G} k={1} feel={t > sun ? 'shock' : t > stay ? 'worry' : 'smug'} lx={-1} ly={0.35} dir={-1} shade={1} L={{world: [fx + boing(t, sun + 0.2, 16), fy + (t > sun + 0.2 ? -80 * pr(t, sun + 0.1, sun + 0.3) : 0)], el: [-190, -290]}} R={{to: [120, -330], el: [180, -260]}} lean={kf(t, [[stay, 0], [stay + 0.4, -4], [sun, -4], [sun + 0.16, 8], [sun + 0.6, 3]])} hatLift={30 * bump(t, sun + 0.05, sun + 0.45)} />
         <Drop x={fx - 14} y={fy + 34} r={19 * dip} />
         <Falling t={t} hit={sun} x={788} y={634} to={G} r={19} />
@@ -165,7 +171,7 @@ const S2: React.FC<T> = ({t}) => {
     );
   }
   const x = 930, sx = 1385, v = knock(fly(t, [[cut, 1020, 545, 1.24], [hit, 1060, 550, 1.27], [mine, 1060, 550, 1.27], [i, 1010, 545, 1.25], [LE(2) + 0.7, 1020, 540, 1.24]], 0.6), t, hit, 26, 0.5);
-  const w = blow(t, hit, [sx, G - 274], 1, 1, [x + 150, 620], [x + 200, 250], 118), gone = pr(t, hit + 0.7, hit + 1.2, lin), sink = pr(t, hit, hit + 0.07, lin), fold = pr(t, i, i + 0.35, back), edge = kf(t, [[i + 0.2, 2100], [LE(2) + 0.7, 1500]], ei);
+  const w = blow(t, hit, [sx, G - 274], 1, 1, [x + 150, 620], [x + 200, 300], 118), gone = pr(t, hit + 0.7, hit + 1.2, lin), sink = pr(t, hit, hit + 0.07, lin), fold = pr(t, i, i + 0.35, back), edge = kf(t, [[i + 0.2, 2100], [LE(2) + 0.7, 1500]], ei);
   const up = pr(t, hit + 0.35, hit + 0.6, back) * (1 - pr(t, i + 0.1, i + 0.5, ei));
   return (
     <g>
@@ -196,8 +202,8 @@ const S3: React.FC<T> = ({t}) => {
     return (
       <g>
         <Paint />
-        <World t={t} v={v} h={h} clock={h} things={[{x, y: 890, r: 42, tall: 150}, {x: 1392, y: 890, r: 24, tall: 40}, {x: 1130, y: 984, r: 100, tall: 130}]} bird={<Bird t={t} lx={0.6} ly={0.8} />} over={<Clouds t={(h - 9) * 60} y={250} n={3} c="#ffffff" o={0.5} s={0.8} />}>
-          <Sign t={t} x={1392} y={890} s={0.36} sink={1} blank />
+        <World t={t} v={v} h={h} clock={h} things={[{x, y: 890, r: 42, tall: 150}, {x: 1416, y: 890, r: 24, tall: 40}, {x: 1130, y: 984, r: 100, tall: 130}]} bird={<Bird t={t} lx={0.6} ly={0.8} />} over={<Clouds t={(h - 9) * 60} y={250} n={3} c="#ffffff" o={0.5} s={0.8} />}>
+          <Sign t={t} x={1416} y={890} s={0.4} sink={1} />
           <Thanda t={t} x={x} y={896} s={0.38} k={0.93} feel="proud" fold={1} shade={sh} sq={0.03 * sn(t, 1.1)} />
           <g transform="translate(1130 990) scale(-1 1)"><Cart x={0} y={0} s={0.38} /></g>
           <Kid t={t} id="tired" x={1112} y={990 - 40} gh={GH * 0.38} mood={t > sl ? 'shock' : 'worry'} was="worry" since={sl} lx={0.8} ly={-0.1} />
@@ -211,7 +217,7 @@ const S3: React.FC<T> = ({t}) => {
     <g>
       <Paint />
       <Set id="grass" v={v}>
-        <Patch t={t} a={-200} b={edge} />
+        <Patch t={t} a={-200} b={edge} line="b" />
         <Sign t={t} x={1510} y={G - 14} sink={1} />
         <g transform="translate(300 846) scale(-1 1)"><Cart x={0} y={0} /></g>
         <Under x={560} y={G} r={100} />
@@ -219,7 +225,6 @@ const S3: React.FC<T> = ({t}) => {
         <Slant x={x} y={G - 4} r={115} len={120 * pr(t, beh - 0.3, beh + 0.3)} o={0.25} />
         <Thanda t={t} x={x} y={G} k={k} feel={see ? 'shock' : 'proud'} lx={t > drip + 0.12 ? 0.2 : see ? 1 : 0} ly={t > drip + 0.12 ? 1 : 0.2} fold={1 - pr(t, beh + 0.1, beh + 0.3)} lit={cl(edge - x, -190, 190)} side={1} wet={pr(t, beh - 0.6, beh)} hang={hanging(t, mt + 0.35, drip)} hat={0.12 * pr(t, drip + 0.1, drip + 0.25, back)} sq={0.1 * bump(t, drip + 0.05, drip + 0.35)} L={{to: [-190, -330], el: [-180, -240]}} R={{to: [190, -330], el: [180, -240]}} />
         <Falling t={t} hit={drip} x={nx} y={ny} to={G + 6} r={21} />
-        <path d={`M${edge + 34} ${G - 62}Q${edge + 20} ${G} ${edge - 46} ${G + 88}`} stroke="#fff6b8" strokeWidth={8} fill="none" opacity={0.7} />
       </Set>
       <Air t={t} />
     </g>
@@ -231,15 +236,15 @@ const S4: React.FC<T> = ({t}) => {
   const noon = wd(4, 'noon'), his = wd(4, 'his') - 0.15, hat = wd(4, 'hat') - 0.05, big = wd(4, 'big') - 0.12, him = wd(4, 'him') - 0.02, the = wd(4, 'The') - 0.12, patch = wd(4, 'patch') - 0.2, moves = wd(4, 'moves') - 0.12, hit = wd(4, 'Bang') - 0.18, cut = hit - 0.55, mine = wd(4, 'Mine'), off = wd(4, 'off'), again = wd(4, 'again');
   if (t < his) return <g><Paint /><Clock t={t} a={L(4) - 0.4} h={12} spin={-30 * (1 - pr(t, noon - 0.1, noon + 0.05, back))} as="shade" sun={0.01} dy={170} ba={sn(t, 1.2) * 4}><g opacity={0.9}><Glow x={960} y={-60} r={700} c="#fff2a0" o={0.8} /></g></Clock></g>;
   if (t < the) {
-    const x = 960, k = 0.5, drop = 0.38 * pr(t, hat, hat + 0.18, back) + 0.8 * pr(t, big, big + 0.2, back), lift = pr(t, him, him + 0.18, back) * (1 - pr(t, the - 0.13, the - 0.02, ei)), g = geo(k), hy = hatY(k, drop) - lift * 88;
-    const v = fly(t, [[his, 960, 600, 1.7], [the, 960, 610, 1.85]], 0.5);
+    const x = 960, k = 0.5, drop = 0.38 * pr(t, hat, hat + 0.18, back) + 0.8 * pr(t, big, big + 0.2, back), lift = pr(t, him, him + 0.18, back) * (1 - pr(t, the - 0.13, the - 0.02, ei)), g = geo(k), hy = hatY(k, drop) - lift * 116;
+    const v = fly(t, [[his, 960, 590, 1.55], [the, 960, 586, 1.62]], 0.5);
     return (
       <g>
         <Paint />
         <Set id="grass" v={v}>
           <Glow x={760} y={420} r={420} c="#fff6b8" o={0.6} />
           <Under x={x} y={G} r={100} />
-          <Thanda t={t} x={x} y={G} s={1.25} k={k} feel={t > him ? 'worry' : t > hat ? 'shock' : 'smug'} hat={drop} hatLift={lift * 88} ly={t > him ? 0 : -1} L={t > big + 0.15 ? {to: [mix(-150, -100, lift), mix(-190 + sn(t, 0.4) * 26, hy + 14, lift)], el: [-150, -120]} : {}} R={t > big + 0.15 ? {to: [mix(150, 100, lift), mix(-190 - sn(t, 0.4) * 26, hy + 14, lift)], el: [150, -120]} : {}} sq={boing(t, big + 0.1, 0.12) + boing(t, hat + 0.1, 0.05)} wet={0.8} hatA={boing(t, big, 8)} />
+          <Thanda t={t} x={x} y={G} s={1.25} k={k} feel={t > him ? 'worry' : t > hat ? 'shock' : 'smug'} hat={drop} hatLift={lift * 116} ly={t > him ? 0 : -1} L={t > big + 0.15 ? {to: [mix(-150, -100, lift), mix(-190 + sn(t, 0.4) * 26, hy + 14, lift)], el: [-150, -120]} : {}} R={t > big + 0.15 ? {to: [mix(150, 100, lift), mix(-190 - sn(t, 0.4) * 26, hy + 14, lift)], el: [150, -120]} : {}} sq={boing(t, big + 0.1, 0.12) + boing(t, hat + 0.1, 0.05)} wet={0.8} hatA={boing(t, big, 8)} />
         </Set>
         <Air t={t} />
       </g>
@@ -271,7 +276,7 @@ const S4: React.FC<T> = ({t}) => {
         <Patch t={t} a={c - 250} b={c + 250} h={120} y={G - 50} />
         <Sign t={t} x={sx} y={G - 14} sink={pr(t, hit, hit + 0.07, lin)} hit={hit} />
         <Mole t={t} x={1530} y={G + 8} s={0.95} hill={1} up={mix(1, 0.25, duck)} pan={1} lx={-1} ly={-0.3} sour={t > hit + 0.4} />
-        <Thanda t={t} x={x} y={G} s={1.1} k={k} feel={t > again ? 'cross' : 'shout'} dir={-1} hat={1.15 - 0.1 * bump(t, mine, mine + 0.4)} hatLift={24 * bump(t, hit, hit + 0.35) + 26 * bump(t, mine, mine + 0.45) + peek * 78} hatA={sn(t, 0.5) * 3} lx={-1} ly={0.8} shade={1 - cl(slip * 3.2)} R={gone > 0 ? (peek > 0 ? {to: [98, hatY(k, 1.15) - peek * 64], el: [140, -120]} : {}) : {world: w.hand}} L={t > hit + 0.35 && t < off + 0.2 ? {to: [mix(-110, -210, pr(t, mine - 0.12, mine + 0.05, back)), -170], el: [-120, -120]} : {}} lean={kf(t, [[cut, -4], [hit - 0.25, -8], [hit, 12], [hit + 0.4, 0], [mine - 0.1, 0], [mine + 0.1, -9], [off, -7], [off + 0.3, 0]])} sq={boing(t, hit, 0.1)} wet={cl(slip * 3 - 1)} />
+        <Thanda t={t} x={x} y={G} s={1.1} k={k} feel={t > again ? 'cross' : 'shout'} dir={-1} hat={1.15 - 0.1 * bump(t, mine, mine + 0.4)} hatLift={24 * bump(t, hit, hit + 0.35) + 26 * bump(t, mine, mine + 0.45) + peek * 118} hatA={sn(t, 0.5) * 3} lx={-1} ly={0.8} shade={1 - cl(slip * 3.2)} R={gone > 0 ? (peek > 0 ? {to: [98, hatY(k, 1.15) - peek * 104], el: [140, -120]} : {}) : {world: w.hand}} L={t > hit + 0.35 && t < off + 0.2 ? {to: [mix(-110, -210, pr(t, mine - 0.12, mine + 0.05, back)), -170], el: [-120, -120]} : {}} lean={kf(t, [[cut, -4], [hit - 0.25, -8], [hit, 12], [hit + 0.4, 0], [mine - 0.1, 0], [mine + 0.1, -9], [off, -7], [off + 0.3, 0]])} sq={boing(t, hit, 0.1)} wet={cl(slip * 3 - 1)} />
         {gone < 1 && <Mallet x={w.hand[0] + gone * 420} y={w.hand[1] - 1050 * gone + 200 * gone * gone} a={w.a + gone * 400} />}
         <Clods t={t} a={hit} x={sx} y={G - 14} />
       </Set>
@@ -435,7 +440,7 @@ const Bay: React.FC<{t: number; x: number; y: number; on: number; ask: number}> 
 /* 9  Your turn. At five, the Sun will be low in the west. Where should Ila put him? East of the tower, or west of it? */
 const S9: React.FC<T> = ({t}) => {
   const five = wd(9, 'five'), low = wd(9, 'low'), w = wd(9, 'west') - 0.05, where = wd(9, 'Where') - 0.1, e2 = wd(9, 'East') - 0.05, w2 = wd(9, 'west', 2) - 0.05;
-  const h = kf(t, [[five, 12.2], [low + 0.4, 16.8]]), v = fly(t, [[L(9) - 0.4, 960, 500, 1.08], [five + 0.6, 960, 485, 1.03], [L(10), 960, 485, 1.04]], 0.5);
+  const h = kf(t, [[five, 12.2], [low + 0.4, 17]]), v = fly(t, [[L(9) - 0.4, 960, 500, 1.08], [five + 0.6, 960, 490, 1.005], [L(10), 960, 490, 1.012]], 0.5);
   const lk = t < e2 ? sn(t, 2.4) : t < w2 ? -1 : t < LE(9) + 0.3 ? 1 : t < LE(9) + 1.1 ? sn(t, 0.8) : 0;
   return (
     <g>
@@ -509,8 +514,7 @@ const S11: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="grass" v={v}>
         <Glow x={500} y={300} r={700} c="#fff3a0" o={0.6 * (1 - pr(t, hat, aah + 0.3))} />
-        <Patch t={t} a={edge} b={2500} />
-        <path d={`M${edge + 46} ${G - 62}Q${edge - 8} ${G - 10} ${edge - 34} ${G + 88}`} stroke="#fff6b8" strokeWidth={9} fill="none" opacity={0.85} />
+        <Patch t={t} a={edge} b={2500} line="a" />
         <Dim k={pr(t, aah - 0.2, aah + 0.3)}><Kid t={t} id="tired" x={460} y={G - 4} gh={GH} mood={t > aah - 0.1 ? 'happy' : t > grass ? 'shock' : 'worry'} was={t > aah - 0.1 ? 'shock' : 'worry'} since={t > aah - 0.1 ? aah - 0.1 : grass} lx={1} ly={0.3} /></Dim>
         <Thanda t={t} x={x} y={G} s={s} k={k} feel={done ? 'bliss' : t > boots ? 'joy' : t > grass - 0.3 ? 'shock' : 'worry'} lx={0.8} ly={t > boots ? 0.7 : 0.9} rise={rise} wet={done ? 0 : 1 - rise} L={{to: [-80, mix(-60, g.brim + 26, tug)], el: [-70, -90]}} R={{to: [80, mix(-60, g.brim + 26, tug)], el: [70, -90]}} puff={1.5 * bump(t, aah, aah + 0.8) + 0.3 * sn(t, 1.1) * (t > aah ? 1 : 0)} sq={0.1 * bump(t, boots, boots + 0.3) + 0.14 * bump(t, aah - 0.15, aah + 0.1) - 0.1 * bump(t, aah + 0.1, aah + 0.7)} hatLift={24 * bump(t, aah + 0.05, aah + 0.7)} />
         {t > aah && [...Array(9)].map((_, i) => { const q = pr(t, aah + 0.05 + i * 0.05, aah + 1 + i * 0.05, eo), an = (i / 9) * Math.PI * 2; return <path key={i} transform={`translate(${x + Math.cos(an) * 190 * q} ${620 + Math.sin(an) * 130 * q}) rotate(${q * 120}) scale(${0.9 * Math.sin(q * 3.14)})`} d="M0 -18V18M-16 -9L16 9M-16 9L16 -9M-5 -14L0 -9L5 -14M-5 14L0 9L5 14" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" fill="none" />; })}
@@ -528,7 +532,7 @@ const S12: React.FC<T> = ({t}) => {
   const five = wd(12, 'Five'), he = wd(12, 'He') - 0.42, spoon = wd(12, 'cup') - 0.22, small = wd(12, 'Smallest') - 0.55, y = 940;
   if (t < he) return <g><Paint /><Clock t={t} a={L(12) - 0.4} h={17} spin={-30 * (1 - pr(t, five + 0.05, five + 0.18, back))} as="party" sun={1} dy={90} hop={Math.abs(sn(t, 0.7))} /><Confetti t={t} a={five + 0.15} x={960} y={200} n={46} v={1100} /></g>;
   if (t < spoon) {
-    const v = fly(t, [[he, 1010, 560, 1.12], [spoon, 1000, 600, 1.16]]), down = pr(t, he + 0.42, he + 0.6);
+    const v = fly(t, [[he, 1010, 560, 1.12], [spoon, 1000, 600, 1.16]]), down = pr(t, he + 0.24, he + 0.4);
     return (
       <g>
         <Paint />
@@ -547,7 +551,7 @@ const S12: React.FC<T> = ({t}) => {
       <g>
         <Paint />
         <Set id="stalls" v={v}>
-          <Under x={1190} y={y} r={120} /><Kid t={t} id="judgebend" x={1190} y={y} gh={760} lx={-0.8} ly={0.8} wide={0.75} lean={-1.5 * s} dip={0.02 * s} />
+          <Under x={1158} y={y} r={120} /><Kid t={t} id="judgebend" x={1158} y={y} gh={760} lx={-0.8} ly={0.8} wide={0.75} lean={-1.5 * s} dip={0.02 * s} />
           <Under x={800} y={y} r={74} />
           <Thanda t={t} x={800} y={y} s={1.1} k={0.2} feel="proud" sq={-0.1 * s} L={{to: [-74, -70], el: [-70, -100]}} />
         </Set>
@@ -577,7 +581,7 @@ const S13: React.FC<T> = ({t}) => {
   const near = t < sunny || (t >= my && t < all) || (t >= but && t < tom);
   if (near) {
     const x = 860, sx = 1270, gy = 930, k = 0.2, jump = 210 * bump(t, hit - 0.42, hit + 0.2), v = knock(fly(t, t < sunny ? [[L(13) - 0.4, 1040, 640, 1.34], [hit, 1050, 640, 1.4], [sunny, 1050, 640, 1.42]] : t < all ? [[my, 1050, 680, 1.44], [all, 1050, 680, 1.48]] : [[but, 1055, 690, 1.46], [he, 1055, 690, 1.5], [tom, 1055, 690, 1.53]], 0.5), t, hit, 24, 0.5);
-    const top: P = [sx, gy - 274], w = blow(t, hit, top, 1, 1, [x + 90, 840], [x + 120, 560], 118), gone = pr(t, hit + 0.5, hit + 0.95, lin), sink = pr(t, hit, hit + 0.07, lin), wink = t > early && t < early + 0.7;
+    const top: P = [sx, gy - 274], w = blow(t, hit, top, 1, 1, [x + 90, 840], [x + 285, 510], 118), gone = pr(t, hit + 0.5, hit + 0.95, lin), sink = pr(t, hit, hit + 0.07, lin), wink = t > early && t < early + 0.7;
     const jx = x + 100 * bump(t, hit - 0.42, hit + 0.2), duck = pr(t, hit - 0.3, hit - 0.15, lin) * (1 - pr(t, hit + 0.45, hit + 0.75, back));
     return (
       <g>
@@ -587,7 +591,7 @@ const S13: React.FC<T> = ({t}) => {
           <Slant x={sx} y={gy - 8} r={26} len={-520} o={0.22} /><Slant x={x} y={gy} r={56} len={-330} o={0.26} /><Slant x={600} y={gy - 30} r={60} len={-360} o={0.22} />
           <Cup t={t} x={600} y={gy - 24} s={0.58} star a={boing(t, hit, 3)} />
           <Sign t={t} x={sx} y={gy - 8} sink={sink} hit={hit} glow={0.5 * bump(t, my, my + 1)} />
-          <Mole t={t} x={1566} y={gy + 8} s={0.88} up={mix(1, 0.2, duck)} pan={1} lx={-1} ly={-0.3} shut={duck > 0.5} />
+          <Mole t={t} x={1566} y={gy + 8} s={0.88} up={mix(1, 0.2, duck) + 0.22 * bump(t, but, wd(13, 'wrong')) } pan={1} lx={-1} ly={-0.3} shut={duck > 0.5 || (t > wd(13, 'wrong') && t < he)} />
           <Thanda t={t} x={jx} y={gy - jump} s={1.15} k={k} feel={t > but ? (wink ? 'joy' : 'smug') : t > my ? 'proud' : t > hit ? 'joy' : 'cross'} lx={t > but ? (t > early ? 0 : 0.7) : 0.8} ly={t > but ? 0 : -0.5} fold={pr(t, my + 0.1, my + 0.35, back) * (t < but ? 1 : 1 - pr(t, he, he + 0.2))} R={gone > 0 || t > sunny ? (t > he ? {to: [90, -150 - 14 * boing(t, early, 1, 14)], el: [80, -90]} : {}) : {world: w.hand}} hatLift={jump * 0.2 + 34 * bump(t, early, early + 0.4) + 30 * bump(t, hit, hit + 0.4)} sq={boing(t, hit + 0.2, 0.18) + 0.08 * bump(t, early, early + 0.3)} hatA={t > early ? -8 * pr(t, early, early + 0.2, back) : 0} />
           {t < sunny && gone < 1 && <Mallet x={w.hand[0] + gone * 420} y={w.hand[1] - 1050 * gone + 200 * gone * gone} a={w.a + gone * 400} />}
           <Clods t={t} a={hit} x={sx} y={gy - 8} />
@@ -612,12 +616,12 @@ const S13: React.FC<T> = ({t}) => {
     );
   }
   if (t < my) {
-    const v = fly(t, [[sunny, 960, 560, 1.08], [west, 960, 550, 1.05], [my, 960, 550, 1.04]]);
+    const v = fly(t, [[sunny, 960, 550, 1.04], [west, 960, 545, 1.015], [my, 960, 545, 1.005]]);
     return (
       <g>
         <Paint />
-        <World t={t} v={v} h={17.2} place="evening" sunR={66} postsOn={[-9, west]} things={[{x: 1330, y: 900, r: 26, tall: 60}, {x: 1420, y: 890, r: 14, tall: 60}]} bird={<Bird t={t} as="party" lx={0.8} />} ground={<Glow x={1370} y={900} r={240} c="#fff6b0" o={0.8} />}>
-          <Sign t={t} x={1420} y={896} s={0.4} sink={1} blank />
+        <World t={t} v={v} h={17.2} place="evening" sunR={60} postsOn={[-9, west]} things={[{x: 1330, y: 900, r: 26, tall: 60}, {x: 1484, y: 890, r: 14, tall: 60}]} bird={<Bird t={t} as="party" lx={0.8} />} ground={<Glow x={1370} y={900} r={240} c="#fff6b0" o={0.8} />}>
+          <Sign t={t} x={1484} y={896} s={0.42} sink={1} />
           <Thanda t={t} x={1325} y={905} s={0.46} k={0.2} feel="proud" lx={0.5} />
         </World>
         <Air t={t} />
@@ -652,7 +656,7 @@ const S13: React.FC<T> = ({t}) => {
 
 /** small drawings for the last card */
 const Mini: React.FC<{sun: P; d: number; len: number}> = ({sun, d, len}) => (
-  <g strokeLinejoin="round" transform="scale(1.12)"><ellipse cx={0} cy={36} rx={74} ry={15} fill="#a9d56c" /><path d={d ? `M${-d * 12} 28H${d * (len - 14)}L${d * len} 35L${d * (len - 14)} 42H${-d * 12}Z` : `M-14 34H14L9 ${34 + len}H-9Z`} fill="#2f5188" /><path d="M-12 36V-8H12V36Z" fill="#f1c98a" stroke={INK} strokeWidth={4} /><path d="M-20 -6L0 -32L20 -6Z" fill="#d5523c" stroke={INK} strokeWidth={4} /><circle cx={sun[0]} cy={sun[1]} r={13} fill="#ffcf3f" stroke="#e08a14" strokeWidth={4} /></g>
+  <g strokeLinejoin="round" transform="translate(-8 0) scale(1.02)"><ellipse cx={0} cy={36} rx={74} ry={15} fill="#a9d56c" /><path d={d ? `M${-d * 12} 28H${d * (len - 14)}L${d * len} 35L${d * (len - 14)} 42H${-d * 12}Z` : `M-14 34H14L9 ${34 + len}H-9Z`} fill="#2f5188" /><path d="M-12 36V-8H12V36Z" fill="#f1c98a" stroke={INK} strokeWidth={4} /><path d="M-20 -6L0 -32L20 -6Z" fill="#d5523c" stroke={INK} strokeWidth={4} /><circle cx={sun[0]} cy={sun[1]} r={13} fill="#ffcf3f" stroke="#e08a14" strokeWidth={4} /></g>
 );
 const Last: React.FC<{t: number; a: number}> = ({t, a}) => {
   const v = fly(t, [[a, 1000, 600, 1.1], [a + 7, 1040, 600, 1.16]], 0.5), blink = bump(t, a + 3.6, a + 4.1);
@@ -661,7 +665,7 @@ const Last: React.FC<{t: number; a: number}> = ({t, a}) => {
       <Set id="meadow" v={v} blur={1} />
       <Patch t={t} a={1470} b={2100} y={905} h={150} />
       <g>
-        <Sign t={t} x={1672} y={850} s={0.96} a={-2} shade={1} />
+        <Sign t={t} x={1672} y={822} s={0.96} a={-2} shade={1} />
         <Thanda t={t} x={1580} y={1000} s={0.82} k={0.2} feel={blink > 0.05 ? 'bliss' : 'smug'} shade={1} lx={0} dir={-1} sq={0.02 * sn(t, 1.8)} hatLift={18 * blink} />
         <Mole t={t} x={1780} y={1004} s={0.72} up={1} pan={1} shut />
       </g>
