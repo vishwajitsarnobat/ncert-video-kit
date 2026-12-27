@@ -1,0 +1,41 @@
+{
+ "palette": "clear sky blue, turquoise, creamy white, fresh leaf green, bright pink bougainvillea, sunny yellow, warm terracotta, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "size": "4K",
+   "rows": 2,
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Two original characters at a grand Indian garden hotel. TOP ROW: figures 1 to 5. BOTTOM ROW: figures 6 to 9. Rows are well apart and no figure touches another. Figures 1 to 5 are the same Indian girl of ten in all five drawings, identical in size, face shape, hair and clothes: a child with childlike proportions, warm medium-brown skin, glossy black chin-length bob hair with a side parting held by ONE red hair clip, a sunny-yellow raincoat to the knee with big white buttons and its hood down at the back, slim navy trousers and red rain boots. Figures 6 to 9 are the same elegant Indian woman of about fifty-five in all four drawings, identical in size, face shape, hair and clothes: tall and slim, warm light-brown skin, a neat smooth silver chin-length bob, small pearl earrings, a perfectly spotless white trouser suit (tailored jacket with gold buttons, long straight white trousers), a turquoise silk blouse and white low-heeled shoes. Nothing on anybody is green. No hand covers a face. Every pose is lively, like a key pose from an animated feature film. Every figure shows the whole body from hair to shoes, both feet flat on the ground.",
+   "items": [
+    {"name": "puzzled", "draw": "the girl standing turned three-quarters to the right, puzzled, head leaning a little to one side, both arms bent with the open empty palms turned up beside her waist"},
+    {"name": "lean", "draw": "the girl standing turned three-quarters to the right, bending a little forward from the waist, head bowed to look down in front of her, both hands clasped behind her back, hands EMPTY"},
+    {"name": "pour", "draw": "the girl standing turned three-quarters to the right, both arms stretched forward to the right at chest height, holding a shiny steel water jug by its handle with one hand and supporting its base with the other, the jug tilted with its spout pointing down to the right, no water shown"},
+    {"name": "point", "draw": "the girl standing turned three-quarters to the right, one straight arm pointing forward and down to the right with one finger towards the ground, the other hand on her hip"},
+    {"name": "cheer", "draw": "the girl facing the viewer, both arms thrown up high in the air wide apart in joy, hands open and EMPTY, both feet on the ground"},
+    {"name": "proud", "draw": "the woman standing proudly, facing the viewer, chin up, both arms open wide at waist height with open empty palms as if presenting her whole hotel"},
+    {"name": "shocked", "draw": "the woman standing turned three-quarters to the left, horrified, leaning back, both hands raised at the height of her shoulders with spread fingers, well away from her face, hands EMPTY"},
+    {"name": "hammer", "draw": "the woman standing turned three-quarters to the left, sad, shoulders and head drooping, one arm hanging down in front of her holding a small hammer with a wooden handle, steel head pointing down, the other arm limp at her side"},
+    {"name": "smiling", "draw": "the woman standing turned three-quarters to the left, relaxed and content, both hands loosely joined in front of her waist, hands EMPTY"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four scenes are at the same grand cream-and-turquoise Indian garden hotel on a green plateau: scalloped cream arches, turquoise shutters and domes, pink bougainvillea, tall clear sky washed clean by rain. No well, no wheel, no bucket, no sofa and no signboards anywhere.",
+   "items": [
+    {"name": "tiles", "inset": 0.03, "blur": 9, "draw": "the large hotel courtyard seen exactly straight on: the elegant two-storey hotel front with scalloped arches along the upper half, bougainvillea at the far left and right edges, an open garden gate with blue sky behind it at the far right; the whole ground from wall to wall is one gleaming smooth surface of big square cream and turquoise tiles, with no plant, no soil and no grass growing in it; the tiled floor fills the bottom 40 percent of the picture from edge to edge and is completely EMPTY"},
+    {"name": "lawn", "inset": 0.03, "blur": 9, "draw": "the very same courtyard from the very same view: the same hotel front with scalloped arches, the same bougainvillea and the same open garden gate at the far right, but now the ground from wall to wall is a lush soft green lawn with small wild flowers, a few slender young trees standing near the far left and far right edges; the lawn fills the bottom 40 percent of the picture from edge to edge and its wide middle is completely EMPTY"},
+    {"name": "pool", "inset": 0.03, "blur": 9, "draw": "the hotel's pool terrace seen straight on from a little above: at the left a tall ornate three-tier cream stone fountain with completely DRY empty bowls and no water in it; from the middle to the right a very large, clear, sparkling turquoise swimming pool with a cream stone edge, filling the lower right of the picture, its water completely EMPTY; behind it cream arches, striped sunshades, palm trees and a big sunny sky"},
+    {"name": "wall", "inset": 0.03, "blur": 9, "draw": "a very wide calm view with a huge bright blue sky with a few soft white clouds filling the upper two thirds; along the lower third a low cream garden wall with scalloped openings, pink bougainvillea, round shrubs, and far green hills with small hotel domes behind it; a flat narrow strip of pale ground runs perfectly level along the very bottom edge from side to side; nothing tall in the middle"}
+   ]
+  }
+ ]
+}
