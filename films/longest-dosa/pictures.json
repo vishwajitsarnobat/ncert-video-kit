@@ -1,0 +1,40 @@
+{
+ "palette": "clear sky blue, sunny yellow, fresh leaf green, coral, crisp white, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: four figures. Bottom row: four figures. Figures 1 to 4 are the same Indian girl of eleven, identical in size, face shape, hair and clothes: warm medium-brown skin, glossy black hair in a short chin-length bob with a side parting and one small gold hair clip, a smart mustard-yellow jacket worn open over a crisp white knee-length kurta, slim white trousers, tan shoes. She has a child's proportions: a big head, narrow shoulders, short legs. Figures 5 to 7 are the same Indian chef, a man in his fifties, identical in size, face shape, hair and clothes, one and a third times as tall as the girl: warm brown skin, neat silver-grey hair, clean-shaven, a tall white chef's hat, a spotless white double-breasted chef's coat with gold buttons, a deep blue silk scarf at the neck, navy trousers, black shoes, a round friendly belly. Figure 8 is an elegant Indian grandmother of about seventy, a little shorter than the chef: warm brown skin, silver hair in a low bun, a deep plum-purple silk sari with a broad gold border, a gold necklace. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. All figures show the whole body from hair to shoes, both feet on the ground, and no figure touches another.",
+   "items": [
+    {"name": "diya", "draw": "the girl standing calmly, facing the viewer, both hands resting flat in front of her at waist height, side by side, palms down, as if resting on the edge of an invisible table"},
+    {"name": "diyawrite", "draw": "the girl leaning a little forward, body and head turned three-quarters to the viewer's right, head bent down, one hand holding a yellow pencil pointing down at waist height as if writing on an invisible table, the other hand flat at waist height; there is NO table and NO paper"},
+    {"name": "diyapoint", "draw": "the girl standing, body and head turned three-quarters to the viewer's right, one arm stretched out straight to the right at chest height, pointing with one index finger, the other arm relaxed at her side"},
+    {"name": "diyacheer", "draw": "the girl delighted, facing the viewer, both arms thrown up and apart with open hands, hands EMPTY"},
+    {"name": "chefup", "draw": "the chef standing, facing the viewer, head turned three-quarters to the viewer's right and tipped slightly down, one arm raised beside his head holding a large clean kitchen knife with its blade pointing to the viewer's right, the other hand resting on his hip, far from the knife"},
+    {"name": "chefdown", "draw": "the same chef in the next moment of the same action: head turned three-quarters to the viewer's right and tipped slightly down, the arm with the large kitchen knife now stretched forward and down to the viewer's right at waist height, the blade horizontal, the other hand resting on his hip, far from the knife"},
+    {"name": "chefshow", "draw": "the chef standing, facing the viewer, both arms held out low to the sides with open upturned palms, proudly presenting something in front of him, hands EMPTY, no knife"},
+    {"name": "granny", "draw": "the grandmother playing a shiny gold trumpet with great energy, body and head turned three-quarters to the viewer's left, the trumpet held up in both hands at her lips and pointing to the upper left, elbows out"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one elegant hilltop café high above white clouds in the green hills of South India. No furniture has writing on it.",
+   "items": [
+    {"name": "terrace", "inset": 0.03, "blur": 9, "draw": "the café's open round terrace seen exactly straight on at eye level on a brilliant sunny morning: a pale stone floor fills the bottom quarter from edge to edge, a slim teak and glass railing with flower boxes of yellow and coral flowers runs across at lower-middle height, beyond it a sea of soft white clouds with green hilltops rising out of it and a huge clear blue sky, elegant teak columns with brass lamps and hanging plants only at the far left and far right edges; the wide middle is completely EMPTY, no tables, no chairs, no cable cars"},
+    {"name": "wood", "inset": 0.03, "draw": "a large polished pale honey-coloured teak table top seen from directly above, filling the whole scene from edge to edge, soft straight wood grain running left to right, gentle dappled leaf shadows and morning sunlight, a few small flower petals only in the far corners, the whole middle completely EMPTY and evenly bright"},
+    {"name": "sunset", "inset": 0.03, "blur": 9, "draw": "the very same café terrace seen exactly straight on at eye level at sunset: the same pale stone floor, teak and glass railing, flower boxes and teak columns, brass lamps now glowing, a luminous peach, pink and golden sky and pink clouds below, green hilltops; three elegant EMPTY white chairs stand far apart at the far left and far right; bright and warm, never dark; the wide middle is completely EMPTY"},
+    {"name": "valley", "inset": 0.03, "blur": 9, "draw": "a wide view of steep bright green tea-garden hills rising out of a sea of fluffy white clouds under a huge blue morning sky, a round glass-and-teak café with a coral roof sitting small on the highest hilltop in the upper right, waterfalls and palms far away, the middle and left are open sky and clouds; no cable cars and no cables"}
+   ]
+  }
+ ]
+}

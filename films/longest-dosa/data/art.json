@@ -1,0 +1,77 @@
+{
+ "diya": [
+  502,
+  1316,
+  "webp"
+ ],
+ "diyawrite": [
+  606,
+  1294,
+  "webp"
+ ],
+ "diyapoint": [
+  843,
+  1320,
+  "webp"
+ ],
+ "diyacheer": [
+  952,
+  1318,
+  "webp"
+ ],
+ "chefup": [
+  768,
+  1333,
+  "webp"
+ ],
+ "chefdown": [
+  1058,
+  1334,
+  "webp"
+ ],
+ "chefshow": [
+  993,
+  1337,
+  "webp"
+ ],
+ "granny": [
+  808,
+  1250,
+  "webp"
+ ],
+ "terrace": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "terrace_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "wood": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "sunset": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "sunset_blur": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "valley": [
+  2432,
+  1368,
+  "jpg"
+ ],
+ "valley_blur": [
+  2432,
+  1368,
+  "jpg"
+ ]
+}

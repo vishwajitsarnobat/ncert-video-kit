@@ -1,0 +1,122 @@
+[
+ {
+  "what": "voice: line 2",
+  "cost": 0.01534,
+  "at": "2026-12-27T16:23:47.365Z"
+ },
+ {
+  "what": "voice: line 3",
+  "cost": 0.01118,
+  "at": "2026-12-27T16:23:48.050Z"
+ },
+ {
+  "what": "voice: line 4",
+  "cost": 0.01641,
+  "at": "2026-12-27T16:23:48.416Z"
+ },
+ {
+  "what": "voice: line 1",
+  "cost": 0.01501,
+  "at": "2026-12-27T16:23:52.012Z"
+ },
+ {
+  "what": "voice: line 5",
+  "cost": 0.01033,
+  "at": "2026-12-27T16:23:53.176Z"
+ },
+ {
+  "what": "voice: line 6",
+  "cost": 0.01915,
+  "at": "2026-12-27T16:23:56.157Z"
+ },
+ {
+  "what": "voice: line 8",
+  "cost": 0.01562,
+  "at": "2026-12-27T16:23:57.718Z"
+ },
+ {
+  "what": "voice: line 0",
+  "cost": 0.01896,
+  "at": "2026-12-27T16:23:58.592Z"
+ },
+ {
+  "what": "voice: line 7",
+  "cost": 0.01708,
+  "at": "2026-12-27T16:24:03.599Z"
+ },
+ {
+  "what": "voice: line 10",
+  "cost": 0.01858,
+  "at": "2026-12-27T16:24:04.544Z"
+ },
+ {
+  "what": "voice: line 11",
+  "cost": 0.00784,
+  "at": "2026-12-27T16:24:04.596Z"
+ },
+ {
+  "what": "voice: line 12",
+  "cost": 0.01317,
+  "at": "2026-12-27T16:24:05.932Z"
+ },
+ {
+  "what": "voice: line 13",
+  "cost": 0.0146,
+  "at": "2026-12-27T16:24:09.591Z"
+ },
+ {
+  "what": "voice: line 9",
+  "cost": 0.01287,
+  "at": "2026-12-27T16:24:10.324Z"
+ },
+ {
+  "what": "voice: line 15",
+  "cost": 0.01147,
+  "at": "2026-12-27T16:24:11.534Z"
+ },
+ {
+  "what": "voice: line 14",
+  "cost": 0.01359,
+  "at": "2026-12-27T16:24:22.401Z"
+ },
+ {
+  "what": "voice: line 16",
+  "cost": 0.01554,
+  "at": "2026-12-27T16:24:26.267Z"
+ },
+ {
+  "what": "voice: line 17",
+  "cost": 0.02125,
+  "at": "2026-12-27T16:24:41.925Z"
+ },
+ {
+  "what": "voice: line 14",
+  "cost": 0.01416,
+  "at": "2026-12-27T16:28:58.032Z"
+ },
+ {
+  "what": "pictures: people",
+  "cost": 0.14663,
+  "at": "2026-12-27T16:51:06.782Z"
+ },
+ {
+  "what": "pictures: places, timed out while downloading (assumed charged, not confirmed)",
+  "cost": 0.145,
+  "at": "2026-12-27T16:56:44.000Z"
+ },
+ {
+  "what": "pictures: places",
+  "cost": 0.13803,
+  "at": "2026-12-27T17:02:16.839Z"
+ },
+ {
+  "what": "music, timed out while downloading (assumed charged, not confirmed)",
+  "cost": 0.1,
+  "at": "2026-12-27T17:14:00.000Z"
+ },
+ {
+  "what": "music",
+  "cost": 0.1,
+  "at": "2026-12-27T17:33:10.872Z"
+ }
+]

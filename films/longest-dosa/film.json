@@ -1,0 +1,55 @@
+{
+ "title": "Why Did the Biggest Number Get the Smallest Piece?",
+ "chapter": "6-fegp1-07",
+ "topic": "Fractional Units and Equal Shares",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1,
+ "ending": 4.6,
+ "concepts": [
+  "The denominator says how many equal parts one whole is cut into, so the more parts there are, the smaller each part is",
+  "Each single equal part is a fractional unit, and the numerator counts how many of those parts you have",
+  "If two fractions of the same whole have the same numerator, the one with the smaller denominator is greater"
+ ],
+ "mustSay": [
+  "equal parts",
+  "denominator",
+  "numerator",
+  "fractional unit",
+  "one-half",
+  "one-fifth",
+  "one-ninth",
+  "one-hundredth"
+ ],
+ "pauses": {
+  "0": 0.7,
+  "6": 0.5,
+  "8": 0.9,
+  "9": 0.6,
+  "14": 2.4,
+  "17": 0.3,
+  "default": 0.3
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, deadpan animated comedy about a greedy bear at a hilltop cable-car café, no vocals, 108 BPM, C major. Ukulele, pizzicato strings, clarinet, tuba for the bear, light dholak, glockenspiel. 0-12s sly and curious; 12-40s breezy, a cable car gliding uphill; 40-65s hungry, over-confident, more instruments each time; 65-82s a growing crowd, then a held breath and a comic burst; 82-108s clear and patient, the idea becomes simple; 108-118s warm triumph; 118-140s light ticking pause, then a happy answer; 140-165s a quiet sunset, then a joyful hill party with drums, a small trumpet and a clean, happy ending.",
+  "dips": [
+   {
+    "from": "0:What",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "8:Nobody",
+    "to": "9:Achoo",
+    "level": 0.15
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.5
+   }
+  ]
+ }
+}
