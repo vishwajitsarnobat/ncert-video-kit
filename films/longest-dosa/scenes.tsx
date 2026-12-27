@@ -261,7 +261,7 @@ const S6: React.FC<T> = ({t}) => {
     );
   }
   if (t < look) {
-    const v = fly(t, [[about, 520, 690, 1.6], [look, 540, 708, 1.68]]);
+    const v = fly(t, [[about, 720, 600, 1.34], [look, 712, 604, 1.4]]);
     return <g><Paint /><Set v={v}><Bun t={t} x={730} y={1040} mood="flat" lx={-0.8} ly={0.95} hat={1.25} hx={-20} L={[-200, -350]} /><Table /><Dosa w={p9} end={false} bit={() => ({hot: 0.45})} /><Measure t={t} a={w22} w={p9} s={70} dx={60}>22 cm</Measure></Set><Air t={t} /></g>;
   }
   const up = pr(t, look + 0.15, look + 0.55, back) * (1 - pr(t, all - 0.02, all + 0.16, ei)), stare = pr(t, no, no + 0.15), v = fly(t, [[look, 960, 540, 1.06], [no, 960, 530, 1.1], [all, 960, 500, 1.24], [LE(6) + 0.4, 960, 500, 1.46]], 0.3);
@@ -299,7 +299,7 @@ const S7: React.FC<T> = ({t}) => {
 
 /* 8 ---- a hundred parts, and nobody breathes */
 const S8: React.FC<T> = ({t}) => {
-  const a = L(8), end = wd(8, 'chop') + 0.25, hun = wd(8, 'hundred') - 0.1, fl = wd(8, 'parts') - 0.55, bun = wd(8, 'Bunty') - 0.12, one = wd(8, 'one') + 0.05, hth = wd(8, 'One-hundredth') - 0.12, two = wd(8, 'Two') - 0.1, but = wd(8, 'But') - 0.18;
+  const a = L(8), end = wd(8, 'chop') + 0.25, hun = wd(8, 'hundred') - 0.1, fl = wd(8, 'parts') - 0.55, bun = wd(8, 'Bunty') - 0.12, one = wd(8, 'one') + 0.05, hth = wd(8, 'One-hundredth') - 0.12, two = wd(8, 'Two') - 0.1, but = wd(8, 'But') - 0.05;
   if (t < bun) {
     const k = Math.floor(100 * cl((t - a) / (end - a))), st = Math.min(4, Math.floor(k / 20)), v = knock(fly(t, [[a - 0.4, 960, 560, 1.12], [hun, 960, 560, 1.08], [bun, 960, 520, 1.0]]), t, end, 16, 0.3);
     const land = (i: number) => fl + i * 0.0062 + 0.42;
@@ -315,7 +315,7 @@ const S8: React.FC<T> = ({t}) => {
     );
   }
   if (t < two) {
-    const f = cl((t - bun) / (one - bun)), y = mix(-60, 706, f * f), v = fly(t, [[bun, 960, 540, 1.0], [one, 960, 560, 1.05], [one + 0.9, 960, 640, 1.65], [two, 960, 640, 1.7]]);
+    const f = cl((t - bun) / (one - bun)), y = mix(-60, 706, f * f), v = fly(t, [[bun, 960, 540, 1.0], [one, 960, 560, 1.05], [one + 0.9, 960, 560, 1.38], [two, 960, 560, 1.42]]);
     return (
       <g><Paint /><Set v={v}>
         <Sky t={t} /><Crowd t={t} food={() => 1} />
@@ -327,10 +327,10 @@ const S8: React.FC<T> = ({t}) => {
   }
   if (t < but) {
     // very close to the ruler: 56 pixels are one centimetre; the slice is 2 cm long and as thick as the dosa
-    const c = 56, x0 = 780, y0 = 700, p = popIn(t, two), k = popIn(t, two + 0.2), z = 1 + (t - two) * 0.03;
+    const c = 56, x0 = 780, y0 = 700, p = popIn(t, two), k = popIn(t, two + 0.02), z = 1 + (t - two) * 0.03;
     return (
       <g><Paint /><Place id="terrace_blur" v={{cx: 960, cy: 600, z: 1.5}} />
-        <g transform={`translate(1330 330) scale(2.5)`}><BearHead t={t} mood="sad" lx={-0.95} ly={0.7} hat={0} /></g>
+        <g transform={`translate(1330 395) scale(2.3)`}><BearHead t={t} mood="sad" lx={-0.95} ly={0.7} hat={0} /></g>
         <g transform={`translate(960 540) scale(${z}) translate(-960 -540)`}>
           <rect x={-100} y={y0 - 60} width={2120} height={70} fill="url(#gWood)" stroke={INK} strokeWidth={8} />
           <rect x={-100} y={y0} width={2120} height={420} fill="url(#gBrass)" stroke={INK} strokeWidth={10} /><path d={`M-100 ${y0 + 16}H2020`} stroke="#fff8d2" strokeWidth={8} />
@@ -345,7 +345,7 @@ const S8: React.FC<T> = ({t}) => {
   }
   // the held breath: the whole world is a photograph, except one nose
   const T0 = but, a1 = pr(t, AH[0], AH[0] + 0.24), a2 = pr(t, AH[1], AH[1] + 0.24), dip = 1 - 0.7 * bump(t, AH[0] + 0.26, AH[1] + 0.05), br = (a1 * 0.5 + a2 * 0.5) * dip;
-  const v = {cx: 960, cy: mix(560, 520, cl((t - but) / 2.4)), z: mix(1.04, 1.5, eio(cl((t - but) / 2.4)))};
+  const v = {cx: 960, cy: mix(560, 510, cl((t - but) / 2.4)), z: mix(1.04, 1.38, eio(cl((t - but) / 2.4)))};
   return (
     <g><Paint /><Set v={v}>
       <Sky t={T0} mood="gasp" still /><Crowd t={T0} mood="gasp" food={() => 1} still look={0} />
@@ -358,7 +358,7 @@ const S8: React.FC<T> = ({t}) => {
 const S9: React.FC<T> = ({t}) => {
   const B = BURST[9], hats = wd(9, 'hats') - 0.42, pl = wd(9, 'plates') - 0.5, fly1 = wd(9, 'And') + 0.12, ant = wd(9, 'ant') - 0.05, thank = wd(9, 'thank') - 0.1, lv = wd(9, 'and', 2) - 0.12;
   if (t < fly1) {
-    const v = knock(knock(fly(t, [[L(9) - 0.4, 960, 520, 1.5], [B, 960, 520, 1.5], [B + 0.35, 960, 520, 1.0], [fly1, 960, 510, 1.0]], 0.4), t, B, 40, 0.7), t, pl, 18, 0.4), pb = blown(t, pl + 0.1, 3, 1), cb = blown(t, pl + 0.22, 1, 1), rb = pr(t, B, B + 0.6, eo);
+    const v = knock(knock(fly(t, [[L(9) - 0.4, 960, 510, 1.38], [B, 960, 510, 1.38], [B + 0.35, 960, 520, 1.0], [fly1, 960, 510, 1.0]], 0.4), t, B, 40, 0.7), t, pl, 18, 0.4), pb = blown(t, pl + 0.1, 3, 1), cb = blown(t, pl + 0.22, 1, 1), rb = pr(t, B, B + 0.6, eo);
     return (
       <g><Paint /><Set v={v}>
         <Cloud t={t} x={1560 + 1900 * cl((t - B) / 1.1) ** 1.6} y={400} s={0.9} mood="shock" lx={-0.8} />
@@ -377,7 +377,7 @@ const S9: React.FC<T> = ({t}) => {
     const drop = kf(t, [[fly1, -40], [fly1 + 0.45, 170], [ant, 745]], ei);
     return (
       <g><Paint /><Place id="terrace_blur" v={fly(t, [[fly1, 960, 400, 1.5], [ant, 960, 660, 1.6], [lv, 960, 660, 1.65]])} d={1} />
-        <g transform={`translate(1575 ${770 + 800 * (1 - popIn(t, ant + 0.1, 0.5))}) scale(1.75)`}><BearHead t={t} mood={t > thank ? 'sad' : 'shock'} lx={-1} ly={0.3} hat={0} /></g><rect x={0} y={960} width={1920} height={140} fill="#f4e7d4" /><path d="M0 960H1920" stroke="#fff" strokeWidth={8} />
+        <g transform={`translate(1575 ${770 + 800 * (1 - Math.min(1, popIn(t, ant + 0.1, 0.5)))}) scale(1.75)`}><BearHead t={t} mood={t > thank ? 'sad' : 'shock'} lx={-1} ly={0.3} hat={0} /></g><rect x={0} y={960} width={1920} height={140} fill="#f4e7d4" /><path d="M0 960H1920" stroke="#fff" strokeWidth={8} />
         <ellipse cx={gx} cy={985} rx={210} ry={18} fill="#24415f" opacity={0.2} />
         <g transform={`translate(0 ${on ? -34 * bump(t, ant, ant + 0.25) : 0})`}><Ant t={t} x={gx} y={985} s={S} ring={on} lx={on ? 0.3 : -0.2} ly={on ? 0.1 : mix(-1, -0.3, p)} bow={bow} /></g>
         {!on && <g transform={`translate(${gx + rx} ${drop}) rotate(${(1 - p) * 1080 * (1 - p)}) scale(${S})`}><Ring r={44} flat={0.36 + 0.4 * Math.abs(Math.sin(p * 9)) * (1 - p)} /><Ring r={44} front /></g>}
