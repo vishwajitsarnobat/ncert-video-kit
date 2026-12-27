@@ -88,7 +88,7 @@ const S2: React.FC<T> = ({t}) => {
     <g><Paint />
       <Set id="ladakh" v={v}>
         <Snowfall t={t} n={34} />
-        <WoodSign t={t} x={330} y={1010} s={0.86}>Cold desert</WoodSign><Marmot t={t} x={330} y={706} s={0.62} lx={0.8} ly={0.4} />
+        <WoodSign t={t} x={378} y={1010} s={0.86}>Cold desert</WoodSign><Marmot t={t} x={378} y={706} s={0.62} lx={0.8} ly={0.4} />
         <Camel t={t} kind="momo" x={w.x} y={1000} s={1.2} go={w.go} flip look={{smile: 0.9, lx: t > hump ? 0 : 0.3}} wind={-12 * bump(t, hair, hump)} humps={[0.92, 0.92]} glow={{legs: bump(t, legs, hair), hair: bump(t, hair, hump + 0.1), hump: bump(t, hump, so)}} />
       </Set>
     </g>
@@ -135,7 +135,7 @@ const S4: React.FC<T> = ({t}) => {
         {t > short && t < teeth + 0.1 && [0, 1, 2].map((i) => <path key={i} d={`M${600 + i * 34} ${404 + Math.abs(i - 1) * 10}q${8 + sn(t, 0.3, i * 0.2) * 14} -22 ${4 + sn(t, 0.3, i * 0.2) * 22} -40`} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />)}
         <Suitcase x={t > so ? 760 : 1030} y={1010} s={0.9} />
         <Marmot t={t} x={t > so ? 760 : 1030} y={896} s={0.82} drum={drums ? 1 : 0} lx={-0.8} ly={-0.3} />
-        {drums && [0, 1, 2, 3, 4].map((i) => { const q = ((t - teeth) * 0.9 + i * 0.21) % 1; return <Note key={i} x={hd[0] + 60 + q * 180 + i * 16} y={hd[1] - 20 - q * 230} s={0.8} r={sn(t, 0.7, i) * 16} o={cl((1 - q) * 3) * cl(q * 6)} />; })}
+        {drums && [0, 1, 2, 3, 4].map((i) => { const q = ((t - teeth) * 0.9 + i * 0.21) % 1; return <Note key={i} x={hd[0] + 175 + q * 170 + i * 16} y={hd[1] - 20 - q * 230} s={0.8} r={sn(t, 0.7, i) * 16} o={cl((1 - q) * 3) * cl(q * 6)} />; })}
       </Set>
       <Card t={t} a={card} turn={wd(4, 'cool') - 0.05} w0={wd(4, 'All') - 0.5} w1={wd(4, 'well') - 0.05} x={1395} y={540} s={0.94} pose="icecream" who="toofan" />
     </g>
@@ -193,7 +193,7 @@ const S6: React.FC<T> = ({t}) => {
     <g><Paint />
       <Set id="dunes" v={v}>
         <rect x={-200} y={-200} width={2400} height={900} fill="#fff6c9" opacity={0.36 * hot} />
-        <Sunny x={mix(1420, 1390, hot)} y={mix(200, 250, hot)} r={mix(100, 156, hot)} t={t} face={1} hot={hot} />
+        <Sunny x={mix(1420, 1390, hot)} y={t > card ? 148 : mix(200, 250, hot)} r={t > card ? 98 : mix(100, 156, hot)} t={t} face={1} hot={hot} />
         {[0, 1, 2, 3].map((i) => <path key={i} d={`M${-60} ${600 + i * 44}${[...Array(14)].map((_, k) => `q38 ${(k % 2 ? 1 : -1) * (9 + 5 * sn(t, 0.9, i * 0.3))} 76 0t76 0`).join('')}`} stroke="#fff" strokeWidth={6} fill="none" opacity={0.42 * hot} transform={`translate(${sn(t, 1.3, i * 0.2) * 30} 0)`} />)}
         {t < card && <Suitcase x={250} y={1010} s={0.95} c="#3a86c4" />}
         <Camel t={t} {...M} x={M.x + shake} sq={hot * 0.02} look={{lid: t > st ? 0 : t > sun ? 0.3 : 0.1, brow: t > coat ? 1 : 0.4, lx: t > card ? 1 : t > coat && t < st ? -0.2 : t > sun ? 0.9 : 0, ly: t > coat && t < st ? 1 : t > sun && t < coat ? -0.9 : 0, smile: t > card ? 0.8 : -0.7, blush: hot, gape: t > st && t < card ? 0.45 : 0, big: t > st ? 1.25 : 1, ears: boil * 1.4 * (0.7 + 0.3 * Math.sin(t * 40)), pencil: t > card}} hair={1} />
@@ -232,12 +232,12 @@ const S7: React.FC<T> = ({t}) => {
     <g><Paint />
       <Set id="dunes" v={v}>
         <Castle t={t} x={600} y={985} s={1.12} eyes={eyes} lx={t > card ? 0.9 : t > bl + 0.3 ? 0.8 : 0} ly={t > card ? -0.2 : 0.1} />
-        {t < card ? <Lizard t={t} x={1080} y={985 - hop * 130} s={0.95} flip lx={0.5} ly={-0.4} wide={t > bl ? 1.6 : 1} /> : <Lizard t={t} x={600} y={724} s={0.62} lx={t > wd(7, 'well') ? 0 : 0.7} ly={0} wide={1.15} />}
+        {t < card ? <Lizard t={t} x={1080} y={985 - hop * 130} s={0.95} flip lx={0.5} ly={-0.4} wide={t > bl ? 1.6 : 1} /> : <Lizard t={t} x={1130} y={985} s={0.78} flip lx={t > wd(7, 'well') ? 0 : 0.6} ly={t > wd(7, 'well') ? 0 : -0.5} wide={1.3} />}
         <Suitcase x={150} y={1015} s={0.9} c="#3a86c4" />
       </Set>
       <rect width={1920} height={1080} fill="#f3cf8a" opacity={0.95 * (1 - pr(t, lk, lk + 0.5))} />
       <Gust t={t} o={(1 - pr(t, lk, lk + 0.6)) * 0.9} v={-2300} dots="#d99a45" n={20} />
-      <Card t={t} a={card} turn={wd(7, 'sandcastle', 2) + 0.15} w0={wd(7, 'All', 3) - 0.45} w1={wd(7, 'well') - 0.05} x={1405} y={520} s={0.98} r={-3} pose="castle" who="momo" />
+      <Card t={t} a={card} turn={wd(7, 'sandcastle', 2) + 0.15} w0={wd(7, 'All', 3) - 0.45} w1={wd(7, 'well') - 0.05} x={1430} y={500} s={0.9} r={-3} pose="castle" who="momo" />
     </g>
   );
 };
