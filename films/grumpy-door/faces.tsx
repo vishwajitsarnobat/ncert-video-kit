@@ -56,8 +56,9 @@ const wander = (t: number, seed: number): Pt => {
   return [mix(at(k - 1)[0], at(k)[0], p), mix(at(k - 1)[1], at(k)[1], p)];
 };
 
-/** was + p: the face it is changing from, and how far the change has come (0..1). lx, ly = where the eyes look, -1..1, on the screen */
-export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mood; p?: number; lx?: number; ly?: number; seed?: number}> = ({t, head, mood = 'calm', was = mood, p = 1, lx = 0, ly = 0, seed = 0.5}) => {
+/** only: 'eyes' = the picture already has its own nose, mouth and brows; 'near' = a face seen from the side, with one eye.
+ *  was + p: the face it is changing from, and how far the change has come (0..1). lx, ly = where the eyes look, -1..1, on the screen */
+export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mood; p?: number; lx?: number; ly?: number; seed?: number; only?: 'eyes' | 'near'}> = ({t, head, mood = 'calm', was = mood, p = 1, lx = 0, ly = 0, seed = 0.5, only}) => {
   const id = React.useId().replace(/\W/g, ''),
     b = BUILDS[head.build],
     from = LOOKS[was],
@@ -133,12 +134,12 @@ export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mo
           </g>
         )}
         {/* the brow: full near the nose, drawn out to a point */}
-        <path
+        {only !== 'eyes' && <path
           d={`M${pt(q(-b.bw * 0.92, by - 1 - m.bi))}C${pt(q(-b.bw * 0.4, by - 7 - m.bi * 0.7))} ${pt(q(b.bw * 0.3, by - 8 - m.bo))} ${pt(q(b.bw * 1.08, by + 6 - m.bo))}C${pt(q(b.bw * 0.35, by - 8 - m.bo + b.brow * 0.9))} ${pt(q(-b.bw * 0.35, by - 7 - m.bi * 0.7 + b.brow * 1.15))} ${pt(q(-b.bw * 0.9, by - 1 - m.bi + b.brow * 0.75))}Q${pt(q(-b.bw * 1.02, by - 1 - m.bi + b.brow * 0.4))} ${pt(q(-b.bw * 0.92, by - 1 - m.bi))}Z`}
           fill={b.hair}
           stroke={b.age === 1 ? mixc(b.hair, '#5a4038', 0.4) : 'none'}
           strokeWidth={1.4}
-        />
+        />}
       </g>
     );
   };
@@ -205,15 +206,15 @@ export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mo
         <stop offset="0.2" stopColor="#d2453c" />
         <stop offset="1" stopColor="#d2453c" stopOpacity="0" />
       </radialGradient>
-      {b.blush > 0 &&
+      {b.blush > 0 && !only &&
         [-1, 1].map((d) => {
           const c = Math.cos(turn + d * 38 * DEG);
           return c < 0.45 ? null : <ellipse key={d} cx={on(d * 36, 0)[0]} cy={ny * 0.86} rx={30 * c} ry={20} fill={`url(#blush-${id})`} opacity={b.blush * (1 + 0.5 * m.cheek)} />;
         })}
-      {nose}
-      {mouth}
+      {!only && nose}
+      {!only && mouth}
       {/* the far eye first */}
-      {(s < 0 ? [-1, 1] : [1, -1]).map(eye)}
+      {(only === 'near' ? [-s] : s < 0 ? [-1, 1] : [1, -1]).map(eye)}
     </g>
   );
 };
