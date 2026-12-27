@@ -114,7 +114,7 @@ export const Icon: React.FC<{k: string}> = ({k}) => (
   <g {...line} strokeWidth={4.5}>
     {k === 'minutes' && <g><path d="M-44 -2H44Q42 34 18 36H-18Q-42 34 -44 -2Z" fill="url(#tub)" /><path d="M-24 36l-6 9M24 36l6 9" fill="none" /><g fill="url(#foam)">{[[-26, -8, 15], [-6, -18, 18], [18, -11, 16], [2, -36, 11]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}</g></g>}
     {k === 'hours' && <g transform="rotate(-38)"><rect x={-9} y={-52} width={18} height={56} rx={8} fill="url(#wood)" /><rect x={-16} y={2} width={32} height={15} fill="url(#steel)" /><path d="M-16 17H16C18 36 8 42 0 56C-8 42 -18 36 -16 17Z" fill="url(#orange)" /></g>}
-    {k === 'days' && <g transform="translate(0 32) scale(.98)"><Sprout t={0} g={1} /><path d="M-34 8Q0 -14 34 8Z" fill="url(#soil)" /></g>}
+    {k === 'days' && <g transform="translate(0 34) scale(.78)"><Sprout t={0} g={1} /><path d="M-34 8Q0 -14 34 8Z" fill="url(#soil)" /></g>}
     {k === 'weeks' && <g transform="translate(0 -12) scale(.3)"><Radish t={0} /></g>}
     {k === 'months' && <g transform="rotate(28) translate(0 -20) scale(.26)"><Carrot t={0} l={270} w={70} top={0.4} /></g>}
     {k === 'years' && <g><path d="M-7 44Q-2 10 -4 -4H6Q4 10 10 44Z" fill="url(#woodD)" /><path d="M0 -50C26 -52 46 -36 44 -16C40 4 18 8 0 6C-20 8 -42 2 -44 -16C-46 -36 -24 -52 0 -50Z" fill="url(#leafD)" />{[[-22, -8], [4, -22], [24, -6]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={7} ry={9} fill="#ffb02e" strokeWidth={3} />)}</g>}
@@ -162,8 +162,7 @@ export const Wet: React.FC<{s: number; n?: number; first?: number; c?: string; o
         return k <= 0 ? null : (
           <g key={i} opacity={k}>
             {drips && (i === 1 || i === 4 || i === 6) && <path d={`M${x + s * 0.12} ${s * 0.3}V${s * (0.5 + (i % 3) * 0.05)}`} stroke={c} strokeWidth={s * 0.07} strokeLinecap="round" />}
-            <text x={x} y={s * 0.35} textAnchor="middle" fontSize={s * K} fill={c} stroke={c} strokeWidth={s * 0.045}>{ch}</text>
-            {shine && <text x={x} y={s * 0.35} textAnchor="middle" fontSize={s * K} fill="none" stroke="#ffd9a8" strokeWidth={s * 0.02} strokeDasharray={`${s * 0.16} ${s * 0.5}`} transform={`translate(${-s * 0.015} ${-s * 0.02})`} opacity={0.9}>{ch}</text>}
+            <text x={x} y={s * 0.35} textAnchor="middle" fontSize={s * K} fill={shine ? 'url(#wet)' : c} stroke={shine ? 'url(#wet)' : c} strokeWidth={s * 0.045}>{ch}</text>
           </g>
         );
       })}
@@ -221,8 +220,8 @@ export const Clock: React.FC<{x: number; y: number; r: number; min: number; hour
       {arc && arc[1] - arc[0] > 0.02 && <path d={`M0 0L${P(arc[0], 168)}A168 168 0 0 1 ${P(arc[1], 168)}Z`} fill="#ff9d4a" opacity={0.75} stroke="none" />}
       {[...Array(60)].map((_, i) => <path key={i} d={`M${P(i, i % 5 ? 156 : 146)}L${P(i, 168)}`} strokeWidth={i % 5 ? 3.5 : 8} />)}
       {[...Array(12)].map((_, i) => i < numbers && <Word key={i} x={Math.sin(((i + 1) / 6) * Math.PI) * 118} y={-Math.cos(((i + 1) / 6) * Math.PI) * 118 + 15} s={43} c={INK}>{i + 1}</Word>)}
-      <g transform={`rotate(${hour * 30})`}><path d="M0 22V-78" strokeWidth={21} /><path d="M0 22V-78" strokeWidth={11} stroke="#4f86b8" /></g>
-      <g transform={`rotate(${min * 6 + broken * 20})`}><path d={`M0 30V-132`} strokeWidth={17} /><path d="M0 30V-132" strokeWidth={8} stroke="#ef5a48" /></g>
+      <g transform={`rotate(${hour * 30})`}><path d="M0 22V-62" strokeWidth={21} /><path d="M0 22V-62" strokeWidth={11} stroke="#4f86b8" /></g>
+      <g transform={`rotate(${min * 6 + broken * 20})`}><path d={`M0 30V-88`} strokeWidth={17} /><path d="M0 30V-88" strokeWidth={8} stroke="#ef5a48" /></g>
       <circle r={15} fill="url(#brass)" />
       {children}
     </g>

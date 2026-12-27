@@ -54,6 +54,7 @@ export const Paint: React.FC = () => (
     <R2 id="fur" c={['#ffffff', '#fbf8f6', '#ccd1e6']} />
     <R2 id="furD" c={['#eef0fa', '#d9dded', '#b9c0dc']} />
     <V2 id="earIn" c={['#ffd3d3', '#f59aa6']} />
+    <linearGradient id="wet" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="0" y2="40"><stop offset="0" stopColor="#ff9a45" /><stop offset="0.45" stopColor="#f06a14" /><stop offset="1" stopColor="#d9530c" /></linearGradient>
     <R2 id="orange" c={['#ffbe6b', '#fb8c2c', '#d9601a']} />
     <R2 id="pink" c={['#ffc4d6', '#ee4f86', '#b82a63']} />
     <V2 id="leaf" c={['#a9dc5c', '#4f9e3b']} />
@@ -217,7 +218,7 @@ export const JFace: React.FC<{t: number; feel: Feel; lx?: number; ly?: number; t
           <path d={`M${d * 54} 14L${d * (102 - d * X * 0.3)} ${4 + sn(t, 1.1, d * 0.2) * 3}M${d * 54} 24L${d * (104 - d * X * 0.3)} ${28 + sn(t, 1.3, d * 0.3) * 3}`} stroke={INK} strokeWidth={3} strokeLinecap="round" opacity={0.55} />
           <g transform={`translate(${d * (38 + (f.w - 21) * 0.5) * (1 - Math.max(0, turn * d) * 0.16)} -14)`}>
             <g transform={`scale(${1 - Math.max(0, turn * d) * 0.14} 1)`}><JEye t={t} f={f} d={d} lx={lx} ly={ly} shut={f.shut ? 0 : bl} /></g>
-            <path d={`M${-17} 0Q0 -9 17 0`} transform={`translate(0 ${-f.h - 13 + f.by}) rotate(${f.b * d})`} {...st} strokeWidth={7} />
+            <path d={`M${-15} 0Q0 -9 15 0`} transform={`translate(${-d * (6 + Math.max(0, turn * d) * 12)} ${-f.h - 13 + f.by}) rotate(${f.b * d})`} {...st} strokeWidth={7} />
           </g>
         </g>
       ))}

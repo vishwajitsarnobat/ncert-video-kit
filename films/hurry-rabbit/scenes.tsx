@@ -163,7 +163,7 @@ const S2: React.FC<T> = ({t}) => {
           const dive = pr(t, spl - 0.3, spl, lin), sink = pr(t, no2 - 0.02, no2 + 0.3, ei), row = Math.sin(t * 7);
           return (
             <Set id="wall" v={v}>
-              <Clock x={985} y={215} r={140} min={bathMinutes(t)} hour={4 + bathMinutes(t) / 60} arc={[0, bathMinutes(t)]} />
+              <Clock x={985} y={246} r={134} min={bathMinutes(t)} hour={4 + bathMinutes(t) / 60} arc={[0, bathMinutes(t)]} />
               <Kid t={t} id="no" x={250} y={FLOOR + 4} k={0.54} mood={t > no2 - 0.05 ? 'sly' : 'happy2'} was="happy2" since={no2 - 0.05} lx={0.8} ly={0.3} lean={3 * bump(t, no2 - 0.1, no2 + 0.35)} />
               {/* the wet floor */}
               <ellipse cx={mix(1440, 1100, pr(t, spl, ten + 0.5))} cy={1052} rx={380 * pr(t, spl, splo)} ry={20} fill="#bfe3f4" opacity={0.75} />
@@ -225,7 +225,7 @@ const S3: React.FC<T> = ({t}) => {
           );
         }],
         [thi, () => {
-          const v = fly(t, [[thi, 1190, 600, 1.42], [wa, 1200, 600, 1.5]]), stroke = Math.sin((t - thi) * 8), lean = -0.8 + stroke * 0.8;
+          const v = fly(t, [[thi, 1140, 600, 1.42], [wa, 1130, 600, 1.45]]), stroke = Math.sin((t - thi) * 8), lean = -0.8 + stroke * 0.8;
           const [bx, by] = at('brush', 750, 1120, 0.6, 716, 458, 0), n = pr(t, thi + 0.1, wd(3, 'hours', 2), lin);
           return (
             <Set id="inside" v={v}>
@@ -304,7 +304,7 @@ const S4: React.FC<T> = ({t}) => {
           );
         }],
         [thi, () => {
-          const drop = few - 0.1, v = fly(t, [[thi, 900, 690, 2.1], [seed + 0.2, 910, 700, 2.05], [drop + 0.3, 930, 760, 1.6], [one, 930, 700, 1.4]]), q = pr(t, drop, drop + 0.32, ei), k = t > drop + 0.32, pat = bump(t, drop + 0.45, drop + 0.65) + bump(t, drop + 0.7, drop + 0.9), lie = pr(t, peep, peep + 0.3);
+          const drop = few - 0.1, v = fly(t, [[thi, 900, 700, 1.92], [seed + 0.2, 910, 700, 1.92], [drop + 0.3, 930, 740, 1.6], [one, 930, 700, 1.4]]), q = pr(t, drop, drop + 0.32, ei), k = t > drop + 0.32, pat = bump(t, drop + 0.45, drop + 0.65) + bump(t, drop + 0.7, drop + 0.9), lie = pr(t, peep, peep + 0.3);
           return (
             <Set id="bed" v={v}>
               <Mound x={985} y={B} s={0.72 * popIn(t, drop + 0.36, 0.25)} q={pat} />
@@ -321,7 +321,7 @@ const S4: React.FC<T> = ({t}) => {
             {feel: 'huge', head: [36, 50, 14], a: 10, bend: [40, 60]}, {feel: 'flat', head: [0, 0, 0], L: [-30, -112], R: [30, -108]}, {feel: 'sly', a: 0, head: [24, 20, 16], R: [60, -200], turn: 0.8, lx: 1},
             {feel: 'sleep', head: [8, 26, 18], bend: [90, 90]}, {feel: 'dizzy', head: [0, 6, -14], ears: [40, 40], bend: [60, 30]}, {feel: 'sad', head: [30, 34, 10], a: 6, bend: [70, 70]},
           ];
-          const J: Partial<JaldiProps> = t > hi - 0.05 ? {feel: 'happy', turn: 0.8, lx: 0.9, ly: 0.7, head: [22, 26, 8], L: [-110, -250 + sn(t, 0.25) * 20], R: [120, -230 + sn(t, 0.25, 0.5) * 20], sq: ring(t, hi, 3, 4) * 0.12} : pose[Math.min(5, n)];
+          const J: Partial<JaldiProps> = t > hi - 0.05 ? {feel: 'happy', turn: 0.8, lx: 0.9, ly: 0.7, head: [22, 26, 8], L: [-110, -250 + sn(t, 0.25) * 20], R: [140, -230 + sn(t, 0.25, 0.5) * 20], armsBack: true, sq: ring(t, hi, 3, 4) * 0.12} : pose[Math.min(5, n)];
           return (
             <Set id="bed" v={v} tint="#a58be0" to={night * 0.26}>
               {PANES.map((x, i) => { const a = sunAt(i) - 0.22, k = t < a ? 0 : pr(t, a, sunAt(i) + 0.06, back); return k > 0 ? <Sun key={x} t={t} x={x} y={mix(720, 300, k)} r={54}><g data-sun={i + 1}><Txt x={0} y={33} s={94} c="#5a2f0c">{i + 1}</Txt></g></Sun> : null; })}
@@ -427,7 +427,7 @@ const S6: React.FC<T> = ({t}) => {
               <Clock x={CKX} y={CKY} r={R} min={out ? 32 + ring(t, bo, 2.5, 2.5) * 8 : min} hour={out ? 5.4 + ring(t, bo, 2, 2.5) : hr} numbers={out ? 0 : 12} a={out ? ring(t, bo, 5, 5) * 7 : speed * Math.sin(t * 60) * 1.2} />
               {/* he rides on the long hand like a fan */}
               {!out && (t > sp - 0.45 ? [0.05, 0.025, 0].map((d, i) => {
-                const b = t - d, tu = b < sp ? 0 : 7.2 * cl((b - sp) / (bo - sp)) ** 1.7, g = (8 + tu * 60) * 6, on = pr(t, sp - 0.45, sp - 0.05, eio), X = CKX + Math.sin((g * Math.PI) / 180) * (128 * k + 150 * Math.max(speed, 0.2)), Y = CKY - Math.cos((g * Math.PI) / 180) * (128 * k + 150 * Math.max(speed, 0.2));
+                const b = t - d, tu = b < sp ? 0 : 7.2 * cl((b - sp) / (bo - sp)) ** 1.7, g = (8 + tu * 60) * 6, on = pr(t, sp - 0.45, sp - 0.05, eio), X = CKX + Math.sin((g * Math.PI) / 180) * (88 * k + 150 * Math.max(speed, 0.2)), Y = CKY - Math.cos((g * Math.PI) / 180) * (88 * k + 150 * Math.max(speed, 0.2));
                 return i < 2 && speed < 0.3 ? null : <g key={i} opacity={i === 2 ? 1 : 0.2 + i * 0.1}><Jaldi t={t} x={mix(1300, X, on)} y={mix(S + 6, Y, on) - Math.sin(on * Math.PI) * 120 + 150 * on * (1 - speed) * 0} s={0.5} a={g + 180 + (1 - on) * (180 - (g % 360))} shade={0} feel={t > rd - 0.05 ? 'dizzy' : speed > 0.4 ? 'happy' : 'sly'} talk={bump(t, rd, rd + 0.35)} L={[-30, -300]} R={[30, -300]} ears={[14 + speed * 26, 14 + speed * 26]} bend={[speed * 50, speed * 50]} head={[0, 20, 0]} /></g>;
               }) : <Jaldi t={t} x={1300} y={S + 6} s={0.62} feel="sly" lx={-0.8} ly={-0.8} turn={-0.7} L={[-26, -128]} R={[20 + sn(t, 0.25) * 8, -126]} />)}
               {!out && speed > 0.25 && <g fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={speed * 0.75}>{[0, 1, 2].map((i) => { const g = a - 70 - i * 95, r = R * 0.62 + i * 26, p = (q: number) => `${CKX + Math.sin((q * Math.PI) / 180) * r} ${CKY - Math.cos((q * Math.PI) / 180) * r}`; return <path key={i} d={`M${p(g)}A${r} ${r} 0 0 1 ${p(g + 56)}`} />; })}</g>}
@@ -487,7 +487,7 @@ const S7: React.FC<T> = ({t}) => {
       <Paint />
       {shots(t, [
         [0, () => {
-          const land = ca + 0.28, roll = t < ca ? 0.07 : 0.07 + 0.93 * pr(t, ca, land, ei), v = knock(fly(t, [[L(7) - 0.4, 930, 570, 1.12], [ca, 940, 570, 1.12], [land + 0.1, 960, 570, 1.06], [one, 960, 570, 1.07]]), t, land, 12), bonk = t > land - 0.06;
+          const land = ca + 0.28, roll = t < ca ? 0.07 : 0.07 + 0.93 * pr(t, ca, land, ei), v = knock(fly(t, [[L(7) - 0.4, 930, 576, 1.1], [ca, 940, 576, 1.1], [land + 0.1, 960, 570, 1.06], [one, 960, 570, 1.07]]), t, land, 12), bonk = t > land - 0.06;
           return (
             <Set id="wall" v={v}>
               <Jaldi t={t} x={1210} y={FLOOR} s={0.62} feel={bonk ? 'dizzy' : 'huge'} ly={-0.8} lx={-0.4} sq={bonk ? 0.24 * (1 - pr(t, land + 0.25, land + 0.6)) + ring(t, land, 4, 4) * 0.1 : 0} bend={bonk ? [80, 80] : [8, 8]} ears={bonk ? [60, 60] : [12, 12]} />
@@ -498,7 +498,7 @@ const S7: React.FC<T> = ({t}) => {
           );
         }],
         [one, () => {
-          const n = weekDays(t), v = fly(t, [[one, 930, 560, 1.14], [sev, 950, 555, 1.12], [L(8), 960, 550, 1.1]]), [x1, y1] = sq(0);
+          const n = weekDays(t), v = fly(t, [[one, 945, 574, 1.1], [sev, 955, 574, 1.09], [L(8), 960, 574, 1.08]]), [x1, y1] = sq(0);
           const pop = (i: number) => (i === 0 && t < sev ? 1 + 0.1 * bump(t, sqr, sqr + 0.4) + 0.03 * sn(t, 0.8) : i < 7 ? 1 + 0.18 * bump(t, sev + i * 0.13 - 0.02, sev + i * 0.13 + 0.25) : 1);
           return (
             <Set id="wall" v={v}>
@@ -552,7 +552,7 @@ const S8: React.FC<T> = ({t}) => {
           );
         }],
         [hop, () => {
-          const n = hops(t), h = hopper(t), v = fly(t, [[hop, 990, 560, 1.1], [pull - 0.25, 1000, 570, 1.12]], 0.4), row = R.filter(([, b]) => t >= b).length, g = [0.12, 0.4, 0.72, 1][row], g0 = [0.12, 0.12, 0.4, 0.72][row], gg = row ? mix(g0, g, popIn(t, R[row - 1][1], 0.35)) : g;
+          const n = hops(t), h = hopper(t), v = fly(t, [[hop, 990, 576, 1.08], [pull - 0.25, 1000, 578, 1.09]], 0.4), row = R.filter(([, b]) => t >= b).length, g = [0.12, 0.4, 0.72, 1][row], g0 = [0.12, 0.12, 0.4, 0.72][row], gg = row ? mix(g0, g, popIn(t, R[row - 1][1], 0.35)) : g;
           return (
             <Set id="wall" v={v}>
               <g transform={`translate(${CAX} ${CAY})`}><Calendar t={t} c={C} fill={n} pop={(i) => (i === n - 1 ? 1.08 : 1)} /></g>
@@ -622,7 +622,7 @@ const S9: React.FC<T> = ({t}) => {
           );
         }],
         [one, () => {
-          const rows = monthRows(t), big = t < pages, v = fly(t, [[one, 900, 560, 1.08], [pages, 890, 555, 1.1], [pages + 0.3, 965, 548, 1.02], [ja, 965, 550, 1.03]], 0.4), y4 = (sq(0)[1] + sq(27)[1]) / 2, k = pr(t, ab, ab + 0.35, back);
+          const rows = monthRows(t), big = t < pages, v = fly(t, [[one, 900, 572, 1.07], [pages, 895, 576, 1.08], [pages + 0.3, 965, 548, 1.02], [ja, 965, 550, 1.03]], 0.4), y4 = (sq(0)[1] + sq(27)[1]) / 2, k = pr(t, ab, ab + 0.35, back);
           return (
             <Set id="wall" v={v}>
               {big ? (
@@ -716,6 +716,7 @@ const Tree: React.FC<T & {w: number}> = ({t, w}) => {
   const leaf = 1 - pr(w, 0.45, 0.85, lin), c = w < 0.4 ? mixc('#5bb045', '#f0a02c', cl(w / 0.4)) : mixc('#f0a02c', '#d8662e', cl((w - 0.4) / 0.3));
   return (
     <g stroke={INK} strokeLinejoin="round" strokeLinecap="round">
+      <path d="M-58 -186L-84 -262M-100 -230L-142 -262M-120 -200L-158 -188M-34 -300L-62 -352M-34 -300L-14 -356M-14 -238L22 -286M96 -260L78 -318M96 -260L136 -292M110 -210L152 -226M60 -206L52 -258" fill="none" strokeWidth={15} /><path d="M-58 -186L-84 -262M-100 -230L-142 -262M-120 -200L-158 -188M-34 -300L-62 -352M-34 -300L-14 -356M-14 -238L22 -286M96 -260L78 -318M96 -260L136 -292M110 -210L152 -226M60 -206L52 -258" fill="none" stroke="#a87443" strokeWidth={7} />
       <g fill="none"><path d="M0 0C6 -60 -4 -110 0 -170M0 -120C-30 -170 -70 -180 -100 -230M0 -150C30 -200 70 -205 96 -260M0 -170C-10 -220 -30 -250 -34 -300M-60 -190L-120 -200M54 -205L110 -210" strokeWidth={30} /><path d="M0 0C6 -60 -4 -110 0 -170M0 -120C-30 -170 -70 -180 -100 -230M0 -150C30 -200 70 -205 96 -260M0 -170C-10 -220 -30 -250 -34 -300M-60 -190L-120 -200M54 -205L110 -210" stroke="#a87443" strokeWidth={18} /></g>
       {leaf > 0.02 && [[-96, -226, 74], [92, -240, 76], [-34, -296, 82], [40, -300, 74], [0, -220, 84]].map(([x, y, r], i) => <circle key={i} cx={x + sn(t, 3, i * 0.2) * 3} cy={y} r={r * cl(leaf * 1.5 - i * 0.1)} fill={c} strokeWidth={6} />)}
       {leaf > 0.02 && [[-110, -250, 26], [70, -270, 26], [-44, -330, 30]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r * cl(leaf * 1.5 - i * 0.1)} fill="#fff" opacity={0.2} stroke="none" />)}
@@ -994,7 +995,7 @@ const S14: React.FC<T> = ({t}) => {
               </Set>
             );
           }
-          const k = pr(t, cut, yr + 0.12, back), top = mix(330, -62, k), tilt = 122 * pr(t, cut, cut + 0.55, eo);
+          const k = pr(t, cut, yr + 0.12, back), top = mix(330, -50, k), tilt = 108 * pr(t, cut, cut + 0.55, eo);
           return (
             <g transform={`translate(0 ${tilt})`}>
             {/* more sky: the top of the painting again, upside down */}
@@ -1018,7 +1019,7 @@ const S14: React.FC<T> = ({t}) => {
         }],
         [card, () => {
           // the last card is the garden itself: every label he has collected, and the same rabbit in front of the same bare soil
-          const v = {cx: 960 + sn(t, 9) * 3, cy: 540, z: 1.02} as View, look = t > card + 1.1, e = ((t - card) % 2.6) / 2.6;
+          const v = {cx: 949 + sn(t, 9) * 3, cy: 540, z: 1.02} as View, look = t > card + 1.1, e = ((t - card) % 2.6) / 2.6;
           return (
             <g>
               <Set id="inside" v={v}>
