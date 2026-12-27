@@ -1,0 +1,2 @@
+"indian-female"
+So rectangles with the same perimeter can have different areas. Our long, thin one had the least room. The square had the most.

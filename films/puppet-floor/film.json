@@ -1,0 +1,52 @@
+{
+ "title": "Same Rope, So Where Did the Room Go?",
+ "chapter": "6-fegp1-06",
+ "topic": "Perimeter and Area",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1,
+ "ending": 4.5,
+ "concepts": [
+  "Perimeter is the distance around the edge; area is the space inside, counted in square units",
+  "Rectangles with the same perimeter can have different areas",
+  "Among the rectangles made from one rope, a long thin one has little area and the square has the most"
+ ],
+ "mustSay": [
+  "perimeter",
+  "area",
+  "square metre",
+  "rectangle",
+  "square"
+ ],
+ "pauses": {
+  "0": 0.6,
+  "4": 0.7,
+  "5": 0.5,
+  "10": 0.5,
+  "14": 2.4,
+  "16": 0.6,
+  "default": 0.3
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a joyful, theatrical animated comedy about a bossy puppet king in a palace hall of mirrors, no vocals, 116 BPM, E mixolydian. Sarangi, kartal hand clappers, dholak, pizzicato strings, pompous bassoon and small trumpet for the king. 0-10s curtain-up excitement, then a puzzled stop; 10-39s busy and proud preparations; 39-58s a dance that speeds up, tangles and rolls away; 58-74s calm and wise; 74-111s builds a layer each time the stage grows, ending in a royal flourish; 112-118s comic slide up and back down; 119-142s clear, then a ticking pause and a happy answer; 142-167s full, whirling, graceful dance, then a small lazy ice cream tune and a clean ending.",
+  "dips": [
+   {
+    "from": "0:So",
+    "to": "0:end",
+    "level": 0.35
+   },
+   {
+    "from": "4:Whatever",
+    "to": "5:Spin",
+    "level": 0.15
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.5
+   }
+  ]
+ }
+}
