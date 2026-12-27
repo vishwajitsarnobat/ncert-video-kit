@@ -1,0 +1,2 @@
+"indian-female"
+Every other start ends at Potli's number, the magic number of Kaprekar, in seven turns or fewer. Keep every zero in its seat.
