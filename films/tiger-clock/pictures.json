@@ -1,0 +1,40 @@
+{
+ "palette": "clear sky blue, sunny yellow, fresh leaf green, coral, crisp white and gold, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: figures 1 to 5. Bottom row: figures 6 and 7 and then item 8. Figures 1 to 7 are the same Indian girl of twelve, identical in size, face shape, hair and clothes: warm medium-brown skin, glossy black hair in one round bun on top of the head with a small sunny-yellow ribbon, tiny gold earrings, a warm coral jumpsuit with short sleeves and a neat white collar, a tan leather tool belt with small brass tools, white sneakers. She has a child's proportions: a big head, narrow shoulders, short legs. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. All seven figures show the whole body from hair to shoes, both feet on the ground.",
+   "items": [
+    {"name": "slate", "draw": "the girl standing proudly, facing the viewer, one arm holding a big rectangular slate upright beside her at chest height, the slate has a pale wooden frame and its smooth dark-navy face is turned straight to the viewer and is completely BLANK; her other hand is raised with one finger pointing up; the slate does not hide her face"},
+    {"name": "cut", "draw": "the girl seen from behind, turned three-quarters away from the viewer towards the right, so that only the back of her head and bun is visible and no face, leaning a little to the right over something at waist height, her right hand holding a cake knife with a white handle pointing right and down, nothing else in front of her"},
+    {"name": "oops", "draw": "the girl standing, facing the viewer, both hands clapped on the sides of her hair above the ears, elbows wide out, knees bent a little, the whole face visible"},
+    {"name": "write", "draw": "the girl standing, body and head turned three-quarters to the viewer's right, holding a small clipboard on her forearm at waist height and a pencil in the other hand, head up, looking to the right and slightly upwards, the clipboard paper is blank"},
+    {"name": "reach", "draw": "the girl standing on tiptoe, body and head turned three-quarters to the viewer's right, one arm stretched high up to the right with an open hand as if fixing a plate on a wall above her, the hand EMPTY, the other hand holding a brass spanner at her side"},
+    {"name": "cheer", "draw": "the girl delighted, facing the viewer, both arms thrown up and apart with open hands, hands EMPTY"},
+    {"name": "ask", "draw": "the girl standing relaxed, facing the viewer, one hand on her hip, the other arm held out to the viewer's right at chest height with an open upturned palm, inviting an answer, the hand EMPTY"},
+    {"name": "crowd", "draw": "one long white wooden bench with four cheering well-dressed Indian people sitting on it close together, shoulders touching, seen straight on from the front, so that bench and people are one single connected group: a grandfather in a cream kurta, a girl of seven in a yellow frock, a woman in a sky-blue sari, a boy of nine in a white shirt; each has one or both arms raised a little in joy, every face fully visible and separate"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one elegant, imaginary, sunny seaside town. No clock face, no clock hands, no numerals, no doors on the clock tower, no religious buildings, no flags with signs.",
+   "items": [
+    {"name": "square", "inset": 0.03, "blur": 9, "draw": "a wide harbour square seen exactly straight on: in the exact centre a tall slim clock tower of pale sky-blue plaster with white and gold trim, its whole front one large smooth EMPTY flat blank wall from the ground up to a small golden dome; far behind it on both sides the sparkling blue sea with white boats with coloured sails, a few low white and pastel houses and palm trees at the far left and far right, strings of colourful plain triangle bunting from the tower to both sides, a huge blue sky; a clean pale stone pavement, perfectly level and EMPTY, fills the bottom quarter from edge to edge"},
+    {"name": "tower", "inset": 0.03, "blur": 9, "draw": "a close view, exactly straight on, of the upper front wall of the same pale sky-blue clock tower: a very wide smooth EMPTY flat sky-blue plaster wall fills the middle, framed by two slender white and gold carved columns at the far left and far right and a white and gold moulding along the very top; beyond the columns at both edges a narrow strip of open blue sky and sea with little sails; soft morning light; nothing at all on the wall"},
+    {"name": "works", "inset": 0.03, "blur": 9, "draw": "inside the clock tower, seen exactly straight on: a bright airy white-walled clock room flooded with warm sunlight from large round windows, big polished brass gears, pendulum rods and copper pipes only at the far left and far right edges and along the top, a pale wooden floor along the bottom, the wide middle an EMPTY glowing cream wall"},
+    {"name": "garden", "inset": 0.03, "blur": 9, "draw": "a palace garden court seen exactly straight on: in the middle a very wide smooth EMPTY pale-cream and white garden wall with a delicate gold cornice, pink bougainvillea and mango trees at the far left and far right, a small marble fountain at the left edge, blue sky above, a pale marble floor along the bottom"}
+   ]
+  }
+ ]
+}
