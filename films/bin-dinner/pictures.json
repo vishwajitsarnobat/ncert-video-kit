@@ -1,0 +1,86 @@
+{
+ "palette": "crisp white, rose coral, sunny yellow, fresh leaf green, sky blue, polished brass, plum for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Top row: figures 1 to 4. Bottom row: figures 5 to 8. All original characters. Figures 1 to 6 are the same Indian girl of nine playing a waiter, identical every time: medium-brown skin, a short straight black bob with a fringe, a crisp white shirt with long sleeves, a plum-coloured buttoned waistcoat, a small plum bow tie, black trousers, polished black shoes, and thin pale-yellow gloves on both hands. She has a child's proportions: a big head, narrow shoulders, short legs. Figures 7 and 8 are the same Indian chef, a man in his fifties, identical every time: warm brown skin, round and stately, a very tall white chef's hat, a big curled dark-grey moustache, a white double-breasted jacket with brass buttons, a coral neckerchief, dark-grey trousers, black shoes; without his hat he is one and a half times as tall as the girl. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, and no figure touches another.",
+   "items": [
+    {
+     "name": "kavyatray",
+     "draw": "the girl, very proud, facing the viewer, standing tall, one arm bent and raised beside her with the flat open palm up at shoulder height as if carrying a tray, the palm EMPTY, the other arm folded behind her back"
+    },
+    {
+     "name": "kavyaduck",
+     "draw": "the girl ducking in alarm, facing the viewer, knees bent, shoulders up, both forearms raised with open hands at the sides of her head, her whole face clearly visible between them"
+    },
+    {
+     "name": "kavyaask",
+     "draw": "the girl, body and head turned three-quarters to the viewer's right, leaning a little forward like a polite waiter, holding a small blank notebook in one hand at chest height and a pencil ready in the other, the whole face visible above the notebook"
+    },
+    {
+     "name": "kavyapoint",
+     "draw": "the girl, facing the viewer, both arms stretched straight out to the two sides at shoulder height, each hand pointing outwards with one finger, one to the left and one to the right"
+    },
+    {
+     "name": "kavyajoy",
+     "draw": "the girl delighted in body only (the face stays completely blank, NO mouth), facing the viewer, both hands clasped together under her chin, one heel lifted, the whole face visible"
+    },
+    {
+     "name": "kavyathink",
+     "draw": "the girl looking at the viewer, one finger on her chin, the other arm across her waist supporting the elbow, head tipped a little"
+    },
+    {
+     "name": "chefshock",
+     "draw": "the chef, horrified, facing the viewer, leaning back, both arms bent with open hands held out to the sides at shoulder height, fingers spread, hands well away from the face and the hat, the hat plain and clean"
+    },
+    {
+     "name": "cheflaugh",
+     "draw": "the chef, shaking with laughter in body only (the face stays completely blank, NO mouth, only the moustache), facing the viewer, both hands on his round stomach, the hat plain and clean"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "The four places belong to one elegant open-air restaurant in a big rose garden in India on a brilliant sunny day. No waste, no dustbins, no animals, no writing, no signs, no clocks.",
+   "items": [
+    {
+     "name": "terrace",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the restaurant terrace seen exactly straight on: slender white arches with climbing coral roses across the middle distance, brass lamps, yellow and white striped awnings, a few small round tables with white cloths only at the far left and far right, a graceful white glass flower house far behind, blue sky; a clean pale stone floor, perfectly level and EMPTY, fills the bottom quarter from edge to edge, the wide middle is EMPTY"
+    },
+    {
+     "name": "evening",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the very same terrace, seen from the same place, early in a warm golden evening: glowing brass lamps and strings of small round lights along the white arches, a peach and light-blue sky, still bright and clear; the same pale stone floor, perfectly level and EMPTY, along the bottom quarter, the wide middle EMPTY"
+    },
+    {
+     "name": "roses",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the rose garden seen exactly straight on: across the bottom third one long, neat, EMPTY bed of rich brown soil from edge to edge with only bare soil on top, behind it a low hedge and rose bushes in coral, yellow and white at the far left and far right, the white glass flower house far away in the middle, a big blue sky"
+    },
+    {
+     "name": "recycling",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "inside a clean, modern, sunlit recycling hall seen exactly straight on: tall windows, white walls, tidy friendly machines in blue and yellow only at the far left and far right, one long EMPTY conveyor belt with a smooth plain light-coloured side panel running perfectly level from edge to edge across the bottom quarter, the wide middle above the belt EMPTY"
+    }
+   ]
+  }
+ ]
+}

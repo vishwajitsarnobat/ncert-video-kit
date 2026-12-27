@@ -1,0 +1,87 @@
+{
+ "title": "What Do You Feed a Dustbin?",
+ "chapter": "3-ceev1-12",
+ "topic": "Separating waste: the green bin and the blue bin",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 5,
+ "concepts": [
+  "Waste that rots easily goes in the green bin and becomes compost; paper, metal, glass and plastic go in the blue bin and can be recycled, so waste must be kept apart"
+ ],
+ "mustSay": [
+  "waste",
+  "green bin",
+  "blue bin",
+  "rot",
+  "compost",
+  "recycling"
+ ],
+ "pauses": {
+  "default": 0.4,
+  "0": 0.7,
+  "3": 0.7,
+  "7": 0.7,
+  "8": 1.6,
+  "9": 0.6,
+  "11": 2.4,
+  "13": 0.6
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a mock-elegant animated restaurant comedy in an Indian rose garden, no vocals, 112 BPM, F major. Accordion, pizzicato strings, clarinet, santoor, light brushes, a small tuba for two dustbins. 0-18s very elegant waltz feeling; 18-37s confident, then comic stops and splats; 37-46s droopy and sour, buzzing strings; 46-71s tasting, each bite a small musical bite; 71-83s game-show ticking and dings; 83-113s warm, growing, hopeful; 113-127s elegant waltz again with a cheeky gulp at the end.",
+  "dips": [
+   {
+    "from": "2:start",
+    "to": "2:end",
+    "level": 0.5
+   },
+   {
+    "from": "5:start",
+    "to": "5:end",
+    "level": 0.6
+   },
+   {
+    "from": "7:start",
+    "to": "7:end",
+    "level": 0.55
+   },
+   {
+    "from": "8:peel",
+    "to": "8:end",
+    "level": 0.4
+   },
+   {
+    "from": "9:start",
+    "to": "9:end",
+    "level": 0.35
+   },
+   {
+    "from": "9:one",
+    "to": "9:one",
+    "level": 0.3
+   },
+   {
+    "from": "10:start",
+    "to": "10:end",
+    "level": 0.32
+   },
+   {
+    "from": "11:start",
+    "to": "11:end",
+    "level": 0.5
+   },
+   {
+    "from": "13:start",
+    "to": "13:end",
+    "level": 0.65
+   },
+   {
+    "from": "14:Paper",
+    "to": "14:Gulp",
+    "level": 0.5
+   }
+  ]
+ }
+}
