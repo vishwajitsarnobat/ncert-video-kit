@@ -65,7 +65,7 @@
  {"on": "9:Pop", "plus": 0.02, "play": "pop", "with": [520, 0.14], "gain": 0.6, "pan": -0.4, "times": 3, "every": 0.07},
  {"on": "9:Four", "plus": -0.03, "play": "pop", "with": [580, 0.13], "gain": 0.5, "pan": -0.1, "times": 3, "every": 0.07},
  {"on": "9:tens", "plus": -0.03, "play": "pop", "with": [640, 0.13], "gain": 0.5, "pan": 0.2, "times": 3, "every": 0.07},
- {"on": "9:tens", "plus": 0.4, "play": "splat", "with": [0.25], "gain": 0.4, "pan": -0.6},
+ {"on": "9:tens", "plus": 0.22, "play": "splat", "with": [0.25], "gain": 0.4, "pan": -0.6},
  {"on": "9:are", "plus": -0.03, "play": "pop", "with": [700, 0.13], "gain": 0.5, "pan": 0.4, "times": 3, "every": 0.07},
  {"on": "9:forty", "plus": 0, "play": "bell", "with": [1047, 1.2], "gain": 0.4},
  {"on": "9:half#2", "plus": -0.4, "play": "pop", "with": [560, 0.12], "gain": 0.35, "pan": 0.3, "times": 4, "every": 0.07},

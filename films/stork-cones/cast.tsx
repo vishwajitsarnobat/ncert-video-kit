@@ -328,13 +328,13 @@ export const Menu: React.FC<BoardP> = ({t, x, y, s = 1, rows, slots = 4, n, tag 
       {title > 0 && <g transform={`translate(0 ${-H / 2 - 50})`} opacity={cl(title * 3)}><Txt x={0} y={24} s={64} c="#5c3315">Pictograph</Txt><Txt x={0} y={20} s={64} c={CREAM}>Pictograph</Txt></g>}
       <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={26} fill="url(#sWood)" stroke={INK} strokeWidth={7} />
       <rect x={-W / 2 + 22} y={-H / 2 + 22} width={W - 44} height={H - 44} rx={12} fill="url(#sPaper)" stroke={INK} strokeWidth={5} />
-      <path d={`M-207 ${-H / 2 + 44}V${H / 2 - 44}`} stroke="#8fc6de" strokeWidth={6} strokeLinecap="round" />
+      <path d={`M-202 ${-H / 2 + 44}V${H / 2 - 44}`} stroke="#8fc6de" strokeWidth={6} strokeLinecap="round" />
       {rows.map((r, j) => {
         const cy = cell(j, 0, slots)[1] - 50, nk = r.f === 'bablu' ? 0 : names(j);
         return (
           <g key={j}>
-            {nk > 0 && <g transform={`translate(-363 ${cy}) scale(${nk}) rotate(${j % 2 ? 1.2 : -1.2})`}><rect x={-143} y={-44} width={286} height={94} rx={16} fill="#2b1a10" opacity={0.2} /><rect x={-143} y={-50} width={286} height={94} rx={16} fill="url(#sWood)" stroke={INK} strokeWidth={5} /><path d="M-130 -38H130" stroke="#f3c88c" strokeWidth={5} strokeLinecap="round" opacity={0.8} />{[-133, 133].map((q) => <circle key={q} cx={q} cy={32} r={4.5} fill="#f3d08a" stroke={INK} strokeWidth={3} />)}
-              <Txt x={0} y={18} s={55} c="#5c3315">{NAMES[r.f]}</Txt><Txt x={0} y={14} s={55} c={CREAM}>{NAMES[r.f]}</Txt></g>}
+            {nk > 0 && <g transform={`translate(-361 ${cy}) scale(${nk}) rotate(${j % 2 ? 1.2 : -1.2})`}><rect x={-151} y={-44} width={302} height={94} rx={16} fill="#2b1a10" opacity={0.2} /><rect x={-151} y={-50} width={302} height={94} rx={16} fill="url(#sWood)" stroke={INK} strokeWidth={5} /><path d="M-138 -38H138" stroke="#f3c88c" strokeWidth={5} strokeLinecap="round" opacity={0.8} />{[-141, 141].map((q) => <circle key={q} cx={q} cy={33} r={4.5} fill="#f3d08a" stroke={INK} strokeWidth={3} />)}
+              <Txt x={0} y={18} s={54} c="#5c3315">{NAMES[r.f]}</Txt><Txt x={0} y={14} s={54} c={CREAM}>{NAMES[r.f]}</Txt></g>}
             {pics(r.n).map((q, i) => {
               const [cx, ty] = cell(j, i, slots), p = k(j, i), g = lit(j, i);
               return p <= 0.01 ? null : (
@@ -363,7 +363,7 @@ export const Portrait: React.FC<{t: number; x: number; y: number; s?: number; a?
       <path d="M-78 -206C-80 -262 -26 -284 14 -276C22 -300 26 -326 30 -358L98 -350C94 -318 78 -300 74 -262C86 -226 76 -160 10 -142C-44 -136 -76 -168 -78 -206Z" fill="#fff" /><path d="M-70 -200Q-20 -250 30 -210Q0 -160 -60 -172Z" fill="#dbe6f1" />
       <circle cx={68} cy={-370} r={46} fill="#fff" /><path d="M104 -386L226 -346L100 -344Z" fill="#f58a2c" /><circle cx={78} cy={-378} r={9} fill={NAVY} /><path d="M14 -398Q10 -456 68 -458Q124 -454 122 -398Z" fill="#23426e" />
     </g></g>
-    <circle cx={0} cy={-62} r={8} fill="#e4583f" stroke={NAVY} strokeWidth={4} />
+    <circle cx={-41} cy={-55} r={7} fill="#e4583f" stroke={NAVY} strokeWidth={4} />
   </g>
 );
 /** a paper ice-cream flag on a stick. 0,0 = the foot of the stick */

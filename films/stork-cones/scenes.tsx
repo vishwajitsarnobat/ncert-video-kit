@@ -170,7 +170,8 @@ const S3: React.FC<T> = ({t}) => {
         {/* the first small board: full after twelve */}
         <g strokeLinejoin="round"><rect x={618} y={416} width={376} height={236} rx={16} fill="#5a4a66" opacity={0.25} /><rect x={612} y={404} width={376} height={236} rx={16} fill="url(#sWood)" stroke={INK} strokeWidth={6} /><rect x={626} y={418} width={348} height={208} rx={8} fill="url(#sPaper)" stroke={INK} strokeWidth={4} /></g>
         <Kid t={t} id="cookstiff" x={COOKX} y={985} gh={GH} mood={t > hit ? 'sour' : t > cook ? 'worry' : 'calm'} was={t > hit ? 'worry' : 'calm'} since={t > hit ? hit : cook} lx={t > hit + 0.1 ? 0 : -0.8} ly={t > cook && t < hit ? 0.8 : t > hit ? 0 : 0.1} dip={0.02 * bump(t, hit, hit + 0.3)} />
-        {LINE40.map(([x, y], i) => { const k = popIn(t, when(i), 0.22); return <Cone key={i} x={x} y={y} s={0.68 * k} f="mango" art="p" a={i >= 30 ? (rnd(i) - 0.5) * 16 : 0} />; })}
+        {/* every cone jumps off her brush to its place */}
+        {LINE40.map(([x, y], i) => { const k = popIn(t, when(i) - 0.14, 0.22), p = i < 30 ? pr(t, when(i) - 0.14, when(i) + 0.1, eo) : 1, [bx, by] = Bristle('juhidraw', jx, lean); return <Cone key={i} x={mix(bx, x, p)} y={mix(by + 20, y, p) - 60 * Math.sin(p * Math.PI) * cl(Math.abs(x - bx) / 200)} s={0.68 * k} f="mango" art="p" a={i >= 30 ? (rnd(i) - 0.5) * 16 : 0} />; })}
         <Kid key={shot} t={t} id="juhidraw" x={jx} y={985} gh={GH} mood={t > but ? (t > run ? 'shock' : 'worry') : 'happy2'} was={t > run ? 'worry' : 'happy2'} since={t > run ? run : but} lx={0.9} ly={-0.2} lean={lean} />
         <Burst t={t} a={hit} x={1691} y={340} r={95} c="#ffb92e" />
         <Drops t={t} a={hit} x={1691} y={330} n={8} v={330} cs={['#ffb92e']} r={8} d={0.7} />
@@ -211,8 +212,8 @@ const S4: React.FC<T> = ({t}) => {
 };
 
 /* the cap, big and proud on its nail */
-const HungCap: React.FC<{t: number; k?: number; a?: number; dx?: number; dy?: number}> = ({t, k = 1, a = 0, dx = 0, dy = 0}) => <Cap x={KX - 8 + dx} y={KY + 42 + dy} s={1.72 * k} a={a + sn(t, 3.2) * 1.2} />;
-const NOTE = 0.74; // "one small note": the key is small until it is found
+const HungCap: React.FC<{t: number; k?: number; a?: number; dx?: number; dy?: number}> = ({t, k = 1, a = 0, dx = 0, dy = 0}) => <Cap x={KX - 3 + dx} y={KY + 42 + dy} s={1.72 * k} a={a + sn(t, 3.2) * 1.2} />;
+const NOTE = 0.7; // "one small note": the key is small until it is found
 /* ---- 5  And in the corner, one small note. Bablu hangs his hat on it. ---- */
 const BW = {x: 1645, y: 992, s: 1.4}; // where he stands at the wall
 const S5: React.FC<T> = ({t}) => {
@@ -231,7 +232,7 @@ const S5: React.FC<T> = ({t}) => {
         {b && (
           <g>
             <Bablu t={t} {...BW} flip cap={t < hang + 0.05} lid={t > look ? 0.45 : 0.3} lx={t > look ? 0 : -0.8} ly={t > look ? 0 : 0.6} wf={t < hang ? 150 : t < on ? mix(-60, 8, p) : 24 - pat * 26} wb={150} head={kf(t, [[cutb, 0], [hang, -8], [on, 14], [look, 0]])} neck={8 * bump(t, look, look + 0.4)} brow={t > look + 0.35 ? 0.8 : 0} />
-            {t >= hang + 0.05 && <Cap x={mix(head[0], KX - 8, p)} y={mix(head[1], KY + 42, p) - Math.sin(p * Math.PI) * 90} s={mix(1.29, 1.72, pr(t, hang + 0.05, on, back))} a={-360 * p + sn(t, 3.2) * 1.2 + pat * 3} />}
+            {t >= hang + 0.05 && <Cap x={mix(head[0], KX - 3, p)} y={mix(head[1], KY + 42, p) - Math.sin(p * Math.PI) * 90} s={mix(1.29, 1.72, pr(t, hang + 0.05, on, back))} a={-360 * p + sn(t, 3.2) * 1.2 + pat * 3} />}
             <Burst t={t} a={on} x={KX} y={KY} r={170} />
           </g>
         )}
@@ -279,7 +280,7 @@ const S7: React.FC<T> = ({t}) => {
   const stare = t >= nob && t < sp;
   const v = t < sp ? fly(t, [[a, 960, 545, 1.03], [seven - 0.2, 960, 545, 1.06], [seven + 0.7, 960, 480, 2.3], [nob + 0.2, 960, 470, 2.4]]) : fly(t, [[sp, 990, 520, 1.7], [falls, 1010, 800, 1.7], [plop, 1010, 950, 2], [LE(7) + 0.7, 1010, 950, 2.2]], 0.4);
   const turn = pr(t, a + 0.7, a + 1.1, back), sy = kf(t, [[sp, 520], [sp + 0.5, 560], [falls, 880], [plop, 1062]], lin), sx = 1018, wetO = t > plop ? cl(1 - (t - plop) * 3) : 1;
-  const w: View = {cx: 900, cy: 640, z: 1.32 + 0.06 * cl((t - nob) / 1.3)};
+  const w: View = {cx: 922, cy: 640, z: 1.29 + 0.06 * cl((t - nob) / 1.3)};
   return (
     <g>
       <Paint />
@@ -296,9 +297,9 @@ const S7: React.FC<T> = ({t}) => {
         <Set id="pier" v={w}>
           <Ferry t={0} x={960} y={806} s={0.92} hats={FERRY} tip={1} />
           <PierFront />
-          <Kid t={nob} id="captainwait" x={1210} y={925} gh={GH} mood="sour" lx={-0.8} />
+          <Kid t={nob} id="captainwait" x={1262} y={925} gh={GH} mood="sour" lx={-0.8} />
           <Kid t={nob} id="cookshock" x={515} y={925} gh={GH} mood="shock" lx={0.8} ly={0.4} />
-          <Kid t={nob} id="juhishock" x={1470} y={960} gh={GH} mood="shock" lx={-0.7} />
+          <Kid t={nob} id="juhishock" x={1515} y={960} gh={GH} mood="shock" lx={-0.7} />
           <Bablu t={0.5} x={820} y={985} s={1.2} cap={false} lid={t > nob + 0.55 && t < nob + 0.75 ? 1 : 0.3} lx={t > nob + 0.75 ? 0 : 0.7} ly={t > nob + 0.75 ? 0 : 0.5} wf={24} sweat={cl((t - nob - 0.2) / 1.1)} />
           <Tray x={1000} y={722} w={400}>{LIST.map(([r], n) => <Cone key={n} x={-166 + n * 48} y={-10} s={0.82} f={BR[r]} half={n === 7} />)}</Tray>
         </Set>
@@ -320,7 +321,7 @@ const S8: React.FC<T> = ({t}) => {
       <Set id="wall" v={v}>
         <InWindow><Kid t={t} id="cookserve" x={275} y={1010} gh={GH} mood="happy2" shade={0} /></InWindow>
         <MB t={t} tagS={grow} tagGlow={0.7 * pr(t, one, one + 0.3) * (0.8 + 0.2 * sn(t, 1.1))} lit={(r, i) => { const n = LIST.findIndex(([q, j]) => q === r && j === i); return pr(t, run(n) + 0.22, run(n) + 0.36); }}>
-          {t > one && t < key + 0.3 && <g transform={`translate(${keyAt()[0]} ${keyAt()[1]}) scale(${NOTE})`} fill="none" stroke="#e4583f" strokeWidth={7} strokeLinecap="round"><path d="M-92 -8Q-30 -2 40 -8" strokeDasharray="150" strokeDashoffset={150 * (1 - pr(t, one, one + 0.5))} /><path d="M-78 61Q10 68 100 60" strokeDasharray="190" strokeDashoffset={190 * (1 - pr(t, ten, ten + 0.45))} /></g>}
+          {t > one && t < key + 0.3 && <g transform={`translate(${keyAt()[0]} ${keyAt()[1]}) scale(${NOTE})`} fill="none" stroke="#e4583f" strokeWidth={7} strokeLinecap="round"><path d="M-66 6Q-10 11 66 5" strokeDasharray="150" strokeDashoffset={150 * (1 - pr(t, one, one + 0.5))} /><path d="M-98 61Q-70 65 -44 60" strokeDasharray="70" strokeDashoffset={70 * (1 - pr(t, ten, ten + 0.45))} /></g>}
         </MB>
         {/* the key sends its light to every picture */}
         {LIST.map(([r, i], n) => { const p = pr(t, run(n), run(n) + 0.28, eio); if (p <= 0 || p >= 1) return null; const [cx, cy] = wall(cell(r, i)), [x, y] = arc([KX, KY], [cx, cy - 42], p, 40); return <g key={n}><Glow x={x} y={y} r={70} c="#ffd23a" /><circle cx={x} cy={y} r={11} fill="#fffbe0" /></g>; })}
@@ -346,14 +347,14 @@ const Group: React.FC<{t: number; cx: number; f: Flavour; born: number; rows?: n
     if (t < a) return null;
     const gone = half !== undefined && r < rows / 2 ? pr(t, half, half + 0.35) : 0;
     let [x, y] = arc([cx, 250], to, p, 90), rot = (1 - p) * 300 * (rnd(i) - 0.5);
-    if (stray !== undefined && i === 5) { const q = pr(t, born, stray, lin), z = pr(t, stray + 0.3, stray + 0.62, eio), hd: P = [184, 535]; [x, y] = t < stray + 0.3 ? arc([cx, 250], hd, q, 130) : arc(hd, to, z, 160); rot = t < stray + 0.3 ? mix(0, 180, q) : mix(180, 360, z); }
+    if (stray !== undefined && i === 5) { const q = pr(t, born, stray, lin), z = pr(t, stray + 0.36, stray + 0.6, eio), hd: P = [184, 535]; [x, y] = t < stray + 0.36 ? arc([cx, 250], hd, q, 130) : arc(hd, to, z, 160); rot = t < stray + 0.36 ? mix(0, 180, q) : mix(180, 360, z); }
     const hop = 12 * bump(t, a + 0.38, a + 0.54);
     return <Cone key={i} x={x} y={y - hop} s={s * mix(0.45, 1, p)} a={rot} f={f} o={1 - gone} />;
   })}</g>
 );
 const S9: React.FC<T> = ({t}) => {
   const a = L(9) - 0.35, p0 = wd(9, 'Pop') + 0.02, four = wd(9, 'Four') - 0.05, tens = wd(9, 'tens') - 0.05, are = wd(9, 'are') - 0.05, forty = wd(9, 'forty') - 0.05, half = wd(9, 'Half') - 0.32, h2 = wd(9, 'half', 2) - 0.25, cutH = wd(9, 'ten') - 0.25, five = wd(9, 'Five') - 0.05, so = wd(9, 'So') - 0.12, t25 = wd(9, 'twenty-five') - 0.05;
-  const G4 = [595, 945, 1295, 1645], G3 = [680, 1120, 1560], born = [p0, four, tens, are], stray = tens + 0.42;
+  const G4 = [595, 945, 1295, 1645], G3 = [680, 1120, 1560], born = [p0, four, tens, are], stray = tens + 0.25;
   const q = pr(t, half, half + 0.42, ei), v = knock(fly(t, [[a, 960, 540, 1.02], [forty, 960, 540, 1.05]], 0.5), t, p0, 12);
   const w = fly(t, [[half, 1400, 520, 1.16], [cutH, 1400, 530, 1.2], [five + 0.35, 1400, 535, 1.2], [so + 0.4, 960, 540, 1.03]], 0.4);
   const pul = (b: number) => 1 + 0.12 * bump(t, b - 0.06, b + 0.2);
@@ -411,9 +412,9 @@ const S10: React.FC<T> = ({t}) => {
         <Set id="wall" v={w}>
           <InWindow><Kid t={t} id="cooklaugh" x={300} y={1010} gh={GH} mood={t > menu ? 'laugh' : 'happy'} was="happy" since={menu} shade={0} dip={0.02 + 0.02 * sn(t, 0.4)} /></InWindow>
           <MB t={t} title={pr(t, pic, pic + 0.3)} titleGlow={0.9 * pr(t, pic, pic + 0.3) * (1 - 0.6 * pr(t, bab, bab + 0.5))} lit={(r, i) => { const n = LIST.findIndex(([x, j]) => x === r && j === i); return bump(t, wd(10, 'pictures') - 0.4 + n * 0.07, wd(10, 'pictures') + 0.1 + n * 0.07); }} />
-          {t > pic && t < bab + 0.4 && <Sparks t={t} n={9} x={840} y={90} w={400} h={110} c="#fff" r={20} />}
+          {t > pic && t < bab + 0.4 && <g><Sparks t={t} n={5} x={690} y={70} w={110} h={110} c="#fff" r={20} /><Sparks t={t + 0.7} n={5} x={1275} y={70} w={110} h={110} c="#fff" r={20} /></g>}
           <Kid t={t} id="juhihappy" x={452} y={985} gh={GH} mood={t > menu ? 'laugh' : 'happy'} was="happy" since={menu} lx={0.6} />
-          <Bablu t={t} {...BW} flip napkin={t > bab - 0.2} lid={t > menu + 0.3 ? 0.35 : 0.1} lx={-0.9} ly={-0.3} head={-4 + 5 * bite} neck={-10 * bite} beak={t > menu - 0.25 ? 14 * bite + 6 : 0} wf={t > bab ? 42 + 6 * sn(t, 0.5) : 150} />
+          <Bablu t={t} {...BW} flip napkin={t > bab - 0.2} lid={t > menu + 0.3 ? 0.35 : 0.1} lx={-0.9} ly={-0.3} head={-6 + 3 * bite} neck={8 - 8 * bite} beak={t > menu - 0.25 ? 8 * bite + 3 : 0} wf={t > bab ? 42 + 6 * sn(t, 0.5) : 150} />
           {t > bab && (() => { const [fx, fy] = tipOf(BW.x, BW.y, BW.s, 42 + 6 * sn(t, 0.5), {flip: true}); return <Fork x={fx + 12} y={fy - 60} s={1.15} a={-6 + 6 * sn(t, 0.5)} />; })()}
           {t > menu - 0.1 && <path d={`M${BW.x - 338} ${BW.y - 462 + 40 * cl((t - menu) / 0.5)}q-10 16 0 21q11 -5 0 -21Z`} fill="#8fd8f5" stroke={INK} strokeWidth={3} />}
         </Set>
@@ -575,7 +576,7 @@ const S14: React.FC<T> = ({t}) => {
           <SmallBoat t={t} x={420} y={806} s={0.92} hats={BOAT} num="8" numK={popIn(t, eight, 0.4)} hop={(i) => bump(t, done(i >> 1) + 0.36, done(i >> 1) + 0.66)} cones={(i) => (t > done(i >> 1) + 0.42 ? 1 : 0)} />
           <PierFront />
           <PB t={t} tagGlow={0.7 * pr(t, a + 0.4, a + 0.7) * (1 - pr(t, four, four + 0.3))} lit={(r, i) => { const n = NL.findIndex(([x, j]) => x === r && j === i); return pr(t, done(n) - 0.08, done(n) + 0.05); }}>
-            {t > one && t < four && <g transform={`translate(${keyAt(3)[0]} ${keyAt(3)[1]}) scale(1.2)`} fill="none" stroke="#e4583f" strokeWidth={7} strokeLinecap="round"><path d="M-92 -8Q-30 -2 40 -8" strokeDasharray="150" strokeDashoffset={150 * (1 - pr(t, one, one + 0.5))} /><path d="M-66 61Q10 68 90 60" strokeDasharray="190" strokeDashoffset={190 * (1 - pr(t, two, two + 0.45))} /></g>}
+            {t > one && t < four && <g transform={`translate(${keyAt(3)[0]} ${keyAt(3)[1]}) scale(1.2)`} fill="none" stroke="#e4583f" strokeWidth={7} strokeLinecap="round"><path d="M-66 6Q-10 11 66 5" strokeDasharray="150" strokeDashoffset={150 * (1 - pr(t, one, one + 0.5))} /><path d="M-88 61Q-72 65 -56 60" strokeDasharray="50" strokeDashoffset={50 * (1 - pr(t, two, two + 0.45))} /></g>}
           </PB>
           {NL.map(([r, i, f], g) => [0, 1].map((k) => { const s = done(g) + k * 0.05, p = pr(t, s, s + 0.42, eio); if (p <= 0 || p >= 1) return null; const [cx, cy] = pier(cell(r, i, 3)), [x, y] = arc([cx, cy], hatX(g * 2 + k), p, 190); return <Cone key={g + '-' + k} x={x} y={y} s={mix(1.02, 0.66, p)} a={-360 * p + 8} f={f} />; }))}
           {NL.map(([r, i], g) => <Burst key={g} t={t} a={done(g)} x={pier(cell(r, i, 3))[0]} y={pier(cell(r, i, 3))[1] - 50} r={90} />)}
@@ -637,19 +638,19 @@ const S16: React.FC<T> = ({t}) => {
   const when = (n: number) => (n < 3 ? three + n * 0.16 : half);
   const v = fly(t, [[a, 1380, 592, 1.9], [turn + 0.45, 1380, 592, 1.94], [three - 0.1, 1030, 500, 1.3], [one - 0.1, 1040, 500, 1.34], [one + 0.35, 1312, 574, 2.15], [how, 1312, 574, 2.2], [how + 0.6, 1130, 580, 1.12], [end, 1140, 580, 1.12], [nx + 0.7, 1160, 590, 1.18]]);
   // he thinks as hard as we do: on his toes, one foot, the other foot, both ...
-  const th = t - end - 0.1, sit = pr(t, end - 0.35, end), fall = pr(t, nx - 0.5, nx - 0.22, ei), x = 1645, wob = th > 0 ? 7 * sn(t, 0.34) * cl(th) : 0;
+  const th = t - end - 0.1, sit = pr(t, end - 0.35, end), fall = pr(t, nx - 0.5, nx - 0.22, ei), x = 1645, wob = th > 0 ? 4 * sn(t, 0.34) * cl(th) : 0;
   return (
     <g>
       <Paint />
       <Set id="sunset" v={v}>
         <InWindow><Kid t={t} id="cookserve" x={275} y={1010} gh={GH} mood="happy2" lx={0.6} shade={0} /></InWindow>
         <EB t={t} tagGlow={0.6 * bump(t, one, how + 0.4)} lit={(r, i) => { const n = EL.findIndex(([q, j]) => q === r && j === i); return pr(t, when(n), when(n) + 0.12) * (1 - pr(t, one, one + 0.3)); }}>
-          {t > one && t < how + 0.3 && <g transform={`translate(${keyAt(3)[0]} ${keyAt(3)[1]}) scale(1.2)`} fill="none" stroke="#e4583f" strokeWidth={7} strokeLinecap="round"><path d="M-92 -8Q-30 -2 40 -8" strokeDasharray="150" strokeDashoffset={150 * (1 - pr(t, one, one + 0.5))} /><path d="M-78 61Q10 68 100 60" strokeDasharray="190" strokeDashoffset={190 * (1 - pr(t, tw, tw + 0.45))} /></g>}
+          {t > one && t < how + 0.3 && <g transform={`translate(${keyAt(3)[0]} ${keyAt(3)[1]}) scale(1.2)`} fill="none" stroke="#e4583f" strokeWidth={7} strokeLinecap="round"><path d="M-66 6Q-10 11 66 5" strokeDasharray="150" strokeDashoffset={150 * (1 - pr(t, one, one + 0.5))} /><path d="M-98 61Q-70 65 -44 60" strokeDasharray="70" strokeDashoffset={70 * (1 - pr(t, tw, tw + 0.45))} /></g>}
         </EB>
         <Kid t={t} id="captainwait" flip x={452} y={985} gh={GH} mood={t > how ? 'sly' : 'happy2'} was="happy2" since={how} lx={t > how ? 0 : 0.7} />
         <Coconut t={t} x={1010} y={893} s={0.95} stool lx={0.4} ly={-0.4} />
-        <Bablu t={t} x={x + 6 * fall} y={992} s={1.4} flip a={wob - 96 * fall} up={-34 * sit * (1 - fall) - 60 * fall} lid={t < turn + 0.6 ? 0.3 : 0.05} lx={th > 0 ? -0.4 : t < three ? 0 : -0.8} ly={th > 0 ? 0.9 : -0.2} wf={t < three - 0.2 ? kf(t, [[turn - 0.1, 150], [turn + 0.15, 12], [three - 0.4, 12], [three - 0.2, 150]]) : th > 0 ? 74 + 14 * sn(t, 0.42) : 150} wb={fall > 0 ? -60 : 150}
-          fl={th > 0 ? [mix(70, 0, fall), mix(-60, -118, fall) - 18 * sn(t, 0.42)] : undefined} fr={th > 0.75 ? [mix(100, 60, fall), mix(-66, -120, fall) + 18 * sn(t, 0.42)] : undefined} head={th > 0 ? 4 : -4} neck={0} beak={fall > 0 ? 12 : t < turn + 0.5 && t > turn ? 5 + 5 * sn(t, 0.25) : 0} brow={th > 0 ? 0.9 : 0} sweat={th > 0 ? (th * 0.9) % 1 : 0} />
+        <Bablu t={t} x={x + 6 * fall} y={992} s={1.4} flip a={wob - 96 * fall} up={6 * sit * (1 - fall) - 60 * fall} lid={t < turn + 0.6 ? 0.3 : 0.05} lx={th > 0 ? -0.4 : t < three ? 0 : -0.8} ly={th > 0 ? 0.9 : -0.2} wf={t < three - 0.2 ? kf(t, [[turn - 0.1, 150], [turn + 0.15, 12], [three - 0.4, 12], [three - 0.2, 150]]) : th > 0 ? 74 + 14 * sn(t, 0.42) : 150} wb={fall > 0 ? -60 : 150}
+          fl={th > 0 ? [mix(70, 0, fall), mix(-60, -118, fall) - 18 * sn(t, 0.42)] : undefined} fr={th > 0.75 ? [mix(100, 60, fall), mix(-66, -120, fall) + 18 * sn(t, 0.42)] : undefined} head={th > 0 ? -9 - wob : -4} neck={th > 0 ? 14 : 0} beak={fall > 0 ? 12 : t < turn + 0.5 && t > turn ? 5 + 5 * sn(t, 0.25) : 0} brow={th > 0 ? 0.9 : 0} sweat={th > 0 ? (th * 0.9) % 1 : 0} />
         <Dust t={t} a={nx - 0.24} x={1690} y={990} r={1.3} />
         {/* the lamps count the seconds */}
         {[42, 160, 260].map((lx, i) => <Glow key={i} x={lx} y={40} r={90} c="#fff0a0" o={bump(t, end + 0.1 + i * 0.5, end + 0.6 + i * 0.5)} />)}
@@ -715,12 +716,12 @@ const S18: React.FC<T> = ({t}) => {
       <Set id="wall" v={v} tint={0.16}>
         <InWindow><Kid t={t} id="cooklaugh" x={300} y={1010} gh={GH} mood="happy" shade={0} /></InWindow>
         <MB t={t} rows={WITH} title={1} k={(r) => (r < 3 ? 1 : t >= up ? 1 : 0)} lit={(r) => (r === 3 && t > one ? 1 : 0)} tagGlow={0.8 * pr(t, key, key + 0.3)} />
-        {t < up && t > a && <Portrait t={t} x={mix(px + 50, px, pr(t, pin - 0.1, up))} y={mix(py + 70, py, pr(t, pin - 0.1, up))} s={0.8} a={mix(14, 0, pr(t, pin - 0.1, up))} />}
+        {t < up && t > a && <Portrait t={t} x={mix(px + 50, px, pr(t, pin - 0.1, up))} y={mix(py + 6, py, pr(t, pin - 0.1, up))} s={0.8} a={mix(14, 0, pr(t, pin - 0.1, up))} />}
         <Burst t={t} a={up} x={px} y={py - 60} r={120} />
         {!b && <Kid t={t} id="juhipin" flip x={jx} y={985} gh={GH} mood="happy2" lx={-0.8} ly={-0.3} lean={kf(t, [[a, 5], [pin, 5], [up, -2], [up + 0.4, 0]])} />}
         {b && <Kid t={t} id="juhihappy" x={452} y={985} gh={GH} mood="happy" lx={0.8} />}
         {/* he stands just like his picture */}
-        <Bablu t={t} {...BW} x={BW.x + 10 * pr(t, bab + 0.18, bab + 0.42) * (1 - pr(t, but + 0.08, but + 0.32))} y={BW.y - 46 * bump(t, bab + 0.16, bab + 0.44) - 46 * bump(t, but + 0.06, but + 0.34)} flip={!(b && t > bab + 0.3 && t < but + 0.2)} tail={t > bab + 0.3 && t < but + 0.2 ? 52 + 6 * sn(t, 0.6) : 0} lid={t > us ? 0 : t > key ? 0.1 : 0.55} lx={t > us ? 0 : t > key ? -0.95 : b && t < but ? 0.3 : -0.8} ly={t > key && t < us ? 0.5 : 0} brow={t > us ? 1 : t > key ? 0.6 : 0} beak={t > us ? 13 : 0} capA={-8 * bump(t, bab + 0.35, bab + 0.8)} wf={b && t < but ? mix(150, -72, bump(t, bab + 0.3, bab + 0.85)) : 150} neck={16 * down + (t > us ? 16 * pr(t, us, us + 0.15) : 0)} head={-9 * down} blush={b ? 0.9 : 0.4} sweat={t > us ? cl((t - us) / 0.6) : 0} />
+        <Bablu t={t} {...BW} x={BW.x - 6 * pr(t, bab + 0.18, bab + 0.42) * (1 - pr(t, but + 0.08, but + 0.32))} y={BW.y - 46 * bump(t, bab + 0.16, bab + 0.44) - 46 * bump(t, but + 0.06, but + 0.34)} flip={!(b && t > bab + 0.3 && t < but + 0.2)} tail={t > bab + 0.3 && t < but + 0.2 ? 52 + 6 * sn(t, 0.6) : 0} lid={t > us ? 0 : t > key ? 0.1 : 0.55} lx={t > us ? 0 : t > key ? -0.95 : b && t < but ? 0.3 : -0.8} ly={t > key && t < us ? 0.5 : 0} brow={t > us ? 1 : t > key ? 0.6 : 0} beak={t > us ? 13 : 0} capA={-8 * bump(t, bab + 0.35, bab + 0.8)} wf={b && t < but ? mix(150, -72, bump(t, bab + 0.3, bab + 0.85)) : 150} neck={16 * down + (t > us ? 16 * pr(t, us, us + 0.15) : 0)} head={-9 * down} blush={b ? 0.9 : 0.4} sweat={t > us ? cl((t - us) / 0.6) : 0} />
       </Set>
       <Air t={t} />
     </g>
@@ -756,7 +757,7 @@ const S19: React.FC<T> = ({t}) => {
           <g><clipPath id="brush"><rect x={960 - TW / 2 - 30} y={930} width={(TW + 60) * paint} height={130} /></clipPath><g clipPath="url(#brush)" data-end="1"><g stroke="#fffdf4" strokeWidth={9} strokeLinejoin="round"><Txt x={960} y={1014} s={TS} c="#fffdf4">{TXT}</Txt></g><Txt x={960} y={1014} s={TS} c="#17325c">{TXT}</Txt></g></g>
           {TENX.map((x, i) => <Spot key={i} x={x - 24} y={FY} k={popIn(t, ten + i * 0.045, 0.25)} o={i === 0 ? 1 - hopP : t > land(i - 1) + 0.3 ? 0 : 1} />)}
           <Kid t={t} id="cookshock" x={212} y={905} gh={560} mood={t > mango + 1 ? 'laugh' : t > all ? 'shock' : 'happy2'} was={t > mango + 1 ? 'shock' : 'happy2'} since={t > mango + 1 ? mango + 1 : all} lx={0.9} ly={-0.1} />
-          <Kid t={t} id="juhihappy" x={1742} y={905} gh={560} mood={t > nine + 0.4 ? 'laugh' : 'happy2'} was="happy2" since={nine + 0.4} lx={-0.8} />
+          <Kid t={t} id="juhihappy" x={1766} y={905} gh={560} mood={t > nine + 0.4 ? 'laugh' : 'happy2'} was="happy2" since={nine + 0.4} lx={-0.8} />
           {/* the pier bell */}
           <g stroke={INK} strokeWidth={5} strokeLinejoin="round" opacity={1}><path d="M392 905V545H460" fill="none" stroke={INK} strokeWidth={20} /><path d="M392 905V545H460" fill="none" stroke="#c08244" strokeWidth={11} /><g transform={`translate(446 553) rotate(${ring})`}><circle cy={66} r={9} fill="#8a5628" /><path d="M-10 0H10C24 12 24 40 36 56H-36C-24 40 -24 12 -10 0Z" fill="#ffcf4a" /></g></g>
           {TENX.map((x, i) => {
