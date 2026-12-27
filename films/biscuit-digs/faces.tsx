@@ -18,13 +18,15 @@ export type Head = {x: number; y: number; r: number; nose: number; lips: number;
 const BUILDS = {
   child: {a: 27.5, up: 17, down: 11, iris: 18, lash: 4.6, flick: 1.5, gap: 36, brow: 6.4, bw: 30, jaw: 1, set: 28, wing: 11, lip: 15, full: 1, hair: '#191a2e', age: 0, blush: 0.2},
   grandmother: {a: 24, up: 11.5, down: 7.5, iris: 12.8, lash: 3.2, flick: 1, gap: 30, brow: 6, bw: 29, jaw: 0.85, set: 27, wing: 15, lip: 17, full: 0.8, hair: '#a9a9ae', age: 1, blush: 0.15},
+  woman: {a: 25.5, up: 13.5, down: 8.5, iris: 14.6, lash: 5, flick: 4, gap: 32, brow: 6, bw: 30, jaw: 0.85, set: 27, wing: 12.5, lip: 16, full: 1.15, hair: '#191a2e', age: 0.25, blush: 0.14},
   man: {a: 25, up: 11.5, down: 7.5, iris: 12.8, lash: 3.6, flick: 0.5, gap: 29, brow: 10, bw: 34, jaw: 0.62, set: 29, wing: 17, lip: 15, full: 0.7, hair: '#191a2e', age: 0.3, blush: 0},
 };
 /** open = the lids, arc = closed eyes curve up (laughing), cheek = the lower lid rises, bi/bo = inner and outer end of the brow go up,
  *  smile = corners up, gape = how far the mouth opens, w = its width, skew = one corner higher */
 type Look = {open: number; arc: number; cheek: number; bi: number; bo: number; smile: number; gape: number; w: number; skew: number};
 const look = (o: Partial<Look>): Look => ({open: 0.93, arc: 0, cheek: 0, bi: 0, bo: 0, smile: 4, gape: 0, w: 1, skew: 0, ...o});
-const LOOKS: Record<Mood, Look> = {
+export type Feel = Mood | 'bliss';
+const LOOKS: Record<Feel, Look> = {
   calm: look({}),
   happy2: look({open: 0.95, cheek: 0.18, bi: 2, bo: 3, smile: 8, w: 1.2}),
   happy: look({open: 0.88, cheek: 0.55, bi: 3, bo: 3, smile: 8, gape: 9, w: 1.25}),
@@ -32,6 +34,7 @@ const LOOKS: Record<Mood, Look> = {
   shock: look({open: 1.14, bi: 9, bo: 8, smile: 0, gape: 13, w: 0.55}),
   worry: look({open: 0.95, bi: 9, bo: -4, smile: -4, w: 0.85}),
   sly: look({open: 0.76, cheek: 0.3, bi: -1.5, bo: 4, smile: 6, w: 1.1, skew: 5}),
+  bliss: look({open: 0, arc: 1, bi: 4, bo: 3, smile: 8, w: 1.1}),
   sour: look({open: 0.6, cheek: 0.3, bi: -5, bo: 0, smile: -4, w: 0.8}),
 };
 const DEG = Math.PI / 180;
@@ -57,7 +60,7 @@ const wander = (t: number, seed: number): Pt => {
 };
 
 /** was + p: the face it is changing from, and how far the change has come (0..1). lx, ly = where the eyes look, -1..1, on the screen */
-export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mood; p?: number; lx?: number; ly?: number; seed?: number}> = ({t, head, mood = 'calm', was = mood, p = 1, lx = 0, ly = 0, seed = 0.5}) => {
+export const PaintedFace: React.FC<{t: number; head: Head; mood?: Feel; was?: Feel; p?: number; lx?: number; ly?: number; seed?: number}> = ({t, head, mood = 'calm', was = mood, p = 1, lx = 0, ly = 0, seed = 0.5}) => {
   const id = React.useId().replace(/\W/g, ''),
     b = BUILDS[head.build],
     from = LOOKS[was],
