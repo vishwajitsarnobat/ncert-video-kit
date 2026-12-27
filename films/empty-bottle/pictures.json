@@ -1,0 +1,86 @@
+{
+ "palette": "clear sky blue, turquoise sea, sunny marigold yellow, ripe tomato red, fresh leaf green, crisp white, coral, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "TOP ROW: figures 1 to 5 and then group 6. BOTTOM ROW: only two very wide groups, 7 and 8. Figures 1 to 3 are the same Indian woman of about forty, a proud tomato farmer, identical in all three: warm brown skin, a friendly round figure, black hair in one thick plait over her shoulder, a very wide golden straw hat with a red band that never shades or covers her face, a sky-blue cotton shirt with rolled sleeves, sand-coloured trousers, tan boots. Figures 4 and 5 are the same Indian woman of about twenty-five, a mechanic, identical in both: medium-brown skin, short curly black hair with a coral headband, sunny-yellow overalls over a white T-shirt, brown work gloves tucked in her belt, white trainers. Groups 7 and 8 show the same six people in the same order, in the same clothes, on the same bench. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes, feet flat on the ground, with a wide empty gap to its neighbours; no figure touches another. EVERY face, also of old people and of people in a group, is an empty oval of plain skin: no mouth, no closed eyes, no eyebrows, no nose, no wrinkles, no beard, no moustache, no red cheeks.",
+   "items": [
+    {
+     "name": "farmer",
+     "draw": "the farmer standing proudly, facing the viewer, one hand on her hip, the other arm held out to the viewer's right at waist height with an open palm, showing her fields"
+    },
+    {
+     "name": "farmerup",
+     "draw": "the farmer standing, startled, facing the viewer, both hands thrown up beside her shoulders with spread fingers, one knee bent, the whole face visible"
+    },
+    {
+     "name": "farmerlaugh",
+     "draw": "the farmer rocking back with fun, facing the viewer, the face still a completely blank oval WITHOUT a mouth, one hand holding the brim of her hat at the side, the other hand on her stomach, the whole face visible"
+    },
+    {
+     "name": "fix",
+     "draw": "the mechanic kneeling on one knee, body and head turned three-quarters to the viewer's right, both arms stretched forward to the right at chest height, hands wide apart, one above the other, palms facing each other as if holding a big wheel by its two edges, hands EMPTY, no wheel drawn"
+    },
+    {
+     "name": "farida",
+     "draw": "the mechanic standing at ease, facing the viewer, one hand on her hip, the other hand holding a big steel spanner resting on her shoulder"
+    },
+    {
+     "name": "raincoats",
+     "draw": "two Indian children of eight, a boy and a girl, sitting side by side on one short white bench, one single connected group, facing the viewer, both wearing buttoned sunny-yellow raincoats with the hoods up and yellow rubber boots, hands neatly on their knees, their faces fully visible inside the hoods"
+    },
+    {
+     "name": "hungry",
+     "draw": "six very well-dressed Indian party guests sitting in a row on one long white bench, shoulders touching, one single connected group, seen straight on from the front, every face fully visible: a clean-shaven grandfather in a cream sherwani, a lady of fifty in a royal-blue sari with a pearl necklace, a boy of nine in a white shirt and navy waistcoat, a young man in a navy suit, a girl of nine in a yellow frock, a grandmother in a coral sari with silver hair in a bun; MOOD: polite and hungry, everybody leans a little forward, hands folded neatly on their laps"
+    },
+    {
+     "name": "frozen",
+     "draw": "exactly the same six guests in the same order in the same clothes on the same long white bench, one single connected group, seen straight on from the front, every face fully visible; MOOD: frozen with shock, everybody sits bolt upright and leans back, both hands of each guest lifted to chest height with stiff spread fingers"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything lies in one sunny valley by the sea in India. No people, no vehicles, no machines with faces, no brand names.",
+   "items": [
+    {
+     "name": "farm",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a sunny farm hill seen exactly straight on: neat rows of lush tomato plants with ripe red tomatoes on gentle slopes at the left and right, elegant white-framed glasshouses farther up, the blue sea and a big blue sky with small clouds behind; a broad, level, clean strip of warm light-brown earth fills the bottom third from edge to edge and is completely EMPTY"
+    },
+    {
+     "name": "factory",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the inside of a bright clean glass-and-steel food factory seen exactly straight on: white walls, a tall glass front with blue sky and green hills behind, shiny steel tanks and tidy coloured pipes only at the far left and far right and along the top; one long, low, EMPTY grey-blue conveyor belt runs perfectly level from the left edge to the right edge at one third of the picture height from the bottom, with a pale polished floor below it; the wide middle above the belt is EMPTY"
+    },
+    {
+     "name": "terrace",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "an elegant party terrace by the sea seen exactly straight on: a white stone terrace with a white balustrade, coral, yellow and white silk canopies and flower garlands at the top and at the far left and far right, plain paper lanterns, the sparkling turquoise sea and blue sky behind; a pale stone floor fills the bottom quarter from edge to edge; the wide middle is completely EMPTY, no tables and no chairs"
+    },
+    {
+     "name": "road",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a smooth road along a golden beach on a brilliant day, seen exactly from the side: a clean pale-grey road without markings runs perfectly level from the left edge to the right edge across the bottom quarter, behind it a low white wall with flowers, a wide golden beach with a few palm trees at the far left and far right, the turquoise sea with gentle waves and a huge blue sky; road and beach are completely EMPTY"
+    }
+   ]
+  }
+ ]
+}
