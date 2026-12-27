@@ -23,11 +23,11 @@ Steps: one picture can stand for many; half a picture is half of the key's numbe
 
 ## 2. The question
 
-Forty people asked for mango ice cream, and four cones came. The pelican counted twice, and he counted correctly. So what went wrong?
+Forty people asked for mango ice cream, and four cones came. The stork counted twice, and he counted correctly. So what went wrong?
 
 ## 3. The story
 
-- **Who:** Bablu, a pelican who brings exactly what he sees; Juhi, 11, who makes the board; a cook; a ferry captain
+- **Who:** Bablu, a stork who brings exactly what he sees; Juhi, 11, who makes the board; a cook; a ferry captain
 - **Wants:** Juhi wants one cone for every person before the ice cream melts
 - **What goes wrong, and then worse:** Bablu hangs his hat over the key and brings 7½ cones for 75 people. Then he learns one key by heart, and brings 40 cones for 8 people
 - **The turn:** the same four pictures, but another key. Key first, then the pictures
@@ -57,7 +57,7 @@ Seconds are the script checker's estimate, before the voice exists. The word is 
 | Second | What we see | What we hear | Why a child laughs |
 |---|---|---|---|
 | 3 | Bablu bows, sets down four tiny cones, and salutes. Forty sun hats tip forward to look | "brings four cones" | So proud, so few |
-| 13 | He comes in to land, misses, and slides through the picture on his tummy, tray perfectly level | "travels by pelican" | Terrible landing, perfect service |
+| 13 | He comes in to land, misses, and slides through the picture on his tummy, tray perfectly level | "travels by stork" | Terrible landing, perfect service |
 | 18 | On "chocolate" a seagull on the rail puts up a wing for all three. The captain lowers the wing | "Ten say chocolate" | Nobody asked the seagull |
 | 27 | The brush does not stop: board, wall, sleeve, cap. The cook stands like a wall, covered in cones | "across the cook" | He was simply in the way |
 | 38 | Bablu hangs up his cap, pats it, stands in front of it, and looks at us | "hangs his hat on it" | We saw what he covered |
@@ -69,7 +69,7 @@ Seconds are the script checker's estimate, before the voice exists. The word is 
 | 85 | He flies past the key note three times. Juhi points. The coconut seems to look at it too | "look in the corner!" | We can shout it before he sees |
 | 94 | The tower leans, drips, goes. Bablu surfs, calm, one wing out, past the cook and the coconut | "Whoosh!" | He pretends it was the plan |
 | 98 | He stops nose down in a pink and yellow heap. One cherry lands on his cap | "Splat." | The full stop |
-| 118 | On the ticking pause he counts on his toes. Pelicans have webbed feet: it does not go well | (the pause) | He is thinking as hard as we are |
+| 118 | On the ticking pause he counts on his toes. He needs both feet to stand: it does not go well | (the pause) | He is thinking as hard as we are |
 | 134 | His own portrait. He straightens his cap and stands just like it | "Bablu!" | Vain, and rather sweet |
 | 144 | Nine cousins crash-land one after another, each worse than the last. Ten caps, one salute | "He calls nine cousins" | For once, he followed the key |
 | 149 | The coconut wears a tiny cap too | after "They all want mango" | Last to join |
@@ -80,7 +80,7 @@ Seconds are the script checker's estimate, before the voice exists. The word is 
 
 ## 7. The ending
 
-At the start four pictures brought too few of everything, because he did not read the key. At the end one picture brings ten pelicans, because he did. He is perfectly correct, and it is a disaster again.
+At the start four pictures brought too few of everything, because he did not read the key. At the end one picture brings ten storks, because he did. He is perfectly correct, and it is a disaster again.
 
 ## 8. The facts, checked
 
@@ -114,13 +114,15 @@ The island, the people, Bablu and all the numbers are invented. No data in the f
 | 8-10 | the same | 1 = 10 people | 40, 25, 10 |
 | 12-15 | mango 3, coconut 1 | 1 = 2 people | 6 and 2: 8 |
 | 16, 17 | mango 3, coconut ½ | 1 = 20 people | 60 and 10: 70 |
-| 18, 19 | the morning board, and one Bablu | 1 = 10 | 10 pelicans |
+| 18, 19 | the morning board, and one Bablu | 1 = 10 | 10 storks |
+
+Checked later against the official NCERT PDF itself: pdf pages 6 (pictographs), 7 (10 children for one picture, half a picture is 5) and 10 (scale or key).
 
 ## 9. Who and where
 
 **Place:** Scoop Island: a small, elegant, imaginary ice-cream island in a turquoise lagoon. White walls, sky-blue doors, coral awnings, a long pale pier. Bright morning, noon, and a glowing sunset.
 
-**Nobody walks.** People stand, point and reach. The boats, the pelican, the cones, the spoon and the camera travel.
+**Nobody walks.** People stand, point and reach. The boats, the stork, the cones, the spoon and the camera travel.
 
 **Sheet 1, people, 12 poses, blank faces:**
 
@@ -132,14 +134,14 @@ The island, the people, Bablu and all the numbers are invented. No data in the f
 
 **Sheet 2, places:** `wall` (3-6, 8, 9, 11, 14); `pier` (1, 2, 12, 13, 19); `above` (0, 7, 10); `sunset` (15-18). In 19 the light of `pier` is warmed in code, so that it follows the sunset.
 
-**Drawn in code:** Bablu and his cousins (round white body, yellow pouch beak, small navy cap, half-shut proud eyes, big flat feet), the coconut, the seagull, ferry and small boat, all sun hats, all cones, boards, keys, brush strokes, spoon, ice-cream wave, cherry, napkin.
+**Drawn in code:** Bablu and his cousins (round white body, long orange beak, small navy cap, half-shut proud eyes, very long, thin orange legs), the coconut, the seagull, ferry and small boat, all sun hats, all cones, boards, keys, brush strokes, spoon, ice-cream wave, cherry, napkin.
 
 **Passengers are sun hats.** Seen from above on the pier, or as a row above the ferry's rail. Straw hats with a ribbon: yellow for mango, white for coconut, brown for chocolate. Exactly 40, 25 and 10. In the small boat 8: 6 yellow and 2 white. The hats never leave their boat or their place on the deck by walking: the picture cuts.
 
 ### Shots, by line number, with the word they land on
 
 - **0** From above, very close: a tray with four cones. "Forty": pull back over forty yellow-ribboned hats, all pointing at it. "counted": he points at each cone, twice. "wrong": the hats turn to us.
-- **1** The film runs backwards, cones fly back into the kitchen. "ferry": it glides in, captain waving. "pelican": the landing.
+- **1** The film runs backwards, cones fly back into the kitchen. "ferry": it glides in, captain waving. "stork": the landing.
 - **2** Juhi on the pier, the ferry's rail full of hats. "mango", "coconut", "chocolate": the ribbons turn colour in three waves, 40, 25, 10. The seagull.
 - **3** The brush runs. "forty": the board is full at twelve cones. "board", "wall", "cook": the row of cones goes on over each. Forty painted cones, counted. The cook is the last ten.
 - **4** One wipe and a clean board. Three rows. Cones drop in on "Four", "Two", "half", "One". The half cone is cut straight down the middle.
@@ -157,7 +159,7 @@ The island, the people, Bablu and all the numbers are invented. No data in the f
 - **16** A new board at sunset: 3 mango, ½ coconut. "twenty": the key. 2 s of ticking, Bablu's toes. No answer visible anywhere.
 - **17** 20, 20, 20 on three pictures; "sixty"; "ten" on the half; "Seventy" on the ferry's side. "thirty-five": the morning key shows itself behind the hat.
 - **18** Juhi pins the portrait, a fourth row on the morning board. "Bablu": his pose. "ten": his eyes move to the key. Then to us.
-- **19** Toe under the key. "ten": ten dotted pelican outlines appear along the pier; he steps into the first, by a hop. "nine": he rings the pier bell; nine crash landings fill the outlines. "mango": ten open beaks. End card painted on the pier's boards: "Key first. Then the pictures."
+- **19** Toe under the key. "ten": ten dotted stork outlines appear along the pier; he steps into the first, by a hop. "nine": he rings the pier bell; nine crash landings fill the outlines. "mango": ten open beaks. End card painted on the pier's boards: "Key first. Then the pictures."
 
 ### Words and numbers on screen, and what they are written on
 
@@ -178,12 +180,12 @@ The island, the people, Bablu and all the numbers are invented. No data in the f
 - All painted cones have the same size, and stand in columns with equal gaps, from the same starting line. The portrait of Bablu is as big as one cone.
 - A half picture is exactly half, cut straight down, and is always the last in its row.
 - The key is on every board. It is never missing, only hidden, and only in lines 5 to 8.
-- Count in every still: 40 + 25 + 10 hats; 8 hats; 40 cones in the tower; 10 pelicans.
+- Count in every still: 40 + 25 + 10 hats; 8 hats; 40 cones in the tower; 10 storks.
 - No number of people on the board before line 8, and no answer in line 16.
 - Line 9: one picture opens into ten in front of our eyes. It does not simply change into a number.
 - The cones Bablu brings in line 6 match the board: 4, 2½, 1.
 - The tower of 40 is 30 mango and 10 coconut, because he takes ten for every picture.
-- Only a cartoon pelican eats ice cream. Nobody throws food at birds. No child slides on the pier. Nobody falls into the water.
+- Only a cartoon stork eats ice cream. Nobody throws food at birds. No child slides on the pier. Nobody falls into the water.
 - Bablu's mistake is laughed at, never Bablu's cleverness. He counts correctly each time.
 
 ## 10. Ideas not used
