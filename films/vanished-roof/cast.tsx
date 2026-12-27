@@ -234,7 +234,7 @@ export const RoomRain: React.FC<{t: number; a: number; b?: number; leak?: number
     </g>
   );
 };
-export const Drop: React.FC<{x: number; y: number; r: number; c?: string}> = ({x, y, r, c = '#6fc0ea'}) => <g transform={`translate(${x} ${y}) scale(${r / 10})`}><path d="M0 -17C4 -8 10 -3 10 4A10 10 0 0 1 -10 4C-10 -3 -4 -8 0 -17Z" fill={c} stroke="#2d7fae" strokeWidth={2.4} /><ellipse cx={-3.6} cy={4} rx={2.4} ry={4} fill="#fff" opacity={0.9} /></g>;
+export const Drop: React.FC<{x: number; y: number; r: number; c?: string}> = ({x, y, r, c = '#6fc0ea'}) => <g transform={`translate(${x} ${y}) scale(${r / 10})`}><path d="M0 -17C4 -8 10 -3 10 4A10 10 0 0 1 -10 4C-10 -3 -4 -8 0 -17Z" fill={c} stroke={c === '#6fc0ea' ? '#2d7fae' : '#8a4a1e'} strokeWidth={2.4} /><ellipse cx={-3.6} cy={4} rx={2.4} ry={4} fill="#fff" opacity={0.9} /></g>;
 
 /* ---- looking up from the bed ---- */
 const PANE = 'M112 98H1806L1582 953H345Z';

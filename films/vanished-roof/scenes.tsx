@@ -508,7 +508,7 @@ const S14: React.FC<T> = ({t}) => {
 };
 const S15: React.FC<T> = ({t}) => {
   const g = wd(15, 'Transparent!'), ins = wd(15, 'insoluble,') - 0.2, we = wd(15, 'We') - 0.1, les = wd(15, 'lesson.');
-  if (t < ins) return <g><Paint /><Set id="nook" v={breathe(t, push(t, g - 0.2, ins, {cx: 960, cy: 560, z: 1.06}, {cx: 1230, cy: 640, z: 1.42}))}><Table y={850} /><Jars t={t} glow={popIn(t, g - 0.05)} /><Tinku t={t} x={715} y={870} s={1.7} mood="joy" hat={CHEF} lx={0.9} l={[-90, -170]} r={[90, -170]} tail={0.6} />{t > g && <Sparks t={t} n={12} x={1260} y={440} w={380} h={460} r={26} c="#ffffff" />}</Set></g>;
+  if (t < ins) return <g><Paint /><Set id="nook" v={breathe(t, push(t, g - 0.2, ins, {cx: 960, cy: 560, z: 1.06}, {cx: 1075, cy: 590, z: 1.2}))}><Table y={850} /><Jars t={t} glow={popIn(t, g - 0.05)} /><Tinku t={t} x={715} y={870} s={1.7} mood="joy" hat={CHEF} lx={0.9} l={[-90, -170]} r={[90, -170]} tail={0.6} />{t > g && <Sparks t={t} n={12} x={1260} y={440} w={380} h={460} r={26} c="#ffffff" />}</Set></g>;
   const s = cl((t - ins - 0.35) / 1.8);
   return (
     <g><Paint /><Set id="nook" blur={1} v={breathe(t, push(t, ins, LE(15) + 0.4, WIDE, {cx: 960, cy: 580, z: 1.12}))}><Table y={850} />
@@ -545,7 +545,7 @@ const S17: React.FC<T> = ({t}) => {
         <Kettle t={t} x={400} y={900} s={1.15} mood="happy" />
         <Cup t={t} x={1040} y={960} s={1.75}>{inn && g < 1 && <><clipPath id="tea"><rect x={-150} y={-420} width={300} height={214} /></clipPath><g clipPath="url(#tea)"><Cube t={t} x={sn(t, 1.2) * 10} y={mix(-250, -190, g)} s={0.6} mood={g < 0.3 ? 'happy2' : 'laugh'} gone={g} a={sn(t, 1.4) * 8} /></g></>}{inn && <ellipse cy={-212} rx={40 + ((t - goes) * 120) % 100} ry={7 + ((t - goes) * 20) % 17} fill="none" stroke="#f0b27a" strokeWidth={5} opacity={0.8 * (1 - (((t - goes) * 1.2) % 1))} />}</Cup>
         {!inn && <Cube t={t} x={kf(t, [[a, 1560], [wd(17, 'Into') - 0.1, 1560], [goes, 1040]], eio)} y={kf(t, [[a, 800], [wd(17, 'Into') - 0.1, 800], [wd(17, 'tea'), 330], [goes, 560]], eio)} s={1.05} mood="happy" a={kf(t, [[wd(17, 'Into'), 0], [goes, 360]])} lx={-0.8} />}
-        <Splash t={t} a={goes} x={1040} y={575} n={9} v={430} c="#d98a4b" />
+        <Splash t={t} a={goes} x={945} y={580} n={5} v={400} to={-0.7} c="#d98a4b" /><Splash t={t} a={goes} x={1135} y={580} n={5} v={400} to={0.7} c="#d98a4b" />
         {t < wd(17, 'Into') && <g transform="translate(1560 930)"><ellipse cy={4} rx={110} ry={12} fill={LINE} opacity={0.2} /><ellipse cy={-50} rx={120} ry={16} fill="#e9dcc8" stroke={LINE} strokeWidth={6} /><path d="M-120 -50C-112 -6 -70 0 -50 0H50C70 0 112 -6 120 -50Q0 -20 -120 -50Z" fill="#fffaf0" stroke={LINE} strokeWidth={6} strokeLinejoin="round" /></g>}
       </Set></g>
     );
@@ -556,7 +556,7 @@ const S17: React.FC<T> = ({t}) => {
       <Roof t={t} kind="glass" /><Beam />
       <Kid t={t} id="glad" x={1530} y={FLOOR} gh={600} mood={guilty ? 'sly' : 'calm'} was="calm" since={nob + 0.25} lx={-0.9} ly={0.7} /><Kid t={t} id="box" x={780} y={FLOOR + 10} gh={600} mood={guilty ? 'sly' : 'calm'} was="calm" since={nob + 0.25} lx={0.95} ly={0.6} />
       <Stool x={1195} y={805} s={1.05} />
-      <Tinku t={t} x={1195} y={808} s={1.3} mood={guilty ? 'guilty' : 'bliss'} lx={0} r={guilty ? [mix(70, 60, 0), -70] : [40, -128]} l={guilty && t > it ? [-60, -10] : [-46, -34]} face={<>{[...Array(9)].map((_, i) => <circle key={i} cx={-20 + i * 5} cy={34 + Math.sin(i) * 9} r={3.6} fill="#fff" stroke="#d9b7a0" strokeWidth={1} />)}</>} hold={<g transform={guilty ? 'translate(74 -72) rotate(24)' : 'translate(24 -126) rotate(-60)'}><Spoon x={0} y={guilty ? -54 : 0} a={guilty ? 180 : 0} s={0.36} heap={guilty ? 0 : 1} /></g>} />
+      <Tinku t={t} x={1195} y={808} s={1.3} mood={guilty ? 'guilty' : 'bliss'} lx={0} r={guilty ? [mix(70, 60, 0), -70] : [92, -94]} l={guilty && t > it ? [-60, -10] : [-46, -34]} face={<>{[...Array(9)].map((_, i) => <circle key={i} cx={-20 + i * 5} cy={34 + Math.sin(i) * 9} r={3.6} fill="#fff" stroke="#d9b7a0" strokeWidth={1} />)}</>} hold={<g transform={guilty ? 'translate(74 -72) rotate(24)' : 'translate(26 -120) rotate(110)'}><Spoon x={0} y={guilty ? -54 : 0} a={guilty ? 180 : 0} s={0.36} heap={guilty ? 0 : 1} /></g>} />
     </Set>
     {t > card && <><Tray t={t} a={card} /></>}
     </g>
