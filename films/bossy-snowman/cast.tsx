@@ -134,8 +134,10 @@ export type Feel = keyof typeof FEEL;
 /** sizes for a snowman of size k (1 = as big as he ever was). His feet stand on 0,0; boots and hat do not depend on k. */
 export const geo = (k: number) => {
   const r1 = 130 * k, r2 = 94 * k ** 0.92, r3 = 86 * k ** 0.52, y1 = -26 - r1 * 0.92, y2 = y1 - r1 * 0.8 - r2 * 0.62, y3 = y2 - r2 * 0.72 - r3 * 0.72;
-  return {r1, r2, r3, y1, y2, y3, brim: y3 - r3 * 0.58, sh: [r2 * 0.86, y2 - r2 * 0.2] as P};
+  return {r1, r2, r3, y1, y2, y3, brim: y3 - r3 * 0.55 - 25, sh: [r2 * 0.86, y2 - r2 * 0.2] as P};
 };
+/** how high the brim sits. hat: 0 = on top, 1 = down over his eyes, 1.2 = on his shoulders */
+export const hatY = (k: number, hat: number) => { const g = geo(k); return g.brim + hat * (g.r3 * 1.1 + g.r2 * 0.3 + 22); };
 type Arm = {to?: P; world?: P; el?: P};
 export const Thanda: React.FC<{
   t: number; x: number; y: number; s?: number; k: number; feel?: Feel; lx?: number; ly?: number; dir?: number;
@@ -153,7 +155,7 @@ export const Thanda: React.FC<{
     return front === (fold > 0.5 || !!q.world || !!q.to) ? <g key={d} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={path} stroke={INK} strokeWidth={thick + 6} /><path d={path} stroke="#9a6638" strokeWidth={thick} /><path d={`M${from[0]} ${from[1] - 2}Q${e[0]} ${e[1] - 2} ${h[0]} ${h[1] - 2}`} stroke="#d09a62" strokeWidth={thick * 0.3} /></g> : null;
   };
   const boot = (d: number) => <path key={d} transform={`translate(${d * Math.max(31, r1 * 0.46)} 0) scale(${d} 1)`} d="M-20 -52H16V-30Q42 -28 44 -8Q44 1 34 1H-20Q-27 0 -26 -10Z" fill="url(#cBoot)" stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />;
-  const hy = g.brim + hat * (r3 * 1.05 + r2 * 0.3) - hatLift, hx = Math.sin((lean * Math.PI) / 180) * 6;
+  const hy = hatY(k, hat) - hatLift, hx = Math.sin((lean * Math.PI) / 180) * 6;
   const ball = (cy: number, r: number, q: number) => <g key={cy}><ellipse cx={0} cy={cy} rx={r * breath} ry={r * 0.97} fill="url(#cSnow)" stroke={COLD} strokeWidth={5.5} /><path d={`M${-r * 0.62} ${cy + r * 0.52}Q0 ${cy + r * 0.98} ${r * 0.72} ${cy + r * 0.38}`} fill="none" stroke="#a9c6e6" strokeWidth={r * 0.13} opacity={0.55} strokeLinecap="round" />{q > 0 && <ellipse cx={-r * 0.42} cy={cy - r * 0.45} rx={r * 0.2} ry={r * 0.11} fill="#fff" transform={`rotate(-34 ${-r * 0.42} ${cy - r * 0.45})`} />}</g>;
   const e = r3 * 0.235, ex = r3 * 0.34, ey = y3 - r3 * 0.06, lw = 3 + 1.6 * k, nx = dir * r3 * 0.04, ny = y3 + r3 * 0.27, nl = r3 * 0.95, my = y3 + r3 * 0.62;
   const mouth = {
@@ -411,8 +413,8 @@ export const Post: React.FC<{t: number; at: P; ch: string; on?: number | number[
 
 /* ---- the whole meadow at hour h: Sun, tower and every shadow agree ---- */
 type Low = {x: number; y: number; r: number; tall: number};
-export const World: React.FC<{t: number; v: View; h: number; place?: 'meadow' | 'evening'; fade?: number; blur?: number; children?: any; behind?: any; ground?: any; things?: Low[]; dark?: number; grow?: number; sunO?: number; sunR?: number; path?: any; bird?: any; postsOn?: [number | number[], number | number[]]; posts?: boolean; over?: any; mood?: 'happy' | 'cheeky'; clock?: number; flat?: boolean}> = ({t, v, h, place = 'meadow', fade = 0, blur = 0, children, behind, ground, things = [], dark = 1, grow = 1, sunO = 1, sunR = 58, path, bird, postsOn = [-9, -9], posts = true, over, mood, clock = h, flat}) => {
-  const [sx, sy] = sunAt(h), all: Low[] = [...things, ...(posts ? [{x: EP[0], y: EP[1], r: 26, tall: 60}, {x: WP[0], y: WP[1], r: 26, tall: 60}] : [])];
+export const World: React.FC<{t: number; v: View; h: number; place?: 'meadow' | 'evening'; fade?: number; blur?: number; children?: any; behind?: any; ground?: any; things?: Low[]; dark?: number; grow?: number; sunO?: number; sunR?: number; path?: any; bird?: any; postsOn?: [number | number[], number | number[]]; posts?: boolean | 'E' | 'W'; postK?: number; over?: any; mood?: 'happy' | 'cheeky'; clock?: number; flat?: boolean}> = ({t, v, h, place = 'meadow', fade = 0, blur = 0, children, behind, ground, things = [], dark = 1, grow = 1, sunO = 1, sunR = 58, path, bird, postsOn = [-9, -9], posts = true, postK = 1, over, mood, clock = h, flat}) => {
+  const [sx, sy] = sunAt(h), all: Low[] = [...things, ...(posts && posts !== 'W' ? [{x: EP[0], y: EP[1], r: 26 * postK, tall: 60 * postK}] : []), ...(posts && posts !== 'E' ? [{x: WP[0], y: WP[1], r: 26 * postK, tall: 60 * postK}] : [])];
   return (
     <Set id={place} v={v} blur={blur}>
       {fade > 0 && <Pic id="evening" x={-96} y={-54} w={2112} op={fade} />}
@@ -425,7 +427,7 @@ export const World: React.FC<{t: number; v: View; h: number; place?: 'meadow' | 
       </g>}
       {ground}
       <Tower t={t} h={clock} sun={flat ? 0 : cl((sx - 960) / 500, -1, 1)} bird={bird} />
-      {posts && <><Post t={t} at={EP} ch="E" on={postsOn[0]} /><Post t={t} at={WP} ch="W" on={postsOn[1]} /></>}
+      {posts && posts !== 'W' && <Post t={t} at={EP} ch="E" on={postsOn[0]} s={postK} />}{posts && posts !== 'E' && <Post t={t} at={WP} ch="W" on={postsOn[1]} s={postK} />}
       {children}
       {over}
     </Set>
@@ -495,5 +497,5 @@ export const Slant: React.FC<{x: number; y: number; r: number; len: number; o?: 
   return <path d={poly(hull([...ring(x, y, r), ...ring(x + len, y + Math.abs(len) * 0.09, r * 0.72)]))} fill={SHADE} opacity={o} />;
 };
 /** a painted person in the shade is a little darker and cooler */
-export const Dim: React.FC<{k: number; children: any}> = ({k, children}) => <g style={k > 0.02 ? {filter: `brightness(${1 - 0.17 * k}) saturate(${1 - 0.12 * k})`} : undefined}>{children}</g>;
+export const Dim: React.FC<{k: number; children: any}> = ({k, children}) => <g style={k > 0.02 ? {filter: `brightness(${1 - 0.1 * k}) saturate(${1 - 0.1 * k})`} : undefined}>{children}</g>;
 export {TB, TH, TT, TX, band, cast, shadeAt, sunAt, tipAt, poly};

@@ -5,7 +5,7 @@ export type Pt = [number, number];
 export const TX = 960, TB = 850, TH = 300, TT = TB - TH;
 const up = (h: number) => Math.sin((Math.PI * (h - 6)) / 12);
 /** where the Sun stands at hour h (sun time, 6 = sunrise, 18 = sunset) */
-export const sunAt = (h: number): Pt => [960 - 900 * Math.cos((Math.PI * (h - 6)) / 12), 440 - 360 * up(h)];
+export const sunAt = (h: number): Pt => [960 - 840 * Math.cos((Math.PI * (h - 6)) / 12), 440 - 360 * up(h)];
 /** the shadow of the tower's top on the grass, at hour h (from 6:30 to 17:30) */
 export const tipAt = (h: number): Pt => {
   const [sx, sy] = sunAt(h), y = TB + 8 + 95 * Math.max(0, up(h)) ** 2.2;
