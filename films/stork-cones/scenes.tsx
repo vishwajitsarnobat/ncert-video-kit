@@ -353,9 +353,9 @@ const Group: React.FC<{t: number; cx: number; f: Flavour; born: number; rows?: n
   })}</g>
 );
 const S9: React.FC<T> = ({t}) => {
-  const a = L(9) - 0.35, p0 = wd(9, 'Pop') + 0.02, four = wd(9, 'Four') - 0.05, tens = wd(9, 'tens') - 0.05, are = wd(9, 'are') - 0.05, forty = wd(9, 'forty') - 0.05, half = wd(9, 'Half') - 0.32, h2 = wd(9, 'half', 2) - 0.25, cutH = wd(9, 'ten') - 0.25, five = wd(9, 'Five') - 0.05, so = wd(9, 'So') - 0.12, t25 = wd(9, 'twenty-five') - 0.05;
+  const a = L(9) - 0.35, p0 = wd(9, 'Pop') + 0.02, four = wd(9, 'Four') - 0.05, tens = wd(9, 'tens') - 0.05, are = wd(9, 'are') - 0.05, forty = wd(9, 'forty') - 0.05, half = wd(9, 'picture') + 0.02, h2 = wd(9, 'half', 2) - 0.05, cutH = wd(9, 'ten') - 0.1, five = wd(9, 'Five') - 0.05, so = wd(9, 'So') - 0.12, t25 = wd(9, 'twenty-five') - 0.05;
   const G4 = [595, 945, 1295, 1645], G3 = [680, 1120, 1560], born = [p0, four, tens, are], stray = tens + 0.25;
-  const q = pr(t, half, half + 0.42, ei), v = knock(fly(t, [[a, 960, 540, 1.02], [forty, 960, 540, 1.05]], 0.5), t, p0, 12);
+  const q = pr(t, half, half + 0.36, ei), v = knock(fly(t, [[a, 960, 540, 1.02], [forty, 960, 540, 1.05]], 0.5), t, p0, 12);
   const w = fly(t, [[half, 1400, 520, 1.16], [cutH, 1400, 530, 1.2], [five + 0.35, 1400, 535, 1.2], [so + 0.4, 960, 540, 1.03]], 0.4);
   const pul = (b: number) => 1 + 0.12 * bump(t, b - 0.06, b + 0.2);
   const duck = pr(t, tens + 0.1, tens + 0.3) * (1 - pr(t, stray + 0.35, stray + 0.55));
@@ -373,7 +373,7 @@ const S9: React.FC<T> = ({t}) => {
           <NumFlag t={t} x={1120} y={650} k={popIn(t, forty, 0.4)} s={1.05}>40</NumFlag>
         </Set>
       )}
-      <Iris x={1200} y={300} p={q} c="#ffffff">
+      <Iris x={1640} y={420} p={q} c="#ffffff">
         <Set id="wall" v={w} blur={1}>
           <Plank>{G3.map((x, i) => <g key={i}><circle cx={x} cy={184} r={86} fill="#ffe27a" opacity={0.8 * (i === 2 ? 1 : pr(t, so + i * 0.2, so + 0.1 + i * 0.2))} /><Cone x={x} y={276} s={1.75} sy={pul(i === 2 ? h2 : so + i * 0.2)} f="coconut" half={i === 2} art="p" /></g>)}</Plank>
           <Shelf y={694} /><Shelf y={910} />
@@ -563,7 +563,7 @@ const S13: React.FC<T> = ({t}) => {
 /* ---- 14  This key says one picture stands for two people. Four twos are eight. Same four pictures, new key. ---- */
 const NL: [number, number, Flavour][] = [[0, 0, 'mango'], [0, 1, 'mango'], [0, 2, 'mango'], [1, 0, 'coconut']];
 const S14: React.FC<T> = ({t}) => {
-  const a = L(14) - 0.35, one = wd(14, 'one') - 0.1, two = wd(14, 'two') - 0.1, four = wd(14, 'Four') - 0.35, eight = wd(14, 'eight') - 0.05, same = wd(14, 'Same') - 0.3, sfour = wd(14, 'four', 2) - 0.15, nw = wd(14, 'new') - 0.1, key = wd(14, 'key', 2);
+  const a = L(14) - 0.35, one = wd(14, 'one') - 0.1, two = wd(14, 'two') - 0.1, four = wd(14, 'Four') - 0.35, eight = wd(14, 'eight') - 0.05, same = wd(14, 'Same') - 0.04, sfour = wd(14, 'four', 2) + 0.05, nw = wd(14, 'new') - 0.1, key = wd(14, 'key', 2);
   const [kx, ky] = pier(keyAt(3)), q = pr(t, same, same + 0.42, ei);
   const v = fly(t, [[a, 1400, 520, 1.5], [one, 1585, ky, 2.26], [two + 0.4, 1585, ky, 2.32], [four, 1000, 540, 1.06], [LE(14), 940, 540, 1.04]]);
   const hatX = (i: number): P => [420 + (-294 + i * 84 + 36) * 0.92, 806 - 120 * 0.92];
@@ -662,9 +662,9 @@ const S16: React.FC<T> = ({t}) => {
 
 /* ---- 17  Three twenties are sixty. Half of twenty is ten. Seventy! If you said thirty-five, you used the morning key. ---- */
 const S17: React.FC<T> = ({t}) => {
-  const a = L(17) - 0.35, three = wd(17, 'Three') - 0.06, sixty = wd(17, 'sixty') - 0.05, half = wd(17, 'Half') - 0.15, cutH = wd(17, 'twenty') - 0.05, ten = wd(17, 'ten') - 0.05, sev = wd(17, 'Seventy') - 0.12, iff = wd(17, 'If') - 0.25, thirty = wd(17, 'thirty-five') - 0.25, used = wd(17, 'used') - 0.1;
+  const a = L(17) - 0.35, three = wd(17, 'Three') - 0.06, sixty = wd(17, 'sixty') - 0.05, half = wd(17, 'Half') - 0.15, cutH = wd(17, 'twenty') - 0.05, ten = wd(17, 'ten') - 0.05, sev = wd(17, 'Seventy') - 0.12, iff = wd(17, 'said'), thirty = wd(17, 'thirty-five') - 0.25, used = wd(17, 'used') - 0.1;
   const C = [595, 945, 1295, 1645], born = [three, three + 0.24, three + 0.46, half];
-  const q = pr(t, sev - 0.25, sev + 0.1, ei), z = pr(t, iff, iff + 0.4, ei);
+  const q = pr(t, sev - 0.16, sev + 0.12, ei), z = pr(t, iff, iff + 0.4, ei);
   const v = fly(t, [[a, 960, 540, 1.02], [half, 990, 540, 1.04], [sev, 1000, 540, 1.06]], 0.4), w = fly(t, [[sev - 0.3, 960, 600, 1.35], [sev + 0.3, 960, 560, 1.14], [iff + 0.4, 960, 560, 1.18]]), u = fly(t, [[iff, 1000, 560, 1.4], [thirty + 0.4, 1000, 470, 1.62], [LE(17) + 0.5, 1000, 465, 1.7]]);
   const lift = pr(t, thirty, thirty + 0.35, back), B = {x: 900, y: 1010, s: 1.5}, hx = B.x + 62 * 1.5, hy = B.y - 1.5 * 412;
   return (
