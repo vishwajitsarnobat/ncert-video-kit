@@ -1,0 +1,94 @@
+{
+ "palette": "clear turquoise and sky blue, crisp white, sunny yellow, coral red, fresh leaf green, small accents of navy",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "magenta",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Top row: figures 1 to 5. Bottom row: figures 6 to 10. All original characters. Figures 1 to 4 are the same Indian man in his middle thirties, identical every time: medium-brown skin, thick wavy black hair, a short neat black beard, broad shoulders, a coral-red polo shirt with a white collar, white trousers, navy canvas shoes, NO hat and NO name badge. Figures 5 to 9 are the same Indian girl of twelve, identical every time: warm brown skin, short curly black hair with a plain sunny-yellow hair band, a leaf-green short-sleeved shirt, navy knee-length shorts, white sneakers. Figure 10 is a different person, an Indian woman of about forty: light-brown skin, black hair in a low bun, a white short-sleeved shirt, a turquoise apron, navy trousers, white shoes. The girl has a child's proportions, a bigger head, narrow shoulders and shorter legs, and is clearly shorter than the adults: the top of her head reaches only the man's shoulder. The man's beard is a flat shape along the jaw only, and the middle of his face stays completely blank. Nothing on anybody is magenta, pink or purple. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or water drops around anybody. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, no figure touches another, and no hand covers any part of a face.",
+   "items": [
+    {
+     "name": "vikrameasy",
+     "draw": "the man, very sure of himself, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right at waist height with the hand closed as if round the top of an upright lever, the hand EMPTY and NO lever drawn, the other hand on his hip"
+    },
+    {
+     "name": "vikramshock",
+     "draw": "the same man, shocked, facing the viewer, leaning back a little, both hands lifted at chest height and out to the sides with spread fingers, hands EMPTY"
+    },
+    {
+     "name": "vikrampuzzled",
+     "draw": "the same man, puzzled, facing the viewer, head tipped to one side, one hand scratching the top of his hair with the elbow out, the other arm hanging relaxed away from his side"
+    },
+    {
+     "name": "vikramlaugh",
+     "draw": "the same man, laughing, facing the viewer, both hands on his stomach, shoulders raised"
+    },
+    {
+     "name": "eshalook",
+     "draw": "the girl, body and head turned three-quarters to the viewer's right, one arm bent and held out in front of her to the right, the closed fist at chest height as if holding a thin upright stick, the fist EMPTY and NO stick drawn, her head bent slightly towards the fist, the other arm relaxed away from her side"
+    },
+    {
+     "name": "eshapoint",
+     "draw": "the same girl, excited, body and head turned three-quarters to the viewer's right, one arm stretched up and forward to the right with one finger pointing at something high in front of her, the other hand in a small happy fist at her side, hands EMPTY"
+    },
+    {
+     "name": "eshaask",
+     "draw": "the same girl, facing the viewer, asking a friendly question, both forearms held out to the sides at waist height with open palms turned up, shoulders a little raised, hands EMPTY"
+    },
+    {
+     "name": "eshatwo",
+     "draw": "the same girl, proud, facing the viewer, one hand raised beside her head but clear of it, showing exactly two straight fingers, the other three fingers closed, the other hand on her hip"
+    },
+    {
+     "name": "eshalaugh",
+     "draw": "the same girl, laughing, facing the viewer, head tipped a little to one side, one hand on her chest, the other arm relaxed away from her side"
+    },
+    {
+     "name": "seller",
+     "draw": "the woman in the turquoise apron, facing the viewer, leaning far to the viewer's left as if she were on a fast merry-go-round, both arms stretched forward and down at waist height, both hands closed as if holding on tightly to the edge of a counter, hands EMPTY and NO counter drawn"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant, spotless seaside water park in India on a brilliant sunny morning: white and turquoise glazed tiles, curling white, yellow and coral water slides, tall coconut palms, clear glass domes, beds of bright flowers. It is not open yet, so it is empty. No fountains, no jets of water, no round holes or drains, no writing, no signs, no flags.",
+   "items": [
+    {
+     "name": "plaza",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the main plaza seen exactly straight on at eye level: a wide, level, completely EMPTY floor of pale cream and white tiles fills the bottom quarter from edge to edge, palms, flower beds and striped sunshades only at the far left and far right, curling water slides and a glass dome low and far away behind, a strip of blue sea, and a huge clear blue sky that is EMPTY in the wide middle"
+    },
+    {
+     "name": "floor",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the same plaza seen from directly above, looking straight down like a map: a huge smooth pale cream floor with only a very faint, fine grid of square tiles fills almost the whole picture, tops of palms, round flower beds and a little turquoise pool edge only in the four outer corners, soft light shadows of palm leaves near the corners, the wide middle completely EMPTY and evenly lit"
+    },
+    {
+     "name": "sky",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "high in the air above the water park: only along the bottom quarter, seen from above, the small tops of palms, curling slides, turquoise pools and a white beach with the blue sea behind, a few soft white clouds at the far left and far right, and above them a very big, bright, EMPTY blue sky filling the rest, no birds"
+    },
+    {
+     "name": "garden",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a small, friendly corner garden of the park seen exactly straight on, in warm late-morning sun: in the lower middle one low, wide, round pool with a plain white rim and perfectly calm, EMPTY turquoise water, pale tiles in front of it, flowering bushes and two small palms only at the far left and far right, a plain white garden wall with a few climbing yellow flowers low behind, and a large, calm, EMPTY pale-blue sky filling the upper half"
+    }
+   ]
+  }
+ ]
+}
