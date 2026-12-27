@@ -1,4 +1,4 @@
-// The lid, and every claim the film makes about turning, flipping and folding it. Run: node films/dizzy-otter/shape-check.mjs
+// The lid, and every claim the film makes about turning, flipping and folding it. Run: node films/dizzy-monkey/shape-check.mjs
 // Centre 0,0. Radius 1. Seen from above with its yellow top up. A small hub and four arms that bend as they go out.
 const HUB = 0.24,
   WIDTH = 23, // half the width of an arm, in degrees

@@ -25,9 +25,9 @@ The same lid and the same hole. It fitted a minute ago. How can it not fit now, 
 
 ## 3. The story
 
-- **Who:** Chakri, an otter who turns everything that can be turned. Vikram, who runs the water park. Esha, twelve, with a paper windmill
-- **Wants:** the fountain closed, and the otter down, before the park opens in ten minutes
-- **What goes wrong, and then worse:** Chakri stops the lid at 45 degrees and the fountain throws him up. The lid lands face down in the party jelly. Vikram tries every angle, and the water throws up more and more furniture
+- **Who:** Chakri, a monkey who turns everything that can be turned. Dev, who runs the water park. Esha, twelve, with a paper windmill
+- **Wants:** the fountain closed, and the monkey down, before the park opens in ten minutes
+- **What goes wrong, and then worse:** Chakri stops the lid at 45 degrees and the fountain throws him up. The lid lands face down in the party jelly. Dev tries every angle, and the water throws up more and more furniture
 - **The turn:** Esha sees her paper windmill from behind. Its arms bend the other way. The lid is upside down, and no turn can put that right
 
 ## 4. The picture that carries it
@@ -43,12 +43,12 @@ Where it stops being true: a real fountain could not be shut like this. The lid 
 ## 6. The jokes
 
 **Running joke 1:** Chakri turns things. Tap, hat, jelly, ice cream shop, lid, and in the end the film itself.
-**Running joke 2:** every failed try makes the otter more comfortable up there: hat, deckchair, rubber duck.
+**Running joke 2:** every failed try makes the monkey more comfortable up there: hat, deckchair, rubber duck.
 
 - Fits after a quarter turn: "Nobody will ever know"
-- Does not fit at 45 degrees: the otter becomes the lid
-- Any way will do: three tries, three presents for the otter
-- Fixed at last: nobody thought about what was holding the otter up
+- Does not fit at 45 degrees: the monkey becomes the lid
+- Any way will do: three tries, three presents for the monkey
+- Fixed at last: nobody thought about what was holding the monkey up
 - A rectangle has order two: that is exactly how he can turn the screen and get away with it, except for the picture
 
 ### Laughs
@@ -57,30 +57,30 @@ Times are the script checker's estimate, before the voice exists. The exact word
 
 | Second | What we see | What we hear | Why a child laughs |
 |---|---|---|---|
-| 1 | An otter lies on top of a jet as high as a palm tree, legs crossed. He looks at us and waves | "sitting on top of a fountain" | He sees no problem |
-| 16 | Quick cuts: a tap spins off; a hat on Vikram's head turns back to front; an orange jelly goes round and wobbles on after he lets go | "Taps. Hats. The party jelly." | One paw, no shame |
+| 1 | A monkey lies on top of a jet as high as a palm tree, legs crossed. He looks at us and waves | "sitting on top of a fountain" | He sees no problem |
+| 16 | Quick cuts: a tap spins off; a hat on Dev's head turns back to front; an orange jelly goes round and wobbles on after he lets go | "Taps. Hats. The party jelly." | One hand, no shame |
 | 18 | The ice cream shop goes round like a merry-go-round, the seller holding on to the counter, her scoops flying outwards | "a whole ice cream shop" | Much too big to turn |
-| 35 | He looks left, looks right, and whistles. A crab has seen everything. He puts one paw to his lips | "Nobody will ever know." | We know, and so does the crab |
+| 35 | He looks left, looks right, and whistles. A crab has seen everything. He puts one hand to his lips | "Nobody will ever know." | We know, and so does the crab |
 | 38 | Clunk, clunk, clunk. Each time the crab jumps a little higher | "Clunk!" three times | You can clap along |
 | 59 | Chakri stares proudly at us. Behind him the lid rattles, and drops of water stand up like hair | "Look down, Chakri. Down!" | We see it first |
 | 61 | He goes up without changing his pose | "Whoosh!" | The face arrives late |
 | 65 | The lid falls flat on the jelly. The jelly swallows it, wobbles, and burps one bubble | "Splat! Into the jelly." | A burping pudding |
-| 73 | Three tries. On each "No" one jet from the side hits Vikram exactly in the face | "No. No. No!" | It has good aim |
-| 77 | Vikram's hat lands on the otter's head. A deckchair unfolds under him. A duck as big as a car rises slowly past, and stays | "A hat. A deckchair. A giant rubber duck." | Every mistake is a present |
-| 80 | The otter puts his paws behind his head | "now on holiday" | The only one with no problem |
+| 73 | Three tries. On each "No" one jet from the side hits Dev exactly in the face | "No. No. No!" | It has good aim |
+| 77 | Dev's hat lands on the monkey's head. A deckchair unfolds under him. A duck as big as a car rises slowly past, and stays | "A hat. A deckchair. A giant rubber duck." | Every mistake is a present |
+| 80 | The monkey puts his hands behind his head | "now on holiday" | The only one with no problem |
 | 101 | A paper copy of the lid folds. The arms cross like crossed legs. It opens, embarrassed. It tries again | "This way? No. That way? No." | A shape that is embarrassed |
-| 109 | The water is gone. Otter, chair, hat and duck stay in the air. He taps the empty air with one foot | "The otter is still up there." | We know what comes next |
+| 109 | The water is gone. Monkey, chair, hat and duck stay in the air. He taps the empty air with one foot | "The monkey is still up there." | We know what comes next |
 | 113 | Stare into the camera. Down. Into the jelly up to his ears. Then the duck lands on top and squeaks | "Oh. Boing! Thank you, jelly." | One beat more than expected |
 | 125 | The screen, a quarter turn round, sticks out of its frame and pushes the crab off the wall | "No!" | The film has bumped into something |
-| 136 | A small paw comes in from the edge of the screen and takes hold of the corner | "Chakri?" | Look out, behind you |
-| 141 | The whole picture is upside down. Water hangs over the otter. He gives us a thumbs-up that points down | "this fountain is sitting on top of an otter" | He has turned the film |
+| 136 | A small hand comes in from the edge of the screen and takes hold of the corner | "Chakri?" | Look out, behind you |
+| 141 | The whole picture is upside down. Water hangs over the monkey. He gives us a thumbs-up that points down | "this fountain is sitting on top of a monkey" | He has turned the film |
 
 **Playing with the viewer:** the rattling lid behind his back; the lid lies in the jelly with its blue underside up, and nobody mentions it; the screen guess; children can turn a hand with each clunk.
 **Quiet, warm moment:** line 10. All noise stops. Only the paper windmill turns.
 
 ## 7. The ending
 
-The first line is "This otter is sitting on top of a fountain". The last picture is the same, half a turn later: the fountain is sitting on top of the otter. The viewer can say why the frame fits, and why the picture does not.
+The first line is "This monkey is sitting on top of a fountain". The last picture is the same, half a turn later: the fountain is sitting on top of the monkey. The viewer can say why the frame fits, and why the picture does not.
 
 ## 8. The facts, checked
 
@@ -100,7 +100,7 @@ Where it says "search summary", the words come from a web search that quoted feg
 | A rectangle does not fit after a quarter turn, but fits after half and full turns: order two | `shape-check.mjs`, for a screen of 16 by 9: 180° and 360° only. A square would fit four times; our screen is not a square |
 | The screen fits, the picture does not | A picture is part of the figure too, not only its outline |
 
-The water park, the otter and the people are invented.
+The water park, the monkey and the people are invented.
 
 ### The lid, line by line
 
@@ -116,17 +116,19 @@ The water park, the otter and the people are invented.
 | 11 | blue | turning | never |
 | 13 | flipped: yellow | 0° | yes |
 
+Checked later against the official NCERT PDF itself: pdf pages 14 and 15 (paper windmill: no line of symmetry, angles of symmetry 90, 180, 270, 360) and 20 (order).
+
 ## 9. Who and where
 
 **Place:** a bright, elegant water park by the sea: white and turquoise tiles, tall palms, curling slides, glass domes, flowers. Morning. Quite empty, because it has not opened yet.
 
-**Nobody walks.** People stand. The otter, the lid, the crane, the water, the jelly, the duck and the camera move.
+**Nobody walks.** People stand. The monkey, the lid, the crane, the water, the jelly, the duck and the camera move.
 
-**Sheet 1, people (10 poses, blank faces).** Vikram, thirties, coral-red polo shirt, white trousers, short beard: hand on a lever, sure of himself; shocked; puzzled; laughing. Esha, twelve, leaf-green shirt, short curly hair with a yellow band: holding a thin stick upright, looking at it; pointing up, excited; both palms open, asking the viewer; two fingers up; laughing. The ice cream seller: holding on with both hands.
+**Sheet 1, people (10 poses, blank faces).** Dev, thirties, coral-red polo shirt, white trousers, short beard: hand on a lever, sure of himself; shocked; puzzled; laughing. Esha, twelve, leaf-green shirt, short curly hair with a yellow band: holding a thin stick upright, looking at it; pointing up, excited; both palms open, asking the viewer; two fingers up; laughing. The ice cream seller: holding on with both hands.
 
 **Sheet 2, places (4).** The plaza seen straight on; the plaza floor from above; high in the sky over the park; a small garden pool.
 
-**Drawn in code.** Chakri (the hero: long brown body, cream chest, tiny round ears, big whiskers, strong tail; he can stretch, roll and spin), the crab, lid and hole, tile ring with the angles, water, the yellow crane with its hook and lever, jelly on a big plate, tap, hats, deckchair, duck, ice cream shop, the paper windmill and its stick, the paper copy of the lid, the screen frame.
+**Drawn in code.** Chakri (the hero: round brown body, cream face and chest, big round ears, very long curly tail; he can stretch, roll and spin), the crab, lid and hole, tile ring with the angles, water, the yellow crane with its hook and lever, jelly on a big plate, tap, hats, deckchair, duck, ice cream shop, the paper windmill and its stick, the paper copy of the lid, the screen frame.
 
 ### Words and numbers on screen
 
@@ -145,21 +147,21 @@ No other words.
 
 - **0** Close on Chakri's face, calm. On "fountain" pull back and down the tall jet. "Hole": the lid hangs on the crane, blue side up, and does not go in. "What": all look at us.
 - **1** Everything runs backwards and he sinks to the ground. One quick cut each on "taps", "hats", "jelly", "shop". The jelly is standing beside the fountain; we need it later.
-- **2** From above. The lid lies in its hole. On "arms" the four arms light one after another; "windmill": Esha's paper windmill is laid beside it, the same shape. "Shape": the lid rises a little, and the empty hole is seen under it. On "turns" the paw comes in.
-- **3** One arm carries a small wet paw print, only to help the eye. It moves from 0° to 90°. "Clunk": it drops. On "same" the paw print dries, and before and after lie side by side: no difference.
+- **2** From above. The lid lies in its hole. On "arms" the four arms light one after another; "windmill": Esha's paper windmill is laid beside it, the same shape. "Shape": the lid rises a little, and the empty hole is seen under it. On "turns" the hand comes in.
+- **3** One arm carries a small wet hand print, only to help the eye. It moves from 0° to 90°. "Clunk": it drops. On "same" the hand print dries, and before and after lie side by side: no difference.
 - **4** Three more, one for each "Clunk". The tile turns over to 360°.
 - **5** Clear and calm, from above. A see-through copy turns over the hole and snaps into place at 90°, 180°, 270°, 360°. Banner, then the swim ring with 4.
 - **6** The ground hums. The arm points at 45°; bits of hole show between the arms. Chakri faces us, his back to it.
 - **7** Up through the frame to the sky place. The lid turns over in the air, slowly enough to be seen: yellow, blue. It lands **face down**, blue side up.
-- **8** Vikram, lever, crane. The blue lid over the hole; on each "No" it sits on the rim and water sprays out at the sides.
+- **8** Dev, lever, crane. The blue lid over the hole; on each "No" it sits on the rim and water sprays out at the sides.
 - **9** Each thing lands on its own word. On "holiday" hold still.
 - **10** Silence. Close on the paper windmill. Yellow front, blue back, like the lid. On "back" it turns round on its stick: the arms bend the other way.
 - **11** Match: the windmill's back beside the blue lid on the crane. On "turn" the blue lid turns once, and the arms go on bending the wrong way.
 - **12** A paper copy folds down the middle, then on a slanting line. The parts that do not match glow coral.
-- **13** The crane flips the lid like a pancake. "Clunk". The jet falls away. The otter does not. Look down, look at us, down.
+- **13** The crane flips the lid like a pancake. "Clunk". The jet falls away. The monkey does not. Look down, look at us, down.
 - **14** The film's own picture shrinks to half its size and lies in a shallow outline cut into a wall of blue tiles. It is a plain light-blue sheet now. Hold through the pause, no answer.
 - **15** Quarter turn: it sticks out above and below. Half: click. Full: click.
-- **16** The garden pool, a jet as high as a chair, the otter on it. "Anything": his paw comes in from the edge of the screen.
+- **16** The garden pool, a jet as high as a chair, the monkey on it. "Anything": his hand comes in from the edge of the screen.
 - **17** The whole picture shrinks into the tile outline and goes round by half a turn. Click. It stays upside down to the end. A thumb points down. Last: the duck squeaks.
 
 ### Must be right
@@ -167,11 +169,11 @@ No other words.
 - The lid is drawn from the one formula in `shape-check.mjs`, never by hand. The hole is the same path. The flipped lid is the same path mirrored.
 - Top yellow, underside blue, in every shot after line 6. In lines 0, 8, 9 and 11 it is **blue side up**.
 - Yellow side up, the arms bend the same way in every picture. So do the arms of the paper windmill seen from its yellow front.
-- Nothing is painted on the lid that would spoil its symmetry: one plain colour, plain edges. The paw print in line 3 must be gone before "looks exactly the same".
+- Nothing is painted on the lid that would spoil its symmetry: one plain colour, plain edges. The hand print in line 3 must be gone before "looks exactly the same".
 - Angles are turned clockwise and measured from 0° at the top.
 - In line 14 the answer is not on the screen. In line 15 the turning sheet is exactly 16 by 9.
-- No child and no grown-up stands near the hole or on the jet. Only the cartoon otter flies. Vikram and his lever stand well away, and Esha does not touch the crane.
-- The otter always lands softly. Nobody scolds him.
+- No child and no grown-up stands near the hole or on the jet. Only the cartoon monkey flies. Dev and his lever stand well away, and Esha does not touch the crane.
+- The monkey always lands softly. Nobody scolds him.
 - No mirror anywhere in this film.
 
 ## 10. Ideas not used
