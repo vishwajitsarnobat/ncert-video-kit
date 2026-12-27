@@ -1,0 +1,86 @@
+{
+ "palette": "clear sky blue, snow white, sunny yellow, bright red, warm orange, turquoise ice, warm pine wood",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "Top row: figures 1 to 4. Bottom row: figures 5 to 7 and then item 8. Figures 1 to 7 are the same Himalayan Indian boy of eight, identical every time: light warm skin, round cheeks, a little straight black hair showing under a sunny-yellow knitted cap with ear flaps, a bright red quilted jacket with a white collar, dark navy trousers, brown fur-lined boots, bare hands without gloves. The cap never covers his forehead, cheeks or eyes. He has a small child's proportions: a big head, narrow shoulders, short legs. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, and no figure touches another.",
+   "items": [
+    {
+     "name": "proud",
+     "draw": "the boy, very sure of himself, facing the viewer, one hand raised beside his head with one finger pointing up, the other hand on his hip"
+    },
+    {
+     "name": "lever",
+     "draw": "the boy, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right at shoulder height, the hand closed as if round the handle of a lever, the hand EMPTY, the other arm back for balance"
+    },
+    {
+     "name": "hide",
+     "draw": "the boy, facing the viewer, shoulders up, covering his eyes with both hands flat over the upper half of his face, elbows out, the lower half of his face visible"
+    },
+    {
+     "name": "count",
+     "draw": "the boy, facing the viewer, both hands in front of his chest, one hand open with spread fingers and the finger of the other hand touching its fingertips, counting, the whole face visible"
+    },
+    {
+     "name": "closer",
+     "draw": "the boy, body and head turned three-quarters to the viewer's right, bending forward from the waist to look closely at something, both hands on his knees"
+    },
+    {
+     "name": "cheer",
+     "draw": "the boy, delighted in body only (the face stays completely blank, NO mouth), facing the viewer, both arms thrown up and apart with open hands, hands EMPTY"
+    },
+    {
+     "name": "stare",
+     "draw": "the boy, frozen stiff, facing the viewer exactly straight on, arms hanging a little away from his sides with spread fingers"
+    },
+    {
+     "name": "grownups",
+     "draw": "three friendly well-dressed grown-ups standing close together, arms linked, behind one low wooden railing with a snow-covered top, so that people and railing are one single connected group: a grandmother in a maroon wool coat, a man in a navy quilted jacket and orange scarf, a woman in a light-blue coat and white hat; their faces fully visible and separate; the railing stands on its own feet"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant snow festival on a frozen lake in the high Himalaya. Flags are only small plain coloured triangles, with no writing and no pictures. No religious buildings, no animals, no snowman, no machine, no writing.",
+   "items": [
+    {
+     "name": "lakeday",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the frozen lake seen exactly straight on: smooth pale turquoise ice, perfectly level and EMPTY, fills the bottom third from edge to edge; behind it at the far right a graceful carved pine-wood pavilion with a snowy roof and lanterns, fir trees at the far left, ropes of plain coloured triangle flags high at both sides, white peaks and a huge blue sky, the wide middle EMPTY"
+    },
+    {
+     "name": "pavilion",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "inside the wooden pavilion, seen exactly straight on: warm carved pine walls, paper lanterns and big windows with snow peaks beyond at the far left, one closed double wooden door at the far right, a wide low wooden platform, perfectly level and EMPTY, across the bottom quarter from edge to edge, the wide middle wall plain and EMPTY"
+    },
+    {
+     "name": "golden",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a very wide view of the same frozen lake in the low warm golden sunlight of late afternoon: shining smooth ice with soft golden reflections, perfectly level and EMPTY, fills the bottom third, glowing white and gold peaks all along the horizon, a soft light-blue and peach sky, small lanterns far away at both edges"
+    },
+    {
+     "name": "bank",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a low view close to the ice at the edge of the lake, seen exactly straight on: smooth pale turquoise ice along the bottom third from edge to edge, EMPTY, and right behind it one long, high, soft, smooth, rounded bank of fresh white snow across the whole width, a few fir tops and plain coloured triangle flags behind it, blue sky"
+    }
+   ]
+  }
+ ]
+}
