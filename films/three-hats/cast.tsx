@@ -100,8 +100,10 @@ export const Set: React.FC<{id: string; v: View; blur?: number; children?: any; 
   const f = pin(v);
   return (
     <g transform={`translate(960 540) scale(${f.z}) translate(${-f.cx} ${-f.cy})`}>
-      {blur < 1 && <Pic id={id} x={-96} y={-54} w={2112} />}
-      {blur > 0 && <Pic id={id + '_blur'} x={-96} y={-54} w={2112} op={blur} />}
+      <g style={id === 'hall' ? {filter: 'saturate(1.5) brightness(1.04)'} : undefined}>
+        {blur < 1 && <Pic id={id} x={-96} y={-54} w={2112} />}
+        {blur > 0 && <Pic id={id + '_blur'} x={-96} y={-54} w={2112} op={blur} />}
+      </g>
       {tint && <rect x={-96} y={-54} width={2112} height={1188} fill={tint} opacity={to} />}
       {children}
     </g>
@@ -362,7 +364,7 @@ export const Goose: React.FC<GooseP> = ({t, x, y, s = 1, flip, head = HEAD, tilt
           <path d={body} fill="url(#tGoose)" />
           <path d={neck} fill="none" stroke="#fbfaff" strokeWidth={nw} /><path d={neck} fill="none" stroke="#d5d8f0" strokeWidth={nw * 0.2} transform={`translate(${-nw * 0.32} 2)`} opacity={0.9} />
           <path d="M-96 -92Q-50 -44 30 -46Q86 -52 108 -92" fill="none" stroke="#b9bfe2" strokeWidth={9} opacity={0.55} />
-          {apron && <g><path d="M18 -176Q70 -186 104 -150Q128 -100 100 -58Q50 -34 2 -48Q-10 -120 18 -176Z" fill="#fff4d8" stroke={LINE} strokeWidth={5} /><path d="M36 -104Q62 -96 92 -106Q92 -72 66 -70Q38 -74 36 -104Z" fill="#ffd6c9" stroke={LINE} strokeWidth={4} /><path d="M18 -176Q-60 -140 -112 -108" fill="none" stroke="#f2705c" strokeWidth={8} /></g>}
+          {apron && <g><path d="M18 -176Q70 -186 104 -150Q128 -100 100 -58Q50 -34 2 -48Q-10 -120 18 -176Z" fill="#4fbfc6" stroke={LINE} strokeWidth={5} /><path d="M36 -104Q62 -96 92 -106Q92 -72 66 -70Q38 -74 36 -104Z" fill="#ffd6c9" stroke={LINE} strokeWidth={4} /><path d="M18 -176Q-60 -140 -112 -108" fill="none" stroke="#f2705c" strokeWidth={8} /></g>}
           {bow && !apron && <g transform={`translate(${ROOT[0] + 10} ${ROOT[1] + 12}) rotate(8)`}><path d="M0 0L-34 -19Q-40 0 -34 19ZM0 0L34 -19Q40 0 34 19Z" fill="url(#tCoral)" stroke={LINE} strokeWidth={5} /><circle r={9} fill="#ffb09f" stroke={LINE} strokeWidth={4} /></g>}
           {w1 ? <g>{held}{arm([0, -140], w1)}</g> : <path d="M-74 -160Q-14 -190 34 -146Q30 -92 -34 -84Q-88 -78 -132 -112Q-112 -118 -108 -126Q-122 -128 -128 -138Q-92 -136 -74 -160Z" fill="#ffffff" stroke={LINE} strokeWidth={5.5} />}
           {!w1 && <path d="M-70 -122Q-26 -116 8 -138M-84 -104Q-40 -98 0 -112" fill="none" stroke="#b9bfe2" strokeWidth={5} />}
@@ -465,6 +467,8 @@ const Plank: React.FC<{w: number; h: number; c?: string}> = ({w, h, c = 'url(#tW
 );
 export const BW = 720;
 export const RuleTwo: React.FC<{t: number; times?: number[]}> = ({t, times}) => <g><Plank w={BW} h={128} c="#b8433a" /><Words t={t} y={0} q="Geese can do anything" times={times} s={66} c="#fff8e4" room={BW - 92} /></g>;
+/** the plain back of plank two */
+export const PlankBack: React.FC = () => <g><rect x={-BW / 2} y={-64} width={BW} height={128} rx={18} fill="#9b372f" stroke={LINE} strokeWidth={6} /><path d="M-320 -20H300M-300 24H320" stroke="#7a2821" strokeWidth={5} opacity={0.6} /></g>;
 /** the rule board on two posts; x,y = the middle of its foot. one, two = when each word is painted. two undefined = no second plank */
 export const Rules: React.FC<{t: number; x: number; y: number; s?: number; one?: number[]; two?: number[]; second?: boolean; drop?: number; wob?: number; blank?: boolean}> = ({t, x, y, s = 1, one, two, second, drop = 1, wob = 0, blank}) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${wob})`}>
@@ -524,7 +528,7 @@ export const Block: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1
 /** a biscuit that has to stand in for the block. b = broken */
 export const Biscuit: React.FC<{x: number; y: number; s?: number; b?: number}> = ({x, y, s = 1, b = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} stroke={LINE} strokeWidth={5} strokeLinejoin="round">
-    {[-1, 1].map((d) => <g key={d} transform={`translate(${d * b * 46} ${-Math.sin(cl(b) * 3.14) * 60}) rotate(${d * b * 34})`}><path d={d < 0 ? 'M2 -14Q-60 -20 -62 -4Q-62 12 2 12L-8 4L6 -4Z' : 'M2 -14Q60 -20 62 -4Q62 12 2 12L-8 4L6 -4Z'} fill="#e8b468" /><circle cx={d * 34} cy={-4} r={4} fill="#a8682c" stroke="none" /><circle cx={d * 18} cy={-8} r={3} fill="#a8682c" stroke="none" /></g>)}
+    {b <= 0 ? <g><path d="M0 -17Q-60 -20 -62 -4Q-62 12 0 12Q62 12 62 -4Q60 -20 0 -17Z" fill="#e8b468" />{[-34, -14, 12, 34].map((x, i) => <circle key={i} cx={x} cy={-4 - (i % 2) * 4} r={4} fill="#a8682c" stroke="none" />)}</g> : [-1, 1].map((d) => <g key={d} transform={`translate(${d * b * 46} ${-Math.sin(cl(b) * 3.14) * 60}) rotate(${d * b * 34})`}><path d={d < 0 ? 'M2 -14Q-60 -20 -62 -4Q-62 12 2 12L-8 4L6 -4Z' : 'M2 -14Q60 -20 62 -4Q62 12 2 12L-8 4L6 -4Z'} fill="#e8b468" /><circle cx={d * 34} cy={-4} r={4} fill="#a8682c" stroke="none" /><circle cx={d * 18} cy={-8} r={3} fill="#a8682c" stroke="none" /></g>)}
   </g>
 );
 /** a goose's wet foot, printed on the floor */
@@ -666,7 +670,7 @@ export const Hedge: React.FC<{t: number; x: number; y: number; w: number; h?: nu
     <ellipse cy={3} rx={w * 0.54} ry={18} fill="#5a5a8c" opacity={0.27} stroke="none" />
     <path d={(() => { const n = Math.round(w / 62); let d = `M${-w / 2 + 6} ${-h + 40}`; for (let i = 0; i <= n; i++) { const a = -w / 2 + 6 + (i / n) * (w - 12), q = -h - 34 - 14 * rnd(i) + Math.sin(t * 40 + i) * 4 * rustle; d += i ? `Q${a - (w - 12) / n / 2} ${q - 34} ${a} ${q + 12}` : `L${a} ${q + 12}`; } return d + `L${w / 2 - 6} ${-h + 50}Z`; })()} fill="#74bd5c" />
     {[...Array(Math.round(w / 34))].map((_, i) => <path key={i} d="M-9 0Q0 -13 9 0Q0 8 -9 0Z" transform={`translate(${-w / 2 + 34 + rnd(i * 3) * (w - 68)} ${-h - 24 + rnd(i * 7) * 46}) rotate(${rnd(i) * 180})`} fill={i % 3 ? '#a2dd7c' : '#4f9c46'} stroke="none" />)}
-    {[...Array(Math.round(w / 120))].map((_, i) => <circle key={i} cx={-w / 2 + 60 + i * 120 + rnd(i) * 30} cy={-h - 14 + rnd(i * 5) * 30} r={9} fill={i % 2 ? '#ff9fb5' : '#fff2f6'} strokeWidth={3} />)}
+    {[...Array(Math.round(w / 120))].map((_, i) => <circle key={i} cx={-w / 2 + 50 + (i * (w - 130)) / (Math.round(w / 120) - 1) + rnd(i) * 30} cy={-h - 14 + rnd(i * 5) * 30} r={9} fill={i % 2 ? '#ff9fb5' : '#fff2f6'} strokeWidth={3} />)}
     <rect x={-w / 2} y={-h + 30} width={w} height={h - 30} rx={12} fill="url(#tWood)" /><path d={`M${-w / 2 + 14} ${-h + 44}H${w / 2 - 14}`} stroke="#ffd9a3" strokeWidth={6} strokeLinecap="round" /><path d={`M${-w / 2 + 8} ${-h * 0.42}H${w / 2 - 8}`} strokeWidth={4} opacity={0.5} />
   </g>
 );
