@@ -230,7 +230,7 @@ export const Plane: React.FC<{t: number; x: number; y: number; s?: number; a?: n
     <g transform={`translate(${x} ${y}) rotate(${a}) scale(${flip ? -s : s} ${s * (1 - sq)})`} strokeLinejoin="round" strokeLinecap="round">
       <path d={`M${g(-292, -30)}L${g(-352, -168)}C${g(-326, -190)} ${g(-280, -180)} ${g(-262, -160)}L${g(-196, -70)}Z`} fill="url(#cCoral)" stroke={INK} strokeWidth={7} />
       {inside}
-      {cap && <g><clipPath id={id}><rect x={20} y={-420} width={330} height={gy(150, -60) + 420} /></clipPath><g clipPath={`url(#${id})`}><Cap t={t} id="fly" x={166} y={gy(150, 210)} gh={500} mood={mood} was={was} since={since} lx={lx} ly={ly} /></g></g>}
+      {cap && <g><clipPath id={id}><rect x={20} y={-420} width={214} height={gy(150, -60) + 420} /></clipPath><g clipPath={`url(#${id})`}><Cap t={t} id="fly" x={166} y={gy(150, 210)} gh={500} mood={mood} was={was} since={since} lx={lx} ly={ly} /></g></g>}
       {wheel(-40, 1)}
       <path d={body} fill="url(#cCream)" stroke={INK} strokeWidth={8} />
       <clipPath id={id + 'b'}><path d={body} /></clipPath>
