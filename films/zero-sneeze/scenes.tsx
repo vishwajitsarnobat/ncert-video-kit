@@ -528,7 +528,7 @@ const S11: React.FC<T> = ({t}) => {
         <Set id="pond" v={v}>
           <Rings t={t} x={1385} y={962} r={260} />
           <g transform={`translate(${K[0]} ${K[1]})`}><clipPath id="zk"><rect x={-200} y={-200} width={400} height={222} /></clipPath><g clipPath="url(#zk)"><Total t={t} x={0} y={262} s={0.6} mood="shock" shadow={false} lx={-0.9} a={sn(t, 0.3) * 2} /></g></g>
-          <Float t={t} x={1385} y={952} w={150} />
+          <g><ellipse cx={1385} cy={966} rx={118 + sn(t, 1.1) * 5} ry={15} fill="#7cc3de" opacity={0.9} /><path d={`M1282 962Q1385 ${984 + sn(t, 1.1) * 3} 1488 962`} stroke="#e9fbff" strokeWidth={5} fill="none" strokeLinecap="round" /></g>
           <Shade x={NE.x} y={NE.y} rx={260} ry={20} /><Shade x={PA.x} y={PA.y} rx={140} ry={18} />
           <Rope d={`M${hand[5][0]} ${hand[5][1]}L${hand[3][0]} ${hand[3][1]}L${hand[1][0]} ${hand[1][1]}L${hand[0][0]} ${hand[0][1]}L${p2[0]} ${p2[1]}L${p1[0]} ${p1[1]}L${K[0] - 40} ${K[1] - 2}`} w={13} />
           <Kid t={t} id="neighbours" {...NE} mood={tug2 > 1 ? 'sour' : 'worry'} was="worry" since={neigh + 0.1} lx={0.8} lean={-tug2} />
@@ -796,7 +796,7 @@ const S18: React.FC<T> = ({t}) => {
               {t > r2 && <g transform={`translate(940 470) scale(${row(r2)})`}><Heart x={-560} y={0} s={2 * (1 + 0.05 * sn(t, 1))} w={3.4} /><Stitched x={90} y={0} s={168} c="#2467b0">Worth a lot.</Stitched></g>}
             </Hanky>
           </g>
-          {[-1, 1].map((d) => <path key={d} d={`M${960 + d * 262} ${mix(600, 752, q)}L${960 + d * 70} 850`} stroke={LINE} strokeWidth={6} />)}
+          {q > 0.55 && [-1, 1].map((d) => <path key={d} d={`M${960 + d * 262} ${mix(600, 752, q)}L${960 + d * 70} 850`} stroke={LINE} strokeWidth={6} />)}
           <Total t={t} x={960 + sn(t, 2.6) * 10} y={1034 + (1 - q) * 200} s={0.47} mood={t > r2 + 1.6 && t < r2 + 2.5 ? 'warm' : 'glad'} num="" shadow={false} ring={t > zero18 - 0.02 ? Math.exp(-(t - zero18) * 2) + (t > r2 + 2.6 ? Math.exp(-(t - r2 - 2.6) * 3) * 0.7 : 0) : 0} a={sn(t, 2.6) * 4} arm={sn(t, 0.5) * 24} />
           {[[330, 0], [540, 3], [1380, 1], [1590, 2]].map(([x, k], i) => <Hat key={x} t={t} kind={k} x={x} y={1012 - 34 * Math.abs(sn(t, 0.96, i * 0.13)) + (1 - pr(t, D + 0.1 + i * 0.05, D + 0.5 + i * 0.05, back)) * 260} s={0.72} a={sn(t, 1.92, i * 0.13) * 7} face={1} />)}
         </Set>
