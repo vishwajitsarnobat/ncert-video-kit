@@ -391,10 +391,14 @@ export const sumFlaps = (n: number, when: (l: number) => number, total: [number,
 export const Drop: React.FC<{x: number; y: number; s: number; a?: number; o?: number}> = ({x, y, s, a = 0, o = 1}) => <path d="M0 -13C5 -4 8 0 8 5A8 8 0 0 1 -8 5C-8 0 -5 -4 0 -13Z" transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${s})`} fill="#d9f6ff" stroke="#3aa5cf" strokeWidth={2.4} opacity={o} />;
 /** a crown of round tongues of water, leaning outwards */
 const crown = (s: number, H: number, k: number, seed: number) => {
+  // nine uneven tongues out of one wide wall of water, so it never looks like the fingers of a hand
+  const N = 9, c = (N - 1) / 2, W = 132 / N;
   let d = `M${f1(-66 * s)} ${f1(5 * s)}`;
-  for (let i = 0; i < 5; i++) {
-    const u = (i - 2) / 2, h = H * k * (0.96 - Math.abs(u) * 0.36 + (rnd(seed + i * 1.7) - 0.5) * 0.3), tx = u * 108 * s + (rnd(seed + i) - 0.5) * 14 * s, l = (i - 2.5) * 27 * s, r = (i - 1.5) * 27 * s, w = 10 * s, up = h - w;
-    d += `C${f1(l + u * 6 * s)} ${f1(-h * 0.5)} ${f1(tx - w * 1.2)} ${f1(-h * 0.6)} ${f1(tx - w)} ${f1(-up)}A${f1(w)} ${f1(w)} 0 0 1 ${f1(tx + w)} ${f1(-up)}C${f1(tx + w * 1.2)} ${f1(-h * 0.6)} ${f1(r + u * 10 * s)} ${f1(-h * 0.5)} ${f1(r)} ${f1(i < 4 ? -H * 0.26 : 5 * s)}`;
+  for (let i = 0; i < N; i++) {
+    const u = (i - c) / c, tall = i % 2 ? 1 : 0.7, h = H * k * tall * (1 - Math.abs(u) * 0.4 + (rnd(seed + i * 1.7) - 0.5) * 0.34);
+    const tx = u * 112 * s + (rnd(seed + i) - 0.5) * 12 * s, l = (i - N / 2) * W * s, r = l + W * s, w = 4.6 * s, up = h - w, v = -H * (0.5 - Math.abs(u) * 0.22);
+    const sh = 1 + Math.abs(u) * 0.5;
+    d += `Q${f1((l + tx) / 2 * sh * 0.96)} ${f1(-h * 0.66)} ${f1(tx - w)} ${f1(-up)}A${f1(w)} ${f1(w)} 0 0 1 ${f1(tx + w)} ${f1(-up)}Q${f1((r + tx) / 2 * sh * 0.96)} ${f1(-h * 0.66)} ${f1(r * 1.1)} ${f1(i < N - 1 ? v : 5 * s)}`;
   }
   return d + `Q0 ${f1(22 * s)} ${f1(-66 * s)} ${f1(5 * s)}Z`;
 };

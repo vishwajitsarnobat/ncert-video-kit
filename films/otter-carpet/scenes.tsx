@@ -226,7 +226,7 @@ const S3: React.FC<T> = ({t}) => {
     );
   }
   if (t < spl - 0.22) { // a carpet sticking its tongue out
-    const w = fly(t, [[but, 1000, 540, 1.1], [out, 1000, 580, 1.2], [no, 1010, 500, 1.28], [sky, 1000, 520, 1.24], [spl, 1000, 540, 1.18]]);
+    const w = fly(t, [[but, 1000, 540, 1.1], [out, 1000, 574, 1.13], [no, 1005, 574, 1.15], [sky, 1000, 574, 1.15], [spl, 1000, 572, 1.13]]);
     const y = kf(t, [[but, -0.8], [out, -0.8], [out + 0.16, 0.16], [out + 0.3, 0], [ton - 0.24, 0], [ton - 0.12, -0.82], [ton, -0.82], [ton + 0.14, 0.2], [ton + 0.3, 0]], eio);
     const m = flat(735, 330, 150, {t, wave: 4, w: 3, h: 2, shiver: 17 * pr(t, sky, sky + 0.2, eo), a: Math.sin(t * 38) * 3.5 * pr(t, sky, sky + 0.2)}), flop = Math.sin((t - ton) * 11) * 12 * Math.exp(-Math.max(0, t - ton) * 1.6) * (t > ton ? 1 : 0), deadly = t > no - 0.1;
     return (
