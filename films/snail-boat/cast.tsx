@@ -504,7 +504,7 @@ export const Pad: React.FC<{x: number; y: number; w?: number; r?: number}> = ({x
 export const Cloth: React.FC<{t: number; x0: number; x1: number; y: number; h?: number; q: string; s?: number; c?: string; wob?: number}> = ({t, x0, x1, y, h = 150, q, s = 104, c = '#d8452f', wob = 1}) => {
   const N = 24, top = (u: number) => y + 34 * (1 - (u * 2 - 1) ** 2) + Math.sin(u * 9 + t * 2.6) * 5 * wob, W = x1 - x0, a = 0.1, X = (u: number) => x0 + W * u;
   let d = '', e = '', r = '', r2 = '';
-  for (let i = 0; i <= N; i++) { const u = a + ((1 - 2 * a) * i) / N, u2 = 1 - u; d += `${i ? 'L' : 'M'}${X(u)} ${top(u)}`; e += `L${X(u2)} ${top(u2) + h + Math.sin(u2 * 12 + t * 3.1) * 6 * wob}`; r += `${i ? 'L' : 'M'}${X(u)} ${top(u) + 18}`; r2 += `${i ? 'L' : 'M'}${X(u)} ${top(u) + h - 18}`; }
+  for (let i = 0; i <= N; i++) { const u = a + ((1 - 2 * a) * i) / N, u2 = 1 - u; d += `${i ? 'L' : 'M'}${X(u)} ${top(u)}`; e += `L${X(u2)} ${top(u2) + h + Math.sin(u2 * 12 + t * 3.1) * 6 * wob}`; r += `${i ? 'L' : 'M'}${X(u)} ${top(u) + 14}`; r2 += `${i ? 'L' : 'M'}${X(u)} ${top(u) + h - 14}`; }
   const all = widthOf(q, s, 0.09);
   let cx = -all / 2;
   return (
@@ -512,8 +512,8 @@ export const Cloth: React.FC<{t: number; x0: number; x1: number; y: number; h?: 
       <path d={`M${x0} ${y - 12}L${X(a)} ${top(a)}M${x1} ${y - 12}L${X(1 - a)} ${top(1 - a)}M${x0} ${y + h * 0.8}L${X(a)} ${top(a) + h - 8}M${x1} ${y + h * 0.8}L${X(1 - a)} ${top(1 - a) + h - 8}`} stroke={OUT} strokeWidth={11} fill="none" /><path d={`M${x0} ${y - 12}L${X(a)} ${top(a)}M${x1} ${y - 12}L${X(1 - a)} ${top(1 - a)}M${x0} ${y + h * 0.8}L${X(a)} ${top(a) + h - 8}M${x1} ${y + h * 0.8}L${X(1 - a)} ${top(1 - a) + h - 8}`} stroke="#e6c48d" strokeWidth={5} fill="none" />
       {[x0, x1].map((k) => <g key={k}><ellipse cx={k} cy={y - 12} rx={19} ry={9} fill="#e6c48d" stroke={OUT} strokeWidth={4} /><ellipse cx={k + 8} cy={y + h * 0.8} rx={19} ry={9} fill="#e6c48d" stroke={OUT} strokeWidth={4} /></g>)}
       <path d={d + e + 'Z'} fill="url(#cCloth)" stroke={OUT} strokeWidth={7} />
-      <path d={r} fill="none" stroke={c} strokeWidth={12} /><path d={r2} fill="none" stroke={c} strokeWidth={12} />
-      {[...q].map((ch, i) => { const w = widthOf(ch, s), mid = cx + w / 2, u = 0.5 + mid / W; cx += w + 0.09 * s; return <g key={i} transform={`translate(${X(u)} ${top(u) + h / 2 + s * 0.35}) rotate(${Math.cos(u * 9 + t * 2.6) * 1.5})`}><Txt x={0} y={0} s={s} c={c}>{ch}</Txt></g>; })}
+      <path d={r} fill="none" stroke={c} strokeWidth={9} /><path d={r2} fill="none" stroke={c} strokeWidth={9} />
+      {[...q].map((ch, i) => { const w = widthOf(ch, s), mid = cx + w / 2, u = 0.5 + mid / W; cx += w + 0.09 * s; return <g key={i} transform={`translate(${X(u)} ${top(u) + h / 2 + s * 0.31}) rotate(${Math.cos(u * 9 + t * 2.6) * 1.5})`}><Txt x={0} y={0} s={s} c={c}>{ch}</Txt></g>; })}
     </g>
   );
 };
