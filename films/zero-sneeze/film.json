@@ -1,0 +1,48 @@
+{
+ "title": "Is Work That Earns Zero Worth Zero?",
+ "chapter": "6-fees1-13",
+ "topic": "The Importance of Non-Economic Activities",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4.5,
+ "concepts": [
+  "An economic activity is work done for money, or for something worth money",
+  "A non-economic activity is done out of love, care or respect, and does not earn money",
+  "Work that earns no money can still have great value"
+ ],
+ "mustSay": [
+  "economic activity",
+  "non-economic activity",
+  "for something worth money",
+  "love and care",
+  "earns no money",
+  "great value"
+ ],
+ "pauses": {
+  "default": 0.3,
+  "0": 0.6,
+  "5": 0.6,
+  "6": 0.5,
+  "7": 0.5,
+  "8": 0.5,
+  "10": 0.7,
+  "12": 0.6,
+  "15": 1.9,
+  "17": 0.5
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a bright, bouncy, funny animated story about a proud old cash register in a sunny glasshouse café, no vocals, 118 BPM, F major. Clarinet for the cash register, pizzicato strings, ukulele, marimba, small brass, light tabla and hand claps. 0-10s a comic burst, then a puzzled tiptoe; 10-34s proud, clockwork, busy; 34-51s the clarinet gets too pompous and struts; 51-64s everything goes slowly wrong, wobbling and slipping; 64-77s emptier, a ticklish little trill that keeps coming back; 77-84s a held breath, a big comic crash and a splash; 84-107s soft, slow and tender, harp and warm strings; 107-117s cosy evening warmth; 117-131s playful ticking pause and a happy answer; 131-140s the ticklish trill returns, growing; 140-150s cheerful finish with one last comic burst and a neat ending.",
+  "dips": [
+   {"from": "0:And", "to": "0:end", "level": 0.35},
+   {"from": "5:Quick", "to": "5:end", "level": 0.4},
+   {"from": "8:And", "to": "8:end", "level": 0.35},
+   {"from": "10:start", "to": "10:hats", "level": 0.2},
+   {"from": "11:How", "to": "12:end", "level": 0.4},
+   {"from": "15:Economic", "to": "15:end", "level": 0.5},
+   {"from": "17:Ah", "to": "17:end", "level": 0.2}
+  ]
+ }
+}
