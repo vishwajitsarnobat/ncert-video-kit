@@ -142,7 +142,8 @@ export const Potli: React.FC<PotliP> = ({t, x, y, s = 1, flip, a = 0, up = 0, sq
         <circle r={r} fill="#fffdf6" stroke={LINE} strokeWidth={5} />
         <g transform={`translate(${f * lx * r * 0.42} ${ly * r * 0.4 + 2})`}><circle r={r * 0.5} fill="#2a1a1c" /><circle cx={-r * 0.16 * f} cy={-r * 0.2} r={r * 0.16} fill="#fff" /></g>
         <clipPath id={id}><rect x={-r - 6} y={-r - 6} width={2 * r + 12} height={(2 * r + 6) * l + 3} /></clipPath>
-        {l > 0.02 && <><circle r={r + 1} fill="#ffd9a8" clipPath={`url(#${id})`} stroke={LINE} strokeWidth={4} /><path d={`M${-r * Math.sqrt(Math.max(0, 1 - (2 * l - 1) ** 2)) - 1} ${(2 * l - 1) * r}H${r * Math.sqrt(Math.max(0, 1 - (2 * l - 1) ** 2)) + 1}`} stroke={LINE} strokeWidth={6} strokeLinecap="round" /></>}
+        {l > 0.92 && <circle r={r} fill="#ffd9a8" stroke={LINE} strokeWidth={4} />}{l > 0.02 && l <= 0.92 && <><circle r={r + 1} fill="#ffd9a8" clipPath={`url(#${id})`} stroke={LINE} strokeWidth={4} /><path d={`M${-r * Math.sqrt(Math.max(0, 1 - (2 * l - 1) ** 2)) - 1} ${(2 * l - 1) * r}H${r * Math.sqrt(Math.max(0, 1 - (2 * l - 1) ** 2)) + 1}`} stroke={LINE} strokeWidth={6} strokeLinecap="round" /></>}
+        {l > 0.92 && <path d={`M${-r * 0.78} ${-r * 0.02}Q0 ${r * 0.85} ${r * 0.78} ${-r * 0.02}`} fill="none" stroke={LINE} strokeWidth={6.5} strokeLinecap="round" />}
         <path d={`M${-r * 0.9} ${-r - 9 - brow * 5}Q0 ${-r - 17 - brow * 9} ${r * 0.9} ${-r - 8 - brow * 5}`} fill="none" stroke={LINE} strokeWidth={6} strokeLinecap="round" />
       </g>
     );
@@ -303,7 +304,7 @@ export const Cherry: React.FC<{x: number; y: number; s?: number; a?: number}> = 
   </g>
 );
 /** foam on somebody in the "drip" or "turn" pose. face: 0 the face is covered .. 1 it has slid off. x,y,gh as for Kid */
-export const Pudding: React.FC<{t: number; id: string; x: number; y: number; gh: number; face?: number; cherry?: number; seed?: number; eyes?: number; lx?: number}> = ({t, id, x, y, gh, face = 1, cherry = 1, seed = 0, eyes = 0, lx = 0}) => {
+export const Pudding: React.FC<{t: number; id: string; x: number; y: number; gh: number; face?: number; cherry?: number; seed?: number; eyes?: number; lx?: number; flip?: boolean}> = ({t, id, x, y, gh, face = 1, cherry = 1, seed = 0, eyes = 0, lx = 0, flip}) => {
   const h = HEADS[id], k = (gh / RULER) * sizeOf(id), [hx, hy] = at(id, x, y, gh, h.x, h.y), u = h.r * k, sway = sn(t, 2.2, seed) * u * 0.03;
   const [, neck] = at(id, x, y, gh, h.x, h.y + h.lips + 62);
   const body: Dot[] = [
@@ -315,7 +316,7 @@ export const Pudding: React.FC<{t: number; id: string; x: number; y: number; gh:
   ];
   const mask: Dot[] = face >= 1 ? [] : ([[-0.6, -0.4, 0.75], [0.6, -0.4, 0.75], [0, 0.1, 0.85], [-0.65, 0.6, 0.7], [0.65, 0.6, 0.7], [0, 1.05, 0.75]] as Dot[]).map(([a, b, r]) => [hx + a * u, hy + b * u + face * u * 3, r * u * (1 - face * 0.4)] as Dot);
   return (
-    <g>
+    <g transform={flip ? `translate(${2 * x} 0) scale(-1 1)` : undefined}>
       <Blob t={t} d={body} seed={seed} />
       <Blob t={t} d={cap} seed={seed + 5} />
       {mask.length > 0 && <Blob t={t} d={mask} seed={seed + 9} />}
@@ -331,12 +332,12 @@ export const Puddle: React.FC<{t: number; x: number; y: number; w: number; seed?
 
 /* ---- buoys: a round of painted wood with one digit ---- */
 const PAINT = ['#8a7bd8', '#ef6a4f', '#3fae7a', '#f2a81d', '#2f8fd0', '#e0578f', '#23a5a5', '#d9782a', '#6a9a2f', '#4a62c9'];
-export const Buoy: React.FC<{x: number; y: number; r: number; d?: string; a?: number; sq?: number; k?: number; glow?: number; children?: any; dim?: number}> = ({x, y, r, d, a = 0, sq = 0, k = 1, glow = 0, children, dim = 0}) =>
+export const Buoy: React.FC<{x: number; y: number; r: number; d?: string; c?: number; a?: number; sq?: number; k?: number; glow?: number; children?: any; dim?: number}> = ({x, y, r, d, c, a = 0, sq = 0, k = 1, glow = 0, children, dim = 0}) =>
   k <= 0.01 ? null : (
     <g transform={`translate(${x} ${y}) scale(${k * (1 + sq * 0.5)} ${k * (1 - sq)})`} data-d={d}>
       {glow > 0 && <circle r={r * 1.45} fill="#fff3a0" opacity={glow * 0.75} />}
       <g transform={`rotate(${a})`}>
-        <circle r={r} fill={d ? PAINT[+d] : '#6fb7d6'} stroke={LINE} strokeWidth={r * 0.09} />
+        <circle r={r} fill={d ? PAINT[+d] : c !== undefined ? PAINT[c] : '#6fb7d6'} stroke={LINE} strokeWidth={r * 0.09} />
         {[45, 135, 225, 315].map((q) => <path key={q} d={`M${-r * 0.17} ${-r * 0.95}L${r * 0.17} ${-r * 0.95}L${r * 0.14} ${-r * 0.74}L${-r * 0.14} ${-r * 0.74}Z`} fill="#fff6e0" transform={`rotate(${q})`} />)}
         <circle r={r * 0.75} fill="url(#bWood)" stroke={LINE} strokeWidth={r * 0.055} />
         <path d={`M${-r * 0.6} ${-r * 0.3}Q0 ${-r * 0.4} ${r * 0.62} ${-r * 0.26}M${-r * 0.66} ${r * 0.28}Q0 ${r * 0.18} ${r * 0.6} ${r * 0.34}`} fill="none" stroke="#d6ac6c" strokeWidth={r * 0.04} opacity={0.7} />
@@ -353,6 +354,7 @@ export const BX = [880, 1010, 1140, 1270], BR = 54, TOP = 530, LOW = 656, SEAT =
 /** all buoys of a shuffle at one moment, in the machine's own places */
 export const Shuffle: React.FC<{t: number; rounds: Round[]; glow?: number; hide?: number}> = ({t, rounds, glow = 0, hide = 0}) => {
   const out: React.ReactNode[] = [], T = 0.26;
+  if (hide >= 1) return null;
   let marks: Record<string, string> = {};
   rounds.forEach((R, i) => {
     const next = rounds[i + 1], land = i ? rounds[i - 1].out : R.land!, up = order(R.n, false), dn = order(R.n, true), {big, small} = turn(R.n);
@@ -410,7 +412,7 @@ export const Hat: React.FC<{x: number; y: number; a?: number; s?: number}> = ({x
   </g>
 );
 const Enamel: React.FC<{x: number; y: number; children: string; lit?: number}> = ({x, y, children, lit = 0}) => {
-  const s = 45, w = widthOf(children, s) + 30;
+  const s = 42, w = widthOf(children, s) + 28;
   return (
     <g transform={`translate(${x} ${y}) scale(${1 + lit * 0.08})`}>
       {lit > 0 && <rect x={-w / 2 - 12} y={-46} width={w + 24} height={92} rx={24} fill="#fff3a0" opacity={lit} />}
@@ -430,9 +432,9 @@ const Sign: React.FC<{x: number; y: number; eq?: boolean; on: number}> = ({x, y,
 );
 export type MachineP = {
   t: number; rounds?: Round[]; blanks?: number; eyes?: number; look?: P; brow?: number; brow2?: number; mouth?: 'calm' | 'smile' | 'o' | 'flat' | 'cross'; hat?: {x: number; y: number; a: number}; dome?: number; sq?: number; shake?: number;
-  minus?: number; equal?: number; big?: number; small?: number; press?: number; glow?: number; horn?: {px: number; py: number; a: number; s?: number; sq?: number} | null; hornFront?: boolean; counter?: number; roof?: number; hide?: number; over?: any; inside?: any; balls?: number;
+  minus?: number; equal?: number; big?: number; small?: number; press?: number; glow?: number; horn?: {px: number; py: number; a: number; s?: number; sq?: number} | null; hornFront?: boolean; counter?: number; roof?: number; hide?: number; over?: any; inside?: any; balls?: number; shutter?: boolean;
 };
-export const Machine: React.FC<MachineP> = ({t, rounds, blanks = 0, eyes = 1, look = [0, 0], brow = 0, brow2 = brow, mouth = 'calm', hat = {x: 0, y: 0, a: 0}, sq = 0, shake = 0, minus = 0, equal = 0, big = 0, small = 0, press, glow = 0, horn = {px: 1560, py: 330, a: -20}, counter, roof = 0, hide = 0, over, inside, balls = 1}) => {
+export const Machine: React.FC<MachineP> = ({t, rounds, blanks = 0, eyes = 1, look = [0, 0], brow = 0, brow2 = brow, mouth = 'calm', hat = {x: 0, y: 0, a: 0}, sq = 0, shake = 0, minus = 0, equal = 0, big = 0, small = 0, press, glow = 0, horn = {px: 1560, py: 330, a: -20}, counter, roof = 0, hide = 0, over, inside, balls = 1, shutter}) => {
   const P = rounds ? Math.max(0, ...rounds.map((r) => bump(t, r.press - 0.12, r.press + 0.24))) : press || 0;
   const mi = Math.max(minus, ...(rounds || []).map((r) => bump(t, r.press - 0.25, r.press + 0.4))), eq = Math.max(equal, ...(rounds || []).map((r) => bump(t, r.out[0] - 0.2, r.out[3])));
   const jx = shake * Math.sin(t * 61) * 5;
@@ -467,8 +469,8 @@ export const Machine: React.FC<MachineP> = ({t, rounds, blanks = 0, eyes = 1, lo
       <rect x={566} y={466} width={788} height={452} rx={18} fill="url(#mCream)" stroke={LINE} strokeWidth={6} />
       {/* rails */}
       {[TOP + P * 12, LOW - P * 12].map((y, i) => <g key={i}><path d={`M822 ${y + BR + 3}H1334`} stroke={LINE} strokeWidth={17} /><path d={`M822 ${y + BR + 3}H1334`} stroke="#e8b548" strokeWidth={9} /><path d={`M826 ${y + BR + 1}H1330`} stroke="#fff3c0" strokeWidth={3} /></g>)}
-      <Enamel x={687} y={TOP} lit={big}>Biggest</Enamel><Enamel x={687} y={LOW} lit={small}>Smallest</Enamel>
-      <Sign x={796} y={593} on={mi} /><Sign x={796} y={732} eq on={eq} />
+      <Enamel x={682} y={TOP} lit={big}>Biggest</Enamel><Enamel x={682} y={LOW} lit={small}>Smallest</Enamel>
+      <Sign x={806} y={594} on={mi} /><Sign x={806} y={732} eq on={eq} />
       {/* glass seats */}
       {BX.map((x) => (
         <g key={x}>{glow > 0 && <circle cx={x} cy={SEAT} r={92} fill="#fff0a0" opacity={glow * 0.55} />}<path d={`M${x - 61} ${SEAT - 26}V${SEAT + 8}A61 61 0 0 0 ${x + 61} ${SEAT + 8}V${SEAT - 26}`} fill="#d8f3fa" stroke={LINE} strokeWidth={6} /><path d={`M${x - 26} ${SEAT + 68}H${x + 26}L${x + 40} ${SEAT + 96}H${x - 40}Z`} fill="url(#mBrass)" stroke={LINE} strokeWidth={5} /></g>
@@ -479,7 +481,9 @@ export const Machine: React.FC<MachineP> = ({t, rounds, blanks = 0, eyes = 1, lo
       {P > 0.05 && [0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${860 + i * 88} 580l${(i % 2 ? 1 : -1) * 8} ${-14 * P}l12 ${28 * P}`} fill="none" stroke="#ffb52e" strokeWidth={6} opacity={P} />)}
       <circle cx={690} cy={SEAT} r={52} fill="url(#mTeal)" stroke={LINE} strokeWidth={6} />
       <g transform={`translate(690 ${SEAT}) rotate(${t * 40 + P * 60})`}>{[0, 60, 120, 180, 240, 300].map((q) => <rect key={q} x={-7} y={-42} width={14} height={16} rx={4} fill="#ffe08a" stroke={LINE} strokeWidth={3.5} transform={`rotate(${q})`} />)}<circle r={27} fill="url(#mBrass)" stroke={LINE} strokeWidth={5} /><circle r={8} fill={LINE} /></g>
-      {counter !== undefined && <Counter n={counter} x={960} y={600} />}
+      {/* the shutter: the machine closes while it is busy with foam or with balls */}
+      {shutter && <g>{[...Array(9)].map((_, i) => <rect key={i} x={566} y={466 + i * 50} width={788} height={52} fill={i % 2 ? '#fff6e4' : '#58bccb'} stroke={LINE} strokeWidth={4} />)}<rect x={566} y={466} width={788} height={452} rx={10} fill="none" stroke={LINE} strokeWidth={8} /><path d="M582 478V906" stroke="#fff" strokeWidth={10} opacity={0.5} /><rect x={900} y={878} width={120} height={24} rx={12} fill="url(#mBrass)" stroke={LINE} strokeWidth={5} /></g>}
+      {counter !== undefined && <Counter n={counter} x={960} y={672} s={1.15} />}
       {over}
     </g>
   );
