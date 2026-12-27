@@ -19,7 +19,7 @@ export const S10: React.FC<T> = ({t}) => {
   const air = wd(10, 'Air') - 0.25, wat = wd(10, 'water') - 0.12, fo = wd(10, 'forests') - 0.15, bk = wd(10, 'come') - 0.05, ren = wd(10, 'renewable') - 0.12, but = wd(10, 'But') - 0.12, care = wd(10, 'care');
   const v = fly(t, [[L(10) - 0.4, 420, 370, 1.45], [air + 0.2, 430, 370, 1.42], [wat + 0.25, 1240, 440, 1.36], [fo + 0.35, 1560, 660, 1.42], [bk + 0.5, 960, 540, 1.04], [ren - 0.1, 960, 540, 1.04], [ren + 0.7, 900, 470, 1.16], [but + 0.4, 900, 470, 1.18]]);
   const loop = (a: number) => (t < a ? 0 : pr(t, a, a + 0.45, eo)), wx = kf(t, [[air, -420], [air + 0.35, 330], [bk, 330], [bk + 0.4, 330]]), again = bump(t, bk, bk + 0.8);
-  const rain = pr(t, wat, wat + 0.2) * (1 - pr(t, fo + 0.6, fo + 1)) + pr(t, bk + 0.1, bk + 0.3), g1 = kf(t, [[fo, 0], [fo + 0.3, 0.5]]), T1 = pr(t, fo + 0.28, fo + 0.62, back), T2 = pr(t, bk + 0.25, bk + 0.6, back), T3 = pr(t, bk + 0.5, bk + 0.85, back);
+  const rain = pr(t, wat, wat + 0.2) * (1 - pr(t, fo + 0.6, fo + 1)) + pr(t, bk + 0.1, bk + 0.3) * (1 - pr(t, ren - 0.3, ren)), g1 = kf(t, [[fo, 0], [fo + 0.3, 0.5]]), T1 = pr(t, fo + 0.28, fo + 0.62, back), T2 = pr(t, bk + 0.25, bk + 0.6, back), T3 = pr(t, bk + 0.5, bk + 0.85, back);
   const hoist = pr(t, ren, ren + 0.4, eo), Sx = 560, Sy = 905, Ss = 0.8, mx = Sx + 60 * Ss;
   /* the hand that sneaks to a tree */
   const w = knock(fly(t, [[but, 900, 620, 1.08], [care, 960, 640, 1.2], [LE(10) + 0.7, 960, 640, 1.22]]), t, care, 12), BXX = 250, BY = 1035, bs = 0.95, IX = 1010, IY = 1000, GH = 760;
@@ -32,13 +32,13 @@ export const S10: React.FC<T> = ({t}) => {
           {/* rain falls into the river, mist rises again */}
           <g opacity={cl(rain)}>{[...Array(16)].map((_, i) => { const p = (t * 1.7 + rnd(i)) % 1; return <path key={i} d="M0 -24Q15 2 0 12Q-15 2 0 -24Z" fill="#6cc3ee" stroke="#2f7fb4" strokeWidth={4} transform={`translate(${1220 + rnd(i * 3) * 150} ${mix(250, 850, p)})`} />; })}{[0, 1, 2].map((i) => { const p = (t * 1.2 + i / 3) % 1; return <ellipse key={i} cx={1220 + i * 56} cy={862 + (i % 2) * 16} rx={10 + 40 * p} ry={3 + 9 * p} fill="none" stroke="#fff" strokeWidth={5} opacity={1 - p} />; })}</g>
           {t > wat + 0.3 && [0, 1, 2].map((i) => { const p = (t * 0.55 + i / 3) % 1; return <path key={i} d="M0 0q-16 -26 0 -50t0 -50" stroke="#ffffff" strokeWidth={11} fill="none" strokeLinecap="round" opacity={0.85 * Math.sin(p * 3.14)} transform={`translate(${1040 + i * 34} ${mix(830, 330, p)})`} />; })}
-          <Cloud t={t} x={mix(1560, 1318, pr(t, wat - 0.2, wat + 0.25, eo))} y={205} s={1.05 * pr(t, wat - 0.25, wat + 0.1, back)} happy={again > 0.2} />
+          <Cloud t={t} x={mix(1560, 1318, pr(t, wat - 0.2, wat + 0.25, eo)) + 130 * pr(t, ren, ren + 0.5)} y={205} s={1.05 * pr(t, wat - 0.25, wat + 0.1, back)} happy={again > 0.2} />
           <path d="M1380 1140Q1370 900 1470 868Q1640 820 2100 836V1140Z" fill="url(#grass)" stroke={INK} strokeWidth={7} /><path d="M1398 1040Q1398 920 1486 884" stroke="#eaffc0" strokeWidth={11} fill="none" />
           <Stump x={1510} y={918} s={0.95} /><Zing t={t} a={fo + 0.35} x={1650} y={640} r={150} n={11} c="#c8ff9a" />
           {T1 < 0.99 && t > fo && <Seedling t={t} x={1650} y={905} s={1.3 * (1 - T1)} grow={g1} />}
           {T2 > 0 && <Tree t={t} seed={2} x={1830} y={880} s={0.72 * T2} c="leafC" happy />}{T1 > 0 && <Tree t={t} seed={1} x={1650} y={912} s={1.02 * T1} c="leafA" happy={t > bk} lx={-0.6} />}{T3 > 0 && <Tree t={t} seed={4} x={1500} y={968} s={0.66 * T3} c="leafB" happy />}
           <Ship t={t} x={Sx} y={Sy} s={Ss} bare mast wheel={101} face={<InWindow t={t} feel={t > ren ? 'happy' : 'worry'} lx={0.5} ly={-0.4} />} deck={<Kid t={t} id="lean" x={470} y={-130} gh={124} mood="happy" lx={0.6} ly={-0.4} shadow={false} />} />
-          {t > ren && <g><Flag t={t} a={ren} x={mx} y={mix(560, 212, hoist)} word="Renewable" c={GREEN} s={86} up={pr(t, ren + 0.12, ren + 0.5, back)} /><path d={`M${mx} ${mix(540, 196, hoist)}V${mix(720, 372, hoist)}`} stroke="#e8b84a" strokeWidth={12} strokeLinecap="round" /></g>}
+          {t > ren && <g><Flag t={t} a={ren} x={mx} y={mix(560, 212, hoist)} word="Renewable" c={GREEN} s={82} up={pr(t, ren + 0.12, ren + 0.5, back)} /><path d={`M${mx} ${mix(540, 196, hoist)}V${mix(720, 372, hoist)}`} stroke="#e8b84a" strokeWidth={12} strokeLinecap="round" /></g>}
           {t > air && <g><Wind t={t} x={wx - 60 + 60 * again} y={236 - 60 * again + sn(t, 1.6) * 10} s={0.6} blow={t < wat || t > ren ? 0.9 : 0.25} lx={0.8} ly={t > ren ? -0.6 : 0} /></g>}
           {loop(ren + 0.35) > 0 && t < ren + 2 && <Zing t={t} a={ren + 0.38} x={mx + 260} y={290} r={330} n={16} c="#c8ff9a" d={0.55} />}
         </Set>)},
@@ -64,8 +64,8 @@ const Ages: React.FC<T & {a: number; b: number}> = ({t, a, b}) => {
       {(() => { const d = q % 1, x = mix(-160, 2080, d), y = 330 - Math.sin(d * 3.14) * 210; return <g><Glow x={x} y={y} r={250} c="#fff3b0" o={0.9} /><circle cx={x} cy={y} r={72} fill="url(#sunG)" stroke="#f5a93c" strokeWidth={6} /></g>; })()}
       {[0, 1, 2, 3, 4].map((i) => <path key={i} d={fluff(52, 8, 0, i, 0.34, 1.7, 0.62)} transform={`translate(${((i * 470 + t * 900) % 2500) - 260} ${110 + (i % 3) * 66})`} fill="#fff" opacity={0.9} />)}
       <Earth y0={430} hs={[90, 110, 430, 200]} cs={['#d79f66', '#efc98a', '#e3b094', '#cbb2cf']} />
-      {[[430, 0], [960, 1], [1490, 2]].map(([x, i]) => <g key={x}><ellipse cx={x} cy={790} rx={215} ry={150} fill={['#6f6880', '#5e566c', '#8fcbd4'][i]} stroke={INK} strokeWidth={7} /><ellipse cx={x} cy={800} rx={190} ry={126} fill={['#8f889e', '#7d748c', '#b9e4ea'][i]} /></g>)}
-      <Coaly t={t} x={430} y={895} s={0.72} arms={false} /><Drop t={t} x={960} y={824} s={1} /><Bubble t={t} x={1490} y={800} s={1.02} />
+      {[[430, 0], [960, 1], [1490, 2]].map(([x, i]) => <g key={x}><ellipse cx={x} cy={764} rx={215} ry={128} fill={['#6f6880', '#5e566c', '#8fcbd4'][i]} stroke={INK} strokeWidth={7} /><ellipse cx={x} cy={772} rx={190} ry={106} fill={['#8f889e', '#7d748c', '#b9e4ea'][i]} /></g>)}
+      <Coaly t={t} x={430} y={862} s={0.62} arms={false} /><Drop t={t} x={960} y={794} s={0.86} /><Bubble t={t} x={1490} y={770} s={0.88} />
     </g>
   );
 };
@@ -336,7 +336,7 @@ export const S18: React.FC<T> = ({t}) => {
       </Set></g>}
       {p > 0 && p < 1 && <g transform={`translate(0 ${1080 - Yd})`}><Earth y0={0} hs={[330, 420, 380, 460, 330, 460]} />{[[420, 560, 'bone'], [1500, 900, 's'], [600, 1300, 's']].map(([x, y], i) => <path key={i} d={`M${x} ${y}q80 -30 170 -4q90 26 180 -8`} stroke="#fff" strokeWidth={14} opacity={0.4} fill="none" strokeLinecap="round" />)}{[...Array(9)].map((_, i) => <Lump key={i} x={120 + i * 210} y={1660 + (i % 3) * 60} k={i} s={1.5} a={i * 50} />)}</g>}
       {p > 0.6 && <g transform={`translate(0 ${H - Yd})`}><Burrow t={t} wake={land + 0.1} com={com} few={few} yr={yr + 0.45} /></g>}
-      {p > 0.98 && t < card && <Txt x={1670} y={1004} s={48} c={INK}>not to scale</Txt>}
+      {p > 0.98 && t < card && <Txt x={1660} y={120} s={48} c={INK}>not to scale</Txt>}
       {t > dive && p < 1 && <Streaks2 o={Math.sin(p * 3.14)} t={t} />}
       <Recap t={t} a={card} rows={[
         {q: 'How soon can nature make it again?', pic: <Sandglass t={t} x={0} y={0} s={0.44} run={((t - card) * 0.16) % 1} />},

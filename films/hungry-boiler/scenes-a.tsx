@@ -293,7 +293,7 @@ export const S5: React.FC<T> = ({t}) => {
 /* 6  But Bholu cannot wait. He eats the doors. He eats the chairs. He eats the piano. Burp! What a lovely tune. */
 export const S6: React.FC<T> = ({t}) => {
   const no = wd(6, 'cannot') - 0.1, d1 = wd(6, 'doors') + 0.12, d2 = wd(6, 'chairs') + 0.12, d3 = wd(6, 'piano') + 0.12, burp = wd(6, 'Burp'), tune = wd(6, 'What');
-  const v = knock(knock(knock(knock(fly(t, [[L(6) - 0.4, 1040, 640, 1.42], [no, 1010, 660, 1.5], [wd(6, 'He') - 0.1, 940, 600, 1.12], [d1, 940, 620, 1.2], [d2, 960, 620, 1.22], [d3 - 0.4, 960, 600, 1.12], [d3, 960, 630, 1.26], [d3 + 0.5, 960, 660, 1.36], [burp, 960, 650, 1.3], [tune, 1000, 630, 1.4], [tune + 0.6, 1160, 610, 1.16], [LE(6) + 0.7, 1165, 610, 1.17]]), t, d1, 14), t, d2, 18), t, d3, 30, 0.6), t, burp, 18);
+  const v = knock(knock(knock(knock(fly(t, [[L(6) - 0.4, 1040, 640, 1.42], [no, 1010, 660, 1.5], [wd(6, 'He') - 0.1, 940, 600, 1.12], [d1, 940, 620, 1.2], [d2, 960, 620, 1.22], [d3 - 0.4, 960, 600, 1.12], [d3, 960, 630, 1.26], [d3 + 0.5, 960, 660, 1.36], [burp, 960, 650, 1.3], [tune, 1000, 630, 1.4], [tune + 0.6, 1185, 610, 1.15], [LE(6) + 0.7, 1188, 610, 1.16]]), t, d1, 14), t, d2, 18), t, d3, 30, 0.6), t, burp, 18);
   const fly_ = (a: number, d: number, from: P, spin: number, El: React.ReactNode, h = 120, s0 = 1, key = 0) => { const p = cl((t - a + d) / d); if (t < a - d || p >= 1) return null; const [x, y] = arc(ei(p) * 0.5 + p * 0.5, from, [0, -170], h); return <g key={key} transform={`translate(${x} ${y}) rotate(${spin * p}) scale(${mix(s0, 0.16, p ** 2.4)})`}>{El}</g>; };
   const near = (a: number, d = 0.3) => pr(t, a - d, a - d * 0.4, eo) * (1 - pr(t, a, a + 0.1)), gape = Math.max(near(d1), near(d2, 0.42), near(d3, 0.6));
   const chew = [d1, d2].reduce((n, a) => n + (t > a + 0.12 && t < a + 0.5 ? Math.abs(Math.sin((t - a) * 17)) * 0.16 : 0), 0), song = t > burp && t < LE(6) + 0.4;
@@ -304,7 +304,7 @@ export const S6: React.FC<T> = ({t}) => {
       <Paint />
       <Set id="engine" v={v}>
         <Bell x={BELL[0]} y={BELL[1]} s={BS} swing={sw} pull={pull} />{bells.map((a, i) => <Zing key={i} t={t} a={a} x={BELL[0]} y={BELL[1] + 100} r={140 + i * 16} n={12} d={0.35} />)}
-        <Kid t={t} id="guests" x={1735} y={1005} gh={640} moods={t < d3 ? ['worry', 'shock', 'worry'] : t < burp ? ['shock', 'shock', 'shock'] : ['happy', 'laugh', 'laugh']} was="shock" since={burp + 0.25} lx={-0.8} lean={t > tune - 0.2 ? 4.5 * Math.sin((t - tune) * 6.2) : 0} />
+        <Kid t={t} id="guests" x={1712} y={1005} gh={640} moods={t < d3 ? ['worry', 'shock', 'worry'] : t < burp ? ['shock', 'shock', 'shock'] : ['happy', 'laugh', 'laugh']} was="shock" since={burp + 0.25} lx={-0.8} lean={t > tune - 0.2 ? 4.5 * Math.sin((t - tune) * 6.2) : 0} />
         <Bholu t={t} x={BX} y={FLOOR} s={1.05} pipe steam={t > d1 ? 0.8 : 0} feel={feel} was={t < d3 ? 'flat' : t < burp ? 'hungry' : 'shock'} since={t < d3 ? no : t < burp ? d3 + 0.1 : burp + 0.2} fire={t < d1 ? 0.25 : 1} keys={song ? 1 : 0}
           fat={kf(t, [[d1, 0], [d1 + 0.15, 0.4], [d2, 0.4], [d2 + 0.15, 0.8]])} piano={t < d3 ? 0 : pr(t, d3 + 0.02, d3 + 0.4, back)}
           open={t > burp ? (song ? 0.62 + 0.12 * Math.sin(t * 15) : 0.1) : Math.max(gape, chew)} puff={Math.max(chew * 3, pr(t, burp - 0.35, burp - 0.05) * (1 - +(t > burp)))} tongue={t > no && t < d1 - 0.3 ? 0.8 : 0}
