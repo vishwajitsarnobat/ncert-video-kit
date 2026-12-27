@@ -10,8 +10,9 @@ import {cl, eio, mix, mixc, rnd, type Mood} from '@kit';
  *  y = the eye line: the top half of the ear, or the dent in the outline of a turned face
  *  r = half the width of the face at the eyes;  nose, lips = how far below the eye line they sit
  *  turn = degrees the head looks to the right of the screen (minus = left), about 30 for a three-quarter view
+ *  mouth = moves the mouth sideways (in hundredths of r) when the jaw is narrower than the head
  *  tilt = degrees the head leans (clockwise);  skin = the colour of the painted cheek */
-export type Head = {x: number; y: number; r: number; nose: number; lips: number; turn?: number; tilt?: number; skin: string; build: keyof typeof BUILDS};
+export type Head = {x: number; y: number; r: number; nose: number; lips: number; turn?: number; tilt?: number; mouth?: number; skin: string; build: keyof typeof BUILDS};
 
 /** Proportions, for a face with r = 100. a = half the eye, up/down = how far it opens, iris, lash = weight of the lid line, jaw = how wide the mouth opens,
  *  gap = eye to brow, brow = its weight, set = degrees from the nose to an eye, wing = half the nose, lip = degrees to a mouth corner */
@@ -75,7 +76,7 @@ export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mo
     ny = head.nose / k,
     my = head.lips / k,
     [wx, wy] = wander(t, seed),
-    blinking = Math.max(hold, blinks(t, seed));
+    blinking = m.open > 1.05 || wink > 0 ? hold : Math.max(hold, blinks(t, seed)); // nobody blinks in the middle of a shock
   const line = mixc(head.skin, '#4a1f14', 0.62),
     shade = mixc(head.skin, '#a04a30', 0.5),
     lip = mixc(head.skin, '#a8383c', 0.5),
@@ -213,7 +214,7 @@ export const PaintedFace: React.FC<{t: number; head: Head; mood?: Mood; was?: Mo
           return c < 0.45 ? null : <ellipse key={d} cx={on(d * 36, 0)[0]} cy={ny * 0.86} rx={30 * c} ry={20} fill={`url(#blush-${id})`} opacity={b.blush * (1 + 0.5 * m.cheek)} />;
         })}
       {only !== 'mouth' && nose}
-      {mouth}
+      <g transform={`translate(${head.mouth || 0} 0)`}>{mouth}</g>
       {/* the far eye first */}
       {(s < 0 ? [-1, 1] : [1, -1]).map((d) => only !== 'mouth' && eye(d))}
     </g>

@@ -1,7 +1,7 @@
 // The cast, the roof sheets and the props. People and places are painted (pictures.json); everything else is drawn here.
 import React, {useId} from 'react';
 import {PaintedFace, type Head} from './faces';
-import {Eye, Face, Pic, back, cl, ei, eio, eo, hOf, mix, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
+import {Eye, Pic, back, cl, ei, eio, eo, hOf, mix, pr, rnd, sc, sn, type Mood, type P, type View} from '@kit';
 import {Txt, fit, fontFamily, K, INK} from './text';
 
 export const NAVY = '#17324d', CORAL = '#e4583f', LINE = '#3a2414';
@@ -15,18 +15,26 @@ const uid = () => useId().replace(/\W/g, '');
 const W1 = '#d08a5a';
 export const HEADS: Record<string, Head> = {
   gasp: {x: 206, y: 112, r: 42, nose: 22, lips: 39, skin: W1, build: 'woman'},
-  blame: {x: 186, y: 107, r: 41, nose: 22, lips: 38, turn: 28, skin: W1, build: 'woman'},
+  blame: {x: 186, y: 107, r: 41, nose: 22, lips: 38, turn: 28, mouth: -9, skin: W1, build: 'woman'},
   spy: {x: 140, y: 106, r: 38, nose: 22, lips: 31, turn: 16, skin: W1, build: 'woman'},
-  glad: {x: 163, y: 110, r: 41, nose: 22, lips: 39, turn: -28, skin: W1, build: 'woman'},
+  glad: {x: 163, y: 110, r: 41, nose: 22, lips: 39, turn: -28, mouth: 13, skin: W1, build: 'woman'},
   box: {x: 104, y: 112, r: 43, nose: 21, lips: 35, turn: 26, skin: W1, build: 'child'},
   raise: {x: 125, y: 113, r: 46, nose: 21, lips: 35, turn: 12, tilt: -9, skin: W1, build: 'child'},
   hug: {x: 107, y: 114, r: 46, nose: 21, lips: 35, skin: W1, build: 'child'},
 };
+/** his two arms in the picture "hug", so that a flat thing can be hugged for real: behind the arms, in front of the shirt */
+const ARMS = 'M12 243L24 239L36 242L47 248L87 243L97 230L115 218L122 221L121 230L143 229L148 234L152 243L150 256L143 266L130 270L97 268L60 282L45 287L22 287L11 276ZM191 246L198 270L198 286L186 296L165 302L124 310L104 320L82 321L74 315L65 303L67 291L80 288L97 287L87 280L87 274L97 274L112 278L122 285L140 278L160 268V257L175 248Z';
+/** flat things for those arms, in the picture's own pixels */
+export const Hugged: React.FC<{kind: 'box' | 'glass' | 'towel'}> = ({kind}) => kind === 'box'
+  ? <g stroke={LINE} strokeWidth={3} strokeLinejoin="round"><rect x={37} y={190} width={136} height={156} rx={5} fill="#ffb3c9" /><path d="M37 202H173" stroke="#fff" strokeDasharray="9 6" /><path d="M148 190V346" stroke={CORAL} strokeWidth={12} /><path d="M62 334h30l-4 -14h-22Z" fill="#fff3d3" /><path d="M56 320q4 -14 21 -14t21 14Z" fill="#fffafc" /></g>
+  : kind === 'towel' ? <g stroke={LINE} strokeWidth={3} strokeLinejoin="round"><path d="M40 192Q105 178 170 192L176 350Q105 364 34 350Z" fill="url(#gCheck)" /><path d="M40 192Q105 178 170 192L176 350Q105 364 34 350Z" fill="url(#gFold)" /></g>
+  : <g strokeLinejoin="round"><rect x={24} y={186} width={162} height={176} rx={9} fill="#d9f3fc" fillOpacity={0.5} stroke="#2f7fa3" strokeWidth={4} /><path d="M40 350L112 198H134L62 350ZM74 350L146 198H153L81 350Z" fill="#fff" opacity={0.75} /><path d="M34 194H164" stroke="#fff" strokeWidth={4} strokeLinecap="round" /></g>;
 type Id = 'gasp' | 'blame' | 'spy' | 'glad' | 'box' | 'raise' | 'hug';
 const RULER = 760; // Naina's height in the picture; Ayaan is drawn on the same sheet, at the same scale
-type KidP = {t: number; id: Id; x: number; y: number; gh: number; mood?: Mood; was?: Mood; since?: number; lx?: number; ly?: number; a?: number; lean?: number; dip?: number; seed?: number; shut?: number; wink?: number; flip?: boolean; over?: any};
+type KidP = {t: number; id: Id; x: number; y: number; gh: number; mood?: Mood; was?: Mood; since?: number; lx?: number; ly?: number; a?: number; lean?: number; dip?: number; seed?: number; shut?: number; wink?: number; flip?: boolean; over?: any; held?: any};
 /** x,y = between the feet; gh = how tall Naina would stand there. Nobody walks: lean and dip only. `over` = things in the picture's own pixels, in front */
-export const Kid: React.FC<KidP> = ({t, id, x, y, gh, mood = 'calm', was = mood, since = 0, lx = 0, ly = 0, a = 0, lean = 0, dip = 0, seed = 0.5, shut, wink, flip, over}) => {
+export const Kid: React.FC<KidP> = ({t, id, x, y, gh, mood = 'calm', was = mood, since = 0, lx = 0, ly = 0, a = 0, lean = 0, dip = 0, seed = 0.5, shut, wink, flip, over, held}) => {
+  const aid = uid();
   const W = 1 / sc(id, 1), H = hOf(id, W), k = gh / RULER;
   return (
     <g>
@@ -34,6 +42,7 @@ export const Kid: React.FC<KidP> = ({t, id, x, y, gh, mood = 'calm', was = mood,
       <g transform={`translate(${x} ${y}) rotate(${a}) skewX(${-lean}) scale(${k * (1 + dip * 0.3) * (flip ? -1 : 1)} ${k * (1 - dip) * (1 + sn(t, 2.8, seed) * 0.003)}) translate(${-W / 2} ${-H})`}>
         <Pic id={id} x={0} y={0} w={W} />
         <PaintedFace t={t} head={HEADS[id]} mood={mood} was={was} p={pr(t, since, since + 0.2, eio)} lx={flip ? -lx : lx} ly={ly} seed={seed} shut={shut} wink={wink} only={id === 'spy' ? 'mouth' : undefined} />
+        {held && id === 'hug' && <g>{held}<clipPath id={'arms' + aid}><path d={ARMS} /></clipPath><g clipPath={`url(#arms${aid})`}><Pic id="hug" x={0} y={0} w={W} /></g></g>}
         {over}
       </g>
     </g>
@@ -89,11 +98,28 @@ export const Paint: React.FC = () => (
   </defs>
 );
 
+/** a cartoon face for a thing (a sheet, a kettle, a cube): inked eyes that blink, two brows, one mouth. r = the size of the face */
+export const Face: React.FC<{t: number; r: number; mood?: Mood; lx?: number; ly?: number; skin?: string; ink?: string; gap?: number; seed?: number}> = ({t, r, mood = 'calm', lx = 0, ly = 0, ink = NAVY, gap = 0.33, seed = 0}) => {
+  const k = r / 100, ph = (t + seed * 1.7) % 3.7, blink = mood === 'shock' ? 0 : ph < 0.17 ? Math.sin((ph / 0.17) * Math.PI) : 0, shut = mood === 'laugh' || blink > 0.75, big = mood === 'shock' ? 1.2 : mood === 'sour' ? 0.78 : 1, e = 17 * big * (1 - blink);
+  const brow: Partial<Record<Mood, number[]>> = {shock: [-2, 0], worry: [-3, 8], sour: [3, -8], sly: [0, -5]}, b = brow[mood];
+  return (
+    <g transform={`scale(${k})`} stroke={ink} strokeLinecap="round" strokeLinejoin="round" fill="none">
+      {[-1, 1].map((d) => <g key={d} transform={`translate(${d * gap * 100} -8)`}>
+        {shut ? <path d={mood === 'laugh' ? 'M-13 5Q0 -13 13 5' : 'M-13 0Q0 8 13 0'} strokeWidth={6} />
+          : <><ellipse rx={13.5 * Math.min(big, 1.1)} ry={e} fill="#fffef8" strokeWidth={3.6} /><ellipse cx={lx * 4.5} cy={ly * 5 * (1 - blink)} rx={mood === 'shock' ? 5.5 : 7.6} ry={Math.min(e * 0.72, mood === 'shock' ? 6.5 : 9.6)} fill={ink} stroke="none" /><circle cx={lx * 4.5 + 2.6} cy={ly * 5 - 3.4} r={blink > 0.3 ? 0 : 2.7} fill="#fff" stroke="none" /></>}
+        {b && <path d={`M${-d * 11} ${-27 + b[0] - b[1] / 2}L${d * 13} ${-27 + b[0] + b[1] / 2}`} strokeWidth={6} />}
+      </g>)}
+      {mood === 'laugh' || mood === 'happy' ? <path d="M-20 24Q0 31 20 24Q17 50 0 50T-20 24Z" fill="#8c2f3a" strokeWidth={5} /> : mood === 'shock' ? <ellipse cy={33} rx={8} ry={11} fill="#8c2f3a" strokeWidth={5} />
+        : <path d={mood === 'worry' ? 'M-14 36Q0 24 14 36' : mood === 'sour' ? 'M-13 33Q0 28 13 33' : mood === 'sly' ? 'M-13 28Q6 38 18 22' : 'M-17 25Q0 40 17 25'} strokeWidth={6} />}
+    </g>
+  );
+};
+
 /* ---- Tinku: x,y = where he sits. About 225 tall at s = 1 ---- */
 export type TM = 'calm' | 'joy' | 'shock' | 'guilty' | 'sly' | 'bliss' | 'sad';
-type TinkuP = {t: number; x: number; y: number; s?: number; sy?: number; a?: number; mood?: TM; lx?: number; ly?: number; l?: P; r?: P; tongue?: number; legs?: 'sit' | 'fly'; flip?: boolean; shut?: number; head?: P; tilt?: number; hat?: any; face?: any; hold?: any; tail?: number; seed?: number};
-export const Tinku: React.FC<TinkuP> = ({t, x, y, s = 1, sy = 1, a = 0, mood = 'calm', lx = 0, ly = 0, l = [-46, -34], r = [46, -34], tongue = 0, legs = 'sit', flip, shut = 0, head = [0, 0], tilt = 0, hat, face, hold, tail = 1, seed = 0}) => {
-  const br = 1 + sn(t, 2.3, seed) * 0.012, ph = (t + seed) % 3.4, blink = ph < 0.16 ? Math.sin((ph / 0.16) * Math.PI) : 0;
+type TinkuP = {t: number; x: number; y: number; s?: number; sy?: number; a?: number; mood?: TM; lx?: number; ly?: number; l?: P; r?: P; tongue?: number; legs?: 'sit' | 'fly'; flip?: boolean; shut?: number; head?: P; tilt?: number; hat?: any; face?: any; hold?: any; tail?: number; seed?: number; arms?: 'front' | 'back'};
+export const Tinku: React.FC<TinkuP> = ({t, x, y, s = 1, sy = 1, a = 0, mood = 'calm', lx = 0, ly = 0, l = [-46, -34], r = [46, -34], tongue = 0, legs = 'sit', flip, shut = 0, head = [0, 0], tilt = 0, hat, face, hold, tail = 1, seed = 0, arms}) => {
+  const br = 1 + sn(t, 2.3, seed) * 0.012, ph = (t + seed) % 3.4, blink = mood !== 'shock' && ph < 0.16 ? Math.sin((ph / 0.16) * Math.PI) : 0;
   const c = mood === 'bliss' || mood === 'joy' ? 1 : Math.max(shut, blink), happy = mood === 'bliss' || mood === 'joy', w = sn(t, 2.1, seed) * 14;
   const arm = (h: P, d: number) => { const p: P = [d * 40, -104], e: P = [mix(p[0], h[0], 0.45) + d * 30, mix(p[1], h[1], 0.5) + 12], q = `M${p[0]} ${p[1]}Q${e[0]} ${e[1]} ${h[0]} ${h[1]}`;
     return <g key={d} fill="none" strokeLinecap="round"><path d={q} stroke={LINE} strokeWidth={30} /><path d={q} stroke="#94603a" strokeWidth={21} /><circle cx={h[0]} cy={h[1]} r={16} fill="url(#gTan)" stroke={LINE} strokeWidth={4.5} /></g>; };
@@ -106,7 +132,7 @@ export const Tinku: React.FC<TinkuP> = ({t, x, y, s = 1, sy = 1, a = 0, mood = '
         <ellipse cx={0} cy={-64} rx={56} ry={62 * br} fill="url(#gFur)" /><ellipse cx={0} cy={-58} rx={37} ry={45 * br} fill="url(#gTan)" stroke="none" />
         {legs === 'sit' && [-1, 1].map((d) => <g key={d}><ellipse cx={d * 46} cy={-22} rx={35} ry={23} fill="url(#gFur)" transform={`rotate(${d * 14} ${d * 46} -22)`} /><path d={`M${d * 42} 0H${d * 84}Q${d * 96} -2 ${d * 90} -14Q${d * 70} -26 ${d * 44} -16Q${d * 34} -6 ${d * 42} 0Z`} fill="url(#gTan)" /><path d={`M${d * 74} -14V-5M${d * 83} -12V-4`} strokeWidth={3} strokeLinecap="round" /></g>)}
       </g>
-      {arm(l, -1)}
+      {arms !== 'front' && arm(l, -1)}{arms === 'back' && arm(r, 1)}
       <g transform={`translate(${head[0]} ${-160 + head[1]}) rotate(${tilt + sn(t, 3.7, seed) * 1.6})`} stroke={LINE} strokeWidth={5}>
         {[-1, 1].map((d) => <g key={d}><circle cx={d * 62} cy={0} r={22} fill="url(#gFur)" /><circle cx={d * 62} cy={1} r={12} fill="#e9a988" stroke="none" /></g>)}
         <path d="M-58 4C-62 -46 -30 -64 -8 -62Q-14 -76 -4 -84Q0 -74 6 -80Q14 -74 10 -62C34 -62 62 -44 58 4C56 42 30 54 0 54S-56 42 -58 4Z" fill="url(#gFur)" />
@@ -124,7 +150,7 @@ export const Tinku: React.FC<TinkuP> = ({t, x, y, s = 1, sy = 1, a = 0, mood = '
         </g>
         {hat}
       </g>
-      {arm(r, 1)}
+      {arms === 'front' && arm(l, -1)}{arms !== 'back' && arm(r, 1)}
       {hold}
     </g>
   );
@@ -189,7 +215,7 @@ export const Roof: React.FC<{t: number; kind: Mat; lift?: number; sag?: number; 
           {kind !== 'cloth' ? <><path d={`M${Q.fl} ${Q.f}H${Q.fr}V${Q.f + 15}H${Q.fl}Z`} fill={kind === 'steel' ? '#8aa2b4' : kind === 'frost' ? '#d3e9f2' : kind === 'sugar' ? '#ffd3e2' : '#8fd6ee'} stroke={LINE} strokeWidth={3} opacity={kind === 'glass' ? 0.9 : 1} /><path d={`M${Q.fl + 14} ${Q.f + 4}H${Q.fr - 14}`} stroke="#fff" strokeWidth={4} opacity={0.9} /></>
             : <path d={`M${Q.fl} ${Q.f}${[...Array(26)].map((_, i) => `q32 ${22 + sn(t, 1.6, i * 0.16) * 6} 64 0`).join('')}`} fill="#f0705a" stroke={LINE} strokeWidth={4} />}
           <path d={top(0)} fill="none" stroke={kind === 'glass' || kind === 'sugar' ? '#3f8fb0' : LINE} strokeWidth={kind === 'glass' || kind === 'sugar' ? 4 : 6} strokeLinejoin="round" />
-          {face && <g transform={`translate(${fx} 138) scale(1 .9)`}><Face t={t} r={165} mood={face} lx={flx} ly={0.4} skin={kind === 'steel' ? '#c9d8e2' : '#fff0e6'} ink={NAVY} gap={0.36} seed={0.3} /></g>}
+          {face && <g transform={`translate(${fx} 156) scale(1 .9)`}><Face t={t} r={145} mood={face} lx={flx} ly={0.4} skin={kind === 'steel' ? '#c9d8e2' : '#fff0e6'} ink={NAVY} gap={0.36} seed={0.3} /></g>}
         </g>
       </g>
     </g>
@@ -364,7 +390,7 @@ export const Wanted: React.FC<{t: number; a: number; x: number; y: number; s?: n
   );
 };
 export const Cake: React.FC<{x: number; y: number; s?: number; dent?: number}> = ({x, y, s = 1, dent = 0}) => <g transform={`translate(${x} ${y}) scale(${s})`} stroke={LINE} strokeWidth={5} strokeLinejoin="round"><ellipse cy={4} rx={150} ry={18} fill="#fffaf0" /><path d="M-120 0V-90H120V0Q0 20 -120 0Z" fill="#ffd9a0" /><path d="M-120 -50Q0 -30 120 -50" stroke={CORAL} strokeWidth={10} fill="none" /><path d={`M-120 -90Q${-60} ${-90 + dent * 46} 0 ${-90 + dent * 52}T120 -90V-70q-15 22 -30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0Z`} fill="#ffb3c9" />{!dent && <><path d="M-120 -90Q0 -118 120 -90Q0 -70 -120 -90Z" fill="#ffd0de" /><circle cy={-110} r={16} fill={CORAL} /></>}</g>;
-export const Kettle: React.FC<{t: number; x: number; y: number; s?: number; tilt?: number; mood?: Mood}> = ({t, x, y, s = 1, tilt = 0, mood = 'happy2'}) => <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${s})`} stroke={LINE} strokeWidth={6} strokeLinejoin="round">{[0, 1, 2].map((i) => { const p = (t * 0.6 + i / 3) % 1; return <circle key={i} cx={214 + p * 50 + sn(t, 1.2, i * 0.3) * 8} cy={-196 - p * 120} r={12 + p * 24} fill="#fff" stroke="none" opacity={0.75 * (1 - p)} />; })}<path d="M-96 -200C-110 -320 110 -320 96 -200" fill="none" stroke={LINE} strokeWidth={26} /><path d="M-96 -200C-110 -320 110 -320 96 -200" fill="none" stroke="#c98a4d" strokeWidth={15} /><path d="M110 -90Q160 -100 186 -186L216 -176Q196 -50 120 -36Z" fill="url(#gSteel)" /><path d="M-130 0C-160 -120 -120 -204 0 -208C120 -204 160 -120 130 0Q0 16 -130 0Z" fill="url(#gSteel)" /><path d="M-60 -206Q0 -240 60 -206Z" fill="#c2d2dd" /><circle cy={-232} r={14} fill={CORAL} /><g transform="translate(-8 -104)"><Face t={t} r={130} mood={mood} skin="#dbe6ee" ink={NAVY} /></g></g>;
+export const Kettle: React.FC<{t: number; x: number; y: number; s?: number; tilt?: number; mood?: Mood}> = ({t, x, y, s = 1, tilt = 0, mood = 'happy2'}) => <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${s})`} stroke={LINE} strokeWidth={6} strokeLinejoin="round"><ellipse cx={6} cy={4} rx={168} ry={15} fill={LINE} stroke="none" opacity={0.2} />{[0, 1, 2].map((i) => { const p = (t * 0.6 + i / 3) % 1; return <circle key={i} cx={214 + p * 50 + sn(t, 1.2, i * 0.3) * 8} cy={-196 - p * 120} r={12 + p * 24} fill="#fff" stroke="none" opacity={0.75 * (1 - p)} />; })}<path d="M-96 -200C-110 -320 110 -320 96 -200" fill="none" stroke={LINE} strokeWidth={26} /><path d="M-96 -200C-110 -320 110 -320 96 -200" fill="none" stroke="#c98a4d" strokeWidth={15} /><path d="M110 -90Q160 -100 186 -186L216 -176Q196 -50 120 -36Z" fill="url(#gSteel)" /><path d="M-130 0C-160 -120 -120 -204 0 -208C120 -204 160 -120 130 0Q0 16 -130 0Z" fill="url(#gSteel)" /><path d="M-60 -206Q0 -240 60 -206Z" fill="#c2d2dd" /><circle cy={-232} r={14} fill={CORAL} /><g transform="translate(-8 -104)"><Face t={t} r={130} mood={mood} skin="#dbe6ee" ink={NAVY} /></g></g>;
 /** a spice jar. x,y = middle of its foot; soggy = it is made of sugar after all */
 export const Jar: React.FC<{t: number; kind: 'tin' | 'frost' | 'glass'; x: number; y: number; s?: number; spice?: string; a?: number; soggy?: number}> = ({t, kind, x, y, s = 1, spice = '#f2a81d', a = 0, soggy = 0}) => {
   const d = 'M-100 -14V-226Q-100 -250 -76 -254H76Q100 -250 100 -226V-14Q100 0 84 0H-84Q-100 0 -100 -14Z', heap = <g><path d="M-100 0V-130Q-50 -166 0 -150T100 -136V0Z" fill={spice} />{[...Array(26)].map((_, i) => <circle key={i} cx={-90 + rnd(i) * 180} cy={-8 - rnd(i * 3) * 116} r={5} fill="#7a3a12" opacity={0.35} />)}</g>;
@@ -383,4 +409,4 @@ export const Splash: React.FC<{t: number; a: number; x: number; y: number; n?: n
 /** lines that burst out of a knock */
 export const Bang: React.FC<{t: number; a: number; x: number; y: number; r?: number; c?: string; n?: number; d?: number}> = ({t, a, x, y, r = 120, c = '#ffd23a', n = 10, d = 0.45}) => { const p = (t - a) / d; if (p < 0 || p > 1) return null; const q = eo(p); return <g strokeLinecap="round">{[...Array(n)].map((_, i) => { const g = (i / n) * 6.283 + 0.2, X = Math.cos(g), Y = Math.sin(g); return <g key={i}><path d={`M${x + X * r * (0.45 + q * 0.4)} ${y + Y * r * (0.45 + q * 0.4)}L${x + X * r * (0.6 + q * 0.7)} ${y + Y * r * (0.6 + q * 0.7)}`} stroke={LINE} strokeWidth={17 * (1 - p)} /><path d={`M${x + X * r * (0.45 + q * 0.4)} ${y + Y * r * (0.45 + q * 0.4)}L${x + X * r * (0.6 + q * 0.7)} ${y + Y * r * (0.6 + q * 0.7)}`} stroke={c} strokeWidth={10 * (1 - p)} /></g>; })}</g>; };
 export const Twinkle: React.FC<{x: number; y: number; r: number; c?: string; a?: number}> = ({x, y, r, c = '#fff', a = 0}) => r <= 0 ? null : <path transform={`translate(${x} ${y}) rotate(${a}) scale(${r})`} d="M0-1Q.12-.12 1 0Q.12.12 0 1Q-.12.12-1 0Q-.12-.12 0-1Z" fill={c} stroke="#3f8fb0" strokeWidth={0.04} />;
-export {Face, eio, eo, ei};
+export {eio, eo, ei};

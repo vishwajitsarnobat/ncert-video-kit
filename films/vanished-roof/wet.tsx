@@ -29,5 +29,6 @@ export const Plate: React.FC<{t: number; a: number; x: number; y: number; s?: nu
 /** a soft cloud that something vanishes in */
 export const Puff: React.FC<{t: number; a: number; x: number; y: number; w: number; h?: number; s?: number}> = ({t, a, x, y, w, h = 40, s = 1}) => {
   const p = (t - a) / 0.85; if (p < 0 || p > 1) return null;
-  return <g opacity={(1 - p) ** 1.3}>{[0, 1].map((k) => <g key={k}>{[...Array(18)].map((_, i) => { const g = i * 2.4, e = 1 - (1 - p) ** 3, X = x + Math.cos(g) * w * (0.35 + 0.65 * ((i * 7) % 18) / 18) + Math.cos(g) * 90 * e, Y = y + Math.sin(g) * h + Math.sin(g) * 90 * e, r = (46 + ((i * 5) % 9) * 8) * s * (0.5 + e * 0.7); return <circle key={i} cx={X} cy={Y} r={k ? r : r + 6} fill={k ? '#ffffff' : '#b9d9ea'} />; })}</g>)}</g>;
+  const e = 1 - (1 - p) ** 3, puffs = [...Array(18)].map((_, i) => { const g = i * 2.4; return {x: x + Math.cos(g) * w * (0.35 + (0.65 * ((i * 7) % 18)) / 18) + Math.cos(g) * 90 * e, y: y + Math.sin(g) * h + Math.sin(g) * 90 * e - p * 40, r: (52 + ((i * 5) % 9) * 8) * s * Math.min(1, 0.55 + p * 4) * Math.max(0, 1 - Math.max(0, p - 0.15 - (i % 5) * 0.05) / 0.62) ** 0.7}; }).filter((q) => q.r > 1);
+  return <g>{puffs.map((q, i) => <circle key={i} cx={q.x} cy={q.y} r={q.r + 5} fill="#8fb9d3" />)}{puffs.map((q, i) => <circle key={i} cx={q.x} cy={q.y} r={q.r} fill="#dcecf6" />)}{puffs.map((q, i) => <circle key={i} cx={q.x - q.r * 0.1} cy={q.y - q.r * 0.12} r={q.r * 0.84} fill="#ffffff" />)}</g>;
 };
