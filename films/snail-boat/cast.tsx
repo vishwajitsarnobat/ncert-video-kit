@@ -90,6 +90,7 @@ export const Paint: React.FC = () => (
     <G2 id="cDrop" c={['#d6f3ff', '#58b8f2', '#2478cf']} />
     <V2 id="cTint" c={['#4cc6da', '#2a9fc4']} />
     <linearGradient id="cSpl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f4fdff" stopOpacity={0.95} /><stop offset="0.6" stopColor="#9fe2f3" stopOpacity={0.75} /><stop offset="1" stopColor="#6fcfe6" stopOpacity={0.35} /></linearGradient>
+    <linearGradient id="cPour" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#7fd6e6" stopOpacity={0} /><stop offset="0.5" stopColor="#7fd6e6" stopOpacity={0.8} /><stop offset="0.75" stopColor="#4fb8dd" /><stop offset="1" stopColor="#4fb8dd" /></linearGradient>
     <V2 id="cCloth" c={['#fffdf4', '#fff3d2', '#f2dfae']} />
     <V2 id="cArrow" c={['#ffe27a', '#ff9a2e']} />
     <V2 id="cWood" c={['#e2aa66', '#a9683a']} />
@@ -150,7 +151,7 @@ export const Deep: React.FC<{t: number; v: View; air?: 'edge' | 'finish'; flip?:
   );
 };
 const Beams: React.FC<{t: number}> = ({t}) => (
-  <g style={{mixBlendMode: 'screen'}}>
+  <g>
     {[0, 1, 2, 3, 4].map((i) => {
       const x = 380 + i * 280 + sn(t, 7 + i, i * 0.3) * 40;
       return <path key={i} d={`M${x} 950h${70 + i * 9}L${x + (i - 2) * 130 + 170} 1900h-210Z`} fill="#fff" opacity={0.06 + 0.05 * sn(t, 4 + i * 0.7, i * 0.21)} />;
@@ -211,21 +212,25 @@ export const Drip: React.FC<{x: number; y: number; r: number; a?: number; o?: nu
 export const Splash: React.FC<{t: number; a: number; x: number; y: number; s?: number; n?: number; seed?: number; d?: number}> = ({t, a, x, y, s = 1, n = 18, seed = 0, d = 1.1}) => {
   const q = t - a;
   if (q < 0 || q > d) return null;
-  const k = q / d, up = Math.sin(Math.min(1, k * 1.5) * Math.PI) * 230 * s, w = (110 + 170 * eo(k)) * s, N = 7;
-  // a crown: tongues of water that lean outwards
-  let crown = `M${x - w} ${y + 10}`;
-  for (let i = 0; i < N; i++) {
-    const u = (i / (N - 1)) * 2 - 1, tx = x + u * w * 1.55, ty = y - up * (1.05 - 0.35 * u * u) * (0.72 + 0.45 * rnd(i * 3 + seed)), v = ((i + 1) / N) * 2 - 1, b = 26 * s;
-    crown += `Q${x + u * w * 1.12 - b * 0.7} ${mix(y, ty, 0.55)} ${tx - b * 0.55} ${ty}Q${tx} ${ty - b * 1.1} ${tx + b * 0.55} ${ty}`;
-    crown += i < N - 1 ? `Q${x + v * w * 1.05 + b * 0.2} ${mix(y, ty, 0.5)} ${x + v * w} ${y - up * 0.2}` : `Q${x + w * 1.18} ${mix(y, ty, 0.4)} ${x + w} ${y + 10}`;
-  }
+  const k = q / d, up = Math.sin(Math.min(1, 0.1 + k * 1.5) * Math.PI) * 215 * s, w = (95 + 75 * eo(k)) * s;
+  /** a crown of fat, round-headed fingers of water */
+  const crown = (N: number, h: number, wide: number, sd: number) => {
+    let p = `M${x - w * wide} ${y + 14}`;
+    const step = (2 * w * wide) / N, r = step * 0.27;
+    for (let i = 0; i < N; i++) {
+      const c = x - w * wide + step * (i + 0.5), u = (c - x) / (w * wide), tx = c + u * w * 0.42 * eo(k), ty = y - up * h * (1 - 0.5 * u * u) * (0.7 + 0.4 * rnd(i * 3 + sd)), vx = x - w * wide + step * (i + 1), vy = y - up * h * 0.26 * (1 - u * u * 0.6);
+      p += `C${c - step * 0.3} ${mix(y, ty, 0.4)} ${tx - r * 0.75} ${mix(y, ty, 0.6)} ${tx - r} ${ty}A${r} ${r} 0 1 1 ${tx + r} ${ty}C${tx + r * 0.75} ${mix(y, ty, 0.6)} ${c + step * 0.3} ${mix(y, ty, 0.4)} ${i < N - 1 ? vx : x + w * wide} ${i < N - 1 ? vy : y + 14}`;
+    }
+    return p + `Q${x} ${y + 34 * s} ${x - w * wide} ${y + 14}Z`;
+  };
   return (
     <g>
-      {up > 1 && (
-        <path d={`${crown}Q${x} ${y + 40 * s} ${x - w} ${y + 10}Z`} fill="url(#cSpl)" stroke="#ffffff" strokeWidth={5 * Math.sqrt(s)} strokeLinejoin="round" />
-      )}
+      {up > 6 && <g strokeLinejoin="round" stroke="#ffffff" opacity={1 - cl((k - 0.5) * 6)}>
+        <path d={crown(6, 1, 1.25, seed)} fill="url(#cSpl)" strokeWidth={4.5 * Math.sqrt(s)} />
+        <path d={crown(5, 0.62, 1, seed + 40)} fill="url(#cSpl)" strokeWidth={4 * Math.sqrt(s)} />
+      </g>}
       {[...Array(n)].map((_, i) => {
-        const g = (rnd(i + seed) - 0.5) * 2.1, sp = (420 + 620 * rnd(i * 3 + seed)) * Math.sqrt(s), X = x + Math.sin(g) * sp * q * 1.1, Y = y - Math.cos(g) * sp * q + 950 * q * q;
+        const g = (rnd(i + seed) - 0.5) * 1.7, sp = (420 + 620 * rnd(i * 3 + seed)) * Math.sqrt(s), X = x + Math.sin(g) * sp * q * 1.1, Y = y - Math.cos(g) * sp * q + 950 * q * q;
         return Y > y + 20 ? null : <Drip key={i} x={X} y={Y} r={(8 + 15 * rnd(i * 7 + seed)) * Math.sqrt(s)} a={g * 50} />;
       })}
     </g>

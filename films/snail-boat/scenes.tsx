@@ -25,7 +25,7 @@ const Uncle: React.FC<{t: number; x?: number; y?: number; gh?: number; mood?: an
 /* 0: the bottom of a pond */
 const S0: S = ({t}) => {
   const up = wd(0, 'snail') - 0.12, full = wd(0, 'Full'), stop = wd(0, 'What'), boat = wd(0, 'boat'), wrong = wd(0, 'wrong');
-  const rise = pr(t, up, up + 0.75, back), v = knock(fly(t, [[0, 700, 1850, 1.85], [1.1, 720, 1800, 1.6], [3.6, 720, 1770, 1.42], [full, 730, 1770, 1.44], [stop, 730, 1770, 1.46], [wrong + 0.35, 1110, 1780, 1.24], [9, 1130, 1780, 1.34]]), t, full, 14, 0.6);
+  const rise = pr(t, up, up + 0.75, back), v = knock(fly(t, [[0, 700, 1850, 1.85], [1.1, 720, 1800, 1.6], [3.6, 720, 1770, 1.42], [full, 730, 1770, 1.44], [stop, 730, 1770, 1.46], [wrong + 0.35, 1165, 1780, 1.2], [9, 1180, 1780, 1.26]]), t, full, 14, 0.6);
   const shout = t > full && t < stop - 0.1, X = 700, wind = pr(t, full - 0.35, full - 0.05), look = pr(t, stop + 0.2, stop + 0.6);
   return (
     <g>
@@ -38,9 +38,9 @@ const S0: S = ({t}) => {
         </g>
       }>
         {/* the boat that went wrong */}
-        <g transform={`translate(0 ${boing(t, boat, 0.3) * -5})`}><Cup t={t} x={1610} y={FLOOR + 34} r={-21 + boing(t, boat, 0.3) * 3} s={0.95} name /></g>
-        <Mud x={1630} y={FLOOR + 36} w={250} h={62} />
-        {t > boat && <g><Bubbles t={t} x={1580} y={1790} n={5} w={70} h={420} r={24} a={boat} b={boat + 0.7} v={420} /></g>}
+        <g transform={`translate(0 ${boing(t, boat, 0.3) * -5})`}><Cup t={t} x={1690} y={FLOOR + 34} r={-21 + boing(t, boat, 0.3) * 3} s={0.95} name /></g>
+        <Mud x={1710} y={FLOOR + 36} w={250} h={62} />
+        {t > boat && <g><Bubbles t={t} x={1660} y={1790} n={5} w={70} h={420} r={24} a={boat} b={boat + 0.7} v={420} /></g>}
         <Tadpole t={t} x={kf(t, [[2.0, 1900], [3.7, 1130], [6.3, 1120], [7.6, 400]], eio)} y={1660 + sn(t, 1.9) * 16} s={0.8} flip lx={t > 3.7 && t < 6.3 ? 1 : 0.2} />
         <clipPath id="ground"><path d={`M0 0H2000V${FLOOR + 40}H0Z`} /></clipPath>
         <g clipPath="url(#ground)"><Zoom t={t} x={X} y={mix(FLOOR + 225, FLOOR + 6, rise)} s={1.05} sq={-0.16 * (1 - rise) + 0.13 * wind * (t < full ? 1 : 0) + (t > full ? -0.1 * boing(t, full, 0.4, 3) : 0)}
@@ -69,8 +69,14 @@ const S1: S = ({t}) => {
           <g>
             <Splash t={t} a={a0 + 0.42} x={850} y={WL} s={1} seed={3} />
             {/* a big leaf tips over */}
-            <g transform={`translate(1420 520) rotate(${mix(4, -16, pr(t, fall - 0.35, fall, eio)) + boing(t, fall + 0.3, 0.5, 3) * 5})`} strokeLinejoin="round"><path d="M260 -30Q20 -170 -520 60Q-250 150 -40 92Q120 60 260 -30Z" fill="url(#cLeaf)" stroke="#2d5b33" strokeWidth={8} /><path d="M250 -24Q0 -60 -490 62M80 -44L20 -100M-60 -34L-130 -78M-190 -8L-260 -30M40 -40L20 60M-100 -26L-130 80" stroke="#d5f09a" strokeWidth={6} fill="none" opacity={0.8} /></g>
-            {soak > 0 && <path d={`M${880} ${590}Q${950} 556 1020 590L${1050 + Math.sin(t * 40) * 6} 720Q${1130} 760 ${1190} 930H${740}Q${800} 760 ${852 + Math.sin(t * 34) * 6} 720Z`} fill="#8fdcf2" stroke="#fff" strokeWidth={9} opacity={0.82 * soak} strokeLinejoin="round" />}
+            <g transform={`translate(${1558 + 620 * (1 - pr(t, wd(1, 'does') + 0.15, wd(1, 'does') + 0.6))} ${374 - 300 * (1 - pr(t, wd(1, 'does') + 0.15, wd(1, 'does') + 0.6))}) rotate(${mix(4, -16, pr(t, fall - 0.35, fall, eio)) + boing(t, fall + 0.3, 0.5, 3) * 5})`} strokeLinejoin="round"><path d="M260 -30Q20 -170 -520 60Q-250 150 -40 92Q120 60 260 -30Z" fill="url(#cLeaf)" stroke="#2d5b33" strokeWidth={8} /><path d="M250 -24Q0 -60 -490 62M80 -44L20 -100M-60 -34L-130 -78M-190 -8L-260 -30M40 -40L20 60M-100 -26L-130 80" stroke="#d5f09a" strokeWidth={6} fill="none" opacity={0.8} /></g>
+            {t > fall && t < fall + 0.95 && (() => {
+              // the water runs off the tip, over the hat and down the shell
+              const top = mix(585, 945, pr(t, fall + 0.62, fall + 0.95, ei)), low = mix(585, 945, pr(t, fall, fall + 0.16, ei)), wob = (i: number) => Math.sin(t * 38 + i * 2) * 7, wd2 = (y: number) => (y < 640 ? mix(24, 74, (y - 585) / 55) : mix(74, 118, (y - 640) / 305)), cx = (y: number) => mix(1078, 1082, (y - 585) / 360), ys = [...Array(9)].map((_, i) => mix(top, low, i / 8));
+              if (low - top < 12) return null;
+              const side = (k: number) => ys.map((y, i) => `${cx(y) + k * wd2(y) + wob(i + k)} ${y}`);
+              return <g strokeLinejoin="round" strokeLinecap="round"><path d={`M${side(-1).join('L')}Q${cx(low)} ${low + 46} ${side(1).reverse().join('L')}Q${cx(top)} ${top - 26} ${side(-1)[0]}Z`} fill="#8fdcf2" stroke="#fff" strokeWidth={7} opacity={0.72} />{[-0.5, 0, 0.5].map((k) => <path key={k} d={`M${ys.map((y, i) => `${cx(y) + k * wd2(y) + wob(i + 3 + k * 5) * 0.6} ${y}`).join('L')}`} fill="none" stroke="#fff" strokeWidth={6} strokeDasharray="60 46" strokeDashoffset={-t * 900 + k * 70} opacity={0.75} />)}</g>;
+            })()}
             {t > fall && <Splash t={t} a={fall + 0.08} x={960} y={930} s={0.9} seed={7} d={0.9} />}
             {wetNow && [0, 1, 2, 3].map((i) => { const q = (t * 1.3 + i * 0.27) % 1; return <Drip key={i} x={[1010, 1112, 860, 800][i]} y={mix([690, 700, 760, 860][i], 940, q * q)} r={10} o={t > fall + 0.6 ? 1 - q * 0.5 : 0} />; })}
           </g>
@@ -85,7 +91,7 @@ const S1: S = ({t}) => {
     );
   }
   if (t < and - 0.12) {
-    const v = fly(t, [[but, 1080, 640, 1.22], [race, 960, 600, 1.05], [17, 960, 600, 1.07]]);
+    const v = fly(t, [[but, 960, 610, 1.1], [race, 960, 600, 1.05], [17, 960, 600, 1.07]]);
     return (
       <g>
         <Paint />
@@ -199,7 +205,7 @@ const S3: S = ({t}) => {
           <Scene2 id="glasshouse" />
           <ellipse cx={960} cy={820} rx={300 + 500 * cl(t - hit)} ry={(300 + 500 * cl(t - hit)) * 0.1} fill="none" stroke="#fff" strokeWidth={12} opacity={t > hit ? 0.8 * (1 - cl(t - hit)) : 0} />
           {t < hit + 0.05 && <Pumpkin t={t} x={mix(1130, 960, fallP)} y={mix(330, 800, fallP)} s={0.62} r={mix(-40, 12, fallP)} mood="oops" />}
-          <Splash t={t} a={hit - 0.02} x={960} y={850} s={2.5} n={34} d={1.5} />
+          <Splash t={t} a={hit - 0.02} x={960} y={850} s={2.2} n={30} d={1.5} />
           {t > hit + 0.5 && <Bubbles t={t} x={960} y={860} n={8} w={280} h={60} r={24} v={90} />}
           {[...Array(9)].map((_, i) => { const [k, h] = up(i), x = mix(700 + i * 62, 330 + i * 160, k); return <g key={i} transform={`translate(${x} ${mix(830, 860, k) - h * (360 + 200 * rnd(i * 3))}) rotate(${k * (i % 2 ? 360 : -360)})`}><Ant t={t} x={0} y={30} s={0.85} seed={i} jump={0} flag={i % 3 ? null : HUES[i % 4]} shock lx={0} /></g>; })}
           {(() => { const [k, h] = up(4); return <Zoom t={t} x={mix(960, 800, k)} y={mix(840, 850, k) - h * 560} r={k * 360} s={0.62} mood="shock" lx={0} hat={[0, -h * 60]} />; })()}
@@ -215,9 +221,10 @@ const S3: S = ({t}) => {
     return (
       <g>
         <Paint />
-        <Deep t={t} v={v} amp={t > pop ? 20 : 10} over={<g><Splash t={t} a={pop - 0.06} x={960} y={WL} s={1.9} n={26} seed={4} />{t < pop && <Bubbles t={t} x={960} y={Y + (t > rise ? 260 : -60)} n={18} w={420} h={600} r={30} v={620} />}</g>}
-          back={<Behind><Uncle t={t} x={1590} y={1380} mood="shock" /><Kid t={t} id="laugh" x={330} y={1200} gh={1050} mood="laugh" /></Behind>}>
+        <Deep t={t} v={v} amp={t > pop ? 20 : 10} over={<g>{t < pop && <Bubbles t={t} x={960} y={Y + (t > rise ? 260 : -60)} n={18} w={420} h={600} r={30} v={620} />}</g>}
+          back={<Behind><Uncle t={t} x={1600} y={1490} mood="shock" /><Kid t={t} id="laugh" x={330} y={1200} gh={1050} mood="laugh" /></Behind>}>
           <Pebble x={560} y={FLOOR + 4 - Math.max(0, boing(t, heavy, 0.7, 2.4)) * (t > heavy ? 90 : 0) * cl((t - heavy) * 8)} s={0.55} r={t > heavy ? boing(t, heavy, 0.5, 3) * 14 : 0} />
+          <Splash t={t} a={pop - 0.06} x={960} y={WL + 6} s={2.3} n={26} seed={4} />
           <Pumpkin t={t} x={960} y={Y} s={0.88} r={t > pop ? 6 * Math.sin((t - pop) * 4) * Math.exp(-(t - pop) * 1.5) : sn(t, 1.4) * 4} mood={t < heavy + 0.2 ? 'oops' : t < pop ? 'peek' : 'sleep'} lx={t < rise ? -1 : 0} />
           <Dust t={t} a={heavy} x={960} y={FLOOR} s={2} />
         </Deep>
@@ -241,7 +248,7 @@ const S3: S = ({t}) => {
 
 /* 4: heavy or light is not the whole story; a tight ball */
 const S4: S = ({t}) => {
-  const light = wd(4, 'light'), not = wd(4, 'not'), story = wd(4, 'story'), meh = wd(4, 'Meher') - 0.12, sq = wd(4, 'into') - 0.1, ball = wd(4, 'ball'), go = wd(4, 'Full') - 0.14;
+  const light = wd(4, 'light'), not = wd(4, 'not'), story = wd(4, 'story'), meh = wd(4, 'Meher') - 0.12, sq = wd(4, 'kitchen') + 0.1, ball = wd(4, 'ball'), go = wd(4, 'Full') - 0.14;
   if (t < meh) {
     const v = fly(t, [[37.3, 1050, 800, 1.3], [light - 0.2, 1080, 810, 1.32], [light + 0.18, 960, 1760, 1.45], [not - 0.05, 960, 1770, 1.5], [not + 0.38, 760, 800, 1.5], [meh, 740, 790, 1.72]]);
     const k = pr(t, story - 0.15, story + 0.25, back);
@@ -262,7 +269,7 @@ const S4: S = ({t}) => {
   if (t < go) {
     const id = t < sq ? 'bend' : t < ball - 0.22 ? 'squeeze' : 'drop', shake = id === 'squeeze' ? Math.sin(t * 60) * 3 : 0;
     const v = fly(t, [[meh, 880, 650, 1.36], [sq, 880, 660, 1.42], [ball - 0.25, 880, 650, 1.5], [ball, 960, 690, 1.5], [go, 970, 695, 1.56]]);
-    const [bx, by] = at('bend', 850, 1140, 1050, ...HAND.bend), [hx, hy] = at('squeeze', 850, 1180, 1050, ...HAND.squeeze), [dx, dy] = at('drop', 760, 1180, 1050, ...HAND.drop), c = pr(t, wd(4, 'kitchen'), sq);
+    const [bx, by] = at('bend', 850, 1140, 1050, ...HAND.bend), [hx, hy] = at('squeeze', 850, 1180, 1050, ...HAND.squeeze), [dx, dy] = at('drop', 760, 1180, 1050, ...HAND.drop), c = pr(t, wd(4, 'sheet'), sq);
     return (
       <g>
         <Paint />
@@ -275,7 +282,8 @@ const S4: S = ({t}) => {
         } over={
           <g>
             {id === 'bend' && <g transform={`translate(${bx} ${by - 14}) rotate(${Math.sin(t * 34) * c * 2}) scale(${mix(1.24, 0.95, c)} ${mix(0.82, 0.74, c)})`} strokeLinejoin="round"><path d={`M-88 -70L-30 ${-76 + c * 16}L34 -70L88 ${-74 + c * 10}L${92 - c * 10} 66L30 ${72 - c * 14}L-28 66L-90 72Z`} fill="url(#cFoilB)" stroke="#3b2618" strokeWidth={5} /><path d="M-60 -40L-10 20L40 -30L74 30M-70 40L-20 10L30 50" fill="none" stroke="#fff" strokeWidth={6} opacity={0.8} /><path d="M-30 -76L-10 20M34 -70L30 50" stroke="#7288a0" strokeWidth={3} opacity={0.6} /></g>}
-            {id === 'squeeze' && [...Array(7)].map((_, i) => { const q = (t * 2.4 + i * 0.3) % 1, g = i * 0.9; return <path key={i} transform={`translate(${hx + Math.cos(g) * (30 + q * 90)} ${hy + Math.sin(g) * (20 + q * 70)}) rotate(${i * 50 + q * 200}) scale(${1 - q})`} d="M-9 -7L11 -3L-2 12Z" fill="#f4f8fb" stroke="#3b2618" strokeWidth={2.500} />; })}
+            {id === 'squeeze' && <FoilBall x={hx + 4 + shake} y={hy + 8} s={mix(0.33, 0.25, pr(t, sq, ball - 0.22))} r={Math.sin(t * 24) * 14} />}
+            {id === 'squeeze' && [...Array(7)].map((_, i) => { const q = (t * 2.4 + i * 0.3) % 1, g = i * 0.9; return <path key={i} transform={`translate(${hx + Math.cos(g) * (40 + q * 70)} ${hy + 14 + Math.sin(g) * (10 + q * 45)}) rotate(${i * 50 + q * 200}) scale(${1 - q})`} d="M-9 -7L11 -3L-2 12Z" fill="#f4f8fb" stroke="#3b2618" strokeWidth={2.500} />; })}
             {id === 'drop' && <g><Glow x={dx} y={dy + 14} r={120} c="#ffffff" o={0.7} /><FoilBall x={dx} y={dy + 14} s={0.27 * popIn(t, ball - 0.22, 0.25)} r={t * 30} /><Sparks t={t} n={6} x={dx - 90} y={dy - 80} w={180} h={170} c="#ffffff" r={24} /></g>}
           </g>
         }>
@@ -303,9 +311,10 @@ const S5: S = ({t}) => {
           <Scene2 id="glasshouse" blur={1} />
           <Kid t={t} id="bend" x={960} y={1240} gh={1560} mood={t > cup ? 'happy' : 'happy2'} was="happy2" since={cup} ly={t > cup + 0.3 ? 0 : 0.8} lean={up > 0.02 && t < cup ? Math.sin(t * 12) * 0.5 : 0} />
           <Table y={770} />
-          {flat ? <g transform={`translate(960 980) scale(${mix(0.3, 0.7, open) * (1 - crush * 0.6)} ${mix(0.3, 0.7, open)})`}><Cup t={t} x={0} y={0} up={0} seed={3} /></g>
-            : <FoilBall x={open > 0 ? mix(960, 1500, away) : mix(1900, 960, rollIn)} y={930} s={BALL * 0.8} r={open > 0 ? away * 400 : -rollIn * 560} />}
+          {flat && <g transform={`translate(960 980) scale(${mix(0.3, 0.7, open) * (1 - crush * 0.6)} ${mix(0.3, 0.7, open)})`}><Cup t={t} x={0} y={0} up={0} seed={3} /></g>}
+          {!flat && open <= 0 && <FoilBall x={mix(1900, 960, rollIn)} y={930} s={BALL * 0.8} r={-rollIn * 560} />}
           {t > an && <g><ellipse cx={960} cy={y2 + 4} rx={mix(156, 116, up)} ry={18} fill="#6b5a45" opacity={0.2} /><Cup t={t} x={960} y={y2} up={up} s={0.7 * popIn(t, an, 0.3)} seed={9} r={t > bend && t < cup ? Math.sin(t * 40) * 0.8 : 0} /></g>}
+          {!flat && open > 0 && <FoilBall x={mix(960, 1500, away)} y={930} s={BALL * 0.8} r={away * 400} />}
           {/* laid on the first sheet: exactly the same size */}
           {t > s2 - 0.05 && t < s2 + 0.42 && <g opacity={1 - pr(t, s2 + 0.2, s2 + 0.42)}><path d="M-175 -56H175L188 52H-188Z" transform={`translate(960 968) scale(${1 + pr(t, s2, s2 + 0.4) * 0.16})`} fill="none" stroke="#fff8c8" strokeWidth={14} strokeLinejoin="round" /></g>}
           {t > s2 - 0.05 && t < s2 + 0.6 && <Sparks t={t} n={8} x={720} y={860} w={480} h={140} c="#fffbe0" r={30} />}
@@ -322,7 +331,8 @@ const S5: S = ({t}) => {
     return (
       <g>
         <Paint />
-        <Deep t={t} v={v} amp={t > land ? 13 : 6} over={<Splash t={t} a={land - 0.02} x={960} y={WL} s={1.15} seed={9} />} back={<Behind><Uncle t={t} mood="happy" /><Kid t={t} id="delight" flip x={390} y={1150} gh={1050} mood="happy" lx={0.6} ly={0.7} /><Frog t={t} x={1780} y={RIM(1780) + 8} s={0.44} lx={-1} /></Behind>}>
+        <Deep t={t} v={v} amp={t > land ? 13 : 6} back={<Behind><Uncle t={t} mood="happy" /><Kid t={t} id="delight" flip x={390} y={1150} gh={1050} mood="happy" lx={0.6} ly={0.7} /><Frog t={t} x={1780} y={RIM(1780) + 8} s={0.44} lx={-1} /></Behind>}>
+          <Splash t={t} a={land - 0.02} x={960} y={WL + 4} s={1.7} seed={9} />
           <Cup t={t} x={960} y={WL + d} name r={sn(t, 1.5) * 2.5}><Zoom t={t} x={-6} y={-92} s={0.86} mood={t < land + 0.35 ? 'shock' : 'joy'} lx={0} hat={[0, t < land ? -30 : -Math.abs(boing(t, land, 0.5, 4)) * 30]} /></Cup>
         </Deep>
       </g>
@@ -355,7 +365,7 @@ const S6: S = ({t}) => {
       <g>
         <Paint />
         <Deep t={t} v={v} over={<Bubbles t={t} x={900} y={1240} n={5} w={60} h={270} r={18} />}>
-          <Zoom t={t} x={960} y={WL + 6} r={180} flip s={1.05} mood={t > a + 0.3 ? 'calm' : 'shock'} lx={0} ly={-0.1} hat={t > a + 0.25 ? null : [0, 0]} arm={t > a ? -20 + boing(t, a, 0.4, 3) * 16 : null} knot={pr(t, a + 0.1, a + 0.4, back) * 0.5} />
+          <Zoom t={t} x={960} y={WL + 6} r={180} flip s={1.05} mood={t > a + 0.3 ? 'calm' : 'shock'} lx={0} ly={-0.1} hat={t > a + 0.25 ? null : [0, 0]} arm={t > a ? -20 + boing(t, a, 0.4, 3) * 16 : null} />
           {t > a + 0.25 && <Hat x={850 + Math.sin((t - a) * 6) * 30} y={1300 + (t - a - 0.25) * 330} r={Math.sin((t - a) * 6) * 24} />}
         </Deep>
       </g>
@@ -364,8 +374,8 @@ const S6: S = ({t}) => {
   const push = wd(6, 'pushes'), wide = wd(6, 'wide'), hol = wd(6, 'hollow'), p2 = wd(6, 'pushes', 2), more = wd(6, 'more'), wat = wd(6, 'water', 2), p3 = wd(6, 'pushes', 3), hard = wd(6, 'harder'), hold = wd(6, 'holds'), up = wd(6, 'up');
   const BX = 520, CX = 1290, d0 = 62;
   const by = t < push ? mix(560, WL - 40, pr(t, c0, push - 0.1, ei)) : kf(t, [[push - 0.1, WL - 40], [push + 0.35, WL + 130], [wide, WL + 200], [wat, WL + 236], [hold, WL + 300], [up + 0.7, WL + 860]], t > hold ? ei : eio);
-  const cy = t < p2 - 0.05 ? mix(790, WL, pr(t, wide + 0.2, p2 - 0.05, eio)) : WL + d0 + boing(t, p2 + 0.05, 0.6, 3) * 14 - 8 * Math.max(0, Math.sin(cl((t - hold) / 0.5) * Math.PI)) + (t > up ? 10 + boing(t, up, 0.4, 4) * 12 : 0);
-  const v = knock(fly(t, [[c0, 640, 900, 1.4], [push, 620, 980, 1.42], [wide - 0.1, 660, 990, 1.4], [hol, 1230, 960, 1.4], [more, 1200, 1000, 1.36], [wat, 930, 1120, 1.06], [up, 940, 1110, 1.08], [68.8, 1040, 1080, 1.2]]), t, p2, 12);
+  const cy = t < p2 - 0.05 ? mix(mix(380, 790, pr(t, wide - 0.2, wide + 0.25)), WL, pr(t, wide + 0.2, p2 - 0.05, eio)) : WL + d0 + boing(t, p2 + 0.05, 0.6, 3) * 14 - 8 * Math.max(0, Math.sin(cl((t - hold) / 0.5) * Math.PI)) + (t > up ? 10 + boing(t, up, 0.4, 4) * 12 : 0);
+  const v = knock(fly(t, [[c0, 640, 900, 1.4], [push, 620, 980, 1.42], [wide - 0.1, 660, 990, 1.4], [hol, 1000, 970, 1.15], [more, 990, 1000, 1.14], [wat, 930, 1120, 1.06], [up, 940, 1110, 1.08], [68.8, 1040, 1080, 1.2]]), t, p2, 12);
   const work = pr(t, wat - 0.1, p3 + 0.1), tired = work;
   // one drop pushed aside by the ball, three by the cup
   const drop1: P = [mix(BX + mix(0, -225, pr(t, push, push + 0.5, eo)), BX, tired), mix(WL + mix(90, 120, pr(t, push, push + 0.5)), by + 312, tired)];
@@ -375,7 +385,7 @@ const S6: S = ({t}) => {
       <Paint />
       <Deep t={t} v={v} amp={5} tint={0.12} over={
         <g>
-          <Splash t={t} a={push - 0.1} x={BX} y={WL} s={0.5} n={9} seed={2} /><Splash t={t} a={p2 - 0.08} x={CX} y={WL} s={0.9} n={18} seed={6} />
+          <Splash t={t} a={push - 0.1} x={BX} y={WL} s={0.5} n={9} seed={2} /><Splash t={t} a={p2 - 0.08} x={CX} y={WL + 4} s={1.45} n={18} seed={6} />
           {t > push && <Blob t={t} x={drop1[0]} y={drop1[1]} s={0.86 * popIn(t, push, 0.2)} mood={t < push + 1 ? 'hey' : work > 0.5 ? 'tired' : 'happy'} r={work < 0.5 ? -10 : 0} seed={0.2} reach={work * 14} />}
           <Up t={t} a={p3 - 0.05} x={BX} y={by + 212} h={88} w={50} />
           <FoilBall x={BX} y={by} s={BALL} r={t < push ? t * 60 : by * 0.12} seed={4} />
@@ -447,7 +457,6 @@ const S8: S = ({t}) => {
         <g>
           {rows === 1 && <g>{t < snail + 0.8 && <Speed t={t} x={x - 230} y={840} w={620} droop={droop} />}</g>}
           {rows === 1 && [0, 1, 2].map((i) => <path key={i} d={`M${x + 238 + i * 26} ${WL - 6 - i * 4}q20 -16 40 0`} stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8 - i * 0.2} />)}
-          <Splash t={t} a={inn - 0.02} x={x} y={WL} s={1.7} n={24} seed={11} />
         </g>
       }>
         {rows === 0 && <Cloth t={t} x0={208} x1={1724} y={576} h={118} q="START" s={92} />}
@@ -458,6 +467,7 @@ const S8: S = ({t}) => {
           {rows === 0 && <Pad x={1130} y={950} w={150} />}{rows === 0 && [1080, 1140, 1200].map((q, i) => <Ant key={q} t={t} x={q} y={946} s={1} seed={i + 40} jump={1} flag={HUES[i]} flip={i === 1} />)}
         </g>}
         {rows === 1 && <g transform={`translate(${lf} ${WL + sn(t, 1.4) * 4}) rotate(${sn(t, 1.2) * 4})`}><path d="M-130 0Q-60 -46 40 -30Q110 -20 150 -52Q130 22 40 26Q-70 34 -130 0Z" fill="url(#cLeaf)" stroke="#2d5b33" strokeWidth={6} strokeLinejoin="round" /><path d="M-120 0Q20 -8 146 -50" stroke="#d5f09a" strokeWidth={5} fill="none" /><g transform="rotate(-78) translate(16 -20)"><Ant t={t} x={0} y={0} s={0.9} seed={7} bored /></g></g>}
+        <Splash t={t} a={inn - 0.02} x={x} y={WL + 4} s={2} n={24} seed={11} />
         <Cup t={t} x={rows === 0 ? 700 : x} y={WL + depth * (rows === 0 ? 0.72 : 1)} s={rows === 0 ? 0.72 : 1} name r={landed ? sn(t, 1.3) * 3 + boing(t, inn, 0.5, 3) * 8 : sn(t, 1.6) * 2}>
           {landed && <Frog t={t} x={112} y={-88} s={0.7} crouch={Math.max(0, boing(t, inn, 0.3, 5)) * 0.8} lx={t > inv ? -0.7 * (1 - cam) : 0.1} ly={0} grin={t > nob ? 1 : 2} sheepish={cam} />}
           <Zoom t={t} x={landed ? -88 : -6} y={-92 - hop} s={landed ? 0.78 : 0.86} r={hop * 0.08} mood={landed ? (t < inn + 0.7 ? 'shock' : 'glare') : rows === 1 && t > snail + 0.5 ? 'smug' : 'shout'} talk={rows < 2 ? talk((t % 1.2) + 5, 5) * 0.7 : 0} arm={landed ? null : 5 + (rows === 1 ? Math.sin(t * 22) * 2 : 0)} lx={rows === 3 ? mix(0.3, 1, side) * (1 - cam) : landed ? 0.8 : 0.8} sway={rows === 1 ? (1 - droop) * -26 : rows === 3 ? side * 16 * (1 - cam) : 0} hat={[landed ? 0 : 0, -hop * 0.5]} />
@@ -490,7 +500,9 @@ const S9: S = ({t}) => {
           {bail && <g transform={`translate(${X + 176 + bk * 34} ${y - 210 + bk * 46}) rotate(${180 + bk * 50})`}><Hat x={0} y={0} s={0.86} /></g>}
           {bail && [0, 1, 2, 3].map((i) => { const q = ((t - 85) * 1.9 + i * 0.25) % 1; return <Drip key={i} x={X + 230 + q * 170} y={y - 240 - Math.sin(q * 3.14) * 90 + q * 120} r={11} o={1 - q * 0.5} />; })}
           {pour > 0 && <g>
-            <path d={`M${X - 470} ${WL + 3}Q${X - 330} ${WL - 24} ${X - 226} ${WL - 26}Q${X - 166} ${WL - 22} ${X - 152 + Math.sin(t * 30) * 5} ${Math.min(y - 6, y - 12 - fill * 150 + 10)}H${X - 200}Q${X - 200} ${WL + 16} ${X - 236} ${WL + 12}Q${X - 330} ${WL + 16} ${X - 470} ${WL + 20}Z`} fill="#58c1e6" stroke="#f2fdff" strokeWidth={8} strokeLinejoin="round" opacity={pour} />
+            <path d={`M${X - 520} ${WL + 2}Q${X - 340} ${WL - 20} ${X - 236} ${WL - 24}Q${X - 176} ${WL - 20} ${X - 158 + Math.sin(t * 30) * 5} ${Math.min(y - 6, y - 12 - fill * 150 + 10)}Q${X - 176} ${y - 2 - fill * 150} ${X - 192} ${Math.min(y - 10, y - 16 - fill * 150 + 10)}Q${X - 190} ${WL + 8} ${X - 232} ${WL + 8}Q${X - 330} ${WL + 24} ${X - 520} ${WL + 26}Z`} fill="url(#cPour)" opacity={pour} />
+            <path d={`M${X - 520} ${WL + 2}Q${X - 340} ${WL - 20} ${X - 236} ${WL - 24}Q${X - 176} ${WL - 20} ${X - 158 + Math.sin(t * 30) * 5} ${Math.min(y - 6, y - 12 - fill * 150 + 10)}`} fill="none" stroke="#f2fdff" strokeWidth={7} strokeLinecap="round" opacity={pour} />
+            <path d={`M${X - 330 + Math.sin(t * 9) * 8} ${WL - 4}Q${X - 250} ${WL - 12} ${X - 214} ${WL - 6}`} fill="none" stroke="#f2fdff" strokeWidth={4} strokeLinecap="round" opacity={pour * 0.7} />
             {[0, 1, 2, 3, 4].map((i) => { const q = (t * 2 + i * 0.2) % 1; return <Drip key={i} x={X - 190 + (rnd(i) - 0.5) * 130 * q + 20} y={y - 30 - fill * 150 - Math.sin(q * 3.14) * 70} r={9} o={pour * (1 - q)} />; })}
           </g>}
           <Splash t={t} a={off - 0.02} x={X} y={WL} s={1.2} seed={12} />
@@ -574,7 +586,8 @@ const S11: S = ({t}) => {
     return (
       <g>
         <Paint />
-        <Deep t={t} v={v} amp={t > yes ? 15 : 6} over={<Splash t={t} a={yes - 0.03} x={BOWLX} y={WL} s={1} seed={4} />} back={<Behind><Uncle t={t} x={1620} y={1330} mood="happy" lx={-0.8} /><Kid t={t} id="laugh" x={330} y={1200} gh={1050} mood="laugh" /></Behind>}>
+        <Deep t={t} v={v} amp={t > yes ? 15 : 6} back={<Behind><Uncle t={t} x={1620} y={1330} mood="happy" lx={-0.8} /><Kid t={t} id="delight" flip x={330} y={1150} gh={1050} mood="laugh" lx={0.6} ly={0.5} /></Behind>}>
+          <Splash t={t} a={yes - 0.03} x={BOWLX} y={WL + 4} s={1.6} seed={4} />
           <Ring t={t} y={y} rope={t < yes} look={0} cheer={t > yes ? 1 : 0} />
         </Deep>
         <Confetti t={t} a={yes} x={420} y={760} n={30} v={1000} seed={6} /><Confetti t={t} a={yes + 0.05} x={1560} y={700} n={30} v={1000} seed={9} />
