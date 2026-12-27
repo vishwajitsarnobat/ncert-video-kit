@@ -32,15 +32,32 @@ export const see = (c: Cam3, p: XY, z = 0): [number, number, number] => {
   const d = Math.max(0.35, p[1] - c.y), k = c.f / d;
   return [960 + (p[0] - c.x) * k, c.hy + (c.h - z) * k, k];
 };
+const SHORE = 0.672; // where the dry sand begins in them
 const HZ = 0.5653; // where the horizon is in the two painted beaches
 /** the painted beach behind the plan, its horizon kept on the camera's horizon */
 export const Beach: React.FC<{c: Cam3; id?: string; soft?: number; big?: number; children?: any}> = ({c, id = 'beach', soft = 0, big = 1, children}) => {
   const S = Math.max(big, 1.02, c.hy / (HZ * 1188 - 8), (1080 - c.hy) / ((1 - HZ) * 1188 - 8)) * (1 + (c.y + 9) * 0.012), W = 2112 * S, slack = (W - 1920) / 2 - 4,
     x = 960 - W / 2 + cl(-c.x * 26, -slack, slack);
+  // the far edge of the sand must lie behind the far edge of the plan: squeeze the painted sea, stretch the sand
+  const u = uid(), top = c.hy - HZ * 1188 * S, shore = (SHORE - HZ) * 1188 * S, want = (c.f * c.h) / (5.9 - c.y), q = cl(want / shore, 0.2, 1), B = top + 1188 * S;
+  const r = (B - c.hy - shore * q) / (B - c.hy - shore), art = (
+    <g>
+      {soft < 1 && <Pic id={id} x={x} y={top} w={W} />}
+      {soft > 0 && <Pic id={id + '_blur'} x={x} y={top} w={W} op={soft} />}
+    </g>
+  );
   return (
     <g>
-      {soft < 1 && <Pic id={id} x={x} y={c.hy - HZ * 1188 * S} w={W} />}
-      {soft > 0 && <Pic id={id + '_blur'} x={x} y={c.hy - HZ * 1188 * S} w={W} op={soft} />}
+      {q > 0.99 ? art : (
+        <g>
+          <clipPath id={u + 'a'}><rect x={-60} y={-200} width={2040} height={c.hy + 201} /></clipPath>
+          <clipPath id={u + 'b'}><rect x={-60} y={c.hy} width={2040} height={shore + 1} /></clipPath>
+          <clipPath id={u + 'c'}><rect x={-60} y={c.hy + shore} width={2040} height={1600} /></clipPath>
+          <g clipPath={`url(#${u}a)`}>{art}</g>
+          <g transform={`translate(0 ${c.hy}) scale(1 ${q}) translate(0 ${-c.hy})`}><g clipPath={`url(#${u}b)`}>{art}</g></g>
+          <g transform={`translate(0 ${c.hy + shore * q}) scale(1 ${r}) translate(0 ${-c.hy - shore})`}><g clipPath={`url(#${u}c)`}>{art}</g></g>
+        </g>
+      )}
       {children}
     </g>
   );
@@ -57,14 +74,29 @@ export const ground = (c: Cam3, pts: XY[]) => {
   return d;
 };
 export const arcPts = (post: XY, a: number, b: number, r = ROPE, n = 90): XY[] => [...Array(n + 1)].map((_, i) => on(post, mix(a, b, i / n), r));
+/** a band on the sand with its true width in metres, so that it gets thin as it goes away and never swells near the camera */
+export const band = (c: Cam3, post: XY, a: number, b: number, w: number) => {
+  const N = Math.max(4, Math.ceil(Math.abs(b - a) / 2.5));
+  let d = '', run: number[] = [];
+  const flush = () => {
+    if (run.length > 1) {
+      const e = (r: number) => run.map((g) => { const [x, y] = see(c, on(post, g, r)); return `${x.toFixed(1)} ${y.toFixed(1)}`; });
+      d += `M${e(ROPE + w / 2).join('L')}L${e(ROPE - w / 2).reverse().join('L')}Z`;
+    }
+    run = [];
+  };
+  for (let i = 0; i <= N; i++) { const g = mix(a, b, i / N); if (on(post, g, ROPE)[1] - c.y < 0.6) flush(); else run.push(g); }
+  flush();
+  return d;
+};
 /** the circle in the sand: a soft groove with paw prints in it, from a to b degrees */
 export const Trail: React.FC<{c: Cam3; post: XY; a: number; b: number; col: string; w?: number; o?: number}> = ({c, post, a, b, col, w = 1, o = 1}) => {
   if (Math.abs(b - a) < 1) return null;
-  const line = ground(c, arcPts(post, a, b)), [, , k] = see(c, post), n = Math.floor(Math.abs(b - a) / 4.4);
+  const n = Math.floor(Math.abs(b - a) / 4.4);
   return (
     <g opacity={o}>
-      <path d={line} fill="none" stroke="#b98a48" strokeWidth={k * 0.075 * w} opacity={0.35} strokeLinejoin="round" />
-      <path d={line} fill="none" stroke={col} strokeWidth={k * 0.045 * w} opacity={0.85} strokeLinejoin="round" />
+      <path d={band(c, post, a, b, 0.17 * w)} fill="#b98a48" opacity={0.35} />
+      <path d={band(c, post, a, b, 0.085 * w)} fill={col} stroke={col} strokeWidth={2.4} strokeLinejoin="round" opacity={0.88} />
       {[...Array(n)].map((_, i) => {
         const p = on(post, a + Math.sign(b - a) * (i + 0.5) * 4.4, ROPE + (i % 2 ? 0.14 : -0.14));
         if (p[1] - c.y < 0.5) return null;
@@ -462,7 +494,8 @@ export const Spray: React.FC<{t: number; a: number; b: number; x: number; y: num
 export const Dust: React.FC<{t: number; a: number; x: number; y: number; r?: number; n?: number; d?: number; seed?: number; c?: string}> = ({t, a, x, y, r = 90, n = 9, d = 0.7, seed = 0, c = '#fbe9c2'}) => {
   const p = (t - a) / d;
   if (p < 0 || p > 1) return null;
-  return <g>{[...Array(n)].map((_, i) => { const g = (i / n) * 6.28 + rnd(i + seed); return <circle key={i} cx={x + Math.cos(g) * r * eo(p) * 1.15} cy={y + Math.sin(g) * r * eo(p) * 0.6} r={r * 0.42 * (0.5 + rnd(i * 3 + seed) * 0.6) * (1 - p * 0.55)} fill={c} stroke="#d9ad68" strokeWidth={3} opacity={(1 - p) * 0.95} />; })}</g>;
+  const puff = [...Array(n)].map((_, i) => { const g = (i / n) * 6.28 + rnd(i + seed); return [x + Math.cos(g) * r * eo(p) * 1.15, y + Math.sin(g) * r * eo(p) * 0.6, r * 0.46 * (0.5 + rnd(i * 3 + seed) * 0.6) * (1 - p * 0.5)]; });
+  return <g opacity={(1 - p * p) * 0.9}>{puff.map(([a, b, q], i) => <circle key={i} cx={a} cy={b + q * 0.16} r={q} fill="#e3c08a" />)}{puff.map(([a, b, q], i) => <circle key={'l' + i} cx={a - q * 0.06} cy={b - q * 0.04} r={q * 0.9} fill={c} />)}</g>;
 };
 /** sand on the lens: k = how much is there; wiped 0..1 from left to right */
 export const LensSand: React.FC<{k: number; seed?: number; children?: any}> = ({k, seed = 0}) => k <= 0 ? null : (
@@ -472,7 +505,18 @@ export const LensSand: React.FC<{k: number; seed?: number; children?: any}> = ({
     {[...Array(120)].map((_, i) => <circle key={'g' + i} cx={rnd(i * 2 + seed) * 1920} cy={rnd(i * 9 + seed) * 1080} r={3 + rnd(i) * 6} fill={i % 2 ? '#c99d58' : '#fff6dc'} opacity={cl(k * 2 - 0.6)} />)}
   </g>
 );
-export const Glo: React.FC<{x: number; y: number; r: number; o?: number}> = ({x, y, r, o = 1}) => <circle cx={x} cy={y} r={r} fill="url(#glo)" opacity={cl(o)} />;
+export const Glo: React.FC<{x: number; y: number; r: number; o?: number}> = ({x, y, r, o = 1}) => <circle cx={x} cy={y} r={r} fill="url(#glo)" stroke="none" opacity={cl(o)} />;
+
+/** soft beams of light that fade away before they reach anything */
+export const Rays: React.FC<{x: number; y: number; n?: number; r: number; c?: string; o?: number; a?: number}> = ({x, y, n = 12, r, c = '#fff6cf', o = 0.5, a = 0}) => {
+  const id = uid();
+  return o <= 0 ? null : (
+    <g transform={`translate(${x} ${y}) rotate(${a})`} opacity={cl(o)} stroke="none">
+      <radialGradient id={id} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={r}><stop offset="0" stopColor={c} stopOpacity={0.9} /><stop offset=".4" stopColor={c} stopOpacity={0.55} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient>
+      <path d={[...Array(n)].map((_, i) => { const g = (i / n) * 6.283, w = (0.24 * 6.283) / n; return `M0 0L${Math.cos(g - w) * r} ${Math.sin(g - w) * r}L${Math.cos(g + w) * r} ${Math.sin(g + w) * r}Z`; }).join('')} fill={`url(#${id})`} />
+    </g>
+  );
+};
 
 /* ================= the postcard ================= */
 /** 960 x 560, folded in the middle. open = 0 shut .. 1 flat; lit = which half shines */
@@ -611,12 +655,12 @@ export const Pencil: React.FC<{d: string; p?: number; c?: string; w?: number; da
   </g>
 );
 /** the compass, standing on the paper. n = its sharp point, q = its pencil point. dog = the pencil turns into Biscuit */
-export const Compass: React.FC<{t: number; n: P; q: P; h?: number; dog?: number; bark?: number; grip?: number; o?: number}> = ({t, n, q, h = 430, dog = 0, bark = 0, grip = 0}) => {
-  const top: P = [(n[0] + q[0]) / 2 + 10, (n[1] + q[1]) / 2 - h], at = (a: P, b: P, k: number): P => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+export const Compass: React.FC<{t: number; n: P; q: P; h?: number; dog?: number; bark?: number; grip?: number; o?: number; flat?: boolean}> = ({t, n, q, h = 430, dog = 0, bark = 0, grip = 0, flat}) => {
+  const nq = Math.hypot(q[0] - n[0], q[1] - n[1]) || 1, top: P = flat ? [(n[0] + q[0]) / 2 + ((q[1] - n[1]) / nq) * h, (n[1] + q[1]) / 2 - ((q[0] - n[0]) / nq) * h] : [(n[0] + q[0]) / 2 + 10, (n[1] + q[1]) / 2 - h], up = flat ? (Math.atan2(2 * top[0] - n[0] - q[0], n[1] + q[1] - 2 * top[1]) * 180) / Math.PI : 0, at = (a: P, b: P, k: number): P => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
   const an = (a: P, b: P) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, k1 = at(top, n, 0.86), k2 = at(top, q, 0.62), len = Math.hypot(q[0] - k2[0], q[1] - k2[1]), g = an(q, top) + 90;
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
-      <path d={`M${n[0]} ${n[1]}L${top[0] + 150} ${top[1] + h * 0.72}L${q[0]} ${q[1]}`} fill="none" stroke="#7f88b0" strokeWidth={24} opacity={0.18} />
+      <path d={flat ? `M${n[0] + 6} ${n[1] + 8}L${top[0] + 26} ${top[1] + 34}L${q[0] + 6} ${q[1] + 8}` : `M${n[0]} ${n[1]}L${top[0] + 150} ${top[1] + h * 0.72}L${q[0]} ${q[1]}`} fill="none" stroke="#7f88b0" strokeWidth={24} opacity={0.18} />
       {/* the leg with the sharp point */}
       <path d={`M${top[0]} ${top[1]}L${k1[0]} ${k1[1]}`} stroke={INK} strokeWidth={36} /><path d={`M${top[0]} ${top[1]}L${k1[0]} ${k1[1]}`} stroke="#ffc72e" strokeWidth={23} /><path d={`M${top[0] - 5} ${top[1]}L${k1[0] - 5} ${k1[1]}`} stroke="#fff3b8" strokeWidth={6} />
       <path d={`M${k1[0] - 9} ${k1[1]}L${n[0]} ${n[1]}L${k1[0] + 9} ${k1[1]}Z`} fill="#dbe4ee" stroke={INK} strokeWidth={5} />
@@ -631,7 +675,7 @@ export const Compass: React.FC<{t: number; n: P; q: P; h?: number; dog?: number;
       </g>
       <path d={`M${k2[0] - 25} ${k2[1] + 4}L${k2[0] + 25} ${k2[1] - 4}`} stroke={INK} strokeWidth={30} /><path d={`M${k2[0] - 25} ${k2[1] + 4}L${k2[0] + 25} ${k2[1] - 4}`} stroke="#c3cfdd" strokeWidth={19} />
       <circle cx={top[0]} cy={top[1]} r={37} fill="#ffc72e" stroke={INK} strokeWidth={7} /><g transform={`translate(${top[0]} ${top[1]}) rotate(${grip * 200})`}><circle r={16} fill="#dbe4ee" stroke={INK} strokeWidth={5} /><path d="M-9 0H9" stroke={INK} strokeWidth={5} /></g>
-      <rect x={top[0] - 11} y={top[1] - 88} width={22} height={54} rx={8} fill="#c3cfdd" stroke={INK} strokeWidth={6} />
+      <rect x={top[0] - 11} y={top[1] - 88} width={22} height={54} rx={8} transform={`rotate(${up} ${top[0]} ${top[1]})`} fill="#c3cfdd" stroke={INK} strokeWidth={6} />
     </g>
   );
 };

@@ -1,11 +1,11 @@
 // "Why Are All Twelve Holes Empty?"  One scene per line of script.txt. Every moment hangs on a spoken word (wd).
 import React from 'react';
-import {L, LE, Motes, Pic, Rays, Spark, Sparks, back, cl, ei, eio, eo, kf, mix, pr, rnd, sn, wd, type P, type Scene} from '@kit';
+import {L, LE, Motes, Spark, Sparks, back, cl, ei, eio, eo, kf, mix, pr, rnd, sn, wd, type P, type Scene} from '@kit';
 import {Flags, Point, Txt, widthOf} from './text';
 import {BLUE, CHAIR, CHAIR_BLUE, CHAIR_RED, DEG, FREE, HOLES, HOLE_A, MID, RED, ROPE, between, on, type XY} from './plan';
 import {
   Aunt, BLUEC, Ball, Beach, Book, Box, CREAM, Compass, Crab, Cup, DogBum, DogHead, DogRun, DogSit, Dust, Glo, Gull, Hole, Holes, INK, Kid, LensSand, Loop, M, Map, MapDog, MapGull, MapHat, MapHole, MapKid, MapPost, MapRope, MapTrail,
-  Paint, Paper, Pencil, Post, Postcard, REDC, RopeLine, SANDL, Slipper, Spray, Trail, arcPts, auntAt, bump, cam, ground, jolt, lin, mapAt, mapView, popIn, ropeD, see, wob, type Cam3,
+  Paint, Paper, Pencil, Post, Postcard, REDC, Rays, RopeLine, SANDL, Slipper, Spray, Trail, arcPts, auntAt, bump, cam, ground, jolt, lin, mapAt, mapView, popIn, ropeD, see, wob, type Cam3,
 } from './cast';
 
 type T = {t: number};
@@ -50,8 +50,8 @@ const Front0: React.FC<T & {c: Cam3; children?: any; aunt?: boolean}> = ({t, c, 
 };
 const S0: React.FC<T> = ({t}) => {
   const up = wd(0, 'dug') - 0.22, wide = wd(0, 'twelve') + 0.05, clue = wd(0, 'clue') - 0.2, empty = wd(0, 'empty') - 0.1, what = wd(0, 'What') - 0.2;
-  const c = cam(t, [[0, -3.35, -7.05, 0.76, 440], [wide, -3.35, -7.1, 0.76, 440], [wide + 1.35, -1.75, -11, 2.2, 385], [empty + 0.7, -1.75, -11.1, 2.25, 385], [what + 0.1, -1.75, -11.1, 2.25, 385], [what + 0.95, -3.3, -7.3, 0.85, 430], [LE(0) + 1, -3.35, -7.1, 0.8, 440]]);
-  const [x, y, k] = see(c, [H10[0], H10[1] - 0.3]), s = k * DS, sq = -wob(t, up, 0.26, 0.6) * 0.22 + 0.25 * bump(t, up - 0.14, up + 0.06);
+  const c = cam(t, [[0, -2.6, -6.95, 0.76, 440], [wide, -2.6, -7, 0.76, 440], [wide + 1.35, -1.75, -11, 2.2, 385], [empty + 0.7, -1.75, -11.1, 2.25, 385], [what + 0.1, -1.75, -11.1, 2.25, 385], [what + 0.95, -2.6, -7.1, 0.8, 435], [LE(0) + 1, -2.6, -6.95, 0.76, 440]]);
+  const [x, y0, k] = see(c, H10), y = y0 + 0.13 * k, s = k * DS, sq = -wob(t, up, 0.26, 0.6) * 0.22 + 0.25 * bump(t, up - 0.14, up + 0.06);
   const [cx, cy, ck] = see(c, HOLES[8]), crab = popIn(t, empty + 0.15, 0.3) * (1 - pr(t, what - 0.05, what + 0.15));
   return (
     <g>
@@ -105,7 +105,7 @@ const Ghostly: React.FC<{x: number; y: number; s: number; k: number}> = ({x, y, 
   </g>
 );
 const S1: React.FC<T> = ({t}) => {
-  const card = wd(1, 'she') - 0.15, gone = wd(1, 'here') - 0.05, flip = wd(1, 'Her') - 0.2, red = wd(1, 'Five') - 0.1, dog = wd(1, 'post') - 0.12, lid = wd(1, 'post') + 0.14, dash = lid + 0.3, blue = wd(1, 'five') - 0.05, melt = wd(1, 'blue') - 0.1;
+  const card = wd(1, 'she') - 0.15, gone = wd(1, 'here') - 0.05, flip = wd(1, 'Her') - 0.2, red = wd(1, 'Five') - 0.1, dog = wd(1, 'post') - 0.12, lid = wd(1, 'post') + 0.14, dash = lid + 0.3, blue = wd(1, 'five', 2) - 0.05, melt = wd(1, 'blue') - 0.1;
   const n = shot(t, card, dog, blue);
   if (n === 0) {
     const c = cam(t, [[L(1) - 0.4, 0.1, -0.1, 1.25, 400], [card, 0.12, 0.15, 1.2, 405]]), [ax, ay, ak] = see(c, CHAIR), [hx, hy] = auntAt('calm', ax, ay, ak, 770, 390);
@@ -128,7 +128,8 @@ const S1: React.FC<T> = ({t}) => {
     return (
       <g>
         <Paint /><Beach c={c} soft={1} />
-        <Aunt t={t} x={ax} y={ay} k={ak} book={0} cup="none" />
+        <Aunt t={t} x={ax} y={ay} k={ak} book={0} cup="none" lx={0.9} ly={-0.1} />
+        <Postcard t={t} x={auntAt('calm', ax, ay, ak, 770, 390)[0] + 0.05 * ak} y={auntAt('calm', ax, ay, ak, 770, 390)[1] - 0.05 * ak} s={ak * 0.00047} a={-4} open={1} />
         {!out && <DogSit t={t} x={x} y={y} s={k * DS} sq={0.2 * bump(t, lid, lid + 0.16) + 0.32 * pr(t, dash - 0.14, dash)} tilt={-8 * pr(t, lid - 0.02, lid + 0.1)} head={{mood: t > lid ? 'bliss' : 'pant', lid: t < lid ? 0 : cl((t - lid) / 0.07) + 0.15 * wob(t, lid + 0.07, 0.14, 0.3), lx: 0.6, ly: -0.6}} />}
         {out && <Ghostly x={x} y={y} s={k * DS} k={pr(t, dash + 0.12, dash + 0.95, lin)} />}
         {out && <g stroke="#fffaf0" strokeWidth={12} strokeLinecap="round" opacity={1 - pr(t, dash, dash + 0.35)}>{[0, 1, 2, 3].map((i) => <path key={i} d={`M${x - 150 - i * 30} ${y - 60 - i * 95}H${x - 900}`} />)}</g>}
@@ -173,7 +174,7 @@ const S2: React.FC<T> = ({t}) => {
       <g>
         <Paint /><Beach c={c} soft={1} />
         <g transform={`translate(900 640) rotate(${-nod}) scale(${4.3 + 0.12 * pr(t, L(2), dig)} ${4.3 * (1 - 0.06 * bump(t, lid, lid + 0.14))})`}>
-          <path d="M-70 74Q-90 150 -100 200H100Q92 150 70 74Z" fill="url(#dgF)" stroke={INK} strokeWidth={7} /><path d="M-60 86Q0 120 60 86" stroke={INK} strokeWidth={22} fill="none" /><path d="M-60 86Q0 120 60 86" stroke="#7b4fc0" strokeWidth={14} fill="none" />
+          <path d="M-40 40Q-86 130 -100 200H100Q88 130 40 40Z" fill="url(#dgF)" stroke={INK} strokeWidth={7} /><path d="M-60 86Q0 120 60 86" stroke={INK} strokeWidth={22} fill="none" /><path d="M-60 86Q0 120 60 86" stroke="#7b4fc0" strokeWidth={14} fill="none" />
           <DogHead t={t} mood={t > lid ? 'bliss' : t > only ? 'oh' : 'pant'} lx={t > only ? 0.9 : 0} ly={t > only ? -0.4 : 0} turn={t > only ? 0.18 : 0} lid={t < lid ? 0 : cl((t - lid) / 0.08) + 0.16 * wob(t, lid + 0.08, 0.16, 0.4)} />
         </g>
         {t < inn && <Scrap red x={mix(1960, ear[0], p)} y={mix(170, ear[1], p) - 130 * Math.sin(p * 3.14)} s={mix(1.3, 0.12, p * p)} a={p * 340} />}
@@ -213,12 +214,12 @@ const S2: React.FC<T> = ({t}) => {
   }
   if (n === 3) {
     // over the whole beach, and always to the same hat
-    const c = cam(t, [[sand, -1.75, -8.2, 1.7, 430], [close, -1.5, -7.9, 1.75, 430]]), [x, y, k] = see(c, H10), [ax, ay, ak] = see(c, CHAIR), p = (t - sand - 0.12) / 0.72, X0 = x + 30, Y0 = y - 150;
+    const c = cam(t, [[sand, -1.75, -9.1, 1.7, 430], [close, -1.6, -8.9, 1.75, 430]]), [x, y, k] = see(c, H10), [ax, ay, ak] = see(c, CHAIR), p = (t - sand - 0.12) / 0.72, X0 = x + 30, Y0 = y - 150;
     return (
       <g>
         <Paint /><Beach c={c} /><Aunt t={t} x={ax} y={ay} k={ak} /><Holes c={c} /><Post c={c} p={RED} red /><Post c={c} p={BLUE} /><PostGull t={t} c={c} lx={0.3} ly={-0.9} />
         <DogBum t={t} x={x} y={y + k * 0.12} s={k * DS} sq={0.18 * bump(t, sand, sand + 0.2)} />
-        {[...Array(70)].map((_, i) => { const q = p - (i / 70) * 0.3 - rnd(i) * 0.05; if (q < 0 || q > 1) return null; const z = mix(1, 0.32, q); return <circle key={i} cx={mix(X0, ax - 10, q) + (rnd(i * 3) - 0.5) * 70 * z} cy={mix(Y0, ay - ak * 1.45, q) - 470 * 4 * q * (1 - q) * 0.62 + (rnd(i * 5) - 0.5) * 60 * z} r={(9 + rnd(i * 7) * 8) * z} fill={['#f8dfa9', '#e9c384', '#d9ad68'][i % 3]} stroke="#a87b3e" strokeWidth={1.8} />; })}
+        {[...Array(70)].map((_, i) => { const q = p - (i / 70) * 0.3 - rnd(i) * 0.05; if (q < 0 || q > 1) return null; const z = mix(1, 0.32, q); return <circle key={i} cx={mix(X0, ax - 10, q) + (rnd(i * 3) - 0.5) * 70 * z} cy={mix(Y0, ay - ak * 1.45, q) - 470 * 4 * q * (1 - q) * 0.62 + (rnd(i * 5) - 0.5) * 60 * z} r={(13 + rnd(i * 7) * 11) * z} fill={['#f8dfa9', '#e9c384', '#d9ad68'][i % 3]} stroke="#a87b3e" strokeWidth={1.8} />; })}
         <Spray t={t} a={sand} b={close} x={x} y={y - 40} vx={-240} vy={-700} n={30} floor={y + 30} />
         <Air t={t} />
       </g>
@@ -267,9 +268,9 @@ const S3: React.FC<T> = ({t}) => {
       <Map v={v} t={t}>
         <Plan t={t} holes={(i) => 0.35 * bump(t, step(i) + 0.05, step(i) + 0.4) + 0.3 * bump(t, wd(3, 'Twelve') + i * 0.045, wd(3, 'Twelve') + 0.25 + i * 0.045)}>
           {HOLES.map((p, i) => { const k = pr(t, step(i), step(i) + 0.22, eo), [a, b] = M(RED), [x, y] = M(p), z = 1 - 27 / (ROPE * 80); return k > 0 && <g key={i} strokeLinecap="round"><path d={`M${a} ${b}L${mix(a, x, k * z)} ${mix(b, y, k * z)}`} stroke={INK} strokeWidth={8} opacity={0.85} /><path d={`M${a} ${b}L${mix(a, x, k * z)} ${mix(b, y, k * z)}`} stroke={t < step(i) + 0.4 ? '#fffbe0' : '#ffe08a'} strokeWidth={4.5} /></g>; })}
-          {dots > 0 && <path d={arcPts(RED, HOLE_A[0], last).map((p, i) => (i ? 'L' : 'M') + M(p).join(' ')).join('')} fill="none" stroke="#fffdf5" strokeWidth={17} strokeLinecap="round" strokeDasharray="1 30" />}
-          {dots > 0 && <path d={arcPts(RED, HOLE_A[0], last).map((p, i) => (i ? 'L' : 'M') + M(p).join(' ')).join('')} fill="none" stroke={REDC} strokeWidth={11} strokeLinecap="round" strokeDasharray="1 30" />}
-          {HOLES.map((p, i) => dots > 0 && <MapHole key={i} p={p} k={0} />)}
+          {dots > 0 && <path d={arcPts(RED, HOLE_A[0], last).map((p, i) => (i ? 'L' : 'M') + M(p).join(' ')).join('')} fill="none" stroke="#fffdf5" strokeWidth={22} strokeLinecap="round" strokeDasharray="1 32" />}
+          {dots > 0 && <path d={arcPts(RED, HOLE_A[0], last).map((p, i) => (i ? 'L' : 'M') + M(p).join(' ')).join('')} fill="none" stroke={REDC} strokeWidth={15} strokeLinecap="round" strokeDasharray="1 32" />}
+          {HOLES.map((p, i) => dots > 0 && <MapHole key={i} p={p} />)}
           <MapDog t={t} x={dx} y={dy} a={t < above + 0.4 ? -90 : g + 90} run={t < above + 0.4 ? 0.4 : 1} />
         </Plan>
       </Map>
@@ -312,7 +313,7 @@ const S4: React.FC<T> = ({t}) => {
         <Loop x={px} y={A[1]} s={pk * 0.15} w={6} half="front" />
         <RopeLine d={ropeD(A, B, (1 - pull) * 90 + tw)} w={9} />
         <DogRun t={t} x={dx} y={dy} s={dk * DS} dir={1} ph={0} stand={1} a={-7 * pull + (t > run - 0.3 ? -8 * pr(t, run - 0.3, run) : 0)} dig={bump(t, tight - 0.5, tight + 0.2) * 0.6} head={{mood: pull > 0.3 && t < tight + 0.3 ? 'oh' : 'happy', lx: 0.8}} />
-        <Point t={t} a={tag} x={mid[0]} y={mid[1]} dx={40} dy={-250} s={84}>5 m</Point>
+        <Point t={t} a={tag} x={mid[0]} y={mid[1]} dx={-110} dy={-230} s={84}>5 m</Point>
         <Air t={t} />
       </g>
     );
@@ -398,7 +399,7 @@ const Cloth: React.FC<{t: number; a: number; x: number; y: number; s: number; ch
   );
 };
 const S5: React.FC<T> = ({t}) => {
-  const shut = wd(5, 'circle') + 0.5, post = wd(5, 'The') - 0.1, cen = wd(5, 'centre') - 0.15, rope = wd(5, 'The', 2) - 0.12, rad = wd(5, 'radius') - 0.15, every = wd(5, 'Every') - 0.2, sweep = wd(5, 'Every') + 0.1, swept = wd(5, 'post', 2) + 0.05, where = wd(5, 'But') - 0.1;
+  const shut = wd(5, 'circle') + 0.5, post = wd(5, 'The') - 0.1, cen = wd(5, 'centre') - 0.15, rope = wd(5, 'rope') - 0.3, rad = wd(5, 'radius') - 0.15, every = wd(5, 'Every') - 0.2, sweep = wd(5, 'Every') + 0.1, swept = wd(5, 'post', 2) + 0.05, where = wd(5, 'But') - 0.1;
   const n = shot(t, post, rope, every);
   if (n === 0) {
     const a = runR(t), v = mapView(t, [[L(5) - 0.4, 700, 575, 1.2], [post + 0.2, 690, 580, 1.12]]), [x, y] = M(on(RED, a)), [px, py] = M(RED), done = t > shut, hop = bump(t, L(5) - 0.35, L(5));
@@ -432,7 +433,7 @@ const S5: React.FC<T> = ({t}) => {
     );
   }
   if (n === 2) {
-    const c = cam(t, [[rope, -1.6, -5.1, 1.5, 400], [every + 0.2, -1.5, -4.9, 1.45, 400]]), p: XY = [1, 0], [px, py, pk] = see(c, RED), [dx, dy, dk] = see(c, p), [jx, jy, jk] = see(c, [-4.75, 0.5]), [ax, ay, ak] = see(c, CHAIR);
+    const c = cam(t, [[rope, -1.6, -5.1, 1.5, 400], [every + 0.2, -1.5, -4.9, 1.45, 400]]), p: XY = [1, 0], [px, py, pk] = see(c, RED), [dx, dy, dk] = see(c, p), [jx, jy, jk] = see(c, [-5.05, 0.35]), [ax, ay, ak] = see(c, CHAIR);
     const A: P = [px + pk * 0.14, py - pk * 0.3], B = collar(c, p, 1), draw = pr(t, rope + 0.1, rad - 0.1), mx = mix(A[0], B[0], 0.5), my = mix(A[1], B[1], 0.5);
     return (
       <g>
@@ -462,7 +463,7 @@ const S5: React.FC<T> = ({t}) => {
           {box && <Box x={bx} y={by + 26 - hop} s={0.44 * popIn(t, where, 0.3)} o={0.86} ghost />}
         </Plan>
       </Map>
-      {!box && <Point t={t} a={every + 0.1} b={where} x={m[0]} y={m[1]} dx={0} dy={-150} s={80}>5 m</Point>}
+      {!box && <Point t={t} a={every + 0.1} b={where} x={m[0]} y={m[1]} dx={-0.1 - 165 * Math.sin(a * DEG)} dy={-150 * Math.cos(a * DEG)} s={80}>5 m</Point>}
     </g>
   );
 };
@@ -485,7 +486,7 @@ const S6: React.FC<T> = ({t}) => {
     );
   }
   if (n === 1) {
-    const c = jolt(cam(t, [[near, 1.05, -2.85, 1.1, 430], [easy, 1, -2.6, 1.08, 430], [clear, 0.95, -2.5, 1.06, 430]]), t, drill, 22, 0.6), [sx, sy, sk] = see(c, [0, 0.42]), [ax, ay, ak] = see(c, CHAIR), [hx, hy, hk] = see(c, MID), W = see(c, [1.75, -0.25]), p = cl((t - leap) / 0.26);
+    const c = jolt(cam(t, [[near, 0.6, -2.85, 1.1, 430], [easy, 0.55, -2.6, 1.08, 430], [clear, 0.5, -2.5, 1.06, 430]]), t, drill, 22, 0.6), [sx, sy, sk] = see(c, [-0.6, 0.72]), [ax, ay, ak] = see(c, CHAIR), [hx, hy, hk] = see(c, MID), W = see(c, [1.6, 0.6]), p = cl((t - leap) / 0.26);
     return (
       <g>
         <Paint /><Beach c={c} soft={0.5} /><Aunt t={t} x={ax} y={ay} k={ak} hat={0.62} lx={0.2} ly={0.7} />
@@ -502,7 +503,7 @@ const S6: React.FC<T> = ({t}) => {
     );
   }
   if (n === 2) {
-    const c = jolt(cam(t, [[clear, 0.42, -1.75, 0.98, 410], [aunt + 0.2, 0.4, -1.6, 0.98, 410]]), t, fl, 14), [sx, sy, sk] = see(c, [0, 0.42]), [dx, dy, dk] = see(c, [1.02, 0.2]), top = sy - 1.29 * sk, f = cl((t - clear - 0.02) / (fl - clear - 0.02)), sl = t < fl ? mix(-140, top + 6, f * f) : top + 6 - 34 * bump(t, fl, fl + 0.2), sq = 0.06 * bump(t, fl, fl + 0.18);
+    const c = jolt(cam(t, [[clear, 0.05, -1.75, 0.98, 410], [aunt + 0.2, 0.03, -1.6, 0.98, 410]]), t, fl, 14), [sx, sy, sk] = see(c, [-0.6, 0.72]), [dx, dy, dk] = see(c, [0.8, 0.9]), top = sy - 1.29 * sk, f = cl((t - clear - 0.02) / (fl - clear - 0.02)), sl = t < fl ? mix(-140, top + 6, f * f) : top + 6 - 34 * bump(t, fl, fl + 0.2), sq = 0.06 * bump(t, fl, fl + 0.18);
     return (
       <g>
         <Paint /><Beach c={c} soft={1} />
@@ -538,21 +539,20 @@ const Tape: React.FC<{t: number; a: number; fold: number; four: number}> = ({t, 
       {t < fold ? <rect x={x0} y={y - h / 2} width={X - x0} height={h} fill="#ffd964" stroke={INK} strokeWidth={4} /> : <>{half(x0, xm, '#ffe08a')}{half(x1, xm, '#ffd042')}<path d={`M${xm} ${y - h / 2 - f}V${y + h / 2 - f}`} stroke={INK} strokeWidth={5} /></>}
       {[...Array(8 * 4 + 1)].map((_, i) => { const x = x0 + i * 20; return x > X - 4 || i === 0 || i === 32 ? null : <path key={i} d={`M${x} ${y - h / 2 + 2 - (f * (1 - Math.abs(x - xm) / 320))}v${i % 4 ? 7 : 13}`} stroke={INK} strokeWidth={i % 4 ? 2 : 3.4} />; })}
       {p < 1 && <g transform={`translate(${X} ${y}) rotate(${p * 900})`} stroke={INK} strokeWidth={4}><circle r={36} fill="#ffd964" /><circle r={24} fill="none" stroke="#c99a2e" /><circle r={12} fill="#fffaf0" /></g>}
-      {t > a + 0.55 && t < fold && <g transform={`translate(${xm} ${y + 6}) scale(${popIn(t, a + 0.55)})`}><Txt x={0} y={13} s={40} c={INK}>8 m</Txt></g>}
-      {[xm - 160, xm + 160].map((x, i) => <g key={i} transform={`translate(${x} ${y + 6 - f / 2}) scale(${popIn(t, four + i * 0.3)})`}><Txt x={0} y={13} s={40} c={INK}>4 m</Txt></g>)}
+      {t > a + 0.55 && t < fold && <g transform={`translate(${xm} ${y + 6}) scale(${popIn(t, a + 0.55)})`}><Txt x={0} y={15} s={46} c={INK}>8 m</Txt></g>}
+      {[xm - 160, xm + 160].map((x, i) => <g key={i} transform={`translate(${x} ${y + 6 - f / 2}) scale(${popIn(t, four + i * 0.3)})`}><Txt x={0} y={15} s={46} c={INK}>4 m</Txt></g>)}
     </g>
   );
 };
 const S7: React.FC<T> = ({t}) => {
-  const roll = wd(7, 'are') - 0.05, fold = wd(7, 'middle') - 0.05, four = wd(7, 'four') - 0.1, oops = wd(7, 'The') - 0.2, nod = wd(7, 'yes') - 0.1, not = wd(7, 'But', 2) - 0.12, lay = not + 0.05;
+  const roll = wd(7, 'are') - 0.05, fold = wd(7, 'middle') - 0.05, four = wd(7, 'four') - 0.1, oops = wd(7, 'same') - 0.3, nod = wd(7, 'yes') - 0.1, not = wd(7, 'But', 2) - 0.12, lay = not + 0.05;
   if (shot(t, oops, not) === 1) {
-    const c = cam(t, [[oops, 0.35, -2.7, 1.1, 420], [not, 0.35, -2.5, 1.08, 420]]), [sx, sy, sk] = see(c, [0, 0.42]), [dx, dy, dk] = see(c, [1.12, 0]), [ax, ay, ak] = see(c, CHAIR), top = sy - 1.29 * sk, d = 0.035 * bump(t, nod, nod + 0.22) + 0.035 * bump(t, nod + 0.24, nod + 0.46);
+    const c = cam(t, [[oops, 0.65, -2.6, 1.1, 420], [not, 0.65, -2.4, 1.08, 420]]), [sx, sy, sk] = see(c, [-0.6, 0.72]), [dx, dy, dk] = see(c, [1.45, 0.5]), [ax, ay, ak] = see(c, CHAIR), top = sy - 1.29 * sk, d = 0.035 * bump(t, nod, nod + 0.22) + 0.035 * bump(t, nod + 0.24, nod + 0.46);
     return (
       <g>
         <Paint /><Beach c={c} soft={0.8} /><Aunt t={t} x={ax} y={ay} k={ak} hat={1} />
         <Kid t={t} id="sahiloops" x={sx} y={sy} k={sk} mood={t > nod ? 'happy2' : 'worry'} was="worry" since={nod - 0.1} lx={0} dip={d} seed={0.8} lean={sn(t, 2.6)} />
         <Slipper x={sx + 0.012 * sk} y={top + 6 + d * 1.29 * sk} s={sk * 0.0025} />
-        <Hole c={c} p={MID} />
         <DogSit t={t} x={dx} y={dy} s={dk * DS} tilt={-6 + 12 * bump(t, nod, nod + 0.5)} head={{mood: 'happy', turn: -0.35, lx: -0.8, ly: -0.5, lid: 1}} />
         <Air t={t} />
       </g>
@@ -564,7 +564,7 @@ const S7: React.FC<T> = ({t}) => {
     <g>
       <Paint />
       <Map v={v} t={t}>
-        <Plan t={t} red={[-50, 310]} hat={1} sahil={[0.1, 1.55]} anvi={[-5.3, 0.6]} mid>
+        <Plan t={t} red={[-50, 310]} hat={1} sahil={[-0.95, 0.95]} anvi={[-5.3, 0.6]} mid>
           <Tape t={t} a={roll} fold={fold} four={four} />
           {t > lay && (
             <g>
@@ -574,7 +574,7 @@ const S7: React.FC<T> = ({t}) => {
               <RopeLine d={`M${x0} ${Y}H${xe}`} w={10} />
             </g>
           )}
-          <MapDog t={t} x={M([2.4, -1.5])[0]} y={M([2.4, -1.5])[1]} a={kf(t, [[roll, 180], [roll + 0.75, 245], [fold, 215]])} />
+          <MapDog t={t} x={M([2.9, 1.7])[0]} y={M([2.9, 1.7])[1]} a={kf(t, [[roll, 160], [roll + 0.75, 70], [fold, 140]])} />
         </Plan>
       </Map>
       <Point t={t} a={lay + 0.3} x={tip[0]} y={tip[1]} dx={120} dy={170} s={76}>5 m</Point>
@@ -584,10 +584,10 @@ const S7: React.FC<T> = ({t}) => {
 
 /* 8  So the rope goes over the blue post. Same rope, same radius. "Feet up, Aunt Meera!" Splash. That was her tea. */
 const S8: React.FC<T> = ({t}) => {
-  const go = wd(8, 'goes') - 0.15, on_ = wd(8, 'blue') - 0.05, wide = wd(8, 'Same') - 0.3, tag = wd(8, 'rope', 2) - 0.05, tight = wd(8, 'same') - 0.1, run = wd(8, 'radius') + 0.3, close = wd(8, 'Feet') - 0.4, feet = wd(8, 'Feet') - 0.02, splash = wd(8, 'Splash'), look = wd(8, 'That') - 0.1;
+  const go = wd(8, 'goes') - 0.15, on_ = wd(8, 'blue') - 0.05, wide = wd(8, 'Same') - 0.3, tag = wd(8, 'rope', 2) - 0.05, tight = wd(8, 'same', 2) - 0.05, run = wd(8, 'radius') + 0.3, close = wd(8, 'Feet') - 0.4, feet = wd(8, 'Feet') - 0.02, splash = wd(8, 'Splash'), look = wd(8, 'That') - 0.1;
   const n = shot(t, wide, run + 0.1, close), a = runB(t);
   if (n === 0) {
-    const c = cam(t, [[L(8) - 0.4, 3.85, -3, 1.05, 470], [wide, 3.8, -2.75, 1.05, 470]]), [px, py, pk] = see(c, BLUE), [jx, jy, jk] = see(c, [3.63, -0.05]), p = pr(t, go, on_, lin), q = cl((t - on_) / 0.2), lx = mix(px - 1050, px, p), z = p < 1 ? mix(0.9, 1.7, p) + 0.9 * Math.sin(p * 3.14) : mix(1.7, 0.3, q * q), ly = py - z * pk, up = bump(t, on_ - 0.12, on_ + 0.6), [ax, ay, ak] = see(c, CHAIR), [dx, dy, dk] = see(c, [5.15, 0.1]);
+    const c = cam(t, [[L(8) - 0.4, 3.85, -3, 1.05, 470], [wide, 3.8, -2.75, 1.05, 470]]), [px, py, pk] = see(c, BLUE), [jx, jy, jk] = see(c, [3.63, -0.05]), p = pr(t, go, on_, lin), q = cl((t - on_) / 0.2), lx = mix(px - 1050, px, p), z = p < 1 ? mix(0.7, 1.35, p) + 0.5 * Math.sin(p * 3.14) : mix(1.35, 0.3, q * q), ly = py - z * pk, up = bump(t, on_ - 0.38, on_ + 0.6), [ax, ay, ak] = see(c, CHAIR), [dx, dy, dk] = see(c, [5.15, 0.1]);
     return (
       <g>
         <Paint /><Beach c={c} soft={0.55} /><Aunt t={t} x={ax} y={ay} k={ak} hat={0.62} />
@@ -613,7 +613,7 @@ const S8: React.FC<T> = ({t}) => {
         <Loop x={px} y={A[1]} s={pk * 0.15} w={6} half="front" />
         <RopeLine d={ropeD(A, B, sag)} w={9} />
         {n === 1 ? <DogRun t={t} x={dx} y={dy} s={dk * DS} dir={-1} ph={0} stand={1} a={-7 * pull} dig={bump(t, tight - 0.5, tight + 0.1) * 0.6} head={{mood: 'happy', lx: 0.6}} /> : <Runner t={t} c={c} post={BLUE} a={a} cw />}
-        {n === 1 && <Point t={t} a={tag} x={m[0]} y={m[1]} dx={-40} dy={-250} s={84}>5 m</Point>}
+        {n === 1 && <Point t={t} a={tag} x={m[0]} y={m[1]} dx={110} dy={-230} s={84}>5 m</Point>}
         {n === 2 && <g stroke="#fffdf5" strokeWidth={8} strokeLinecap="round" opacity={0.6}>{[...Array(9)].map((_, i) => { const y = 150 + i * 100 + rnd(i) * 40, x = ((t * 2600 + rnd(i * 3) * 2400) % 2600) - 300; return <path key={i} d={`M${x} ${y}h${130 + rnd(i) * 160}`} />; })}</g>}
         <Air t={t} />
       </g>
@@ -636,15 +636,15 @@ const S9: React.FC<T> = ({t}) => {
           {t < shut + 0.05 ? null : <g opacity={1 - pr(t, so + 0.2, so + 0.5)}>{[0, 1].map((i) => { const g = i ? 60 - (t - shut) * 34 : 200 + (t - shut) * 34, [bx, by] = M(on(i ? BLUE : RED, g)); return <Box key={i} x={bx} y={by + 24 - Math.abs(Math.sin(t * 9 + i)) * 16} s={0.4 * popIn(t, shut + 0.1 + i * 0.3, 0.3)} o={0.86} ghost />; })}</g>}
         </Plan>
       </Map>
-      {up > 0 && <DogSit t={t} x={150} y={1085 + (1 - up) * 420} s={1.55} wag={0} tilt={side * 11} shadow={false} point={bump(t, pt + 0.2, LE(9) + 0.05)} head={{mood: t > LE(9) ? 'think' : 'happy', lx: t > LE(9) ? side * 0.4 : 0, ly: 0, lid: t > LE(9) ? 0 : 0.4}} />}
+      {up > 0 && <DogSit t={t} x={128} y={1085 + (1 - up) * 420} s={1.12} wag={0} tilt={side * 11} shadow={false} point={bump(t, pt + 0.2, LE(9) + 0.05)} head={{mood: t > LE(9) ? 'think' : 'happy', lx: t > LE(9) ? side * 0.4 : 0, ly: 0, lid: t > LE(9) ? 0 : 0.4}} />}
     </g>
   );
 };
 
 /* 10  Where the circles cross! Five metres from red, five from blue. Equidistant. That means the same distance from both. */
-const Cross: React.FC<{p: XY; k: number; t: number}> = ({p, k, t}) => { const [x, y] = M(p); return k <= 0 ? null : <g><Rays x={x} y={y} n={12} r={260} c="#ffffff" o={0.55 * cl(k)} a={t * 20} /><circle cx={x} cy={y} r={62 * k + 4 * sn(t, 0.7)} fill="none" stroke={INK} strokeWidth={13} /><circle cx={x} cy={y} r={62 * k + 4 * sn(t, 0.7)} fill="none" stroke="#ffd42e" strokeWidth={7} /></g>; };
+const Cross: React.FC<{p: XY; k: number; t: number}> = ({p, k, t}) => { const [x, y] = M(p); return k <= 0 ? null : <g><Rays x={x} y={y} n={12} r={260} c="#ffffff" o={0.5 * cl(k)} a={t * 20} /><circle cx={x} cy={y} r={62 * k + 4 * sn(t, 0.7)} fill="none" stroke={INK} strokeWidth={13} /><circle cx={x} cy={y} r={62 * k + 4 * sn(t, 0.7)} fill="none" stroke="#ffd42e" strokeWidth={7} /></g>; };
 const S10: React.FC<T> = ({t}) => {
-  const cr = wd(10, 'cross') - 0.12, zoom = wd(10, 'Five') - 0.5, red = wd(10, 'Five') - 0.05, blue = wd(10, 'five') - 0.35, eq = wd(10, 'Equidistant') - 0.12, that = wd(10, 'That') - 0.1, both = wd(10, 'both') - 0.1;
+  const cr = wd(10, 'cross') - 0.12, zoom = wd(10, 'Five') - 0.5, red = wd(10, 'Five') - 0.05, blue = wd(10, 'five', 2) - 0.3, eq = wd(10, 'Equidistant') - 0.12, that = wd(10, 'That') - 0.1, both = wd(10, 'both') - 0.1;
   if (t < eq) {
     const v = mapView(t, [[L(10) - 0.4, 960, 562, 1.03], [zoom, 960, 562, 1.03], [red + 0.15, 960, 700, 1.72], [eq, 960, 700, 1.76]]), [fx, fy] = M(FREE), [rx, ry] = M(RED), [bx, by] = M(BLUE), kr = pr(t, red, red + 0.45, eo), kb = pr(t, blue, blue + 0.35, eo), A = mapAt(v, between(RED, FREE, 0.5)), B = mapAt(v, between(BLUE, FREE, 0.5));
     return (
@@ -665,19 +665,19 @@ const S10: React.FC<T> = ({t}) => {
     );
   }
   // the same crossing from the sand: party flags from post to post, a rope from each post to the same spot
-  const c = cam(t, [[eq, 0, -7, 1.55, 385], [LE(10) + 0.6, 0, -6.75, 1.5, 385]], 0.5), [rx, ry, rk] = see(c, RED), [bx, by] = see(c, BLUE), [fx, fy, fk] = see(c, FREE), [ax, ay, ak] = see(c, CHAIR), glow = bump(t, that, both + 0.7), w = see(c, RED, 1.0)[1], hop = 60 * bump(t, both, both + 0.3) + 60 * bump(t, both + 0.3, both + 0.55), [dx, dy, dk] = see(c, [0.62, -3.25]);
+  const c = cam(t, [[eq, 0, -10.7, 4.45, 215, 1300], [LE(10) + 0.6, 0, -10.4, 4.4, 215, 1300]], 0.5), [rx, ry, rk] = see(c, RED), [bx, by] = see(c, BLUE), [fx, fy, fk] = see(c, FREE), [ax, ay, ak] = see(c, CHAIR), glow = bump(t, that, both + 0.7), w = see(c, RED, 1.0)[1], hop = 60 * bump(t, both, both + 0.3) + 60 * bump(t, both + 0.3, both + 0.55), [dx, dy, dk] = see(c, [0.78, -3.6]);
   return (
     <g>
       <Paint /><Beach c={c} soft={0.35} />
-      <Trail c={c} post={RED} a={-50} b={310} col={REDC} /><Trail c={c} post={BLUE} a={230} b={-130} col={BLUEC} /><Hole c={c} p={HOLES[11]} />
+      <Trail c={c} post={RED} a={-50} b={310} col={REDC} /><Trail c={c} post={BLUE} a={230} b={-130} col={BLUEC} /><Holes c={c} skip={11} /><Hole c={c} p={HOLES[11]} heap={false} /><Hole c={c} p={MID} />
       <Aunt t={t} x={ax} y={ay} k={ak} hat={0.62} lx={0.3} ly={0.7} />
       <Post c={c} p={RED} red /><Post c={c} p={BLUE} />
       <ellipse cx={fx} cy={fy} rx={fk * 0.42} ry={fk * 0.15} fill="#fffbe0" opacity={0.85} /><ellipse cx={fx} cy={fy} rx={fk * 0.42} ry={fk * 0.15} fill="none" stroke="#e8a81d" strokeWidth={8} />
       {[[rx, '#ff9a88', 1], [bx, '#8cc6ff', -1]].map(([x, col, d], i) => { const p = pr(t, i ? both - 0.85 : that, i ? both - 0.25 : that + 0.6, lin), e = p > 0 && p < 1; return <g key={i}><RopeLine d={ropeD([(x as number) + (d as number) * rk * 0.12, ry - rk * 0.12], [fx, fy], 0)} w={11} c={col as string} />{e && <Glo x={mix(x as number, fx, p)} y={mix(ry - rk * 0.12, fy, p)} r={90} />}</g>; })}
       <PostGull t={t} c={c} lx={0.7} ly={0.7} />
-      <DogSit t={t} x={dx} y={dy + 40} s={dk * DS * 0.82} up={hop} head={{mood: 'pant', turn: -0.2, lx: -0.7, ly: 0.7}} />
+      <DogSit t={t} x={dx} y={dy} s={dk * DS * 0.95} up={hop * 0.8} head={{mood: 'pant', turn: -0.2, lx: -0.7, ly: 0.7}} />
       <clipPath id="flg"><rect x={rx} y={0} width={bx - rx} height={1080} /></clipPath>
-      <g clipPath="url(#flg)"><Flags t={t} a={eq + 0.02} x={960} y={w + 108} s={100} sag={16}>equidistant</Flags></g>
+      <g clipPath="url(#flg)"><Flags t={t} a={eq + 0.02} x={960} y={w + 88} s={73} sag={12}>equidistant</Flags></g>
       <Air t={t} />
     </g>
   );
@@ -705,13 +705,13 @@ const S11: React.FC<T> = ({t}) => {
       <Trail c={c} post={RED} a={-50} b={310} col={REDC} /><Trail c={c} post={BLUE} a={230} b={-130} col={BLUEC} />
       <Aunt t={t} x={ax} y={ay} k={ak} hat={0.62} ly={0.7} /><Hole c={c} p={MID} />
       {wide && <Kid t={t} id={t > bis ? 'juhithink' : 'juhipoint'} x={jx} y={jy} k={jk} mood={t > sad ? 'happy2' : t > bis ? 'shock' : 'happy'} was={t > sad ? 'shock' : 'happy'} since={t > sad ? sad : bis + 0.05} lx={0.9} ly={0.4} />}
-      {wide && !digging && <><ellipse cx={hx} cy={hy} rx={hk * 0.4} ry={hk * 0.13} fill="#fffbe0" opacity={0.8} /><DogRun t={t} x={W[0]} y={W[1]} s={W[2] * DS} dir={-1} ph={0} stand={1} a={12 * pr(t, and - 0.2, and + 0.1)} head={{mood: 'love', lx: 0.7, ly: 0.5}} /><Arrow x={hx} y={hy - 40 - Math.abs(sn(t, 0.7)) * 46} s={1.15} k={popIn(t, here + 0.12, 0.3)} /></>}
+      {wide && !digging && <><ellipse cx={hx} cy={hy} rx={hk * 0.4} ry={hk * 0.13} fill="#fffbe0" opacity={0.8} /><DogRun t={t} x={W[0]} y={W[1]} s={W[2] * DS} dir={-1} ph={0} stand={1} a={12 * pr(t, and - 0.2, and + 0.1)} head={{mood: 'love', lx: 0.7, ly: 0.5}} /><Arrow x={hx} y={hy - 40 - Math.abs(sn(t, 0.7)) * 46} s={1.15} k={t > and + 0.12 ? 0 : popIn(t, here + 0.12, 0.3)} /></>}
       {wide && digging && <Hole c={c} p={FREE} />}
       {wide && digging && !back_ && <><DogBum t={t} x={hx} y={hy + 30} s={hk * DS} dig={2} />{[0, 1, 2].map((i) => <Spray key={i} t={t} a={bis} b={wipe} x={hx} y={hy - 60} vx={(i - 1) * 420} vy={-1350} g={1700} n={56} r={13} seed={i * 5} life={1.3} />)}</>}
       {wide && back_ && (
         <g>
+          {t > only && <Rays x={D[0]} y={D[1] - 260} n={12} r={620} c="#fff6cf" o={0.8 * bump(t, only, sad + 0.05)} a={t * 24} />}
           <DogSit t={t} x={D[0]} y={D[1] + 10} s={D[2] * DS} sq={0.12 * wob(t, only, 0.24, 0.5)} wag={t > sad ? 0.25 : 1} tilt={t > sad ? 9 : 0} head={{mood: t > sad ? 'sheepish' : t > only ? 'proud' : 'oh', hold: t > only ? 'slipper' : 'none', turn: t > sad ? 0.16 : 0, lx: t > sad ? 0.9 * sn(t, 1.1) : 0, ly: 0}} />
-          {t > only && <Rays x={D[0]} y={D[1] - 260} n={12} r={520} c="#fff6cf" o={0.5 * bump(t, only, sad + 0.05)} a={t * 24} />}
           {k > 0 && <Slipper x={hx - 0.62 * hk} y={hy + 34} s={hk * 0.0023} a={-7} />}
         </g>
       )}
@@ -782,7 +782,7 @@ const S12: React.FC<T> = ({t}) => {
       <g transform={`translate(960 600) scale(${push}) translate(-960 -600)`}>
         {n === 1 && <Kid t={t} id="juhithink" x={900} y={1560} k={1010} mood={k > 0.5 ? 'shock' : 'calm'} was="calm" since={at(0) + 0.22} lx={mix(-1, 1, k)} ly={0} lean={mix(-3, 5, k)} shadow={false} />}
         {n === 2 && <Kid t={t} id={k > 0.4 ? 'sahilturn' : 'sahiloops'} x={k > 0.4 ? 1000 : 960} y={1540} k={1010} mood={k > 0.4 ? 'shock' : 'calm'} lx={k > 0.4 ? -0.9 : 0.4} seed={0.8} lean={mix(3, -4, k)} shadow={false} />}
-        {n === 3 && <g transform="translate(960 640) scale(4)"><path d="M-62 60Q-84 150 -96 200H96Q88 150 62 60Z" fill="url(#dgF)" stroke={INK} strokeWidth={7} /><path d="M-54 78Q0 110 54 78" stroke={INK} strokeWidth={21} fill="none" /><path d="M-54 78Q0 110 54 78" stroke="#7b4fc0" strokeWidth={13} fill="none" /><DogHead t={t} mood="oh" turn={mix(-0.95, 0.95, k)} lx={mix(-0.8, 0.9, k)} lid={1 - k} /></g>}
+        {n === 3 && <g transform="translate(960 640) scale(4)"><path d="M-40 40Q-82 130 -96 200H96Q84 130 40 40Z" fill="url(#dgF)" stroke={INK} strokeWidth={7} /><path d="M-54 78Q0 110 54 78" stroke={INK} strokeWidth={21} fill="none" /><path d="M-54 78Q0 110 54 78" stroke="#7b4fc0" strokeWidth={13} fill="none" /><DogHead t={t} mood="oh" turn={mix(-0.95, 0.95, k)} lx={mix(-0.8, 0.9, k)} lid={1 - k} /></g>}
         {n === 4 && <Gull t={t} x={960} y={1130} s={4.6} dir={k < 0.5 ? -1 : 1} turn={1} oh={k > 0.5 ? 1 : 0} lx={0.8} sq={0.1 * bump(t, at(3) + 0.12, at(3) + 0.3)} />}
         {n === 5 && <Lighthouse t={t} turn={pr(t, at(4) + 0.04, at(4) + 0.42, eio)} />}
       </g>
@@ -805,7 +805,7 @@ const S13: React.FC<T> = ({t}) => {
   }
   if (n < 2) {
     const c = n === 0 ? cam(t, [[L(13) - 0.4, 0.12, 0.35, 1.12, 435], [slide, 0.16, 0.6, 1.08, 435]]) : cam(t, [[slide - 0.05, 0.75, -0.35, 1.2, 435], [faint, 0.85, -0.25, 1.2, 435]]);
-    const x = kf(t, [[slide, 0], [faint - 0.05, 1.7]], eio), [ax, ay, ak] = see(c, [x, 3]), [ox, oy, ok] = see(c, CHAIR), up = t > feet, D = see(c, [-1.1, 2.6]);
+    const x = kf(t, [[slide, 0], [faint - 0.05, 1.7]], eio), [ax, ay, ak] = see(c, [x, 3]), [ox, oy, ok] = see(c, CHAIR), up = t > feet, D = see(c, [-1.0, 2.7]);
     return (
       <g><Paint /><Beach c={c} soft={0.7} />
         <Trail c={c} post={RED} a={-50} b={310} col={REDC} w={1.3} /><Trail c={c} post={BLUE} a={230} b={-130} col={BLUEC} w={1.3} />
@@ -820,10 +820,11 @@ const S13: React.FC<T> = ({t}) => {
   return (
     <g><Paint /><Beach c={c} soft={0.8} />
       <Trail c={c} post={RED} a={-50} b={310} col={REDC} w={1.3} /><Trail c={c} post={BLUE} a={230} b={-130} col={BLUEC} w={1.3} />
+      {b > 0 && <Rays x={hx} y={hy - 60} n={14} r={760} c="#fff6cf" o={0.85} a={t * 16} />}
       <Kid t={t} id="sahiloops" x={S[0]} y={S[1]} k={S[2]} mood={b > 0 ? 'happy' : 'shock'} was="shock" since={box} lx={0.8} ly={0.6} seed={0.8} />
       <Kid t={t} id={t > box ? 'juhijoy' : 'juhithink'} x={J[0]} y={J[1]} k={J[2]} mood={t > box ? 'laugh' : 'shock'} was={t > box ? 'happy' : 'shock'} since={box} lx={-0.6} ly={0.6} hop={50 * bump(t, box, box + 0.3) + 34 * bump(t, box + 0.32, box + 0.6)} />
       <Hole c={c} p={CHAIR} r={0.46} k={0.3 + 0.7 * r} heap={false} />
-      {b > 0 && <><Rays x={hx} y={hy - 60} n={14} r={620} c="#fff6cf" o={0.55} a={t * 16} /><clipPath id="boxhole"><path d={`M0 0H1920V${hy + 6}Q${hx + 200} ${hy + 60} ${hx} ${hy + 62}Q${hx - 200} ${hy + 60} 0 ${hy + 6}Z`} /></clipPath><g clipPath="url(#boxhole)"><Box x={hx} y={hy + 40 + (1 - b) * 130} s={hk * 0.0024} /></g></>}
+      {b > 0 && <><clipPath id="boxhole"><path d={`M0 0H1920V${hy + 6}Q${hx + 200} ${hy + 60} ${hx} ${hy + 62}Q${hx - 200} ${hy + 60} 0 ${hy + 6}Z`} /></clipPath><g clipPath="url(#boxhole)"><Box x={hx} y={hy + 40 + (1 - b) * 130} s={hk * 0.0024} /></g></>}
       <DogRun t={t} x={D[0]} y={D[1]} s={D[2] * DS} dir={1} ph={0} stand={1} dig={sc.some((q) => t > q && t < q + 0.09) ? 0.35 : 0} a={t < box ? 6 : -4} head={{mood: t > box ? 'love' : 'think', lx: 0.6, ly: 0.8}} />
       {sc.map((q, i) => <Spray key={i} t={t} a={q} b={q + 0.05} x={hx - 60} y={hy - 10} vx={-150} vy={-330} n={6} r={8} seed={i * 4} floor={hy + 30} life={0.7} />)}
       {t > box && <Sparks t={t} n={10} x={hx - 200} y={hy - 300} w={400} h={260} c="#ffffff" r={26} />}
@@ -832,13 +833,13 @@ const S13: React.FC<T> = ({t}) => {
 };
 
 /* 14  Your compass works like this too. The sharp point is the post. The opening is the rope. Keep it the same. And the pencil is Biscuit. */
-const N14: P = [800, 660], R14 = 290;
+const N14: P = [905, 705], R14 = 300;
 const Yelps: React.FC<{x: number; y: number; k: number; a?: number}> = ({x, y, k, a = 0}) => k <= 0 ? null : <g transform={`translate(${x} ${y}) rotate(${a})`} stroke={INK} strokeWidth={9} strokeLinecap="round" opacity={k}>{[-32, 0, 32].map((g) => <path key={g} d={`M0 ${-34 - 20 * k}V${-70 - 30 * k}`} transform={`rotate(${g})`} />)}</g>;
 const S14: React.FC<T> = ({t}) => {
   const shrink = L(14) - 0.05, land = wd(14, 'compass') + 0.3, sharp = wd(14, 'sharp') - 0.1, post = wd(14, 'post') - 0.1, open = wd(14, 'opening') - 0.15, rope = wd(14, 'rope') - 0.1, keep = wd(14, 'Keep') - 0.05, same = wd(14, 'same'), pen = wd(14, 'pencil') - 0.1, bis = wd(14, 'Biscuit') - 0.12;
   const p = pr(t, shrink, land + 0.35, eio), v = {x: 960 + sn(t, 7) * 4, y: 540, z: kf(t, [[land, 1.02], [sharp, 1.06], [bis, 1.06], [LE(14) + 0.6, 1.04]])}, s = mix(1, R14 / 400, p), fade = 1 - pr(t, sharp - 0.2, sharp + 0.5);
   const [mx, my] = M(RED), tx = mix(mx, N14[0], p), ty = mix(my, N14[1], p), clip = [mix(0, 285, p), mix(0, 60, p), mix(1920, 1640, p), mix(1080, 1040, p)];
-  const come = pr(t, sharp - 0.25, sharp + 0.3, back), R = R14 * kf(t, [[sharp, 0.42], [open, 0.42], [rope, 1]], back), a = kf(t, [[bis - 0.1, 0], [LE(14) + 0.75, 338]], eio), q: P = [N14[0] + R * Math.cos(-a * DEG), N14[1] + R * Math.sin(-a * DEG)], bark = [0.02, 0.24, 0.62].reduce((n, d) => n + bump(t, bis + d, bis + d + 0.17), 0), press = 12 * bump(t, post - 0.05, post + 0.25);
+  const come = pr(t, sharp - 0.25, sharp + 0.3, back), R = R14 * kf(t, [[sharp, 0.42], [open, 0.42], [rope, 1]], back), a = kf(t, [[pen + 0.45, 0], [LE(14) + 0.3, 360]], eio), q: P = [N14[0] + R * Math.cos(-a * DEG), N14[1] + R * Math.sin(-a * DEG)], bark = [0.02, 0.24, 0.62].reduce((n, d) => n + bump(t, bis + d, bis + d + 0.17), 0), press = 12 * bump(t, post - 0.05, post + 0.25);
   const sheet = p > 0.001;
   return (
     <g>
@@ -856,9 +857,9 @@ const S14: React.FC<T> = ({t}) => {
         {a > 0.5 && <Pencil d={[...Array(101)].map((_, i) => `${i ? 'L' : 'M'}${(N14[0] + R14 * Math.cos((-a * i * DEG) / 100)).toFixed(1)} ${(N14[1] + R14 * Math.sin((-a * i * DEG) / 100)).toFixed(1)}`).join('')} w={11} c="#4b5675" />}
         {/* what the post and the rope have become */}
         {t > sharp && <g opacity={1 - 0.75 * pr(t, open + 0.1, open + 0.5)}><g transform={`translate(${N14[0]} ${N14[1]}) scale(${popIn(t, post - 0.05)})`}><MapPost red x={0} y={0} s={1.5} /></g></g>}
-        {t > rope - 0.1 && <g opacity={1 - pr(t, bis - 0.3, bis)}><RopeLine d={`M${N14[0]} ${N14[1]}L${mix(N14[0], q[0], pr(t, rope - 0.1, rope + 0.25, eo))} ${mix(N14[1], q[1], pr(t, rope - 0.1, rope + 0.25, eo))}`} w={12} /></g>}
-        {come > 0 && <g transform={`translate(0 ${(1 - come) * -900})`}><Compass t={t} n={[N14[0], N14[1] + press * 0]} q={q} h={440} grip={pr(t, keep, same + 0.1, eio)} dog={popIn(t, pen + 0.1, 0.4)} bark={cl(bark)} /></g>}
-        {t > keep && t < bis && [0, 1, 2].map((i) => <path key={i} d="M0 -64V-104" transform={`translate(${(N14[0] + q[0]) / 2 + 10} ${(N14[1] + q[1]) / 2 - 440}) rotate(${-70 + i * 70})`} stroke="#e8a81d" strokeWidth={12} strokeLinecap="round" opacity={bump(t, same - 0.25, same + 0.35)} />)}
+        {t > rope - 0.1 && <g opacity={1 - pr(t, pen + 0.2, pen + 0.5)}><RopeLine d={`M${N14[0]} ${N14[1]}L${mix(N14[0], q[0], pr(t, rope - 0.1, rope + 0.25, eo))} ${mix(N14[1], q[1], pr(t, rope - 0.1, rope + 0.25, eo))}`} w={12} /></g>}
+        {come > 0 && <g transform={`translate(0 ${(1 - come) * -900})`}><Compass t={t} n={[N14[0], N14[1] + press * 0]} q={q} h={400} grip={pr(t, keep, same + 0.1, eio)} dog={popIn(t, pen + 0.1, 0.4)} bark={cl(bark)} /></g>}
+        {t > keep && t < bis && [0, 1, 2].map((i) => <path key={i} d="M0 -64V-104" transform={`translate(${(N14[0] + q[0]) / 2 + 10} ${(N14[1] + q[1]) / 2 - 400}) rotate(${-70 + i * 70})`} stroke="#e8a81d" strokeWidth={12} strokeLinecap="round" opacity={bump(t, same - 0.25, same + 0.35)} />)}
         <Yelps x={q[0] + 40} y={q[1] - 130} k={cl(bark)} a={64} />
       </g>
     </g>
@@ -882,7 +883,7 @@ const House: React.FC<T & {a?: number; dots?: number; tint?: number}> = ({t, a =
   );
 };
 const Umbrella: React.FC<{open: number; t: number}> = ({open, t}) => { const w = mix(16, 118, open), h = mix(130, 74, open); return (
-  <g transform={`translate(58 -96) rotate(${-6 + sn(t, 2.3) * 3})`} stroke={INK} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
+  <g transform={`translate(-34 -58) rotate(${-4 + sn(t, 2.3) * 3}) scale(${mix(0.6, 0.85, open)})`} stroke={INK} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
     <path d="M0 40V-120M0 40Q0 58 14 56" fill="none" strokeWidth={6} />
     <path d={`M${-w} -100Q${-w} ${-100 - h} 0 ${-104 - h}Q${w} ${-100 - h} ${w} -100Q${w * 0.75} -116 ${w * 0.5} -100Q${w * 0.25} -116 0 -100Q${-w * 0.25} -116 ${-w * 0.5} -100Q${-w * 0.75} -116 ${-w} -100Z`} fill="#ff8f7a" /><path d={`M${-w * 0.5} -100Q${-w * 0.45} ${-100 - h * 0.8} 0 ${-104 - h}Q${w * 0.45} ${-100 - h * 0.8} ${w * 0.5} -100Q${w * 0.25} -116 0 -100Q${-w * 0.25} -116 ${-w * 0.5} -100Z`} fill="#ffe08a" />
   </g>); };
@@ -893,9 +894,9 @@ const Rainy: React.FC<T & {k: number; x?: number}> = ({t, k, x = 0}) => k <= 0 ?
   </g>
 );
 /** a dotted pencil line of exactly 5 cm from a corner, g degrees, with its length written along it */
-const Stick: React.FC<{c: P; g: number; k: number; side: number; label?: number}> = ({c, g, k, side, label = 1}) => { const L5 = 5 * CM * k, x = Math.cos(g * DEG), y = -Math.sin(g * DEG), read = g > 90 ? 180 - g : -g; return k <= 0 ? null : (
+const Stick: React.FC<{c: P; g: number; k: number; side: number; label?: number}> = ({c, g, k, side, label = 1}) => { const L5 = 5 * CM * k, x = Math.cos(g * DEG), y = -Math.sin(g * DEG); return k <= 0 ? null : (
   <g><Pencil d={`M${c[0]} ${c[1]}L${c[0] + x * L5} ${c[1] + y * L5}`} dash="26 20" w={11} c="#c2453a" />{k > 0.95 && <circle cx={c[0] + x * L5} cy={c[1] + y * L5} r={11} fill="#c2453a" />}
-    {label > 0 && k > 0.6 && <g opacity={label} transform={`translate(${c[0] + x * L5 * 0.55 + side * 60 * Math.abs(y)} ${c[1] + y * L5 * 0.55 - 60 * Math.abs(x)}) rotate(${read === -g ? -g : read})`}><Txt x={0} y={22} s={64} c="#c2453a">5 cm</Txt></g>}</g>); };
+    {label > 0 && k > 0.6 && <g opacity={label} transform={`translate(${c[0] + x * L5 * 0.55 + side * 72 * Math.abs(y)} ${c[1] + y * L5 * 0.55 - 76 * Math.abs(x)}) rotate(${side * -2})`}><Txt x={0} y={22} s={64} c="#c2453a">5 cm</Txt></g>}</g>); };
 const S15: React.FC<T> = ({t}) => {
   const turn = wd(15, 'turn'), house = wd(15, 'This') - 0.25, roof = wd(15, 'roof') - 0.4, five = wd(15, 'five') - 0.15, both = wd(15, 'both') - 0.1, how = wd(15, 'How') - 0.1, tick = (i: number) => LE(15) + 0.2 + i * 0.45, k = pr(t, five, five + 0.45, eo);
   const v = {x: 960 + sn(t, 7) * 4, y: 540, z: kf(t, [[L(15) - 0.4, 1.02], [how, 1.02], [L(16), 1.05]])}, nod = [0, 1, 2].reduce((n, i) => n + bump(t, tick(i) - 0.03, tick(i) + 0.25), 0);
@@ -919,7 +920,7 @@ const S15: React.FC<T> = ({t}) => {
 const S16: React.FC<T> = ({t}) => {
   const op = wd(16, 'Open') + 0.15, set = wd(16, 'centimetres') - 0.05, from = wd(16, 'each') - 0.1, a1 = wd(16, 'draw') - 0.3, a1e = wd(16, 'arc') + 0.05, piece = wd(16, 'piece') - 0.15, hop = piece + 0.35, a2 = wd(16, 'circle') - 0.15, a2e = wd(16, 'cross') + 0.02, tip = wd(16, 'cross') + 0.1, roof = wd(16, 'tip') - 0.25;
   const R = 5 * CM, open = kf(t, [[op, 0.25], [set - 0.35, 1]], eio), lay = pr(t, L(16) - 0.3, op + 0.35, eio), h = kf(t, [[hop, 0], [hop + 0.22, 1], [hop + 0.45, 0]]), m = pr(t, hop, hop + 0.45, eio);
-  const g = kf(t, [[from, 0], [a1, 32], [a1e, 78], [hop, 78], [hop + 0.45, 148], [a2, 148], [a2e, 102]], eio), n: P = [mix(CA[0], CB[0], m), CA[1] - h * 120], q: P = [n[0] + R * open * Math.cos(g * DEG), n[1] - R * open * Math.sin(g * DEG)], away = pr(t, a2e + 0.15, a2e + 0.55, ei);
+  const g = kf(t, [[from, 0], [a1, 32], [a1e, 78], [hop, 78], [hop + 0.45, 32], [a2, 32], [a2e, 78]], eio), n: P = [CA[0], CA[1] - h * 120], q: P = [n[0] + R * open * Math.cos(g * DEG), n[1] - R * open * Math.sin(g * DEG)], away = pr(t, a2e + 0.15, a2e + 0.55, ei);
   const arc = (c: P, A: number, B: number) => [...Array(41)].map((_, i) => `${i ? 'L' : 'M'}${(c[0] + R * Math.cos(mix(A, B, i / 40) * DEG)).toFixed(1)} ${(c[1] - R * Math.sin(mix(A, B, i / 40) * DEG)).toFixed(1)}`).join('');
   const k1 = pr(t, a1, a1e, eio), k2 = pr(t, a2, a2e, eio), rp = pr(t, roof, roof + 0.35, eio), done = t > roof + 0.3, v = {x: 960 + sn(t, 7) * 4, y: 540, z: 0.965};
   return (
@@ -927,19 +928,20 @@ const S16: React.FC<T> = ({t}) => {
       <Paint />
       <Paper v={v}>
         <Rainy t={t} k={1 - pr(t, L(16) - 0.1, op + 0.4)} x={pr(t, L(16) - 0.2, op + 0.4, ei) * 700} />
+        {t > tip && <Glo x={TIP[0]} y={TIP[1]} r={190} o={0.9 * bump(t, tip, tip + 1.6)} />}
         {rp > 0 && <path d={`M${CA[0]} ${CA[1]}L${TIP[0]} ${TIP[1]}L${CB[0]} ${CB[1]}Z`} fill="#ff9f8a" opacity={0.8 * pr(t, roof + 0.25, roof + 0.5)} />}
         <House t={t} dots={1} />
         {/* the whole circle, very faint: the arc is a piece of it */}
         <g opacity={0.75 * pr(t, piece, piece + 0.3) * (1 - pr(t, tip + 0.1, tip + 0.4))}><clipPath id="page"><path d="M275 50H1655V1062H275Z" /></clipPath><circle cx={CA[0]} cy={CA[1]} r={R} clipPath="url(#page)" fill="none" stroke="#7fb4e6" strokeWidth={9} strokeDasharray="4 24" strokeLinecap="round" /></g>
-        <Stick c={CA} g={mix(104, 0, lay)} k={1 - pr(t, from + 0.1, from + 0.35)} side={-1.55 * (1 - lay)} label={1 - pr(t, from - 0.05, from + 0.1)} />
+        <Stick c={CA} g={mix(104, 0, lay)} k={1 - pr(t, from + 0.1, from + 0.35)} side={-1.55 * (1 - lay)} label={1 - pr(t, L(16) - 0.2, L(16)) + pr(t, set - 0.3, set - 0.1) - pr(t, from - 0.05, from + 0.1)} />
         <Stick c={CB} g={76} k={1 - pr(t, L(16) - 0.1, op)} side={1.55} label={1 - pr(t, L(16) - 0.2, L(16))} />
         <Pencil d={arc(CA, 32, 32 + 46 * k1)} p={k1 > 0 ? 1 : 0} w={12} c="#2f62a8" />
         <Pencil d={arc(CB, 148, 148 - 46 * k2)} p={k2 > 0 ? 1 : 0} w={12} c="#2f62a8" />
-        {t > a1e - 0.12 && <g transform={`translate(${CA[0] + 590 * Math.cos(29 * DEG)} ${CA[1] - 590 * Math.sin(29 * DEG)}) scale(${popIn(t, a1e - 0.12)}) rotate(4)`}><Txt x={0} y={24} s={78} c="#2f62a8">arc</Txt></g>}
+        {t > a1e - 0.12 && <g transform={`translate(960 114) scale(${popIn(t, a1e - 0.12)}) rotate(-3)`}><Txt x={0} y={24} s={72} c="#2f62a8">arc</Txt></g>}
         {rp > 0 && <Pencil d={`M${CA[0]} ${CA[1]}L${TIP[0]} ${TIP[1]}`} p={rp} w={15} c="#b3362c" />}{rp > 0 && <Pencil d={`M${CB[0]} ${CB[1]}L${TIP[0]} ${TIP[1]}`} p={rp} w={15} c="#b3362c" />}
-        {t > tip && <><Rays x={TIP[0]} y={TIP[1]} n={12} r={250} c="#ffe08a" o={0.8 * bump(t, tip, tip + 1.6)} a={t * 22} /><circle cx={TIP[0]} cy={TIP[1]} r={20 * popIn(t, tip)} fill="#ffd42e" stroke={INK} strokeWidth={7} /></>}
+        {t > tip && <><circle cx={TIP[0]} cy={TIP[1]} r={20 * popIn(t, tip)} fill="#ffd42e" stroke={INK} strokeWidth={7} /></>}
         <Gull t={t} x={930} y={FLOOR - 8} s={1.45} lx={0.3} ly={t > a1 ? -0.8 : 0.2} oh={bump(t, tip, tip + 0.5)} shut={done && t < roof + 1 ? 1 : 0} sq={0.14 * bump(t, roof + 0.3, roof + 0.5)}><Umbrella open={1 - 0.94 * pr(t, roof + 0.15, roof + 0.4, back)} t={t} /></Gull>
-        {away < 1 && <g transform={`translate(${away * 900} ${-away * 500})`}><Compass t={t} n={n} q={q} h={262} dog={1} grip={open} bark={bump(t, a1e, a1e + 0.2) + bump(t, a2e - 0.05, a2e + 0.12)} /></g>}
+        {away < 1 && <g transform={`translate(${away * 900} ${-away * 500}) translate(960 0) scale(${Math.abs(mix(1, -1, m)) < 0.06 ? 0.06 : mix(1, -1, m)} 1) translate(-960 0)`}><Compass flat t={t} n={n} q={q} h={262} dog={1} grip={open} bark={bump(t, a1e, a1e + 0.2) + bump(t, a2e - 0.05, a2e + 0.12)} /></g>}
       </Paper>
     </g>
   );
@@ -949,7 +951,7 @@ const S16: React.FC<T> = ({t}) => {
 const SEAT: XY = [1.7, 3];
 const GirlShade: React.FC<{x: number; y: number; k: number; o: number}> = ({x, y, k, o}) => (
   // her own shadow on the evening sand: a girl of ten with a ponytail, a ball in her hands
-  <g transform={`matrix(${k / 300} 0 ${(-0.62 * k) / 300} ${(0.4 * k) / 300} ${x} ${y})`} opacity={o} fill="#7d6aa8">
+  <g transform={`matrix(${k / 300} 0 ${(0.78 * k) / 300} ${(0.37 * k) / 300} ${x} ${y})`} opacity={o} fill="#7d6aa8">
     <circle cy={-352} r={52} /><path d="M-30 -388Q-120 -420 -128 -300Q-104 -262 -84 -300Q-92 -350 -40 -350Z" /><path d="M-18 -310H18L62 -120H-62Z" /><path d="M-52 -126H52L44 -60H6V0H40V8H-6V-56H-14V0H20V8H-46V-60Z" /><path d="M-24 -290L70 -216L96 -224L92 -200L64 -190L-34 -250ZM20 -290L84 -222L70 -204L10 -260Z" /><circle cx={100} cy={-240} r={26} />
   </g>
 );
@@ -959,8 +961,8 @@ const S17: React.FC<T> = ({t}) => {
     const c = cam(t, [[L(17) - 0.4, 0.05, 1.0, 0.84, 365], [hold, 0.05, 1.25, 0.82, 365]]), [x, y, k] = see(c, [0, 2.85]), D = see(c, [-0.68, 3.1]), l = pr(t, lid, lid + 0.55, back), up = t < one ? 0 : pr(t, one, one + 0.5, eo), by = y - 0.2 * k - up * 0.42 * k - 14 * sn(t, 1.4) * up, S = see(c, [1.15, 3.75]);
     return (
       <g><Paint /><Beach c={c} id="golden" soft={0.7} />
+        {l > 0.2 && <Rays x={x} y={y - 0.3 * k} n={14} r={1000} c="#fff6cf" o={0.75 * l} a={t * 12} />}<Glo x={x} y={y - 0.3 * k} r={560 * l} o={0.95} />
         <Kid t={t} id="juhijoy" x={S[0]} y={S[1]} k={S[2]} mood={t > one ? 'laugh' : 'happy2'} was="happy2" since={one} lx={-0.6} ly={0.5} />
-        <Glo x={x} y={y - 0.3 * k} r={560 * l} o={0.95} />{l > 0.2 && <Rays x={x} y={y - 0.3 * k} n={14} r={900} c="#fff6cf" o={0.4 * l} a={t * 12} />}
         <Box x={x} y={y} s={k * 0.0026} lid={cl(l)}><g>{t > one - 0.3 && <Ball x={0} y={(by - y) / (k * 0.0026)} r={42 * pr(t, one - 0.1, one + 0.2)} a={t * 60} />}</g></Box>
         <DogSit t={t} x={D[0]} y={D[1]} s={D[2] * DS} slippers tilt={6} sq={0.1 * wob(t, ball, 0.3, 0.7)} head={{mood: t > one ? 'love' : 'oh', turn: 0.5, lx: 0.8, ly: t > one ? -0.1 : 0.5}} />
         {t > one && <Sparks t={t} n={12} x={x - 230} y={y - 0.95 * k} w={460} h={330} c="#ffffff" r={24} />}
@@ -972,7 +974,7 @@ const S17: React.FC<T> = ({t}) => {
     const c = cam(t, [[hold, 1.35, -0.1, 1.2, 400], [then + 0.1, 1.42, 0.45, 1.1, 400]]), [ax, ay, ak] = see(c, SEAT), [bx, by] = auntAt('hold', ax, ay, ak, 712, 432);
     return (
       <g><Paint /><Beach c={c} id="golden" soft={0.65} />
-        <GirlShade x={ax - 0.35 * ak} y={ay - 0.02 * ak} k={ak * 1.15} o={0.62 * pr(t, hold + 0.35, hold + 0.95)} />
+        <GirlShade x={ax - 0.42 * ak} y={ay + 0.02 * ak} k={ak * 1.3} o={0.62 * pr(t, hold + 0.35, hold + 0.95)} />
         <Glo x={bx} y={by} r={210} o={0.75} />
         <Aunt t={t} x={ax} y={ay} k={ak} pose="hold" hat={0.3} mood="bliss" was="happy2" since={wd(17, 'moment') - 0.15} lx={0.3} ly={0.8} shadow={false} />
         <Ball x={bx} y={by + sn(t, 2.6) * 2} r={0.052 * ak} a={-14} />
@@ -980,7 +982,7 @@ const S17: React.FC<T> = ({t}) => {
       </g>
     );
   }
-  const c = cam(t, [[then, 1.2, -0.7, 1.25, 420], [thr, 1.1, -0.7, 1.25, 420], [LE(17) + 0.7, -0.3, -1.4, 1.35, 520]]), [ax, ay, ak] = see(c, SEAT), out = t > thr, [bx, by] = auntAt('hold', ax, ay, ak, 712, 432), [sx, sy] = auntAt('shock', ax, ay, ak, 1030, 600), f = cl((t - thr) / 1.25), J = see(c, [-1.1, 3.3]), S = see(c, [-2.2, 3.6]);
+  const c = cam(t, [[then, 0.65, -0.7, 1.25, 420], [thr, 0.6, -0.7, 1.25, 420], [LE(17) + 0.7, -0.3, -1.4, 1.35, 520]]), [ax, ay, ak] = see(c, SEAT), out = t > thr, [bx, by] = auntAt('hold', ax, ay, ak, 712, 432), [sx, sy] = auntAt('shock', ax, ay, ak, 1030, 600), f = cl((t - thr) / 1.25), J = see(c, [-0.55, 3.3]), S = see(c, [-1.6, 3.7]);
   const fx = mix(sx, 300, f), fy = mix(sy, 420, f) - 520 * 4 * f * (1 - f) * 0.78;
   return (
     <g><Paint /><Beach c={c} id="golden" soft={0.4} />
@@ -1000,7 +1002,7 @@ const Heart: React.FC<{x: number; y: number; s: number; o: number}> = ({x, y, s,
 const S18: React.FC<T> = ({t}) => {
   const love = wd(18, 'loves') - 0.05, bury = wd(18, 'So') - 0.12, where = wd(18, 'Where') - 0.15, five = wd(18, 'Five') - 0.15, that = wd(18, 'That') - 0.12, oh = wd(18, 'Oh') - 0.1, last = wd(18, 'no') + 1.35, n = shot(t, bury, five, that, last);
   if (n === 0) {
-    const c = cam(t, [[L(18) - 0.4, -3.3, -7.6, 0.86, 420], [bury, -3.35, -7.05, 0.78, 430]]), [x, y, k] = see(c, [H10[0], H10[1] - 0.3]), f = cl((t - love + 0.55) / 0.5), up = 330 * bump(t, love - 0.3, love + 0.3), s = k * DS, got = t > love;
+    const c = cam(t, [[L(18) - 0.4, -3.3, -7.6, 0.86, 420], [bury, -2.6, -6.95, 0.76, 440]]), [x, y0, k] = see(c, H10), y = y0 + 0.13 * k, f = cl((t - love + 0.55) / 0.5), up = 330 * bump(t, love - 0.3, love + 0.3), s = k * DS, got = t > love;
     return (
       <g><Paint /><Beach c={c} id="golden" soft={1} /><Holes c={c} skip={10} /><Hole c={c} p={H10} />
         <DogSit t={t} x={x} y={y} s={s} up={up} slippers sq={-0.12 * bump(t, love - 0.3, love) + 0.14 * bump(t, love + 0.3, love + 0.5)} tilt={got ? sn(t, 0.9) * 7 : 0} head={{mood: 'love', hold: got ? 'ball' : 'none', lx: got ? 0 : 0.6, ly: got ? 0.35 : -0.9, up: got ? 0 : 0.6}} />
@@ -1012,7 +1014,7 @@ const S18: React.FC<T> = ({t}) => {
   }
   if (n === 1) {
     // the first picture of the film once more, now with slippers
-    const c = cam(t, [[bury, -3.35, -7.05, 0.76, 440], [five, -3.35, -7.1, 0.76, 440]]), [x, y, k] = see(c, [H10[0], H10[1] - 0.3]), s = k * DS;
+    const c = cam(t, [[bury, -2.6, -6.95, 0.76, 440], [five, -2.6, -7, 0.76, 440]]), [x, y0, k] = see(c, H10), y = y0 + 0.13 * k, s = k * DS;
     return (
       <g><Paint /><Beach c={c} id="golden" soft={1} /><Holes c={c} skip={10} /><Hole c={c} p={H10} />
         {t < where ? <DogBum t={t} x={x} y={y} s={s} slippers sq={0.25 * bump(t, where - 0.16, where + 0.02) + 0.14 * wob(t, bury, 0.2, 0.3)} /> : <DogSit t={t} x={x} y={y} s={s} slippers up={70 * bump(t, where, where + 0.28)} sq={-wob(t, where, 0.26, 0.6) * 0.22} head={{mood: 'proud'}} />}
@@ -1022,7 +1024,7 @@ const S18: React.FC<T> = ({t}) => {
     );
   }
   if (n === 2) {
-    const v = mapView(t, [[five, 640, 590, 1.55], [five + 0.6, 660, 580, 1.14], [that, 670, 580, 1.12]]), [dx, dy] = M([-4, -0.75]);
+    const v = mapView(t, [[five, 640, 590, 1.55], [five + 0.6, 660, 580, 1.14], [that, 670, 580, 1.12]]), [dx, dy] = M([-4, -1]);
     return (
       <g><Paint /><Map v={v} t={t} warm={1}>
         <Plan t={t} red={[-50, 310]} glowR={pr(t, five + 0.1, five + 0.6) * (0.65 + 0.35 * sn(t, 0.8))} mid free anvi={[1.9, -0.9]} sahil={[2.7, 0.6]} chair={[1.7, 3]} hat={0.4} holes={() => 0}>
@@ -1034,7 +1036,7 @@ const S18: React.FC<T> = ({t}) => {
   }
   if (n === 3) {
     // three faces, one rope
-    const no = t > oh, c = cam(t, [[that, 0.95, 0.05, 1.2, 420], [last, 0.95, 0.3, 1.16, 420]]), [ax, ay, ak] = see(c, [0.95, 3.1]), J = see(c, [-0.62, 3.2]), S = see(c, [2.55, 3.3]), r = see(c, [0.05, 2.35]);
+    const no = t > oh, c = cam(t, [[that, 0.95, 0.05, 1.2, 420], [last, 0.95, 0.3, 1.16, 420]]), [ax, ay, ak] = see(c, [0.95, 3.1]), J = see(c, [-0.62, 3.2]), S = see(c, [2.55, 3.3]), r = see(c, [0.02, 2.62]);
     const roll = (i: number) => pr(t, that + 0.45 + i * 0.22, that + 0.7 + i * 0.22);
     return (
       <g><Paint /><Beach c={c} id="golden" soft={0.65} />
