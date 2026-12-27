@@ -136,7 +136,7 @@ export const Balti: React.FC<{t: number; x: number; y: number; s?: number; a?: n
   };
   const mouth = {calm: 'M-12 32Q0 40 12 32', worry: `M-20 38Q-10 ${28 + sn(t, 0.3) * 3} 0 36T20 36`, smile: 'M-20 28Q0 50 20 28', flat: 'M-14 35H14', dizzy: 'M-18 36Q-9 26 0 36T18 36', o: '', grin: ''}[mood];
   return (
-    <g transform={`translate(${x + jx} ${y}) rotate(${a}) scale(${s * (1 + sq * 0.5)} ${s * (1 - sq)})`} strokeLinecap="round" strokeLinejoin="round">
+    <g data-dents={dents} transform={`translate(${x + jx} ${y}) rotate(${a}) scale(${s * (1 + sq * 0.5)} ${s * (1 - sq)})`} strokeLinecap="round" strokeLinejoin="round">
       {rope !== undefined && <g><path d={`M-72 -58L0 -150L72 -58M0 -150V${-rope / s}`} stroke={INK} strokeWidth={13} fill="none" /><path d={`M-72 -58L0 -150L72 -58M0 -150V${-rope / s}`} stroke="#e6c48d" strokeWidth={7} strokeDasharray="12 4" fill="none" /><circle cy={-150} r={9} fill="#e6c48d" stroke={INK} strokeWidth={4} /></g>}
       {/* the handle passes behind her when it is up */}
       {cover < 0.5 && <Wire cy={cy} gy={gy} />}
@@ -296,7 +296,7 @@ export type Cover = 'tiles' | 'grass' | 'concrete' | 'none';
 export const Ground: React.FC<{t: number; lev: number; well?: boolean; dig?: number; inside?: number; cover?: Cover; pit?: number; head?: boolean; children?: any; x0?: number; x1?: number; turn?: number; dry?: boolean; ropeTo?: number}> = ({t, lev, well = true, dig = 1, inside = lev, cover = 'grass', pit = 0, head = true, children, x0 = -400, x1 = 2320, turn = 0, ropeTo}) => {
   const id = React.useId().replace(/\W/g, ''), bot = mix(SURF, BOT, dig), W = x1 - x0, wav = (y: number, a: number, b: number) => { let d = `M${a} ${y}`; for (let x = a; x <= b; x += 23) d += `L${x} ${n1(y + Math.sin(x * 0.05 + t * 2.6) * 2.6)}`; return d; };
   return (
-    <g strokeLinejoin="round">
+    <g strokeLinejoin="round" data-lev={Math.round(lev)} data-inside={well && dig > 0.98 ? Math.round(inside) : undefined}>
       <rect x={x0} y={SURF} width={W} height={2000} fill="#8a5636" />
       {/* the wet part: blue only shows through the gaps, because the grains are drawn on top of it */}
       <path d={wav(lev, x0, x1) + `L${x1} 2300H${x0}Z`} fill={WATER} />
