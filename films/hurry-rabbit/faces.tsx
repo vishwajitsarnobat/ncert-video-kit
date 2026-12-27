@@ -18,7 +18,7 @@ export type Head = {x: number; y: number; r: number; nose: number; lips: number;
 const BUILDS = {
   child: {a: 27.5, up: 17, down: 11, iris: 18, lash: 4.6, flick: 1.5, gap: 36, brow: 6.4, bw: 30, jaw: 1, set: 28, wing: 11, lip: 15, full: 1, hair: '#191a2e', age: 0, blush: 0.2},
   grandmother: {a: 24, up: 11.5, down: 7.5, iris: 12.8, lash: 3.2, flick: 1, gap: 30, brow: 6, bw: 29, jaw: 0.85, set: 27, wing: 15, lip: 17, full: 0.8, hair: '#a9a9ae', age: 1, blush: 0.15},
-  grandfather: {a: 23, up: 12, down: 7.5, iris: 12.6, lash: 3.4, flick: 0.5, gap: 28, brow: 11, bw: 32, jaw: 0.55, set: 29, wing: 17, lip: 14, full: 0.5, hair: '#f1efec', age: 1, blush: 0.1},
+  grandfather: {a: 23, up: 12, down: 7.5, iris: 12.6, lash: 3.4, flick: 0.5, gap: 28, brow: 11, bw: 32, jaw: 0.55, set: 29, wing: 17, lip: 14, full: 0.5, hair: '#a59d99', age: 1, blush: 0.1},
   man: {a: 25, up: 11.5, down: 7.5, iris: 12.8, lash: 3.6, flick: 0.5, gap: 29, brow: 10, bw: 34, jaw: 0.62, set: 29, wing: 17, lip: 15, full: 0.7, hair: '#191a2e', age: 0.3, blush: 0},
 };
 /** open = the lids, arc = closed eyes curve up (laughing), cheek = the lower lid rises, bi/bo = inner and outer end of the brow go up,

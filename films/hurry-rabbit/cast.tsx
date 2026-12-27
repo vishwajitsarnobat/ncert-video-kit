@@ -27,12 +27,67 @@ export const HEADS: Record<string, Head> = {
 };
 export type Who = 'no' | 'brush' | 'down' | 'ohno' | 'wonder' | 'plate' | 'cheer' | 'hang' | 'granlaugh';
 /** x,y = between the feet; k = size (1 = the picture's own pixels). Nobody travels: they lean (degrees, feet stay down) and dip (knees give) */
+/** Grandfather's gardening things: round glasses, a big curly moustache and a wide straw hat. Drawn on his head, in the pixels of his picture,
+ *  looking left; for a head that looks right all of it is mirrored. (The apron and the grey hair are in the picture itself.) */
+const GrandpaHead: React.FC<{head: Head}> = ({head}) => {
+  const d = (head.turn || 0) > 0 ? -1 : 1, k = head.r / 100, back = d < 0 ? 1.09 : 1, o = '#6b4420', gl = '#4a3230';
+  const BRIM = 'M-168 -62C-150 -84 -70 -96 28 -92C130 -90 232 -76 254 -48C262 -34 240 -30 214 -32C150 -40 96 -44 30 -46C-40 -48 -96 -42 -138 -32C-170 -26 -184 -42 -168 -62Z';
+  const CROWN = 'M-122 -74C-120 -132 -98 -186 -44 -204C-14 -214 0 -200 22 -202C52 -214 92 -206 116 -180C142 -150 152 -112 152 -72C100 -58 -70 -58 -122 -74Z';
+  return (
+    <g transform={`translate(${head.x} ${head.y}) scale(${k * d} ${k})`} strokeLinecap="round" strokeLinejoin="round">
+      <defs>
+        <linearGradient id="gStraw" x1="0" x2="1" y1="0" y2=".5"><stop offset="0" stopColor="#ffe9a6" /><stop offset=".5" stopColor="#efc868" /><stop offset="1" stopColor="#c9943c" /></linearGradient>
+        <linearGradient id="gTash" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#b3aca8" /><stop offset="1" stopColor="#827a78" /></linearGradient>
+        <clipPath id="gCrown"><path d={CROWN} /></clipPath><clipPath id="gBrim"><path d={BRIM} /></clipPath>
+      </defs>
+      {/* glasses: the far glass is narrower, one arm runs back to the ear */}
+      <g fill="none" stroke={gl}>
+        <path d="M32 0C56 -2 80 4 98 12" strokeWidth={6} />
+        <ellipse cx={0} cy={3} rx={32} ry={29} fill="#ffffff" fillOpacity={0.14} strokeWidth={5.5} />
+        <ellipse cx={-83} cy={3} rx={18} ry={28} fill="#ffffff" fillOpacity={0.14} strokeWidth={5.5} />
+        <path d="M-32 -2C-42 -10 -56 -10 -65 -2" strokeWidth={5.5} />
+        <path d="M-20 -8C-17 -15 -12 -19 -5 -20M-94 -8C-92 -14 -90 -17 -86 -18" stroke="#fff" strokeWidth={3.4} opacity={0.75} />
+      </g>
+      {/* the moustache, parted under the nose, curling up at both ends */}
+      <g fill="url(#gTash)" stroke="#55494a" strokeWidth={4.2}>
+        <path d="M-54 70C-34 60 -10 72 8 88C24 100 44 98 48 84C50 72 36 68 32 78C22 66 40 52 56 62C76 76 62 108 34 114C0 120 -36 112 -54 94Z" />
+        <path d="M-54 70C-66 62 -80 72 -90 86C-98 96 -110 94 -110 82C-110 74 -101 72 -98 80C-90 70 -102 56 -114 64C-128 76 -120 104 -100 110C-80 114 -62 108 -54 94Z" />
+        <path d="M-40 78C-18 78 0 96 22 104M-46 88C-26 92 -8 102 10 107M-64 78C-76 82 -84 94 -96 100" fill="none" stroke="#e0dbd7" strokeWidth={2.8} opacity={0.75} />
+      </g>
+      {/* the hat */}
+      <g transform={`translate(0 -9) scale(${back} 1)`}>
+       <g transform="translate(30 0) scale(1.14 1) translate(-30 0)">
+        <path d={BRIM} fill="url(#gStraw)" stroke={o} strokeWidth={5} />
+        <g clipPath="url(#gBrim)" fill="none">
+          <path d="M-190 -34C-120 -56 140 -58 270 -30V-10H-190Z" fill="#9c6a2a" opacity={0.4} />
+          <path d="M-168 -52C-90 -76 150 -78 246 -46M-160 -64C-90 -88 140 -88 232 -62M-150 -40C-80 -58 140 -60 238 -38" stroke="#b07d31" strokeWidth={2.6} opacity={0.65} />
+          <path d={Array.from({length: 27}, (_, i) => `M${-164 + i * 16} ${-90 + Math.abs(i - 13) * 1.4}l${(i - 13) * 0.9} 44`).join('')} stroke="#b07d31" strokeWidth={2} opacity={0.34} />
+          <path d="M-154 -62C-90 -82 0 -86 60 -84" stroke="#fff6cf" strokeWidth={4} opacity={0.7} />
+        </g>
+       </g>
+        <path d={CROWN} fill="url(#gStraw)" stroke={o} strokeWidth={5} />
+        <g clipPath="url(#gCrown)" fill="none">
+          <path d="M96 -220C120 -160 124 -110 118 -50H170V-220Z" fill="#a06c2a" opacity={0.34} />
+          <path d="M-20 -206C-4 -184 20 -180 40 -204" stroke="#a06c2a" strokeWidth={9} opacity={0.35} />
+          {[0, 1, 2, 3].map((i) => <path key={i} d={`M-130 ${-116 - i * 22}C-70 ${-104 - i * 22} 100 ${-104 - i * 22} 160 ${-116 - i * 22}`} stroke="#b07d31" strokeWidth={2.6} opacity={0.55} />)}
+          <path d={Array.from({length: 17}, (_, i) => `M${-112 + i * 16} -96Q${-104 + i * 14.6} -150 ${-86 + i * 12.6} -208`).join('')} stroke="#b07d31" strokeWidth={2} opacity={0.32} />
+          <path d="M-98 -122C-92 -154 -76 -176 -52 -186" stroke="#fff6cf" strokeWidth={6} opacity={0.75} />
+          <path d="M-130 -104C-70 -90 100 -90 160 -104V-56H-130Z" fill="#c8553a" stroke={o} strokeWidth={4.5} />
+          <path d="M-114 -92C-60 -80 60 -80 108 -88" stroke="#f0916f" strokeWidth={4} opacity={0.7} />
+          <path d="M112 -110H170V-50H112Z" fill="#6d2417" opacity={0.3} />
+        </g>
+        <path d={CROWN} fill="none" stroke={o} strokeWidth={5} />
+      </g>
+    </g>
+  );
+};
 export const Kid: React.FC<{t: number; id: Who; x: number; y: number; k: number; mood?: Mood; was?: Mood; since?: number; lx?: number; ly?: number; lean?: number; dip?: number; seed?: number}> = ({t, id, x, y, k, mood = 'calm', was = mood, since = 0, lx = 0, ly = 0, lean = 0, dip = 0, seed = 0.5}) => {
   const W = 1 / sc(id, 1), H = hOf(id, W);
   return (
     <g transform={`translate(${x} ${y}) skewX(${-lean}) scale(${k * (1 + dip * 0.3)} ${k * (1 - dip) * (1 + sn(t, 2.8, seed) * 0.003)}) translate(${-W / 2} ${-H})`}>
       <Pic id={id} x={0} y={0} w={W} />
       <PaintedFace t={t} head={HEADS[id]} mood={mood} was={was} p={pr(t, since, since + 0.22, eio)} lx={lx} ly={ly} seed={seed} />
+      {HEADS[id].build === 'grandfather' && <GrandpaHead head={HEADS[id]} />}
     </g>
   );
 };

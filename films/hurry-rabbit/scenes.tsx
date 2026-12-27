@@ -15,7 +15,7 @@ const REST: P[] = [[-58, -78], [58, -78]];
 
 /* ---- where things stand ----
    inside: soil at 872, Leela behind the bed (k .6, feet 1120), Jaldi .62     bed (close): soil at 930, Leela k .95, feet 1375, Jaldi .98
-   wall: floor at 1045, Leela k .54, Grandfather k .645, Jaldi .54            the carrot grows at x = 960 in "bed", 1560 in "inside" */
+   wall: floor at 1045, Leela k .54, Grandfather k .61, Jaldi .54            the carrot grows at x = 960 in "bed", 1560 in "inside" */
 const S = 872, B = 930, FLOOR = 1045, CX = 1560;
 const pushed = () => [wd(2, 'minutes'), wd(3, 'hours'), wd(4, 'days'), wd(8, 'weeks'), wd(9, 'months')];
 
@@ -492,7 +492,7 @@ const S7: React.FC<T> = ({t}) => {
             <Set id="wall" v={v}>
               <Jaldi t={t} x={1210} y={FLOOR} s={0.62} feel={bonk ? 'dizzy' : 'huge'} ly={-0.8} lx={-0.4} sq={bonk ? 0.24 * (1 - pr(t, land + 0.25, land + 0.6)) + ring(t, land, 4, 4) * 0.1 : 0} bend={bonk ? [80, 80] : [8, 8]} ears={bonk ? [60, 60] : [12, 12]} />
               <g transform={`translate(${CAX} ${CAY}) rotate(${ring(t, ha, 2, 2) * 1.5})`} opacity={1}><Calendar t={t} c={C} roll={Math.min(1, roll) } /></g>
-              <Kid t={t} id="hang" x={838} y={FLOOR + 5} k={0.645} mood="happy2" lx={0.6} ly={t > ca ? 0.9 : -0.4} lean={1.5 * bump(t, ha - 0.2, ha + 0.4)} seed={0.2} />
+              <Kid t={t} id="hang" x={848} y={FLOOR + 5} k={0.61} mood="happy2" lx={0.6} ly={t > ca ? 0.9 : -0.4} lean={1.5 * bump(t, ha - 0.2, ha + 0.4)} seed={0.2} />
               {bonk && [0, 1, 2].map((i) => <Spark key={i} x={1210 + Math.cos(t * 6 + i * 2.1) * 90} y={FLOOR - 40 + Math.sin(t * 6 + i * 2.1) * 20} r={24} c="#ffd23a" />)}
             </Set>
           );
@@ -502,7 +502,7 @@ const S7: React.FC<T> = ({t}) => {
           const pop = (i: number) => (i === 0 && t < sev ? 1 + 0.1 * bump(t, sqr, sqr + 0.4) + 0.03 * sn(t, 0.8) : i < 7 ? 1 + 0.18 * bump(t, sev + i * 0.13 - 0.02, sev + i * 0.13 + 0.25) : 1);
           return (
             <Set id="wall" v={v}>
-              <Kid t={t} id="granlaugh" x={330} y={FLOOR + 5} k={0.645} mood={t > sev ? 'laugh' : 'happy'} was="happy" since={sev} lx={0.6} seed={0.2} lean={1.5 * sn(t, 1.6)} dip={0.01 * Math.max(0, sn(t, 0.4))} />
+              <Kid t={t} id="granlaugh" x={330} y={FLOOR + 5} k={0.61} mood={t > sev ? 'laugh' : 'happy'} was="happy" since={sev} lx={0.6} seed={0.2} lean={1.5 * sn(t, 1.6)} dip={0.01 * Math.max(0, sn(t, 0.4))} />
               <g transform={`translate(${CAX} ${CAY})`}><Calendar t={t} c={C} fill={t < sev ? 0 : n} now={t < sev && t >= sqr ? 0 : -1} pop={pop} /></g>
               <Point t={t} a={sqr + 0.1} b={sev - 0.1} x={x1 + 30} y={y1 - 34} dx={250} dy={-112} s={56}>1 day</Point>
               {t >= sev && <WeekLine t={t} a={[sev, mk, wk]} />}
