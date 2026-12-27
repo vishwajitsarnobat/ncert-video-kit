@@ -281,7 +281,7 @@ const S5: S = ({t}) => {
   const w = (q: string, n = 1) => wd(5, q, n), n = shot(t, w('That') - 0.12, w('Its') - 0.12, w('It', 2) - 0.14);
   if (n === 0 || n === 2) {
     const a = n ? w('smallest') : w('Less') + 0.2, b = n ? w('angle') + 0.45 : w('looks'), q = pr(t, a, b - 0.12, eio) * 90, lift = pr(t, a - 0.1, a + 0.15) * (1 - pr(t, b - 0.12, b, ei)), lit = n ? 1 + 0.35 * Math.max(0, ring(t, w('ninety'), 1.1, 1.6)) : pr(t, b, b + 0.2, back);
-    const v = n ? fly(t, [[50, 1040, 420, 1.14], [51.2, 1080, 400, 1.34], [53.4, 1080, 400, 1.37]]) : knock(fly(t, [[44.2, 960, 540, 1.06], [48.2, 960, 540, 1.02]]), t, b, 8);
+    const v = n ? fly(t, [[50, 940, 540, 1.02], [51.2, 1010, 540, 1.06], [53.4, 1010, 540, 1.065]]) : knock(fly(t, [[44.2, 960, 540, 1.06], [48.2, 960, 540, 1.02]]), t, b, 8);
     return (
       <g><Paint />
         <Floor t={t} v={v} tiles={{full: n ? 0 : 1 - pr(t, 44.75, 45.05), lit: {90: (n ? pr(t, b, b + 0.2) : 1) * lit}}} id={'s5' + n}>
