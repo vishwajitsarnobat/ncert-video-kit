@@ -1,0 +1,61 @@
+{
+ "title": "What Does This Grumpy Door Want?",
+ "chapter": "5-eemm1-03",
+ "topic": "Angles as Turns",
+ "language": "en",
+ "voice": "indian-female",
+ "speed": 1.05,
+ "look": "bright",
+ "budget": 1.0,
+ "ending": 4,
+ "concepts": [
+  "An angle is an amount of turn, measured as a part of a full turn",
+  "The length of the arms does not change the angle",
+  "Less than a quarter turn is acute, a quarter turn is a right angle, between a quarter and a half turn is obtuse"
+ ],
+ "mustSay": [
+  "full turn",
+  "half turn",
+  "quarter turn",
+  "one-eighth",
+  "angle",
+  "acute angle",
+  "right angle",
+  "obtuse angle"
+ ],
+ "pauses": {
+  "default": 0.35,
+  "0": 0.7,
+  "3": 0.5,
+  "4": 0.5,
+  "6": 0.6,
+  "10": 0.6,
+  "12": 1.6,
+  "14": 2.0
+ },
+ "music": {
+  "prompt": "Instrumental underscore for a sunny comic puzzle about a grumpy talking door in an inventor's hillside mansion, no vocals, 110 BPM, F major. Bassoon for the grumpy door, clockwork ticks, pizzicato strings, celesta, light tabla, comic slide whistle. 0-12s sly and mysterious; 12-50s busy tinkering that is cut off three times by a rude comic stop; 50-69s a hush, then a small sense of wonder; 69-105s neat, clever clockwork building up; 105-133s the door opens in three widening steps, each brighter; 133-149s a ticking thinking pause and a bright answer; 149-168s warm, silly and proud, one held breath, one last rude comic stop.",
+  "dips": [
+   {
+    "from": "0:What",
+    "to": "0:end",
+    "level": 0.3
+   },
+   {
+    "from": "6:She",
+    "to": "7:end",
+    "level": 0.45
+   },
+   {
+    "from": "14:start",
+    "to": "14:end",
+    "level": 0.5
+   },
+   {
+    "from": "17:Wait",
+    "to": "17:end",
+    "level": 0.3
+   }
+  ]
+ }
+}

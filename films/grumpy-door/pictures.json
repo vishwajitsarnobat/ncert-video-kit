@@ -1,0 +1,102 @@
+{
+ "palette": "clear sky blue, sunny marigold yellow, mint and cream, polished copper and brass, fresh leaf green plants, coral, coloured glass, navy for small accents",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": [
+    "kit/style/people.jpg"
+   ],
+   "about": "TOP ROW: figures 1 to 6. BOTTOM ROW: figures 7 to 12. Figures 1 to 6 are the same Indian girl of ten, identical in all six: warm medium-brown skin, very curly black hair tied up in one big round puff on top of the head with a yellow band, bright red dungarees over a white T-shirt, white trainers with yellow laces. Figures 7 to 11 are the same Indian boy of ten, identical in size, face shape and clothes in all five and exactly as tall as the girl: light-brown skin, thick black hair, a blue-and-white striped T-shirt, mustard-yellow shorts, white socks, blue trainers. Both children have children's proportions: a big head, narrow shoulders, short legs. Nothing on anybody is green. Every pose is lively, like a key pose of an animated feature film. Every figure shows the whole body from hair to shoes, feet flat on the ground, with a wide empty gap to its neighbours; no figure touches another. EVERY face, also of old people and of people in a group, is an empty oval of plain skin: no mouth, no closed eyes, no eyebrows, no nose, no wrinkles, no beard, no moustache, no red cheeks.",
+   "items": [
+    {
+     "name": "reach",
+     "draw": "the girl standing on tiptoe, body and head turned three-quarters to the viewer's right, one arm stretched high up to the right with an open hand as if turning a big clock hand on a wall, the hand EMPTY, the other arm relaxed"
+    },
+    {
+     "name": "front",
+     "draw": "the girl standing fed up, seen exactly from the front, facing the viewer, arms folded across her chest"
+    },
+    {
+     "name": "side",
+     "draw": "the girl standing, seen exactly from the side in profile, body and head facing to the viewer's right, arms folded across her chest"
+    },
+    {
+     "name": "back",
+     "draw": "the girl standing, seen exactly from behind, only the back of her head and hair puff visible and no face, arms folded in front of her so that only the elbows show"
+    },
+    {
+     "name": "zoyastick",
+     "draw": "the girl standing, facing the viewer, bravely holding one straight, thin, plain wooden stick upright in front of her chest with both fists, one fist above the other, the stick ending just above her fists; nothing on top of the stick"
+    },
+    {
+     "name": "zoyajoy",
+     "draw": "the girl jumping for joy but with both feet still on the ground, facing the viewer, both arms thrown up and apart with open hands, hands EMPTY, the face still a completely blank oval WITHOUT a mouth"
+    },
+    {
+     "name": "ask",
+     "draw": "the boy standing very politely, body and head turned three-quarters to the viewer's right, a small bow from the waist, one hand on his heart, the other arm held out to the right at waist height with an open upturned palm, hand EMPTY"
+    },
+    {
+     "name": "tape",
+     "draw": "the boy standing, body and head turned three-quarters to the viewer's right, one hand at his waist holding a round yellow closed tape-measure case, the other arm stretched up and forward to the right with thumb and finger pinched together as if holding the end of the tape, no tape drawn between the hands"
+    },
+    {
+     "name": "wet",
+     "draw": "the boy standing soaking wet, facing the viewer, his black hair completely flat and dripping down on both sides of his forehead, clothes darker with water, arms held stiffly away from his sides, fingers spread, a few big water drops still touching his elbows and hands, the whole face visible"
+    },
+    {
+     "name": "squeeze",
+     "draw": "the boy squeezing sideways through an invisible narrow gap: body straight and thin on tiptoe, chest facing the viewer, stomach pulled in, both arms pressed flat to his sides, head turned three-quarters to the viewer's right"
+    },
+    {
+     "name": "devstick",
+     "draw": "the boy standing, facing the viewer, holding one straight, thin, plain wooden stick upright in front of his chest with both fists, one fist above the other, the stick ending just above his fists; nothing on top of the stick; dry hair"
+    },
+    {
+     "name": "aunt",
+     "draw": "the aunt, an Indian inventor of about sixty, warm brown skin, short wavy silver hair, big round brass goggles pushed up on top of her head, a purple velvet jacket with brass buttons over a white shirt, cream trousers, coral slippers, lying back comfortably in a wooden deckchair with yellow-and-white striped cloth, whole body and chair turned three-quarters to the viewer's left, holding a giant glass of thick yellow mango drink with a long striped straw in both hands at chest height, the straw pointing to her chin but not touching the face, the whole face visible"
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "Everything belongs to one happy inventor's house on a sunny hillside in India.",
+   "items": [
+    {
+     "name": "hall",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the entrance hall of the inventor's house seen exactly straight on: in the middle one very wide, smooth, completely EMPTY flat cream wall from the floor to the ceiling, with NO door and nothing on it; at the far left and far right tall windows with panes of coloured glass and sunlight, polished copper pipes with little brass valves, big healthy plants; a floor of large plain pale square tiles fills the bottom quarter from edge to edge, EMPTY"
+    },
+    {
+     "name": "icekitchen",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "an ice-cream kitchen in mint and cream seen exactly straight on: white and mint cupboards, copper ice-cream machines and glass jars of fruit at the far left and far right; in the back wall, a little right of the centre, one ordinary white wooden door with a simple brass handle standing wide OPEN to a sunny green garden; a pale mint-and-cream floor fills the bottom third; the middle of the floor is completely EMPTY"
+    },
+    {
+     "name": "house",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "the inventor's house from outside on a brilliant day, seen straight on: a charming cream and white villa with copper pipes, small brass wheels, round windows of coloured glass, a roof garden and a little wind wheel, standing on a green flowery hillside, big blue sky with small white clouds, far soft blue hills, a pale stone path along the bottom; no numbers, no signs"
+    },
+    {
+     "name": "hillside",
+     "inset": 0.03,
+     "blur": 9,
+     "draw": "a wide green hillside seen exactly straight on under a huge EMPTY blue sky that fills the top two thirds, small white clouds near the edges; far away and small at the far left edge a tidy building site with a half-finished white building, no crane; flowers and small trees at the far right edge; a level strip of short fresh grass fills the bottom fifth from edge to edge, EMPTY"
+    }
+   ]
+  }
+ ]
+}
