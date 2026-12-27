@@ -1,0 +1,44 @@
+{
+ "palette": "turquoise sea, crisp white, mango yellow, coral, sky blue, warm pale wood, small accents of navy",
+ "look": "bright",
+ "sheets": [
+  {
+   "name": "people",
+   "kind": "people",
+   "key": "green",
+   "rows": 2,
+   "size": "4K",
+   "peel": 0.6,
+   "refs": ["kit/style/people.jpg"],
+   "about": "Top row: figures 1 to 6. Bottom row: figures 7 to 12. All original characters. Figures 1 to 6 are the same Indian girl of eleven, identical every time: warm medium-brown skin, short curly black hair held back by a wide sky-blue hairband, a mango-yellow T-shirt with short sleeves, navy-blue dungarees with two plain straps, white sneakers. Figures 7 to 10 are the same cheerful, broad Indian man of about forty, an ice-cream cook, identical every time: deep brown skin, short black hair, clean-shaven, a small round flat white cook's cap that leaves the whole forehead free, a white short-sleeved cook's jacket, a plain coral apron, light grey trousers, navy shoes. Figures 11 and 12 are the same Indian woman of about forty-five, a ferry captain, identical every time: light-brown skin, black hair in a neat low bun, a navy peaked cap pushed back so that the whole face is free, a white short-sleeved shirt with plain navy shoulder straps, navy trousers, white deck shoes. The girl has a child's proportions, a big head, narrow shoulders and short legs, and is clearly shorter than the adults: the top of her head reaches only their shoulders. Nothing on anybody is green or turquoise, and there are no badges, letters or symbols on any clothes. Every pose is lively, like a key pose of an animated feature film, but there are NO motion lines, sparkles or marks around anybody. Every figure shows the whole body from hair to shoes, both feet on the ground, nothing cropped, no figure touches another, and no hand or arm covers any part of a face.",
+   "items": [
+    {"name": "juhishout", "draw": "the girl, body and head turned three-quarters to the viewer's right, chin up, calling to somebody far away, one open hand raised beside her cheek but NOT touching or covering her face, the other arm stretched out to the right at shoulder height with an open palm, hands EMPTY"},
+    {"name": "juhidraw", "draw": "the same girl, body and head turned three-quarters to the viewer's right, one arm stretched forward to the right at the height of her forehead holding a short thick paintbrush whose tip points to the right as if painting on a wall in front of her, the other arm relaxed a little away from her side, there is NO wall and NO paint"},
+    {"name": "juhishock", "draw": "the same girl, facing the viewer, in alarm, both hands on top of her hair with elbows wide out to the sides, the whole face visible, hands EMPTY"},
+    {"name": "juhipoint", "draw": "the same girl, body and head turned three-quarters to the viewer's right, sure and friendly, one arm stretched out to the right at chest height with one finger pointing at something, the other hand on her hip, hands EMPTY"},
+    {"name": "juhipin", "draw": "the same girl, body and head turned three-quarters to the viewer's right, both arms stretched forward to the right and up to the height of her head, the two hands a little apart with fingertips pressing forward as if pinning a small card on a board in front of her, hands EMPTY, there is NO board and NO card"},
+    {"name": "juhihappy", "draw": "the same girl, facing the viewer, delighted, head tipped a little to one side, both hands lightly clasped together in front of her chest"},
+    {"name": "cookstiff", "draw": "the cook, facing the viewer, standing as flat and stiff as a wall, both arms held straight out to the sides at shoulder height with open palms towards the viewer, shoulders raised, feet together, hands EMPTY"},
+    {"name": "cookserve", "draw": "the same cook, facing the viewer, proud, one arm bent with the closed hand at chest height out to the side as if holding an ice-cream cone upright, the fist EMPTY, the other hand resting on his hip"},
+    {"name": "cookshock", "draw": "the same cook, facing the viewer, leaning back a little, both hands lifted at chest height and out to the sides with spread fingers, hands EMPTY"},
+    {"name": "cooklaugh", "draw": "the same cook, facing the viewer, laughing, both hands on his stomach, shoulders raised"},
+    {"name": "captainwave", "draw": "the captain, facing the viewer, one arm raised high and out to the side in a big hello wave with an open hand, the other hand at waist height in front of her as if resting on a ship's rail, hands EMPTY, there is NO rail"},
+    {"name": "captainwait", "draw": "the same captain, body and head turned three-quarters to the viewer's left, one arm bent with the open palm turned up in front of her at waist height as if asking where something is, the other hand on her hip, hands EMPTY"}
+   ]
+  },
+  {
+   "name": "places",
+   "kind": "places",
+   "look": "bright",
+   "grid": "2x2",
+   "size": "4K",
+   "about": "All four places belong to one imaginary, elegant, spotless little ice-cream island with a long wooden pier in a clear turquoise lagoon in India: white walls, sky-blue doors, coral and white striped awnings, coconut palms, pots of bright flowers. No animals, no boats, no ice cream, no writing, no signs, no flags with symbols, no religious buildings.",
+   "items": [
+    {"name": "wall", "inset": 0.03, "blur": 9, "draw": "the front of the island's ice-cream kitchen seen exactly straight on in brilliant morning sun: one long, plain, smooth, sunlit white wall fills the wide middle from left to right and is completely EMPTY, at the far left a sky-blue door and a serving window under a coral and white striped awning, at the far right a coconut palm and flower pots with a glimpse of turquoise sea, along the bottom fifth a level EMPTY floor of pale wooden boards from edge to edge"},
+    {"name": "pier", "inset": 0.03, "blur": 9, "draw": "the long pier seen exactly from the side in brilliant midday sun: a straight, level, completely EMPTY deck of pale wooden boards runs from the left edge to the right edge across the bottom quarter, with no railing in front, low round wooden posts only at its back edge, behind it open sparkling turquoise water with a calm horizon, a small green island with palms far away at the far left, a big clear blue sky with two small soft clouds, the wide middle EMPTY"},
+    {"name": "above", "inset": 0.03, "blur": 9, "draw": "seen from directly above, looking straight down like a map: a very broad, plain, pale wooden pier deck, completely EMPTY and evenly lit, fills almost the whole picture from the left edge to the right edge, thin lines of boards, clear turquoise shallow water with pale sand and small stones only along the top edge and the bottom edge, a few flower pots only in the corners"},
+    {"name": "sunset", "inset": 0.03, "blur": 9, "draw": "the same front of the ice-cream kitchen seen exactly straight on at a warm, luminous, still bright sunset: the same long, plain white wall, now glowing peach and gold, fills the wide middle and is completely EMPTY, the sky-blue door and striped awning at the far left, the coconut palm at the far right with a glimpse of golden sea and pink sky, strings of small round glowing lamps high along the very top edge, along the bottom fifth a level EMPTY floor of pale wooden boards from edge to edge"}
+   ]
+  }
+ ]
+}
