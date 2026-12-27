@@ -32,7 +32,7 @@ const start = (t: number, a: number, ramp: number, speed: number) => {
   return speed * (u < ramp ? (u * u) / (2 * ramp) : u - ramp / 2);
 };
 export const wheelA = (t: number) => run(t, WHEELSTOP, 2.2, 13) + start(t, AGAIN, 0.8, 13);
-export const millA = (t: number) => run(t, MILLSTOP, 3.4, 150) + start(t, BREEZE, 1.6, 120);
+export const millA = (t: number) => run(t, MILLSTOP, 5.6, 150) + start(t, BREEZE, 1.6, 120);
 /** how hard the wind blows, 0..1 */
 export const windAt = (t: number) => (t < BREEZE ? 1 - pr(t, CALM, CALM + 0.5) : pr(t, BREEZE, BREEZE + 1.2));
 /** the clock of everything the wind carries: it stands still from "Nobody move!" */
@@ -89,6 +89,7 @@ export const Paint: React.FC = () => (
     <V2 id="cHat" c={['#4a6a9c', '#31507f', '#213a61']} />
     <V2 id="cPanel" c={['#5fa8ec', '#2f6fc4', '#1f4f9c']} />
     <V2 id="cWood" c={['#dba468', '#b87a42', '#94592a']} />
+    <V2 id="cDeck" c={['#f7d6a2', '#efc288', '#e2aa6c']} />
     <V2 id="cGlass" c={['#e6fbff', '#c2ecfb', '#a6def5']} />
   </defs>
 );
@@ -315,7 +316,7 @@ const COL = ['#f27a63', '#ffcf4a', '#5cb8e8', '#7fd8ad'];
 const RIDERS: (Who | null)[] = ['gknit', 'fairgirl', null, 'fairlady', 'fairboy', null, 'fairman', null, 'fairgirl', null, 'fairlady', 'fairboy'];
 const KP = 0.112; // people in a cabin
 /** a closed cabin that hangs from 0,0; 140 wide, 160 high */
-export const Cabin: React.FC<{t: number; c: string; who?: Who | null; mood?: Mood; lx?: number; ly?: number; swing?: number; scarf?: number; children?: any; since?: number}> = ({t, c, who, mood = 'happy2', lx = 0, ly = 0, swing = 0, scarf = 0, children}) => {
+export const Cabin: React.FC<{t: number; c: string; who?: Who | null; mood?: Mood; lx?: number; ly?: number; swing?: number; scarf?: number; children?: any; since?: number; knits?: boolean}> = ({t, c, who, mood = 'happy2', lx = 0, ly = 0, swing = 0, scarf = 0, children, knits}) => {
   const id = uid();
   return (
     <g transform={`rotate(${swing})`} strokeLinejoin="round">
@@ -325,7 +326,7 @@ export const Cabin: React.FC<{t: number; c: string; who?: Who | null; mood?: Moo
       <g clipPath={`url(#${id})`}>
         <rect x={-64} y={36} width={128} height={82} fill="url(#cGlass)" />
         <rect x={-64} y={96} width={128} height={30} fill="#e9b36e" />
-        {who && <Person t={t} id={who} x={0} y={180} k={KP} mood={mood} lx={lx} ly={ly} seed={0.2 + c.length * 0.1 + (who.length % 3) * 0.2} />}
+        {who && <Person t={t} id={who} x={0} y={(who[0] === 'g' ? 188 : 180) + (knits ? Math.abs(Math.sin(t * 18.5)) * -1.3 : 0)} lean={knits ? Math.sin(t * 9.25) * 1.1 : 0} k={KP} mood={mood} lx={lx} ly={ly} seed={0.2 + c.length * 0.1 + (who.length % 3) * 0.2} />}
         {who === 'gscarf' && <g strokeLinecap="round" fill="none"><path d="M-54 84Q0 118 54 84" stroke={LN} strokeWidth={22} /><path d="M-54 84Q0 118 54 84" stroke="#f0705a" strokeWidth={18} /><path d="M-54 84Q0 118 54 84" stroke="#ffc94a" strokeWidth={18} strokeDasharray="12 12" strokeLinecap="butt" /></g>}
         {children}
         <path d="M-56 104L-22 38H-6L-40 104Z" fill="#fff" opacity={0.22} />
@@ -338,10 +339,10 @@ export const Cabin: React.FC<{t: number; c: string; who?: Who | null; mood?: Moo
     </g>
   );
 };
-export type WheelP = {t: number; x?: number; y?: number; R?: number; ang?: number; look?: Look; lx?: number; ly?: number; point?: number; scarf?: number; grandpa?: Who; gmood?: Mood; lights?: number; mood?: Mood; cuff?: boolean};
+export type WheelP = {t: number; x?: number; y?: number; R?: number; ang?: number; look?: Look; lx?: number; ly?: number; point?: number; scarf?: number; grandpa?: Who; gmood?: Mood; lights?: number; mood?: Mood; cuff?: boolean; knits?: boolean};
 export const WX = 960, WY = 462, WR = 340;
 export const rim = (i: number, ang: number, x = WX, y = WY, R = WR): P => [x + Math.cos(((i * 30 - 90 + ang) * Math.PI) / 180) * R, y + Math.sin(((i * 30 - 90 + ang) * Math.PI) / 180) * R];
-export const Wheel: React.FC<WheelP> = ({t, x = WX, y = WY, R = WR, ang = wheelA(t), look = 'sleepy', lx = 0, ly = 0, point = 0, scarf = 0, grandpa = 'gknit', gmood = 'happy2', mood = 'happy2'}) => {
+export const Wheel: React.FC<WheelP> = ({t, x = WX, y = WY, R = WR, ang = wheelA(t), look = 'sleepy', lx = 0, ly = 0, point = 0, scarf = 0, grandpa = 'gknit', gmood = 'happy2', mood = 'happy2', knits}) => {
   const k = R / 340, sw = t < WHEELSTOP + 3 && t > WHEELSTOP - 0.3 ? Math.sin((t - WHEELSTOP) * 5) * 5 * Math.exp(-Math.max(0, t - WHEELSTOP) * 1.3) : 0;
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
@@ -362,7 +363,7 @@ export const Wheel: React.FC<WheelP> = ({t, x = WX, y = WY, R = WR, ang = wheelA
         <circle r={97} fill={LN} /><circle r={90} fill="url(#cBrass)" /><circle r={76} fill="#ffe08a" stroke={LN} strokeWidth={4} />
         <Mug t={t} r={76} look={look} lx={lx} ly={ly} skin="#ffcf5e" seed={0.4} />
       </g>
-      {(() => { const [cx, cy] = rim(0, ang, x, y, R); return <g transform={`translate(${cx} ${cy}) scale(${0.66 * k})`}><Cabin t={t} c="#f27a63" who={grandpa} mood={gmood} scarf={scarf} swing={sw} /></g>; })()}
+      {(() => { const [cx, cy] = rim(0, ang, x, y, R); return <g transform={`translate(${cx} ${cy}) scale(${0.66 * k})`}><Cabin t={t} c="#f27a63" who={grandpa} mood={gmood} scarf={scarf} swing={sw} knits={knits} /></g>; })()}
     </g>
   );
 };
@@ -415,7 +416,7 @@ export const Motor: React.FC<{t: number; x: number; y: number; s?: number; ang?:
 export const Switch: React.FC<{t: number; x: number; y: number; s?: number; on?: number; look?: Look; lx?: number; ly?: number; nod?: number; shake?: number; post?: number}> = ({t, x, y, s = 1, on = 1, look = 'flat', lx = 0, ly = 0, nod = 0, shake = 0, post = 90}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" stroke={LN} strokeWidth={6}>
     {post > 0 && <><rect x={-13} y={-post - 10} width={26} height={post + 10} fill="url(#cWhite)" /><path d="M-52 0Q-50 -20 0 -20Q50 -20 52 0Z" fill="#5f7fa8" /></>}
-    <g transform={`translate(${shake * 12} ${-post - 86 + nod * 12}) rotate(${shake * 4}) scale(${1 - Math.abs(shake) * 0.08} ${1 - nod * 0.05})`}>
+    <g transform={`translate(${shake * 12} ${-post - 86 + nod * 20}) rotate(${shake * 4}) scale(${1 - Math.abs(shake) * 0.08} ${1 - nod * 0.05})`}>
       <path d="M-80 6H-128" stroke={LN} strokeWidth={30} strokeLinecap="round" /><path d="M-80 6H-128" stroke="#5f7fa8" strokeWidth={19} strokeLinecap="round" />
       {/* the lever, on its left side: pushed towards the box it says yes */}
       <g transform={`scale(-1 1) translate(128 6) rotate(${mix(-50, -110, on)})`}><path d="M0 0H66" stroke={LN} strokeWidth={22} strokeLinecap="round" /><path d="M0 0H66" stroke="#dfe9f3" strokeWidth={11} strokeLinecap="round" /><circle cx={78} r={20} fill="url(#cCoral)" /></g>
@@ -481,10 +482,10 @@ export const Windmill: React.FC<{t: number; x: number; y: number; s?: number; an
       <circle r={62} fill="#ffe08a" /><g stroke="none"><Mug t={t} r={58} look={look} lx={lx} ly={ly} skin="#ffcf5e" seed={0.2} /></g>
     </g>
     {plate > 0 && (
-      <g transform={`translate(0 -300) scale(${plate})`}>
-        <circle r={104} fill={LN} stroke="none" /><circle r={98} fill="url(#cBrass)" stroke="none" /><circle r={84} fill="none" stroke="#fff3c4" strokeWidth={5} />
-        {[0, 60, 120, 180, 240, 300].map((q) => <circle key={q} cx={Math.cos((q * Math.PI) / 180) * 91} cy={Math.sin((q * Math.PI) / 180) * 91} r={4.5} fill="#8a5a1c" stroke="none" />)}
-        <g stroke="none"><Txt x={0} y={-2} s={33} c="#fff6d0">source of</Txt><Txt x={0} y={-4} s={33} c="#5c3315">source of</Txt><Txt x={0} y={36} s={42} c="#fff6d0">energy</Txt><Txt x={0} y={34} s={42} c="#5c3315">energy</Txt></g>
+      <g transform={`translate(0 -312) scale(${plate * 1.07})`}>
+        <circle r={134} fill={LN} stroke="none" /><circle r={128} fill="url(#cBrass)" stroke="none" /><circle r={113} fill="none" stroke="#fff3c4" strokeWidth={5} />
+        {[30, 90, 150, 210, 270, 330].map((q) => <circle key={q} cx={Math.cos((q * Math.PI) / 180) * 120.5} cy={Math.sin((q * Math.PI) / 180) * 120.5} r={5} fill="#8a5a1c" stroke="none" />)}
+        <g stroke="none"><Txt x={0} y={-5} s={41} c="#fff6d0">source of</Txt><Txt x={0} y={-8} s={41} c="#5c3315">source of</Txt><Txt x={0} y={45} s={54} c="#fff6d0">energy</Txt><Txt x={0} y={42} s={54} c="#5c3315">energy</Txt></g>
       </g>
     )}
     {children}
@@ -506,7 +507,7 @@ export const Flag: React.FC<{t: number; x: number; y: number; s?: number; wind: 
   const N = [0, 0.2, 0.4, 0.6, 0.8, 1];
   return <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round"><path d={`M0 0V${-h}`} stroke={LN} strokeWidth={13} strokeLinecap="round" /><path d={`M0 0V${-h}`} stroke="#fff" strokeWidth={5} strokeLinecap="round" /><path d={`M${N.map((u) => pt(u, 0)).join('L')}L${[...N].reverse().map((u) => pt(u, 1)).join('L')}Z`} transform={`translate(4 ${-h + 6})`} fill={c} stroke={LN} strokeWidth={5} /></g>;
 };
-export const Gull: React.FC<{t: number; x: number; y: number; s?: number; look?: Look; lx?: number; ly?: number; fly?: number; a?: number; flip?: boolean}> = ({t, x, y, s = 1, look = 'smile', lx = 0, ly = 0, fly = 0, a = 0, flip}) => {
+export const Gull: React.FC<{t: number; x: number; y: number; s?: number; look?: Look; lx?: number; ly?: number; fly?: number; a?: number; flip?: boolean; hold?: React.ReactNode}> = ({t, x, y, s = 1, look = 'smile', lx = 0, ly = 0, fly = 0, a = 0, flip, hold}) => {
   const f = Math.sin(t * 9) * 34;
   return (
     <g transform={`translate(${x} ${y}) rotate(${a}) scale(${flip ? -s : s} ${s})`} strokeLinejoin="round" strokeLinecap="round" stroke={LN} strokeWidth={5}>
@@ -515,6 +516,7 @@ export const Gull: React.FC<{t: number; x: number; y: number; s?: number; look?:
       <path d="M-66 -56Q-50 -18 6 -18Q58 -20 58 -76Q58 -124 18 -124Q-16 -122 -20 -88Q-52 -86 -66 -56Z" fill="url(#cWhite)" />
       {fly ? <path d={`M-26 -66Q-60 ${-130 - f} -128 ${-128 - f * 1.5}Q-70 ${-70 - f * 0.4} 6 -56Z`} fill="#b9cbe2" /> : <path d="M-52 -60Q-24 -84 14 -58Q-14 -28 -52 -60Z" fill="#b9cbe2" />}
       <g stroke="none" transform="translate(20 -84)">{[-13, 15].map((q) => <g key={q}><circle cx={q} r={look === 'shock' ? 16 : 13} fill={LN} /><Eye x={q} y={0} r={look === 'shock' ? 12.5 : 9.5} lx={lx} ly={ly} skin="#fff" w="#fff" pc="#2c1a2b" p={look === 'shock' ? 0.34 : 0.6} closed={blink(t, 1.7)} /></g>)}</g>
+      {hold && <g transform="translate(66 -62)">{hold}</g>}
       <path d={look === 'shock' ? 'M34 -76L70 -80L40 -68ZM34 -64L62 -52L38 -56Z' : 'M34 -74L76 -66L36 -58Z'} fill="#f0a02c" strokeWidth={4} />
     </g>
   );
@@ -574,7 +576,10 @@ export const Water: React.FC<{t: number; x: number; y: number; s?: number; ang?:
 export const Coal: React.FC<{t: number; x: number; y: number; s?: number; k?: number}> = ({t, x, y, s = 1, k = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" stroke={LN} strokeWidth={6}>
     {/* smoke first, behind the chimneys' rims */}
-    {[[-150, -430], [30, -500]].map(([sx, sy], c) => [...Array(11)].map((_, i) => { const q = (t * 0.17 + i / 11 + c * 0.05) % 1, r = (34 + q * 120) * Math.min(1, q * 10, (1 - q) / 0.3) + 1; return <g key={c + '-' + i} opacity={k}><circle cx={sx + q * q * 330 + Math.sin(q * 8 + i) * 20} cy={sy - q * 330} r={r} fill={i % 2 ? '#8d86a0' : '#a29bb5'} stroke="#6f6886" strokeWidth={5} /><path d={`M${sx + q * q * 330 - r * 0.5} ${sy - q * 330 - r * 0.3}q${r * 0.3} ${-r * 0.4} ${r * 0.7} ${-r * 0.2}`} stroke="#c9c3d8" strokeWidth={7} fill="none" strokeLinecap="round" /></g>; }))}
+    {(() => {
+      const puffs = [[-150, -430], [30, -500]].flatMap(([sx, sy], c) => [...Array(11)].map((_, i) => { const q = (t * 0.17 + i / 11 + c * 0.05) % 1, r = (34 + q * 120) * Math.min(1, q * 10); return {q, r, x: sx + q * q * 330 + Math.sin(q * 8 + i) * 20, y: sy - q * 330, o: Math.min(1, (1 - q) / 0.3), i}; })).sort((a, b) => b.q - a.q);
+      return <g opacity={k} stroke="none">{puffs.map((p, n) => <circle key={n} cx={p.x} cy={p.y} r={p.r + 5} fill="#6f6886" opacity={p.o} />)}{puffs.map((p, n) => <g key={n} opacity={p.o}><circle cx={p.x} cy={p.y} r={p.r} fill={p.i % 2 ? '#9a93ae' : '#a29bb5'} /><path d={`M${p.x - p.r * 0.55} ${p.y - p.r * 0.35}q${p.r * 0.3} ${-p.r * 0.42} ${p.r * 0.75} ${-p.r * 0.24}`} stroke="#c9c3d8" strokeWidth={7} fill="none" strokeLinecap="round" /></g>)}</g>;
+    })()}
     <path d="M-192 0L-176 -430H-124L-108 0Z" fill="url(#cWhite)" /><path d="M-181 -330H-119L-117 -280H-183ZM-187 -190H-113L-111 -140H-189Z" fill="#f27a63" /><path d="M-12 0L6 -500H56L74 0Z" fill="url(#cWhite)" /><path d="M1 -400H61L63 -346H-1ZM-4 -250H66L68 -196H-6Z" fill="#f27a63" />
     <path d="M-250 0V-150L-190 -190V-150L-130 -190V-150L-70 -190V-150H210V0Z" fill="#c98f6c" /><path d="M100 -150V-230H190V-150" fill="#b57c5c" />
     {[-220, -160, -100].map((q) => <rect key={q} x={q} y={-116} width={36} height={44} rx={5} fill="#ffdf7a" />)}
@@ -597,6 +602,25 @@ export const Rice: React.FC<{t: number; x: number; y: number; s?: number; look?:
     {[-26, 0, 28].map((q, i) => <g key={i}><path d={`M0 0Q${q * 0.3} -220 ${q} ${-330 - i * 16}Q${q + 34} ${-392} ${q + 78} ${-330}`} fill="none" stroke="#5a9a3a" strokeWidth={8} />{[0, 1, 2, 3, 4, 5].map((k) => <ellipse key={k} cx={q + 22 + k * 11} cy={-366 + Math.abs(k - 1.5) * 9 - i * 5 + (k % 2) * 13} rx={8} ry={13} fill="#ffd45e" strokeWidth={3} transform={`rotate(${20 + k * 9} ${q + 22 + k * 11} ${-366 + Math.abs(k - 1.5) * 9})`} />)}</g>)}
     {face && <g transform="translate(0 -120)"><ellipse rx={62} ry={56} fill="#a6e07a" /><g stroke="none"><Mug t={t} r={56} look={look} lx={lx} ly={ly} skin="#93d468" /></g></g>}
   </g>
+);
+
+/** a big brass key that hangs from 0,0 */
+export const Key: React.FC<{t: number; s?: number}> = ({t, s = 1}) => (
+  <g transform={`rotate(${Math.sin(t * 5) * 13}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round" fill="none"><path d="M0 34V104M0 82H22M0 100H28" stroke={LN} strokeWidth={21} /><circle cy={18} r={17} stroke={LN} strokeWidth={20} /><path d="M0 34V104M0 82H22M0 100H28" stroke="#f0bd4e" strokeWidth={10} /><circle cy={18} r={17} stroke="#f0bd4e" strokeWidth={9} /><path d="M-13 9A17 17 0 0 1 0 1" stroke="#fff3c4" strokeWidth={4} /></g>
+);
+/** the scarf on its way down: it hangs from above the picture to y1, and its stripes keep running */
+export const Falling: React.FC<{t: number; x: number; y0: number; y1: number; w?: number; v?: number}> = ({t, x, y0, y1, w = 40, v = 420}) => {
+  const X = (y: number) => x + Math.sin(y / 120 - t * 6) * 13 * cl((y1 - y) / 160 + 0.15), h = w * 0.72, off = (t * v) % (2 * h), N = Math.ceil((y1 - y0) / h) + 3;
+  return (
+    <g strokeLinejoin="round">
+      {[...Array(N)].map((_, i) => { const a = Math.max(y0, y0 + off + (i - 2) * h), b = Math.min(y1, y0 + off + (i - 1) * h); return b <= a ? null : <path key={i} d={`M${X(a) - w / 2} ${a}L${X(b) - w / 2} ${b}H${X(b) + w / 2}L${X(a) + w / 2} ${a}Z`} fill={i % 2 ? '#ffc94a' : '#f0705a'} stroke={i % 2 ? '#ffc94a' : '#f0705a'} strokeWidth={0.8} />; })}
+      {[-1, 1].map((d) => <path key={d} d={'M' + [...Array(41)].map((_, i) => { const y = mix(y0, y1, i / 40); return `${X(y) + (d * w) / 2} ${y}`; }).join('L')} fill="none" stroke={LN} strokeWidth={4.5} />)}
+    </g>
+  );
+};
+/** a sunny wooden pier: the floor in front of the sea */
+export const Deck: React.FC<{y: number}> = ({y}) => (
+  <g><path d={`M-120 ${y}H2040V1260H-120Z`} fill="url(#cDeck)" /><path d={[...Array(31)].map((_, i) => `M${960 + (i - 15) * 84} ${y}L${960 + (i - 15) * 178} 1260`).join('')} stroke="#c08a52" strokeWidth={4.5} opacity={0.75} /><path d={[...Array(30)].map((_, i) => { const q = 0.12 + 0.8 * rnd(i * 7), X = (n: number) => 960 + (n - 15) * mix(84, 178, q), Y = mix(y, 1260, q); return `M${X(i)} ${Y}H${X(i + 1)}`; }).join('')} stroke="#c08a52" strokeWidth={4} opacity={0.6} /><path d={`M-120 ${y}H2040`} stroke="#fff0cc" strokeWidth={16} /><path d={`M-120 ${y - 8}H2040`} stroke={LN} strokeWidth={5} /></g>
 );
 
 /* ---- the clue cards ---- */
